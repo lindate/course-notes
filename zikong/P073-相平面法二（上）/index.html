@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2 相平面法（2）（上）：大范围相图、开关线分区拼接与死区闭环分析 · 自动控制原理笔记</title>
+<meta name="description" content="把相平面法推向实战核心：先用等倾斜线法绘出单摆 x¨+sinx=0 的全局相图，揭晓飘散边界的真相；再攻克含 |x|、sgn(x˙) 的本质非线性分区拼接法，引入开关线与平衡线（奇线）；最后打通完整闭环非线性控制系统（含死区+双积分器）从变量归并到跑道形相轨迹与时间响应的全套流程。">
+<meta name="color-scheme" content="light dark">
+<style>
+/* ==========================================================================
+   自动控制原理笔记 · 设计系统  (note.css)
+   --------------------------------------------------------------------------
+   目标：一张可以长期使用的数学知识地图。
+   设计原则：
+     · 数学内容是视觉中心，界面退到后面
+     · 用「细线 + 极浅底色 + 左规则条」区分信息类型，而不是卡片堆
+     · 留白充足，长文连续阅读不疲劳
+     · 层级清晰：核心知识最容易被发现，辅助内容退到次级
+   本文件由 pipeline/notebuild.py 内联进每张独立页面，
+   因此页面零外部依赖、可离线双击打开。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 设计令牌
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* 表面：外壳灰 + 纸面白 —— 让正文像一页纸，而不是一整片白 */
+  --bg:        #f4f4f6;
+  --paper:     #ffffff;
+  --paper-2:   #fafafb;
+
+  /* 墨色梯度 */
+  --ink:       #16181d;
+  --ink-2:     #52565e;
+  --ink-3:     #8b8f98;
+  --ink-4:     #b6bac1;
+
+  /* 分隔线 */
+  --line:      #e8e8ec;
+  --line-2:    #d6d7dc;
+
+  /* 强调色：安静的靛蓝，只用于「核心」与「连接」 */
+  --accent:      #0b5fc4;
+  --accent-ink:  #0a51a8;
+  --accent-bg:   #eef4fd;
+  --accent-line: #bcd6f6;
+
+  /* 语义色：各自克制，不喧哗 */
+  --violet:      #5a49c0;
+  --violet-bg:   #f3f1fd;
+  --good:        #0e7a55;
+  --good-bg:     #eefaf4;
+  --warn:        #a85a09;
+  --warn-bg:     #fdf6ea;
+  --warn-line:   #edd9b4;
+
+  /* 记忆入口：全页唯一允许「重」的地方 */
+  --recall-bg:   #16181d;
+  --recall-ink:  #f3f4f6;
+  --recall-ink2: #a9aeb8;
+  --recall-line: #33373f;
+
+  /* 字体 */
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --math: "Latin Modern Math", "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 版面 */
+  --measure: 44rem;      /* 正文栏宽 */
+  --radius:  5px;
+  --radius-s: 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg:        #0d0e10;
+    --paper:     #141518;
+    --paper-2:   #191a1e;
+    --ink:       #eceef2;
+    --ink-2:     #a8adb6;
+    --ink-3:     #787d86;
+    --ink-4:     #565a62;
+    --line:      #24262b;
+    --line-2:    #33363c;
+    --accent:      #63a6f5;
+    --accent-ink:  #8dbcfa;
+    --accent-bg:   #16233a;
+    --accent-line: #2b466e;
+    --violet:      #a99df5;
+    --violet-bg:   #1e1c33;
+    --good:        #57c79c;
+    --good-bg:     #12271f;
+    --warn:        #e0a95e;
+    --warn-bg:     #2a2114;
+    --warn-line:   #55401f;
+    --recall-bg:   #1c1f24;
+    --recall-ink:  #eceef2;
+    --recall-ink2: #9aa0aa;
+    --recall-line: #2e3238;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. 基础
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.82;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent-bg); }
+
+/* --------------------------------------------------------------------------
+   3. 版面骨架
+   -------------------------------------------------------------------------- */
+.shell {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 3.5rem;
+}
+
+article.doc {
+  max-width: var(--measure);
+  margin: 0 auto;
+  width: 100%;
+  padding-bottom: 5rem;
+}
+
+/* 宽屏时右侧挂一条常驻小目录 */
+@media (min-width: 72rem) {
+  .shell { grid-template-columns: minmax(0, var(--measure)) 13rem; }
+  article.doc { margin: 0; }
+}
+
+aside.toc {
+  display: none;
+  align-self: start;
+  position: sticky;
+  top: 2rem;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  padding-top: 6.5rem;
+  font-size: .82rem;
+  line-height: 1.6;
+}
+@media (min-width: 72rem) { aside.toc { display: block; } }
+aside.toc .toc-t {
+  font-size: .72rem;
+  letter-spacing: .1em;
+  color: var(--ink-4);
+  margin-bottom: .7rem;
+  text-transform: uppercase;
+}
+aside.toc a {
+  display: block;
+  padding: .22rem 0 .22rem .75rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-left: 1px solid var(--line-2);
+}
+aside.toc a:hover { color: var(--accent); border-left-color: var(--accent); }
+aside.toc a.sub { padding-left: 1.5rem; font-size: .95em; color: var(--ink-3); }
+
+/* --------------------------------------------------------------------------
+   4. 页首
+   -------------------------------------------------------------------------- */
+.doc-head { padding: 4.5rem 0 2.5rem; }
+
+.crumb {
+  font-size: .78rem;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  margin-bottom: 1.15rem;
+}
+.crumb b { color: var(--ink-2); font-weight: 500; }
+.crumb .sep { margin: 0 .5em; color: var(--ink-4); }
+
+h1.title {
+  font-size: 2.05rem;
+  line-height: 1.3;
+  font-weight: 640;
+  letter-spacing: -.012em;
+  margin: 0 0 1.5rem;
+}
+h1.title .pnum {
+  display: block;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin-bottom: .7rem;
+}
+
+/* 一句话核心结论 */
+.lede {
+  margin: 0 0 1.9rem;
+  padding: .95rem 0 .95rem 1.15rem;
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(90deg, var(--accent-bg), transparent 78%);
+  font-size: 1.06rem;
+  line-height: 1.72;
+  color: var(--ink);
+}
+.lede .lbl { display: block; }
+.lede p { margin: 0; }
+
+/* 元信息条 */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.4rem;
+  align-items: baseline;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .82rem;
+  color: var(--ink-3);
+}
+.meta a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+.meta a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.meta .w { color: var(--accent); letter-spacing: .08em; }
+
+/* --------------------------------------------------------------------------
+   5. 标题层级
+   -------------------------------------------------------------------------- */
+h2 {
+  font-size: 1.42rem;
+  line-height: 1.4;
+  font-weight: 620;
+  letter-spacing: -.008em;
+  margin: 3.4rem 0 .3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+h2:first-of-type { border-top: none; padding-top: 0; margin-top: 2.6rem; }
+
+h3 {
+  font-size: 1.06rem;
+  font-weight: 620;
+  margin: 2.1rem 0 .5rem;
+  color: var(--ink);
+}
+h4 {
+  font-size: .95rem;
+  font-weight: 620;
+  margin: 1.5rem 0 .35rem;
+  color: var(--ink-2);
+}
+
+/* 章节自动编号（可选：给 <article> 加 class="numbered"） */
+article.numbered { counter-reset: sec; }
+article.numbered h2 { counter-increment: sec; }
+article.numbered h2::before {
+  content: counter(sec);
+  display: inline-block;
+  min-width: 1.5em;
+  color: var(--ink-4);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   6. 正文元素
+   -------------------------------------------------------------------------- */
+p { margin: 0 0 1.05em; }
+p:last-child { margin-bottom: 0; }
+
+strong, b { font-weight: 620; color: var(--ink); }
+em { font-style: normal; color: var(--accent-ink); }        /* 中文不用斜体 */
+del { color: var(--ink-3); }
+
+/* 术语：最轻量的一种强调 */
+.t { color: var(--accent-ink); font-weight: 560; }
+
+/* 荧光笔式强调（关键结论） */
+mark {
+  background: linear-gradient(transparent 58%, var(--accent-bg) 58%);
+  color: inherit;
+  padding: 0 .1em;
+}
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-line); }
+a:hover { border-bottom-color: var(--accent); }
+
+ul, ol { margin: 0 0 1.05em; padding-left: 1.3em; }
+li { margin: .3em 0; }
+li::marker { color: var(--ink-4); }
+ul.tight li, ol.tight li { margin: .12em 0; }
+
+hr { border: none; border-top: 1px solid var(--line); margin: 2.6rem 0; }
+
+code, kbd {
+  font-family: var(--mono);
+  font-size: .87em;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  padding: .08em .34em;
+}
+pre {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+  overflow-x: auto;
+  font-size: .85rem;
+  line-height: 1.7;
+}
+pre code { background: none; border: none; padding: 0; }
+
+/* --------------------------------------------------------------------------
+   7. 数学公式
+   -------------------------------------------------------------------------- */
+math { font-family: var(--math); font-size: 1.04em; }
+
+/* 行内公式：不换行、基线自然对齐 */
+.mi { white-space: nowrap; }
+
+/* 独立公式：充足呼吸 */
+.mb {
+  margin: 1.5em 0;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .1rem 0;
+}
+.mb > math { font-size: 1.12em; }
+
+/* 关键公式：给一点底色和左规则条，做题时一眼能找到 */
+.mb.hl {
+  text-align: left;
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: .9rem 1.2rem;
+  margin: 1.6em 0;
+}
+.mb.plain {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: .9rem 1.2rem;
+}
+
+/* 公式编号 */
+.mb { position: relative; }
+.eqno {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .82rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   8. 语义区块
+   基调：细线 + 极浅底色 + 左规则条。不做卡片堆。
+   -------------------------------------------------------------------------- */
+.blk {
+  margin: 1.6em 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--line-2);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--paper-2);
+}
+.blk > :last-child { margin-bottom: 0; }
+
+/* 区块标签 */
+.lbl {
+  display: block;
+  font-size: .76rem;
+  font-weight: 640;
+  letter-spacing: .07em;
+  color: var(--ink-3);
+  margin-bottom: .45rem;
+}
+.lbl .n {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-4);
+  margin-right: .45em;
+}
+
+/* 严格定义 */
+.def { border-left-color: var(--accent); background: var(--accent-bg); }
+.def .lbl { color: var(--accent-ink); }
+
+/* 定理 / 结论 */
+.thm { border-left-color: var(--violet); background: var(--violet-bg); }
+.thm .lbl { color: var(--violet); }
+
+/* 通俗理解 */
+.plain { border-left-color: var(--good); background: var(--good-bg); }
+.plain .lbl { color: var(--good); }
+
+/* 为什么 —— 不着底色，靠缩进与灰阶退到次级，但保留可发现性 */
+.why {
+  margin: 1.4em 0;
+  padding: .2rem 0 .2rem 1.15rem;
+  border-left: 2px solid var(--line-2);
+  color: var(--ink-2);
+  font-size: .96em;
+}
+.why .lbl { color: var(--ink-3); }
+
+/* 易错 / 反例 / 边界 */
+.trap { border-left-color: var(--warn); background: var(--warn-bg); }
+.trap .lbl { color: var(--warn); }
+.trap .bad { color: var(--warn); font-weight: 560; }
+.trap .good { color: var(--good); font-weight: 560; }
+
+/* 旁注 */
+.note {
+  margin: 1.4em 0;
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--line);
+  color: var(--ink-3);
+  font-size: .9em;
+  line-height: 1.72;
+}
+.note .lbl { color: var(--ink-4); }
+
+/* 条件 → 结论 之类的键值对 */
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3em 1.1em; margin: .7em 0; }
+.kv dt { color: var(--ink-2); font-size: .9em; padding-top: .06em; white-space: nowrap; }
+.kv dd { margin: 0; }
+
+/* --------------------------------------------------------------------------
+   9. 推理链 / 步骤
+   -------------------------------------------------------------------------- */
+ol.steps { counter-reset: st; list-style: none; padding-left: 0; margin: 1.3em 0; }
+ol.steps > li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 2.35rem;
+  margin: .9em 0;
+}
+ol.steps > li::before {
+  content: counter(st);
+  position: absolute;
+  left: 0; top: .28em;
+  width: 1.5rem; height: 1.5rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+ol.steps > li::after {
+  content: "";
+  position: absolute;
+  left: .75rem; top: 2.05em; bottom: -.9em;
+  width: 1px;
+  background: var(--line-2);
+}
+ol.steps > li:last-child::after { display: none; }
+ol.steps > li > .sh { font-weight: 600; }
+
+/* 推理链（已知 → 求 → 判据 → 步骤 → 结论） */
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .6rem;
+  margin: 1.2em 0;
+  font-size: .9rem;
+}
+.chain .n {
+  padding: .3rem .75rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-s);
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.chain .n b { color: var(--ink); font-weight: 600; }
+.chain .ar { color: var(--ink-4); }
+
+/* --------------------------------------------------------------------------
+   10. 例题
+   采用教材式「上下细线 + 无框」，与正文连续，又有独立结构
+   -------------------------------------------------------------------------- */
+.ex {
+  margin: 2.2em 0;
+  padding: 1.15rem 0;
+  border-top: 1.5px solid var(--line-2);
+  border-bottom: 1.5px solid var(--line-2);
+}
+.ex-h {
+  font-size: .95rem;
+  font-weight: 620;
+  margin: 0 0 .8rem;
+  color: var(--ink);
+}
+.ex-h .n {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 640;
+  letter-spacing: .06em;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: var(--radius-s);
+  padding: .12em .5em;
+  margin-right: .6em;
+  vertical-align: .12em;
+}
+.ex-q { color: var(--ink); }
+.ex .sol { margin-top: .9rem; }
+.ex .sol > .lbl { color: var(--ink-3); }
+
+/* --------------------------------------------------------------------------
+   11. 对比表
+   -------------------------------------------------------------------------- */
+.tbl-wrap { margin: 1.5em 0; overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  line-height: 1.68;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: .62em .85em;
+  border-bottom: 1px solid var(--line);
+}
+thead th {
+  font-weight: 620;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--line-2);
+  padding-bottom: .55em;
+}
+tbody tr:last-child td { border-bottom: none; }
+
+/* 对比表：第一列作为比较维度，退到次级 */
+table.cmp th:first-child, table.cmp td:first-child {
+  color: var(--ink-2);
+  font-weight: 500;
+  white-space: nowrap;
+  width: 1%;
+}
+table.cmp thead th:not(:first-child) { color: var(--accent-ink); }
+table.cmp tbody tr:hover td { background: var(--paper-2); }
+
+table.k th { white-space: nowrap; width: 1%; color: var(--ink-2); font-weight: 500; }
+table.k td:first-child { white-space: nowrap; }
+
+/* 分组行：公式卡里用来分族（三角 / 指数对数 / 幂型 …）
+   它不是数据行，所以退成一条小标签 + 细分隔线 */
+table tr.grp td {
+  border-bottom: 1px solid var(--line-2);
+  padding: .95em .85em .4em;
+  font-size: .74rem;
+  font-weight: 620;
+  letter-spacing: .07em;
+  color: var(--ink-3);
+}
+table tr.grp:first-child td { padding-top: .35em; }
+table tr.grp td em { color: var(--ink-4); font-style: normal; letter-spacing: 0; font-weight: 400; }
+
+/* --------------------------------------------------------------------------
+   11b. 视频溯源：时间戳 与 视频地图
+   这套讲义是「视频的替身」——回看时最需要的就是**一键跳回视频那一分钟**。
+   所以时间戳必须是可点的链接（指向 bilibili 播放页的该秒），
+   但在版面上要足够安静，不能把数学内容挤下去。
+   -------------------------------------------------------------------------- */
+.vts {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .73rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  padding: .02em .44em;
+  color: var(--ink-3);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: .1em;
+}
+.vts::before { content: "▸"; margin-right: .28em; color: var(--ink-4); font-size: .88em; }
+.vts:hover {
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-color: var(--accent-line);
+}
+.vts:hover::before { color: var(--accent); }
+
+/* 视频地图：把「这节课到底讲了什么」压成一张可扫读的清单 */
+.vmap {
+  margin: 1.7em 0;
+  padding: 1.1rem 1.3rem 1.15rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.vmap > .lbl { margin-bottom: .75rem; }
+.vmap ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.vmap li {
+  display: grid;
+  grid-template-columns: 1.6rem auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 .55rem;
+  padding: .34rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .92rem;
+  line-height: 1.62;
+}
+.vmap li:last-child { border-bottom: none; }
+.vmap li > .no {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+.vmap li > .vv { min-width: 0; }
+.vmap li b { font-weight: 620; color: var(--ink); }
+.vmap li .grp {
+  display: block;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--ink-4);
+  margin: .9rem 0 .1rem;
+}
+.vmap li.sep {
+  display: block;
+  padding-top: 1rem;
+  border-bottom: none;
+}
+
+/* 引用视频原话（老师的原话最有记忆点，逐字保留以便对上视频） */
+.said {
+  margin: 1.3em 0;
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--line-2);
+  color: var(--ink-2);
+  font-size: .95em;
+}
+.said .lbl { color: var(--ink-3); }
+.said q { quotes: "“" "”"; }
+
+/* --------------------------------------------------------------------------
+   12. 图
+   -------------------------------------------------------------------------- */
+figure.fig {
+  margin: 2em 0;
+  text-align: center;
+}
+figure.fig svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+figure.fig img { max-width: 100%; height: auto; }
+figcaption {
+  margin-top: .85rem;
+  font-size: .84rem;
+  line-height: 1.68;
+  color: var(--ink-3);
+  text-align: left;
+  max-width: 38rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+figcaption b { color: var(--ink-2); font-weight: 600; }
+
+/* SVG 内通用配色（图内元素统一用这些变量，保证暗色下可读） */
+figure.fig svg .m-line   { stroke: var(--ink-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-thin   { stroke: var(--line-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-acc    { stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-good   { stroke: var(--good); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-warn   { stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-vio    { stroke: var(--violet); stroke-linecap: round; stroke-linejoin: round; }
+/* 彩色文字标注：必须仅 fill 不 stroke，避免出现黑芯粗彩边 */
+figure.fig svg text.m-acc  { fill: var(--accent); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-good { fill: var(--good);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-warn { fill: var(--warn);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-vio  { fill: var(--violet); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-line { fill: var(--ink-2);  stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-thin { fill: var(--ink-3);  stroke: none; font-family: var(--sans); }
+figure.fig svg .m-fill   { fill: var(--ink-2); }
+figure.fig svg .m-fill-a { fill: var(--accent); }
+figure.fig svg .m-fill-g { fill: var(--good); }
+figure.fig svg .m-fill-w { fill: var(--warn); }
+figure.fig svg .m-fill-v { fill: var(--violet); }
+figure.fig svg .m-bg     { fill: var(--paper); }
+figure.fig svg .m-bg-a   { fill: var(--accent-bg); }
+figure.fig svg .m-bg-g   { fill: var(--good-bg); }
+figure.fig svg .m-bg-w   { fill: var(--warn-bg); }
+figure.fig svg .m-bg-v   { fill: var(--violet-bg); }
+/* 虚线框：注意 SVG 的「表示属性」里不能写 var()，必须走 class */
+figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-g  { fill: none; stroke: var(--good);   stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-w  { fill: none; stroke: var(--warn);   stroke-dasharray: 3 3; opacity: .55; }
+/* 区域 / 挖洞：「区域与其边界」这类关系图需要大块底色和挖空 */
+figure.fig svg .m-area   { fill: var(--accent-bg); stroke: none; }
+figure.fig svg .m-hole   { fill: var(--paper); stroke: var(--line-2); }
+/* 关系图里被强调的那个面板 */
+figure.fig svg .m-panel-hi { fill: var(--accent-bg); stroke: var(--accent); }
+/* 关系图用的面板：需要同时带 fill 和 stroke，所以单独给类 */
+figure.fig svg .m-panel   { fill: var(--paper);     stroke: var(--line-2); }
+figure.fig svg .m-panel-a { fill: var(--accent-bg); stroke: var(--accent-line); stroke-dasharray: 4 3; }
+figure.fig svg .m-panel-s { fill: var(--paper-2);   stroke: var(--line); }
+figure.fig svg .m-panel-g { fill: var(--good-bg);   stroke: var(--good); }
+figure.fig svg .m-panel-w { fill: var(--warn-bg);   stroke: var(--warn-line); }
+figure.fig svg .m-panel-v { fill: var(--violet-bg); stroke: var(--violet); }
+figure.fig svg .m-txt    { fill: var(--ink); font-family: var(--sans); }
+figure.fig svg .m-sub    { fill: var(--ink-3); font-family: var(--sans); }
+figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-style: italic; }
+
+/* --------------------------------------------------------------------------
+   13. 记忆入口（全页唯一允许重的地方）
+   -------------------------------------------------------------------------- */
+.recall {
+  margin: 4rem 0 0;
+  padding: 1.75rem 1.9rem 1.85rem;
+  border-radius: 8px;
+  background: var(--recall-bg);
+  color: var(--recall-ink);
+}
+.recall .lbl {
+  color: var(--accent);
+  font-size: .74rem;
+  letter-spacing: .14em;
+  margin-bottom: .95rem;
+}
+.recall h3 {
+  color: var(--recall-ink);
+  font-size: .95rem;
+  margin: 1.5rem 0 .55rem;
+}
+.recall h3:first-child { margin-top: 0; }
+.recall p { color: var(--recall-ink); }
+.recall strong, .recall b { color: #fff; }
+.recall .t { color: var(--accent); }
+.recall ul, .recall ol { padding-left: 1.15em; margin: .5em 0 0; }
+.recall li { color: var(--recall-ink); margin: .34em 0; line-height: 1.7; }
+.recall li::marker { color: var(--accent); }
+.recall code {
+  background: var(--recall-line);
+  border-color: transparent;
+  color: var(--recall-ink);
+}
+.recall .mb {
+  background: rgba(255, 255, 255, .06);
+  border-left-color: var(--accent);
+  color: var(--recall-ink);
+}
+.recall .mb math { color: var(--recall-ink); }
+.recall .mb.plain { background: var(--recall-line); border-color: transparent; }
+.recall mark { background: linear-gradient(transparent 58%, rgba(99, 166, 245, .35) 58%); }
+.recall .kv dt { color: var(--recall-ink2); }
+.recall .kv dd { color: var(--recall-ink); }
+.recall .eqno { color: var(--recall-ink2); }
+.recall hr { border-top-color: var(--recall-line); }
+
+/* --------------------------------------------------------------------------
+   14. 知识连接
+   -------------------------------------------------------------------------- */
+.conn {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.2rem 2rem;
+  margin: 3rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.conn .k {
+  font-size: .74rem;
+  letter-spacing: .1em;
+  color: var(--ink-4);
+  margin-bottom: .5rem;
+}
+.conn ul { list-style: none; padding: 0; margin: 0; }
+.conn li { margin: .3em 0; font-size: .9rem; line-height: 1.62; }
+.conn a { border-bottom: none; }
+.conn a:hover { border-bottom: 1px solid var(--accent); }
+.conn .cur { color: var(--ink-2); }
+
+/* 尚未撰写的课次：不制造死链，只如实标出 */
+.todo-ref {
+  color: var(--ink-3);
+  border-bottom: 1px dashed var(--line-2);
+  cursor: help;
+}
+
+/* --------------------------------------------------------------------------
+   15. 页脚
+   -------------------------------------------------------------------------- */
+.doc-foot {
+  margin-top: 3.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: .8rem;
+  color: var(--ink-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.2rem;
+}
+.doc-foot a { color: var(--ink-3); border-bottom-color: var(--line-2); }
+
+/* --------------------------------------------------------------------------
+   16. 响应式
+   -------------------------------------------------------------------------- */
+@media (max-width: 46rem) {
+  html { font-size: 16px; }
+  .shell { padding: 0 1.15rem; }
+  .doc-head { padding: 3rem 0 1.8rem; }
+  h1.title { font-size: 1.6rem; }
+  h2 { font-size: 1.24rem; margin-top: 2.8rem; }
+  .recall { padding: 1.4rem 1.25rem; margin-top: 3rem; }
+  .mb { text-align: left; }            /* 窄屏公式左对齐更好读 */
+  .eqno { position: static; display: block; text-align: right; transform: none; }
+  table { font-size: .86rem; }
+  th, td { padding: .5em .6em; }
+
+  /* 窄屏必须允许公式换行，否则一个长式子就能把整页撑出横向滚动条 */
+  .mi { white-space: normal; }
+
+  /* 注意：不要给 .mi 加 overflow-x，也不要改成 inline-block。
+     CSS 规定 overflow 非 visible 的 inline-block，其基线取「底边距边」，
+     会让内联公式整体上浮 3~5px，与周围文字错位（已实测）。
+     真正的对策只有一条：**过长的行内公式要写成独立公式块**
+     （$$. ... $$），由 .mb 的 overflow-x 接管。notecheck.py 会报出越界元素。 */
+
+  /* 键值对在小屏上改成上下排列，给值留出整行宽度 */
+  .kv { grid-template-columns: minmax(0, 1fr); gap: .1em 0; }
+  .kv dt { padding-top: .7em; font-weight: 560; color: var(--ink-3); }
+  .kv dt:first-of-type { padding-top: 0; }
+
+  /* 视频地图在窄屏去掉序号列：时间戳已经能定位，序号是冗余的 */
+  .vmap { padding: .9rem 1rem; }
+  .vmap li { grid-template-columns: auto minmax(0, 1fr); gap: 0 .5rem; }
+  .vmap li > .no { display: none; }
+  /* 行内时间戳可能出现两个并排，允许换行避免撑宽 */
+  .vts { white-space: normal; }
+}
+
+/* 打印：讲义留档 */
+@media print {
+  :root {
+    --bg: #fff; --paper: #fff; --paper-2: #fff;
+    --ink: #000; --ink-2: #333; --ink-3: #666;
+    --line: #ccc; --line-2: #999;
+  }
+  body { background: #fff; font-size: 10.5pt; }
+  aside.toc, .doc-foot { display: none; }
+  .shell { display: block; max-width: none; padding: 0; }
+  article.doc { max-width: none; }
+  h2 { page-break-after: avoid; }
+  .ex, .blk, figure.fig, .recall { page-break-inside: avoid; }
+  .recall { background: #f2f2f2 !important; color: #000 !important; }
+  .recall * { color: #000 !important; }
+  a { border-bottom: none; }
+}
+
+/* ==========================================================================
+   ↓↓↓ 以下为【自动控制原理】系列专用组件 ↓↓↓
+   与上方通用骨架并存：通用骨架管「怎么排版」，本节管「自控怎么表达」。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   17. 内容角色标记
+   本系列硬性要求区分四类内容来源，视觉上必须一眼可辨：
+     视频核心 core（靛蓝）· 前置补课 pre（紫）· 考研补充 exam（琥珀）· 知识拓展 ext（灰）
+   -------------------------------------------------------------------------- */
+.blk.core { border-left-color: var(--accent); background: var(--accent-bg); }
+.blk.core .lbl { color: var(--accent-ink); }
+.blk.pre  { border-left-color: var(--violet); background: var(--violet-bg); }
+.blk.pre  .lbl { color: var(--violet); }
+.blk.exam { border-left-color: var(--warn);   background: var(--warn-bg); }
+.blk.exam .lbl { color: var(--warn); }
+.blk.ext  { border-left-color: var(--ink-4);  background: var(--paper-2); }
+.blk.ext  .lbl { color: var(--ink-3); }
+
+/* 行内角色徽章：小圆点 + 文字，颜色即语义 */
+.role {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.role::before {
+  content: "";
+  width: .44em; height: .44em;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.role.r-core { color: var(--accent); }
+.role.r-pre  { color: var(--violet); }
+.role.r-exam { color: var(--warn); }
+.role.r-ext  { color: var(--ink-3); }
+
+/* 页首角色图例 */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.5rem;
+  margin: 1.2rem 0 0;
+  padding: .8rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  font-size: .78rem;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+.legend .role { font-size: .78rem; }
+
+/* --------------------------------------------------------------------------
+   18. 方框图组件
+   控制系统方框图的五大要素：方框 · 信号线 · 比较点 · 引出点 · 负号。
+   颜色一律走 class —— SVG 表示属性里不能写 var()。
+   -------------------------------------------------------------------------- */
+/* 方框：看得见摸得着的元部件 */
+figure.fig svg .d-box   { fill: var(--paper);     stroke: var(--ink-2);  stroke-width: 1.3; }
+figure.fig svg .d-box-a { fill: var(--accent-bg); stroke: var(--accent); stroke-width: 1.4; }
+figure.fig svg .d-box-v { fill: var(--violet-bg); stroke: var(--violet); stroke-width: 1.4; }
+figure.fig svg .d-box-w { fill: var(--warn-bg);   stroke: var(--warn);   stroke-width: 1.4; }
+
+/* 信号线 */
+figure.fig svg .d-line  { stroke: var(--ink-2);  stroke-width: 1.3; fill: none; }
+figure.fig svg .d-thin  { stroke: var(--line-2); stroke-width: 1.1; fill: none; }
+figure.fig svg .d-acc   { stroke: var(--accent); stroke-width: 1.9; fill: none; }
+figure.fig svg .d-fb    { stroke: var(--violet); stroke-width: 1.9; fill: none; }
+figure.fig svg .d-warn  { stroke: var(--warn);   stroke-width: 1.6; fill: none; }
+figure.fig svg .d-dash  { stroke-dasharray: 5 4; }
+
+/* 比较点 / 引出点 / 箭头 */
+figure.fig svg .d-sum   { fill: var(--paper); stroke: var(--ink-2);  stroke-width: 1.3; }
+figure.fig svg .d-sum-a { fill: var(--paper); stroke: var(--accent); stroke-width: 1.5; }
+figure.fig svg .d-tap   { fill: var(--ink-2); stroke: none; }
+figure.fig svg .d-arrow   { fill: var(--ink-2);  stroke: none; }
+figure.fig svg .d-arrow-a { fill: var(--accent); stroke: none; }
+figure.fig svg .d-arrow-v { fill: var(--violet); stroke: none; }
+figure.fig svg .d-arrow-w { fill: var(--warn);   stroke: none; }
+
+/* 区域底色（把前向通道 / 反馈通道整片标出来） */
+figure.fig svg .d-band   { fill: var(--accent-bg); stroke: none; opacity: .55; }
+figure.fig svg .d-band-v { fill: var(--violet-bg); stroke: none; opacity: .55; }
+
+/* 窄屏微调 */
+@media (max-width: 46rem) {
+  .legend { gap: .35rem .95rem; font-size: .74rem; }
+  .legend .role { font-size: .74rem; }
+}
+
+
+@media (max-width: 46rem) {
+  .mi.miw {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: bottom;
+  }
+  .mi.miwb {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: .55em 0;
+    padding: .1em 0;
+    text-align: left;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <article class="doc numbered">
+  <header class="doc-head">
+    <div class="crumb"><b>第 7 章  非线性控制系统分析</b><span class="sep">·</span>卢京潮《自动控制原理》· 西北工业大学<span class="sep">·</span>第 73 讲</div>
+    <h1 class="title"><span class="pnum">P073</span>）（上）：大范围相图、开关线分区拼接与死区闭环分析</h1>
+    <div class="lede"><span class="lbl">一句话核心</span><p>把相平面法推向实战核心：先用<strong>等倾斜线法</strong>绘出单摆 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>=</mo><mn>0</mn></math></span> 的<strong>全局相图</strong>，揭晓飘散边界的真相；再攻克含 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>x</mi><mo>|</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>s</mi><mi>g</mi><mi>n</mi></mrow></mrow><mo>(</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>)</mo></math></span> 的<strong>本质非线性分区拼接法</strong>，引入<strong>开关线</strong>与<strong>平衡线（奇线）</strong>；最后打通完整闭环非线性控制系统（含<strong>死区</strong>+双积分器）从变量归并到跑道形相轨迹与时间响应的全套流程。</p></div>
+    <div class="meta"><span>时长 51m43s</span><span class="w" title="考试权重">●●●●○</span><a href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73" target="_blank" rel="noopener">原视频 ↗</a></div>
+  </header>
+<div class="vmap">
+  <span class="lbl">视频地图 · 点时间戳可直接跳回原视频对应位置</span>
+  <ol>
+    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=1">00:01</a><span class="vv"><b>承上启下快速复盘</b>：回顾非线性特殊性、六类二阶奇点与非本质非线性局部线性化。</span></li>
+    <li><span class="no">02</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=1148">19:08</a><span class="vv"><b>例 1（全局相图）</b>：用等倾斜线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo>α</mo></mrow></mfrac><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span> 绘出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>=</mo><mn>0</mn></math></span> 大范围运动真相。</span></li>
+    <li class="sep"><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=1614">26:54</a><span class="vv"><b>例 2（本质非线性①）</b>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>+</mo><mo>|</mo><mi>x</mi><mo>|</mo><mo>=</mo><mn>0</mn></math></span>，开关线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mn>0</mn></math></span> 拼稳定焦点+鞍点，全平面终向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>∞</mo></math></span> 发散。</span></li>
+    <li><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=1934">32:14</a><span class="vv"><b>例 3（本质非线性②）</b>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mi>x</mi><mo>+</mo><mrow><mrow><mi>s</mi><mi>g</mi><mi>n</mi></mrow></mrow><mo>(</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>)</mo><mo>=</mo><mn>0</mn></math></span>，横轴开关线拼双圆心半圆，停死在<strong>平衡线</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math></span>。</span></li>
+    <li><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=2230">37:10</a><span class="vv"><b>非线性分析第一要务</b>：暂不急于算超调与调节时间，首要解决<strong>稳定与否</strong>及运动规律。</span></li>
+    <li class="sep"><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=2301">38:21</a><span class="vv"><b>例 4（死区闭环控制系统）</b>：死区 + <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>/</mo><msup><mi>s</mi><mn>2</mn></msup></math></span> 对象，把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>c</mi></math></span> 全向偏差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi></math></span> 归并得三区方程。</span></li>
+    <li><span class="no">07</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=2667">44:27</a><span class="vv"><b>三区相轨迹拼接</b>：开关线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>=</mo><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>2</mn></math></span> 分三区（水平线 + 左右圆心半圆），围成跑道形闭环。</span></li>
+    <li><span class="no">08</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=2902">48:22</a><span class="vv"><b>相轨迹还原时间响应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span></b>：对比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo>)</mo></math></span> 初态，斜坡段与正弦半波段交替拼接。</span></li>
+  </ol>
+</div>
+
+<div class="legend">
+  <span class="role r-core">视频核心</span> 老师课上实讲内容（正文默认）
+  <span class="role r-pre">前置补课</span> 零基础直觉与符号扫盲
+  <span class="role r-exam">考研补充</span> 考点归纳与避坑提醒
+  <span class="role r-ext">知识拓展</span> 延伸视野（可跳过）
+</div>
+
+<h2 id="s1">一、突破局部局限：单摆系统的大范围等倾斜线相图</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=1148">19:08</a>上节 <a href="../P072-非线性概述与相平面法一（下）/index.html">非线性概述与相平面法一（下）</a> 仅靠局部线性化看出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>=</mo><mn>0</mn></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mi>k</mi><mo>π</mo></math></span> 处是中心点、在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>π</mo></math></span> 处是鞍点，却画不出远离平衡点时的全局流向。现在用<strong>等倾斜线法</strong>一口气绘制整个相平面的全局图景！</p>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 1</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=1148">19:08</a>用等倾斜线法绘制 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>=</mo><mn>0</mn></math></span> 的大范围相轨迹图，解释 <a href="../P071-非线性概述与相平面法一（上）/index.html">非线性概述与相平面法一（上）</a> 仿真中“微调初速即从简谐变单向飘散”的深层原因。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：推等倾斜线正弦族 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo>α</mo></mrow></mfrac><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span> → 列表画短切线 → 连出全局分界线</span>
+    <p>将 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>=</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mfrac><mrow><mrow><mrow><mi>d</mi></mrow></mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover></mrow><mrow><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi></mrow></mfrac></math></span> 代入方程，令穿越斜率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mrow><mrow><mi>d</mi></mrow></mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover></mrow><mrow><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mo>α</mo></math></span>，整理得<strong>等倾斜线方程</strong>：</p>
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo>α</mo></mrow></mfrac><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi></math></div>
+    <p>这是一族正弦曲线，振幅恰好为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>A</mi><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo>α</mo></mrow></mfrac></math></span>。按课堂数值表逐条绘制：</p>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>相轨迹斜率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>α</mo></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>1</mn></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>∞</mo></math></span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>对应倾角</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>2</mn><mn>6</mn><mo>.</mo><msup><mn>6</mn><mo>∘</mo></msup></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mn>4</mn><mo>.</mo><msup><mn>0</mn><mo>∘</mo></msup></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>0</mn><mo>∘</mo></msup></math></span>（水平）</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>1</mn><mn>4</mn><mo>.</mo><msup><mn>0</mn><mo>∘</mo></msup></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>2</mn><mn>6</mn><mo>.</mo><msup><mn>6</mn><mo>∘</mo></msup></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>（垂直）</td></tr>
+          <tr><td>等倾斜线振幅 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo>α</mo></mrow></mfrac></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>2</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>4</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>∞</mo></math></span>（竖线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mi>k</mi><mo>π</mo></math></span>）</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>2</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>（横轴 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>=</mo><mn>0</mn></math></span>）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>顺着这组正弦等倾斜线的切向短刺连成全局相图：经过各鞍点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">±</mo><mo>π</mo><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 的分界线构成一只只“眼睛”。<strong>眼睛内部</strong>全是围绕 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mi>k</mi><mo>π</mo></math></span> 的封闭周期轨线（简谐振荡）；一旦初速过大冲出眼睛边界（在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mn>0</mn></math></span> 处 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><msub><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mn>0</mn></msub><mo>|</mo><mo>&gt;</mo><mn>2</mn></math></span>），相轨迹就变成<strong>眼睛外侧的波浪线</strong>，上方一路飘向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mo>∞</mo></math></span>，下方一路飘向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>∞</mo></math></span>！这完美呼应了 <a href="../P071-非线性概述与相平面法一（上）/index.html">非线性概述与相平面法一（上）</a> 中的 Simulink 仿真。</p>
+  </div>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 248" role="img" aria-label="单摆方程x_ddot+sinx=0大范围等倾斜线与全局相轨迹精确图">
+    <defs>
+      <marker id="p73f1a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" class="d-arrow"/>
+      </marker>
+      <marker id="p73f1w" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" class="d-arrow-w"/>
+      </marker>
+      <marker id="p73f1g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" class="d-arrow-a"/>
+      </marker>
+    </defs>
+
+    <rect x="10" y="8" width="620" height="232" rx="6" class="m-panel-s"/>
+    <text x="320" y="26" text-anchor="middle" font-size="11.5" font-weight="600" class="m-acc">ẍ + sin x = 0 全局相图：眼内闭合振荡 vs 眼外永续飘散（淡虚线为 α=±1 等倾斜线）</text>
+    <!-- 坐标轴 -->
+    <line x1="30" y1="130" x2="614" y2="130" class="m-line" stroke-width="1.2" marker-end="url(#p73f1a)"/>
+    <line x1="320" y1="230" x2="320" y2="36" class="m-line" stroke-width="1.2" marker-end="url(#p73f1a)"/>
+    <text x="612" y="144" text-anchor="end" font-size="10.5" class="m-math">x</text>
+    <text x="312" y="45" text-anchor="end" font-size="10.5" class="m-math">ẋ</text>
+
+    <!-- 正弦等倾斜线 alpha=-1 和 alpha=+1 -->
+    <polyline fill="none" class="m-thin" stroke-width="1.1" stroke-dasharray="3 3"
+      points="44.0,130.0 53.9,122.8 63.7,115.9 73.6,109.7 83.4,104.6 93.3,100.7 103.1,98.3 113.0,97.5 122.9,98.3 132.7,100.7 142.6,104.6 152.4,109.7 162.3,115.9 172.1,122.8 182.0,130.0 191.9,137.2 201.7,144.1 211.6,150.3 221.4,155.4 231.3,159.3 241.1,161.7 251.0,162.5 260.9,161.7 270.7,159.3 280.6,155.4 290.4,150.3 300.3,144.1 310.1,137.2 320.0,130.0 329.9,122.8 339.7,115.9 349.6,109.7 359.4,104.6 369.3,100.7 379.1,98.3 389.0,97.5 398.9,98.3 408.7,100.7 418.6,104.6 428.4,109.7 438.3,115.9 448.1,122.8 458.0,130.0 467.9,137.2 477.7,144.1 487.6,150.3 497.4,155.4 507.3,159.3 517.1,161.7 527.0,162.5 536.9,161.7 546.7,159.3 556.6,155.4 566.4,150.3 576.3,144.1 586.1,137.2 596.0,130.0"/>
+    <polyline fill="none" class="m-thin" stroke-width="1.1" stroke-dasharray="3 3"
+      points="44.0,130.0 53.9,137.2 63.7,144.1 73.6,150.3 83.4,155.4 93.3,159.3 103.1,161.7 113.0,162.5 122.9,161.7 132.7,159.3 142.6,155.4 152.4,150.3 162.3,144.1 172.1,137.2 182.0,130.0 191.9,122.8 201.7,115.9 211.6,109.7 221.4,104.6 231.3,100.7 241.1,98.3 251.0,97.5 260.9,98.3 270.7,100.7 280.6,104.6 290.4,109.7 300.3,115.9 310.1,122.8 320.0,130.0 329.9,137.2 339.7,144.1 349.6,150.3 359.4,155.4 369.3,159.3 379.1,161.7 389.0,162.5 398.9,161.7 408.7,159.3 418.6,155.4 428.4,150.3 438.3,144.1 448.1,137.2 458.0,130.0 467.9,122.8 477.7,115.9 487.6,109.7 497.4,104.6 507.3,100.7 517.1,98.3 527.0,97.5 536.9,98.3 546.7,100.7 556.6,104.6 566.4,109.7 576.3,115.9 586.1,122.8 596.0,130.0"/>
+
+    <!-- 眼内闭合轨线 -->
+    <polyline fill="none" class="m-acc" stroke-width="1.8"
+      points="271.5,130.0 275.5,117.0 279.6,111.9 283.6,108.1 287.7,105.2 291.7,102.8 295.8,100.9 299.8,99.3 303.8,98.1 307.9,97.1 311.9,96.4 316.0,96.0 320.0,95.9 324.0,96.0 328.1,96.4 332.1,97.1 336.2,98.1 340.2,99.3 344.2,100.9 348.3,102.8 352.3,105.2 356.4,108.1 360.4,111.9 364.5,117.0 368.5,130.0 364.5,143.0 360.4,148.1 356.4,151.9 352.3,154.8 348.3,157.2 344.2,159.1 340.2,160.7 336.2,161.9 332.1,162.9 328.1,163.6 324.0,164.0 320.0,164.1 316.0,164.0 311.9,163.6 307.9,162.9 303.8,161.9 299.8,160.7 295.8,159.1 291.7,157.2 287.7,154.8 283.6,151.9 279.6,148.1 275.5,143.0 271.5,130.0"/>
+    <polyline fill="none" class="m-acc" stroke-width="1.8"
+      points="237.6,130.0 244.5,112.1 251.3,104.5 258.2,98.7 265.1,94.0 271.9,90.0 278.8,86.6 285.7,83.8 292.5,81.6 299.4,79.8 306.3,78.6 313.1,77.8 320.0,77.6 326.9,77.8 333.7,78.6 340.6,79.8 347.5,81.6 354.3,83.8 361.2,86.6 368.1,90.0 374.9,94.0 381.8,98.7 388.7,104.5 395.5,112.1 402.4,130.0 395.5,147.9 388.7,155.5 381.8,161.3 374.9,166.0 368.1,170.0 361.2,173.4 354.3,176.2 347.5,178.4 340.6,180.2 333.7,181.4 326.9,182.2 320.0,182.4 313.1,182.2 306.3,181.4 299.4,180.2 292.5,178.4 285.7,176.2 278.8,173.4 271.9,170.0 265.1,166.0 258.2,161.3 251.3,155.5 244.5,147.9 237.6,130.0"/>
+    <!-- 左右 2pi 半眼 -->
+    <polyline fill="none" class="m-acc" stroke-width="1.6"
+      points="547.5,130.0 551.5,117.0 555.6,111.9 559.6,108.1 563.7,105.2 567.7,102.8 571.8,100.9 575.8,99.3 579.8,98.1 583.9,97.1 587.9,96.4 592.0,96.0 596.0,95.9"/>
+    <polyline fill="none" class="m-acc" stroke-width="1.6"
+      points="596.0,164.1 592.0,164.0 587.9,163.6 583.9,162.9 579.8,161.9 575.8,160.7 571.8,159.1 567.7,157.2 563.7,154.8 559.6,151.9 555.6,148.1 551.5,143.0 547.5,130.0"/>
+    <polyline fill="none" class="m-acc" stroke-width="1.6"
+      points="44.0,95.9 48.0,96.0 52.1,96.4 56.1,97.1 60.2,98.1 64.2,99.3 68.2,100.9 72.3,102.8 76.3,105.2 80.4,108.1 84.4,111.9 88.5,117.0 92.5,130.0"/>
+    <polyline fill="none" class="m-acc" stroke-width="1.6"
+      points="92.5,130.0 88.5,143.0 84.4,148.1 80.4,151.9 76.3,154.8 72.3,157.2 68.2,159.1 64.2,160.7 60.2,161.9 56.1,162.9 52.1,163.6 48.0,164.0 44.0,164.1"/>
+
+    <!-- 分界线（眼睛边界） -->
+    <polyline fill="none" class="m-vio" stroke-width="2.1"
+      points="44.0,65.0 52.6,65.3 61.2,66.2 69.9,67.8 78.5,69.9 87.1,72.7 95.7,76.0 104.4,79.8 113.0,84.0 121.6,88.8 130.3,93.9 138.9,99.4 147.5,105.1 156.1,111.1 164.8,117.3 173.4,123.6 182.0,130.0 190.6,123.6 199.2,117.3 207.9,111.1 216.5,105.1 225.1,99.4 233.8,93.9 242.4,88.8 251.0,84.0 259.6,79.8 268.2,76.0 276.9,72.7 285.5,69.9 294.1,67.8 302.8,66.2 311.4,65.3 320.0,65.0 328.6,65.3 337.2,66.2 345.9,67.8 354.5,69.9 363.1,72.7 371.8,76.0 380.4,79.8 389.0,84.0 397.6,88.8 406.2,93.9 414.9,99.4 423.5,105.1 432.1,111.1 440.8,117.3 449.4,123.6 458.0,130.0 466.6,123.6 475.2,117.3 483.9,111.1 492.5,105.1 501.1,99.4 509.8,93.9 518.4,88.8 527.0,84.0 535.6,79.8 544.2,76.0 552.9,72.7 561.5,69.9 570.1,67.8 578.8,66.2 587.4,65.3 596.0,65.0"/>
+    <polyline fill="none" class="m-vio" stroke-width="2.1"
+      points="44.0,195.0 52.6,194.7 61.2,193.8 69.9,192.2 78.5,190.1 87.1,187.3 95.7,184.0 104.4,180.2 113.0,176.0 121.6,171.2 130.3,166.1 138.9,160.6 147.5,154.9 156.1,148.9 164.8,142.7 173.4,136.4 182.0,130.0 190.6,136.4 199.2,142.7 207.9,148.9 216.5,154.9 225.1,160.6 233.8,166.1 242.4,171.2 251.0,176.0 259.6,180.2 268.2,184.0 276.9,187.3 285.5,190.1 294.1,192.2 302.8,193.8 311.4,194.7 320.0,195.0 328.6,194.7 337.2,193.8 345.9,192.2 354.5,190.1 363.1,187.3 371.8,184.0 380.4,180.2 389.0,176.0 397.6,171.2 406.2,166.1 414.9,160.6 423.5,154.9 432.1,148.9 440.8,142.7 449.4,136.4 458.0,130.0 466.6,136.4 475.2,142.7 483.9,148.9 492.5,154.9 501.1,160.6 509.8,166.1 518.4,171.2 527.0,176.0 535.6,180.2 544.2,184.0 552.9,187.3 561.5,190.1 570.1,192.2 578.8,193.8 587.4,194.7 596.0,195.0"/>
+
+    <!-- 外侧飘散波浪线 -->
+    <polyline fill="none" class="m-warn" stroke-width="2"
+      points="44.0,47.8 53.9,48.1 63.7,49.1 73.6,50.6 83.4,52.8 93.3,55.4 103.1,58.5 113.0,61.8 122.9,65.4 132.7,68.9 142.6,72.3 152.4,75.3 162.3,77.6 172.1,79.1 182.0,79.7 191.9,79.1 201.7,77.6 211.6,75.3 221.4,72.3 231.3,68.9 241.1,65.4 251.0,61.8 260.9,58.5 270.7,55.4 280.6,52.8 290.4,50.6 300.3,49.1 310.1,48.1 320.0,47.8 329.9,48.1 339.7,49.1 349.6,50.6 359.4,52.8 369.3,55.4 379.1,58.5 389.0,61.8 398.9,65.4 408.7,68.9 418.6,72.3 428.4,75.3 438.3,77.6 448.1,79.1 458.0,79.7 467.9,79.1 477.7,77.6 487.6,75.3 497.4,72.3 507.3,68.9 517.1,65.4 527.0,61.8 536.9,58.5 546.7,55.4 556.6,52.8 566.4,50.6 576.3,49.1 586.1,48.1 596.0,47.8"/>
+    <polyline fill="none" class="m-warn" stroke-width="2"
+      points="44.0,212.2 53.9,211.9 63.7,210.9 73.6,209.4 83.4,207.2 93.3,204.6 103.1,201.5 113.0,198.2 122.9,194.6 132.7,191.1 142.6,187.7 152.4,184.7 162.3,182.4 172.1,180.9 182.0,180.3 191.9,180.9 201.7,182.4 211.6,184.7 221.4,187.7 231.3,191.1 241.1,194.6 251.0,198.2 260.9,201.5 270.7,204.6 280.6,207.2 290.4,209.4 300.3,210.9 310.1,211.9 320.0,212.2 329.9,211.9 339.7,210.9 349.6,209.4 359.4,207.2 369.3,204.6 379.1,201.5 389.0,198.2 398.9,194.6 408.7,191.1 418.6,187.7 428.4,184.7 438.3,182.4 448.1,180.9 458.0,180.3 467.9,180.9 477.7,182.4 487.6,184.7 497.4,187.7 507.3,191.1 517.1,194.6 527.0,198.2 536.9,201.5 546.7,204.6 556.6,207.2 566.4,209.4 576.3,210.9 586.1,211.9 596.0,212.2"/>
+    <!-- 方向箭头 -->
+    <line x1="420" y1="73" x2="438" y2="78" class="m-warn" stroke-width="2" marker-end="url(#p73f1w)"/>
+    <line x1="220" y1="187" x2="202" y2="182" class="m-warn" stroke-width="2" marker-end="url(#p73f1w)"/>
+    <line x1="312" y1="78" x2="328" y2="78" class="m-acc" stroke-width="1.8" marker-end="url(#p73f1g)"/>
+    <!-- 奇点标示 -->
+    <circle cx="320" cy="130" r="3.8" class="m-fill-a"/>
+    <circle cx="182" cy="130" r="4" class="m-fill-w"/>
+    <circle cx="458" cy="130" r="4" class="m-fill-w"/>
+    <text x="182" y="148" text-anchor="middle" font-size="10.5" class="m-warn">−π (鞍)</text>
+    <text x="458" y="148" text-anchor="middle" font-size="10.5" class="m-warn">+π (鞍)</text>
+    <text x="58" y="145" font-size="10.5" class="m-acc">−2π</text>
+    <text x="584" y="145" text-anchor="end" font-size="10.5" class="m-acc">+2π</text>
+    <text x="456" y="45" text-anchor="middle" font-size="10.5" font-weight="600" class="m-warn">大初速向右飘散 → +∞</text>
+    <text x="182" y="232" text-anchor="middle" font-size="10.5" font-weight="600" class="m-warn">← −∞ 负大初速向左飘散</text>
+  </svg>
+  <figcaption><b>单摆方程的大范围全景相图。</b>紫色分界线把平面分成“稳定打转的眼内区”与“单向飘散的眼外区”，一眼看清初速临界值。</figcaption>
+</figure>
+
+<h2 id="s2">二、本质非线性系统：开关线与分区线性拼接法</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=1614">26:54</a>含绝对值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>x</mi><mo>|</mo></math></span>、符号函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>s</mi><mi>g</mi><mi>n</mi></mrow></mrow><mo>(</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>)</mo></math></span>、死区、饱和、继电等环节的系统存在拐点或跳变，称为<strong>本质非线性系统</strong>。它们在临界点不可导、无法整体线性化，破解之道极其巧妙——<strong>分区线性化 + 开关线拼接</strong>！</p>
+
+<div class="blk pre">
+  <span class="lbl">前置补课 · 零基础直觉：什么是“开关线”？为什么要“各自国度里画，绝不越界”？ <a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=1690">28:10</a></span>
+  <p>想象一张地图被一条国界线（<strong>开关线</strong>）切成了东国和西国。东国实行东国法律（方程一），西国实行西国法律（方程二）。相点在东国跑，就严格按东国的线性相轨迹画；一旦撞到国界线跨进西国，立刻换套西国法律接着画——<strong>两个国家的曲线只能在各自领土内画，在国界线上无缝拼接</strong>！</p>
+</div>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 2</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=1614">26:54</a>分析含绝对值非线性的二阶系统 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>+</mo><mo>|</mo><mi>x</mi><mo>|</mo><mo>=</mo><mn>0</mn></math></span> 的自由响应运动规律。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：按 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>x</mi><mo>|</mo></math></span> 符号用开关线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mn>0</mn></math></span> 切两半 → 左右各按二阶线性求奇点 → 越界拼接</span>
+    <p><strong>第一步：切分区域与开关线。</strong>开关线为纵轴 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mn>0</mn></math></span>，把相平面分成两区：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mtext>I 区 </mtext><mo>(</mo><mi>x</mi><mspace width="0.25em"></mspace><mo>≥</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>)</mo><mo>:</mo><mspace width="0.25em"></mspace><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>+</mo><mi>x</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mtext>II 区 </mtext><mo>(</mo><mi>x</mi><mspace width="0.25em"></mspace><mo>&lt;</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>)</mo><mo>:</mo><mspace width="0.25em"></mspace><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>−</mo><mi>x</mi><mo>=</mo><mn>0</mn></math></div>
+    <p><strong>第二步：各自找平衡点与特征根。</strong>两区平衡点重合在原点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span>：</p>
+    <ul class="tight">
+      <li><strong>I 区（右半平面）</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math></span>，根 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>s</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mn>0</mn><mo>.</mo><mn>5</mn><mo>±</mo><mspace width="0.25em"></mspace><mi>j</mi><mn>0</mn><mo>.</mo><mn>8</mn><mn>6</mn><mn>6</mn></math></span> → <strong>稳定焦点</strong>（顺时针收敛螺线）；</li>
+      <li><strong>II 区（左半平面）</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></math></span>，根 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>s</mi><mn>1</mn></msub><mo>≈</mo><mspace width="0.25em"></mspace><mo>+</mo><mn>0</mn><mo>.</mo><mn>6</mn><mn>2</mn><mo>,</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><msub><mi>s</mi><mn>2</mn></msub><mo>≈</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>1</mn><mo>.</mo><mn>6</mn><mn>2</mn></math></span> → <strong>鞍点</strong>（两条直线分界线斜率为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>0</mn><mo>.</mo><mn>6</mn><mn>2</mn></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mo>.</mo><mn>6</mn><mn>2</mn></math></span>，双曲线发散）。</li>
+    </ul>
+    <p><strong>第三步：拼接定全局命运。</strong>右半平面虽是“稳定焦点”，但螺线顺时针转过半圈必然撞穿负 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover></math></span> 轴跨入左半平面；一旦踏进左半平面的“鞍点国度”，就被双曲线狠狠拽向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>→</mo><mspace width="0.25em"></mspace><mo>−</mo><mo>∞</mo></math></span>！<strong>结论：无论初始条件在相平面何处，系统最终必然向负方向单调发散！</strong></p>
+  </div>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 246" role="img" aria-label="本质非线性例2：x_ddot+x_dot+|x|=0开关线x=0拼接右稳定焦点与左鞍点">
+    <defs>
+      <marker id="p73f2a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" class="d-arrow"/>
+      </marker>
+      <marker id="p73f2w" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" class="d-arrow-w"/>
+      </marker>
+    </defs>
+
+    <rect x="10" y="8" width="620" height="230" rx="6" class="m-panel-s"/>
+    <!-- 左右分区轻底 -->
+    <rect x="14" y="34" width="316" height="200" class="m-bg-w"/>
+    <rect x="330" y="34" width="296" height="200" class="m-bg-g"/>
+    <text x="172" y="26" text-anchor="middle" font-size="11.5" font-weight="600" class="m-warn">II 区（x&lt;0）：鞍点（s = +0.62, −1.62）</text>
+    <text x="478" y="26" text-anchor="middle" font-size="11.5" font-weight="600" class="m-good">I 区（x≥0）：稳定焦点（s = −0.5±j0.866）</text>
+
+    <!-- 坐标轴与开关线 x=0 -->
+    <line x1="24" y1="125" x2="614" y2="125" class="m-line" stroke-width="1.2" marker-end="url(#p73f2a)"/>
+    <line x1="330" y1="232" x2="330" y2="38" class="m-warn" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#p73f2w)"/>
+    <text x="612" y="139" text-anchor="end" font-size="10.5" class="m-math">x</text>
+    <text x="342" y="48" font-size="10.5" font-weight="600" class="m-warn">开关线 x = 0</text>
+
+    <!-- 左区鞍点特殊渐近线：slope +0.62 -> (330-200, 125+107)=(130,232); slope -1.62 -> (330-65, 125-91)=(265,34) -->
+    <line x1="330" y1="125" x2="122" y2="232" class="m-thin" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="330" y1="125" x2="262" y2="34" class="m-thin" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="256" y="48" text-anchor="end" font-size="10.5" class="m-sub">斜率 −1.62</text>
+    <text x="218" y="218" font-size="10.5" class="m-sub">斜率 +0.62</text>
+
+    <!-- RK4 精确拼接轨迹 -->
+    <polyline fill="none" class="m-acc" stroke-width="2.3"
+      points="480.8,60.0 486.1,75.2 490.1,89.5 492.7,102.9 494.2,115.5 494.5,127.1 493.8,137.8 492.2,147.7 489.7,156.6 486.3,164.6 482.3,171.8 477.7,178.2 472.5,183.7 466.8,188.4 460.7,192.4 454.3,195.7 447.6,198.3 440.7,200.2 433.7,201.5 426.6,202.3 419.4,202.5 412.2,202.2 405.1,201.5 398.0,200.3 391.1,198.8 384.3,197.0 377.7,194.8 371.4,192.4 365.2,189.8 359.4,186.9 353.8,183.9 348.4,180.8 343.4,177.5 338.7,174.2 334.3,170.9 330.2,167.5 326.4,164.3 322.9,161.7 319.6,159.4 316.5,157.6 313.5,156.1 310.7,154.9 307.9,154.0 305.3,153.3 302.7,152.8 300.1,152.6 297.6,152.5 295.0,152.7 292.4,152.9 289.8,153.4 287.2,153.9 284.4,154.6 281.7,155.5 278.8,156.4 275.8,157.5 272.7,158.7 269.6,160.0 266.2,161.4 262.8,163.0 259.2,164.6 255.4,166.4 251.5,168.3 247.4,170.3 243.1,172.4 238.6,174.7 233.9,177.1 228.9,179.6 223.7,182.3 218.3,185.1 212.6,188.1 206.6,191.2 200.3,194.5 193.6,198.0 186.7,201.7 179.4,205.5 171.7,209.6 163.7,213.8 155.3,218.3 146.4,223.0 137.1,227.9 127.3,233.1"/>
+    <polyline fill="none" class="m-acc" stroke-width="1.8"
+      points="405.4,105.0 406.9,111.6 407.9,117.8 408.3,123.5 408.2,128.8 407.6,133.7 406.6,138.1 405.2,142.1 403.4,145.7 401.4,149.0 399.0,151.8 396.4,154.2 393.6,156.3 390.6,158.0 387.5,159.3 384.2,160.4 380.9,161.2 377.5,161.6 374.1,161.9 370.7,161.8 367.3,161.6 363.9,161.1 360.6,160.5 357.3,159.7 354.2,158.7 351.1,157.6 348.1,156.4 345.3,155.1 342.5,153.7 339.9,152.2 337.5,150.7 335.2,149.2 333.0,147.6 331.0,146.0 329.1,144.4 327.4,143.0 325.7,141.9 324.2,140.9 322.8,140.1 321.4,139.5 320.1,139.0 318.8,138.6 317.6,138.3 316.3,138.2 315.1,138.1 313.9,138.1 312.7,138.2 311.5,138.4 310.2,138.6 308.9,138.9 307.6,139.3 306.3,139.7 304.9,140.2 303.4,140.8 302.0,141.4 300.4,142.0 298.8,142.7 297.1,143.5 295.4,144.3 293.5,145.2 291.6,146.1 289.6,147.1 287.5,148.1 285.3,149.2 283.0,150.4 280.6,151.7 278.1,153.0 275.4,154.4 272.6,155.8 269.7,157.3 266.6,159.0 263.4,160.7 260.0,162.4 256.4,164.3 252.7,166.3 248.8,168.4 244.6,170.6 240.3,172.9 235.7,175.3 231.0,177.8 225.9,180.5 220.7,183.3 215.1,186.2 209.3,189.3 203.2,192.6 196.7,196.0 190.0,199.6 182.9,203.4 175.4,207.4 167.6,211.5 159.3,215.9"/>
+    <polyline fill="none" class="m-warn" stroke-width="1.8"
+      points="237.2,35.0 244.9,47.8 251.6,59.1 257.2,69.2 262.0,78.2 265.9,86.1 269.2,93.3 271.8,99.6 273.9,105.4 275.5,110.5 276.6,115.2 277.3,119.5 277.7,123.4 277.6,127.0 277.3,130.3 276.7,133.4 275.7,136.3 274.6,139.1 273.1,141.7 271.5,144.3 269.6,146.7 267.4,149.1 265.1,151.5 262.5,153.9 259.7,156.2 256.7,158.6 253.5,160.9 250.1,163.4 246.4,165.8 242.5,168.4 238.3,171.0 233.9,173.7 229.3,176.4 224.4,179.3 219.2,182.3 213.7,185.4 208.0,188.7 201.9,192.1 195.5,195.6 188.8,199.3 181.7,203.2 174.3,207.3 166.5,211.5 158.2,216.0 149.6,220.7 140.5,225.6 130.9,230.7"/>
+    <line x1="168" y1="211" x2="144" y2="224" class="m-warn" stroke-width="2" marker-end="url(#p73f2w)"/>
+    <circle cx="330" cy="125" r="4" class="m-fill"/>
+    <text x="485" y="54" text-anchor="middle" font-size="10.5" class="m-acc">从右区顺时针旋入</text>
+    <text x="112" y="180" text-anchor="middle" font-size="10.5" font-weight="600" class="m-warn">全被拽向 −∞ 发散！</text>
+  </svg>
+  <figcaption><b>例 2 分区拼接图揭示“半稳难敌半散”。</b>虽然右半平面是稳定焦点，但螺线必定跨过开关线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mn>0</mn></math></span> 掉进左区鞍点陷阱，导致全平面无一幸免向负方向发散。</figcaption>
+</figure>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 3</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=1934">32:14</a>分析含符号函数（库仑干摩擦）的系统 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mi>x</mi><mo>+</mo><mrow><mrow><mi>s</mi><mi>g</mi><mi>n</mi></mrow></mrow><mo>(</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>)</mo><mo>=</mo><mn>0</mn></math></span> 的自由响应，指出最终停驻位置。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：以横轴 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>=</mo><mn>0</mn></math></span> 为开关线切上下两区 → 各自求平衡点（错位在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span> 和 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>1</mn></math></span>） → 画半圆拼接</span>
+    <p><strong>第一步：切分区域。</strong>符号函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>s</mi><mi>g</mi><mi>n</mi></mrow></mrow><mo>(</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>)</mo></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>≥</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span> 取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>1</mn></math></span>、在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>&lt;</mo><mn>0</mn></math></span> 取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span>，故<strong>开关线为横轴 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>=</mo><mn>0</mn></math></span></strong>：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mtext>I 区 </mtext><mo>(</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>≥</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>)</mo><mo>:</mo><mspace width="0.25em"></mspace><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mspace width="1em"></mspace><mo>(</mo><mtext>平衡点 </mtext><mspace width="0.25em"></mspace><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mtext>II 区 </mtext><mo>(</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>&lt;</mo><mn>0</mn><mo>)</mo><mo>:</mo><mspace width="0.25em"></mspace><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mspace width="1em"></mspace><mo>(</mo><mtext>平衡点 </mtext><mspace width="0.25em"></mspace><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mo form="prefix">+</mo><mn>1</mn><mo>)</mo></math></div>
+    <p><strong>第二步：求各区线性化方程。</strong>分别令 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mo form="prefix">+</mo><mn>1</mn><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>，常数项自动消去，两区增量方程均为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>¨</mo></mover><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>=</mo><mn>0</mn></math></span>（特征根 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi><mo>=</mo><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mi>j</mi><mn>1</mn></math></span>），都是<strong>中心点</strong>，且因 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>1</mn></math></span>，椭圆退化为<strong>正圆</strong>！</p>
+    <ul class="tight">
+      <li>上半平面（I 区）：以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 为圆心的同心半圆（顺时针向右）；</li>
+      <li>下半平面（II 区）：以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">+</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 为圆心的同心半圆（顺时针向左）。</li>
+    </ul>
+    <p><strong>第三步：拼接发现“平衡线（奇线）”。</strong>因为上下圆心错开了 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span> 个单位，轨迹每转半圈半径就缩水 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span>（例如从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mn>4</mn></math></span> 出发：下半圆绕 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>1</mn></math></span> 半径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn></math></span> 转到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math></span>；上半圆绕 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span> 半径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 转到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mn>0</mn></math></span>，恰好落进 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math></span> 内）！一旦轨迹落进线段 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math></span>，上方往右压、下方往左推，它既上不去也下不来，<strong>彻底停死在该点</strong>！</p>
+  </div>
+</div>
+
+<div class="why">
+  <span class="lbl">为什么单个方程只在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span> 或 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>1</mn></math></span> 平衡，拼起来却冒出整条 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math></span> 平衡线？ <a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=2117">35:17</a></span>
+  <p>在物理上这就是<strong>干摩擦静止区</strong>：弹簧拉回力 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>x</mi><mo>|</mo><mo>≤</mo><mspace width="0.25em"></mspace><mn>1</mn></math></span> 抵不过最大静摩擦力 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>，滑块只要在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math></span> 之间速度归零就会被静摩擦死死卡住！数学上，这条由两区交界相互作用催生的连续平衡点段 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math></span>，称为<strong>平衡线</strong>（也叫<strong>奇线</strong>），最终停在哪一点取决于初始位置。</p>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 242" role="img" aria-label="本质非线性例3：x_ddot+x+sgn(x_dot)=0上下双圆心半圆拼接与平衡线[-1,1]">
+    <defs>
+      <marker id="p73f3a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" class="d-arrow"/>
+      </marker>
+      <marker id="p73f3g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" class="d-arrow-a"/>
+      </marker>
+      <marker id="p73f3v" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" class="d-arrow-v"/>
+      </marker>
+    </defs>
+
+    <rect x="10" y="8" width="620" height="226" rx="6" class="m-panel-s"/>
+    <text x="320" y="25" text-anchor="middle" font-size="11.5" font-weight="600" class="m-acc">ẍ + x + sgn(ẋ) = 0：上下圆心错开，每半圈半径缩 2，最终停死在平衡线 [−1, 1]</text>
+    <!-- 坐标轴 (origin 320, 124; 1 unit = 28 px) -->
+    <line x1="34" y1="124" x2="606" y2="124" class="m-warn" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#p73f3a)"/>
+    <line x1="320" y1="226" x2="320" y2="34" class="m-line" stroke-width="1.2" marker-end="url(#p73f3a)"/>
+    <text x="604" y="114" text-anchor="end" font-size="10.5" class="m-warn">开关线 ẋ = 0</text>
+    <text x="312" y="44" text-anchor="end" font-size="10.5" class="m-math">ẋ</text>
+
+    <!-- 平衡线 [-1, 1] -> [292, 348] -->
+    <line x1="292" y1="124" x2="348" y2="124" class="m-good" stroke-width="5"/>
+    <circle cx="292" cy="124" r="4" class="m-fill-g"/>
+    <circle cx="348" cy="124" r="4" class="m-fill-g"/>
+    <text x="278" y="140" text-anchor="end" font-size="10.5" font-weight="600" class="m-good">−1(I圆心)</text>
+    <text x="362" y="140" font-size="10.5" font-weight="600" class="m-good">+1(II圆心)</text>
+
+    <!-- 蓝轨：起自 (4.4, 0) -> (443.2, 124) 下半圆 R=95.2 落 (-2.4, 0) -> 上半圆 R=39.2 停 (+0.4, 0) -->
+    <path d="M 443.2,124 A 95.2,95.2 0 0,1 252.8,124 A 39.2,39.2 0 0,1 331.2,124" fill="none" class="m-acc" stroke-width="2.3"/>
+    <line x1="358" y1="219" x2="340" y2="219" class="m-acc" stroke-width="2" marker-end="url(#p73f3g)"/>
+    <line x1="286" y1="85" x2="302" y2="85" class="m-acc" stroke-width="2" marker-end="url(#p73f3g)"/>
+    <circle cx="443.2" cy="124" r="4" class="m-fill-a"/>
+    <circle cx="331.2" cy="124" r="4.2" class="m-fill-w"/>
+
+    <!-- 紫轨：起自 (-4.2, 0) -> (202.4, 124) 上半圆 R=89.6 落 (+2.2, 0) -> 下半圆 R=33.6 停 (-0.2, 0) -->
+    <path d="M 202.4,124 A 89.6,89.6 0 0,1 381.6,124 A 33.6,33.6 0 0,1 314.4,124" fill="none" class="m-vio" stroke-width="2"/>
+    <line x1="284" y1="35" x2="302" y2="35" class="m-vio" stroke-width="2" marker-end="url(#p73f3v)"/>
+    <line x1="356" y1="158" x2="340" y2="158" class="m-vio" stroke-width="2" marker-end="url(#p73f3v)"/>
+    <circle cx="202.4" cy="124" r="4" class="m-fill-v"/>
+    <circle cx="314.4" cy="124" r="4.2" class="m-fill-w"/>
+
+    <!-- 标注 -->
+    <text x="116" y="64" text-anchor="middle" font-size="10.5" class="m-vio">I 区（ẋ≥0）：绕 (−1,0)</text>
+    <text x="516" y="190" text-anchor="middle" font-size="10.5" class="m-acc">II 区（ẋ&lt;0）：绕 (+1,0)</text>
+    <text x="454" y="116" font-size="10.5" class="m-acc">起点 x₀=4.4</text>
+    <text x="190" y="116" text-anchor="end" font-size="10.5" class="m-vio">起点 x₀=−4.2</text>
+    <text x="478" y="64" text-anchor="middle" font-size="10.5" font-weight="600" class="m-good">绿粗段 [−1, 1]：平衡线 / 奇线</text>
+    <text x="478" y="80" text-anchor="middle" font-size="10.5" class="m-sub">落入绿段后橙点即停驻不动</text>
+  </svg>
+  <figcaption><b>干摩擦系统双圆心拼接与平衡线。</b>两条任意初态轨迹每过一次横轴半径缩小 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span>，最终全部停死在平衡线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math></span> 内（具体停哪点取决于初值）。</figcaption>
+</figure>
+
+<div class="why">
+  <span class="lbl">为什么研究非线性系统时，先不急着算超调量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 和调节时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span>？ <a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=2230">37:10</a></span>
+  <p>在线性系统里，稳定性与动态指标只由系统自身定死；但非线性系统的响应随输入幅值和初态剧烈变脸（小输入收敛、大输入发散），根本无法统一定义单一的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 或 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span>。所以分析非线性系统的<strong>第一要务是判别稳定性与摸清全局运动规律</strong>。</p>
+</div>
+
+<h2 id="s3">三、实战：含死区非线性闭环控制系统的相平面分析</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=2301">38:21</a>把前面学的方法真正用到带反馈的<strong>闭环非线性控制系统</strong>上！核心第一步永远是<strong>变量归并</strong>——把系统里的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi><mo>,</mo><mspace width="0.25em"></mspace><mi>u</mi><mo>,</mo><mspace width="0.25em"></mspace><mi>c</mi></math></span> 全部向选定的相变量（例如偏差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi></math></span>）靠拢，列成只含 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi></math></span> 和 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover></math></span> 的分段微分方程。</p>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 166" role="img" aria-label="含死区非线性环节与双积分对象组成的单位负反馈控制系统方框图">
+    <defs>
+      <marker id="p73f4a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" class="d-arrow"/>
+      </marker>
+    </defs>
+
+    <!-- 左：闭环系统方框图 -->
+    <rect x="10" y="8" width="406" height="150" rx="6" class="m-panel-s"/>
+    <text x="213" y="26" text-anchor="middle" font-size="11.5" font-weight="600" class="m-acc">单位负反馈非线性控制系统（死区 + 双积分对象）</text>
+    <line x1="26" y1="74" x2="72" y2="74" class="d-line" marker-end="url(#p73f4a)"/>
+    <text x="48" y="64" text-anchor="middle" font-size="10.5" class="m-txt">r(t)=4·1(t)</text>
+    <circle cx="84" cy="74" r="10" class="d-sum"/>
+    <text x="69" y="88" font-size="10.5" class="m-sub">−</text>
+    <line x1="94" y1="74" x2="146" y2="74" class="d-line" marker-end="url(#p73f4a)"/>
+    <text x="120" y="65" text-anchor="middle" font-size="11" font-weight="600" class="m-acc">e</text>
+    <!-- 死区方框 -->
+    <rect x="148" y="48" width="84" height="52" rx="4" class="d-box-w"/>
+    <line x1="160" y1="74" x2="220" y2="74" class="m-thin"/>
+    <line x1="190" y1="92" x2="190" y2="56" class="m-thin"/>
+    <polyline fill="none" class="m-warn" stroke-width="2" points="164,90 179,74 201,74 216,58"/>
+    <text x="190" y="113" text-anchor="middle" font-size="10.5" class="m-warn">死区 Δ=2, k=1</text>
+    <line x1="232" y1="74" x2="274" y2="74" class="d-line" marker-end="url(#p73f4a)"/>
+    <text x="253" y="65" text-anchor="middle" font-size="11" class="m-txt">u</text>
+    <!-- 线性对象 1/s^2 -->
+    <rect x="276" y="54" width="66" height="40" rx="4" class="d-box-a"/>
+    <text x="309" y="79" text-anchor="middle" font-size="12" font-weight="600" class="m-acc">1 / s²</text>
+    <line x1="342" y1="74" x2="396" y2="74" class="d-line" marker-end="url(#p73f4a)"/>
+    <text x="386" y="65" font-size="11" class="m-txt">c</text>
+    <!-- 反馈线 -->
+    <circle cx="368" cy="74" r="3" class="d-tap"/>
+    <polyline points="368,74 368,136 84,136 84,86" class="d-fb" marker-end="url(#p73f4a)"/>
+    <text x="226" y="149" text-anchor="middle" font-size="10.5" class="m-vio">e = r − c = 4 − c  ⇒  ë = −c̈ = −u</text>
+
+    <!-- 右：向偏差 e 归并三步卡 -->
+    <rect x="428" y="8" width="202" height="150" rx="6" class="m-panel-hi"/>
+    <text x="529" y="26" text-anchor="middle" font-size="11.5" font-weight="600" class="m-acc">闭环建模三步归并法</text>
+    <text x="440" y="50" font-size="10.5" class="m-txt">① 线性对象反拉氏：</text>
+    <text x="454" y="66" font-size="10.5" class="m-acc">C/U = 1/s²  ⇒  c̈ = u</text>
+    <text x="440" y="88" font-size="10.5" class="m-txt">② 死区分段表达式：</text>
+    <text x="454" y="104" font-size="10.5" class="m-warn">u = 0 / e−2 / e+2</text>
+    <text x="440" y="126" font-size="10.5" class="m-txt">③ 借 e=4−c 消去 c, u：</text>
+    <text x="454" y="142" font-size="10.5" class="m-good">得全 e 分段方程 ë = −u</text>
+  </svg>
+  <figcaption><b>闭环非线性系统向偏差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi></math></span> 归并流程。</b>无论中间有多少环节，只要把线性传函写成微分方程，再借助 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>=</mo><mi>r</mi><mo>−</mo><mi>c</mi></math></span> 消去 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>u</mi></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>c</mi></math></span>，即可落回 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi>e</mi><mo>,</mo><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>)</mo></math></span> 相平面。</figcaption>
+</figure>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 4</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=2301">38:21</a>单位负反馈系统前向通道由死区环节（死区半宽 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mo>=</mo><mn>2</mn></math></span>，斜率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>=</mo><mn>1</mn></math></span>）与双积分对象 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac></math></span> 串联组成。输入阶跃 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>⋅</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>(</mo><mi>t</mi><mo>)</mo></math></span>，试在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi>e</mi><mo>,</mo><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>)</mo></math></span> 相平面绘制相轨迹并还原误差时间响应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span>。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：变量归并列三区方程 → 开关线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>=</mo><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>2</mn></math></span> 切三片 → 各区画线拼接 → 反读 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span></span>
+    <p><strong>第一步：变量归并列分段方程。</strong></p>
+    <ul class="tight">
+      <li>线性对象 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mi>C</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>U</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.25em"></mspace><mo>⇒</mo><mspace width="0.25em"></mspace><mover accent="true"><mrow><mi>c</mi></mrow><mo>¨</mo></mover><mo>=</mo><mi>u</mi></math></span>；</li>
+      <li>由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>=</mo><mi>r</mi><mo>−</mo><mi>c</mi><mo>=</mo><mn>4</mn><mo>−</mo><mi>c</mi></math></span> 求二阶导（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>&gt;</mo><mn>0</mn></math></span> 时常数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn></math></span> 导数为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>），得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>¨</mo></mover><mo>=</mo><mo form="prefix">−</mo><mover accent="true"><mrow><mi>c</mi></mrow><mo>¨</mo></mover><mo>=</mo><mo form="prefix">−</mo><mi>u</mi></math></span>；</li>
+      <li>写出死区分段特性：</li>
+    </ul>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>u</mi><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mrow><mo stretchy="true">{</mo><mtable><mtr><mtd><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace></mtd><mtd><mspace width="0.25em"></mspace><mo>|</mo><mi>e</mi><mo>|</mo><mspace width="0.25em"></mspace><mo>≤</mo><mspace width="0.25em"></mspace><mn>2</mn></mtd></mtr><mtr><mtd><mi>e</mi><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>,</mo><mspace width="0.25em"></mspace></mtd><mtd><mspace width="0.25em"></mspace><mi>e</mi><mspace width="0.25em"></mspace><mo>&gt;</mo><mspace width="0.25em"></mspace><mn>2</mn></mtd></mtr><mtr><mtd><mi>e</mi><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>,</mo><mspace width="0.25em"></mspace></mtd><mtd><mspace width="0.25em"></mspace><mi>e</mi><mspace width="0.25em"></mspace><mo>&lt;</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>2</mn></mtd></mtr></mtable></mrow></math></div>
+    <p>将 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>u</mi></math></span> 代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>¨</mo></mover><mo>=</mo><mo form="prefix">−</mo><mi>u</mi></math></span>，立即得到<strong>全 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi></math></span> 分段运动方程</strong>：</p>
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>¨</mo></mover><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mrow><mo stretchy="true">{</mo><mtable><mtr><mtd><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace></mtd><mtd><mspace width="0.25em"></mspace><mo>|</mo><mi>e</mi><mo>|</mo><mspace width="0.25em"></mspace><mo>≤</mo><mspace width="0.25em"></mspace><mn>2</mn><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mo>(</mo><mtext>I 区：死区内</mtext><mo>)</mo></mtd></mtr><mtr><mtd><mo form="prefix">−</mo><mo>(</mo><mi>e</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>,</mo><mspace width="0.25em"></mspace></mtd><mtd><mspace width="0.25em"></mspace><mi>e</mi><mspace width="0.25em"></mspace><mo>&gt;</mo><mspace width="0.25em"></mspace><mn>2</mn><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mo>(</mo><mtext>II 区：右线性区</mtext><mo>)</mo></mtd></mtr><mtr><mtd><mo form="prefix">−</mo><mo>(</mo><mi>e</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>,</mo><mspace width="0.25em"></mspace></mtd><mtd><mspace width="0.25em"></mspace><mi>e</mi><mspace width="0.25em"></mspace><mo>&lt;</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>2</mn><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mo>(</mo><mtext>III 区：左线性区</mtext><mo>)</mo></mtd></mtr></mtable></mrow></math></div>
+    <p><strong>第二步：两条开关线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>=</mo><mo form="prefix">+</mo><mn>2</mn></math></span> 划分三区性质。</strong></p>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>分区与范围</th><th>运动方程</th><th>平衡点</th><th>特征方程与奇点</th><th>相轨迹形状</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>I 区（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>e</mi><mo>|</mo><mo>≤</mo><mspace width="0.25em"></mspace><mn>2</mn></math></span>）</strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>¨</mo></mover><mo>=</mo><mn>0</mn><mspace width="0.25em"></mspace><mo>⇒</mo><mspace width="0.25em"></mspace><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>=</mo><mtext>const</mtext></math></span></td><td>整个 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>]</mo></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>=</mo><mn>0</mn></math></span>）</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></math></span>（双积分滑行）</td><td><strong>水平直线族</strong>（上右、下左）</td></tr>
+          <tr><td><strong>II 区（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>&gt;</mo><mn>2</mn></math></span>）</strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>¨</mo></mover><mo>+</mo><mo>(</mo><mi>e</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">+</mo><mn>2</mn><mo>,</mo><mspace width="1em"></mspace><mn>0</mn><mo>)</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math></span>（中心点）</td><td>以 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">+</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 为圆心的右半圆族</strong></td></tr>
+          <tr><td><strong>III 区（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>&lt;</mo><mo form="prefix">−</mo><mn>2</mn></math></span>）</strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>¨</mo></mover><mo>+</mo><mo>(</mo><mi>e</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mspace width="1em"></mspace><mn>0</mn><mo>)</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math></span>（中心点）</td><td>以 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 为圆心的左半圆族</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>第三步：拼接成“跑道形”闭环轨线并还原 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span>。</strong><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=2902">48:22</a></p>
+    <ul class="tight">
+      <li><strong>初态 ① <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>e</mi><mn>0</mn></msub><mo>,</mo><msub><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mn>0</mn></msub><mo>)</mo><mo>=</mo><mo>(</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><mn>1</mn><mo>)</mo></math></span></strong>：在 I 区沿水平线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>=</mo><mn>1</mn></math></span> 匀速滑到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 是斜率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>1</mn></math></span> 的斜坡）；跨入 II 区绕 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 画半径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 的右半圆到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span>（对应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 顶出正弦上半波，峰值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn></math></span>）；回 I 区沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math></span> 匀速滑到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span>（斜率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span> 的斜坡）；进 III 区绕 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 画半径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 的左半圆回到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span>（正弦下半波，谷值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>3</mn></math></span>）——形成封闭跑道，系统<strong>持续等幅周期振荡</strong>！</li>
+      <li><strong>初态 ② <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>e</mi><mn>0</mn></msub><mo>,</mo><msub><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mn>0</mn></msub><mo>)</mo><mo>=</mo><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo>)</mo></math></span></strong>（也等价于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi><mo>=</mo><mn>4</mn><mo>⋅</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>(</mo><mi>t</mi><mo>)</mo></math></span>、零初态 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>c</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mover accent="true"><mrow><mi>c</mi></mrow><mo>˙</mo></mover><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></math></span> 对应的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 轨道）：在 I 区以速度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>2</mn></math></span> 水平滑行，在 II、III 区各绕圆心画半径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span> 的半圆（振幅达 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>4</mn></math></span>），周期更短、振幅更大的等幅振荡。</li>
+    </ul>
+    <div class="trap">
+      <span class="lbl">易错陷阱：死区里的“水平线”千万别画成竖直线，也别忘了平衡线！ <a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=73&amp;t=2714">45:14</a></span>
+      <p><span class="bad">看到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>¨</mo></mover><mo>=</mo><mn>0</mn></math></span> 就以为系统停着不动。</span>只有当 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>=</mo><mn>0</mn></math></span>（刚好落在横轴 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>]</mo></math></span> 上）才停住不动；只要进入死区时带着非零速度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>≠</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span>，对象 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>/</mo><msup><mi>s</mi><mn>2</mn></msup></math></span> 无摩擦阻尼会保持匀速惯性滑行（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub></math></span> 水平直线），直接冲穿死区进入对面线性区！</p>
+    </div>
+  </div>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 242" role="img" aria-label="死区闭环系统跑道形相轨迹与对应斜坡加正弦时间响应e(t)精确图">
+    <defs>
+      <marker id="p73f5a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" class="d-arrow"/>
+      </marker>
+      <marker id="p73f5b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" class="d-arrow-a"/>
+      </marker>
+    </defs>
+
+    <!-- 左：相平面 (e, e_dot) -->
+    <rect x="10" y="8" width="314" height="226" rx="6" class="m-panel-s"/>
+    <text x="167" y="25" text-anchor="middle" font-size="11.5" font-weight="600" class="m-acc">相平面 (e, ė)：三区拼接成跑道形闭环</text>
+    <!-- 死区浅底 -->
+    <rect x="108" y="34" width="112" height="194" class="m-bg-w"/>
+    <!-- 开关线 e=-2(108), e=+2(220) -->
+    <line x1="108" y1="34" x2="108" y2="228" class="m-warn" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="220" y1="34" x2="220" y2="228" class="m-warn" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <!-- 坐标轴 (origin 164, 125; 1 unit = 28px) -->
+    <line x1="24" y1="125" x2="314" y2="125" class="m-line" stroke-width="1.2" marker-end="url(#p73f5a)"/>
+    <line x1="164" y1="226" x2="164" y2="36" class="m-line" stroke-width="1.2" marker-end="url(#p73f5a)"/>
+    <text x="312" y="139" text-anchor="end" font-size="10.5" class="m-math">e</text>
+    <text x="156" y="45" text-anchor="end" font-size="10.5" class="m-math">ė</text>
+    <!-- 平衡线 [-2, 2] -->
+    <line x1="108" y1="125" x2="220" y2="125" class="m-warn" stroke-width="4"/>
+
+    <!-- 外圈绿轨：初态 (2,-2) / (4,0), R=56 -->
+    <path d="M 108,69 L 220,69 A 56,56 0 0,1 220,181 L 108,181 A 56,56 0 0,1 108,69 Z" fill="none" class="m-good" stroke-width="2.1"/>
+    <!-- 内圈蓝轨：初态 (0,1), R=28 -->
+    <path d="M 108,97 L 220,97 A 28,28 0 0,1 220,153 L 108,153 A 28,28 0 0,1 108,97 Z" fill="none" class="m-acc" stroke-width="2.2"/>
+    <!-- 方向箭头 -->
+    <line x1="158" y1="97" x2="176" y2="97" class="m-acc" stroke-width="2" marker-end="url(#p73f5b)"/>
+    <line x1="170" y1="153" x2="152" y2="153" class="m-acc" stroke-width="2" marker-end="url(#p73f5b)"/>
+    <line x1="158" y1="69" x2="176" y2="69" class="m-good" stroke-width="2" marker-end="url(#p73f5a)"/>
+    <line x1="170" y1="181" x2="152" y2="181" class="m-good" stroke-width="2" marker-end="url(#p73f5a)"/>
+    <!-- 关键点 -->
+    <circle cx="164" cy="97" r="4" class="m-fill-a"/>
+    <circle cx="220" cy="181" r="4" class="m-fill-g"/>
+    <circle cx="276" cy="125" r="3.6" class="m-fill-g"/>
+    <text x="98" y="214" text-anchor="end" font-size="10.5" class="m-warn">−2</text>
+    <text x="230" y="214" text-anchor="start" font-size="10.5" class="m-warn">+2</text>
+    <text x="284" y="118" font-size="10.5" class="m-good">4</text>
+    <text x="193" y="56" text-anchor="middle" font-size="10.5" class="m-warn">I区滑行</text>
+    <text x="268" y="54" text-anchor="middle" font-size="10.5" class="m-sub">II 区(半圆)</text>
+    <text x="60" y="54" text-anchor="middle" font-size="10.5" class="m-sub">III 区</text>
+    <text x="164" y="198" text-anchor="middle" font-size="10.5" class="m-good">绿：(2,−2)/(4,0)</text>
+    <text x="164" y="116" text-anchor="middle" font-size="10.5" class="m-acc">蓝：(0,1)</text>
+
+    <!-- 右：时间响应 e(t) -->
+    <rect x="334" y="8" width="296" height="226" rx="6" class="m-panel-s"/>
+    <text x="482" y="25" text-anchor="middle" font-size="11.5" font-weight="600" class="m-txt">对应误差响应 e(t)：斜坡与正弦半波交替</text>
+    <line x1="348" y1="125" x2="624" y2="125" class="m-line" stroke-width="1.2" marker-end="url(#p73f5a)"/>
+    <line x1="360" y1="224" x2="360" y2="34" class="m-line" stroke-width="1.2" marker-end="url(#p73f5a)"/>
+    <!-- 死区边界 e=+2(81), e=-2(169) -->
+    <line x1="360" y1="81" x2="618" y2="81" class="m-warn" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="360" y1="169" x2="618" y2="169" class="m-warn" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="354" y="85" text-anchor="end" font-size="10.5" class="m-warn">+2</text>
+    <text x="354" y="173" text-anchor="end" font-size="10.5" class="m-warn">−2</text>
+    <text x="622" y="138" text-anchor="end" font-size="10.5" class="m-math">t</text>
+    <!-- 绿线：初态 (2,-2) 精确 65 点 -->
+    <polyline fill="none" class="m-good" stroke-width="2"
+      points="360.0,81.0 364.0,90.8 368.0,100.6 372.0,110.5 376.0,120.3 380.0,130.1 384.0,139.9 388.0,149.7 392.0,159.6 396.0,169.4 400.0,179.1 404.0,188.3 408.0,196.6 412.0,203.5 416.0,208.7 420.0,211.9 424.0,213.0 428.0,211.9 432.0,208.7 436.0,203.5 440.0,196.6 444.0,188.3 448.0,179.1 452.0,169.4 456.0,159.6 460.0,149.7 464.0,139.9 468.0,130.1 472.0,120.3 476.0,110.5 480.0,100.6 484.0,90.8 488.0,81.0 492.0,71.3 496.0,62.0 500.0,53.7 504.0,46.7 508.0,41.5 512.0,38.2 516.0,37.0 520.0,38.0 524.0,41.1 528.0,46.3 532.0,53.1 536.0,61.3 540.0,70.5 544.0,80.2 548.0,90.1 552.0,99.9 556.0,109.7 560.0,119.5 564.0,129.3 568.0,139.2 572.0,149.0 576.0,158.8 580.0,168.6 584.0,178.4 588.0,187.7 592.0,196.0 596.0,203.0 600.0,208.4 604.0,211.7 608.0,213.0 612.0,212.1 616.0,209.0"/>
+    <!-- 蓝线：初态 (0,1) 精确 65 点 -->
+    <polyline fill="none" class="m-acc" stroke-width="2.2"
+      points="360.0,125.0 364.0,120.1 368.0,115.2 372.0,110.3 376.0,105.4 380.0,100.5 384.0,95.5 388.0,90.6 392.0,85.7 396.0,80.8 400.0,75.9 404.0,71.3 408.0,67.2 412.0,63.7 416.0,61.2 420.0,59.5 424.0,59.0 428.0,59.5 432.0,61.2 436.0,63.7 440.0,67.2 444.0,71.3 448.0,75.9 452.0,80.8 456.0,85.7 460.0,90.6 464.0,95.5 468.0,100.5 472.0,105.4 476.0,110.3 480.0,115.2 484.0,120.1 488.0,125.0 492.0,129.9 496.0,134.8 500.0,139.7 504.0,144.6 508.0,149.5 512.0,154.5 516.0,159.4 520.0,164.3 524.0,169.2 528.0,174.1 532.0,178.7 536.0,182.8 540.0,186.3 544.0,188.8 548.0,190.5 552.0,191.0 556.0,190.5 560.0,188.8 564.0,186.3 568.0,182.8 572.0,178.7 576.0,174.1 580.0,169.2 584.0,164.3 588.0,159.4 592.0,154.5 596.0,149.5 600.0,144.6 604.0,139.7 608.0,134.8 612.0,129.9 616.0,125.0"/>
+    <text x="424" y="51" text-anchor="middle" font-size="10.5" class="m-acc">正弦半波</text>
+    <text x="518" y="226" text-anchor="middle" font-size="10.5" class="m-sub">死区内斜线匀速｜死区外正弦半波</text>
+  </svg>
+  <figcaption><b>死区闭环系统的跑道相图与误差波形。</b>死区内水平滑行对应时间轴上的直线斜坡，死区外圆弧对应简谐正弦半波，二者在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>=</mo><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>2</mn></math></span> 处光滑衔接成持续周期振荡。</figcaption>
+</figure>
+
+<div class="blk exam">
+  <span class="lbl">考研补充 · 本质非线性相平面大题标准五步模板</span>
+  <ol class="tight">
+    <li><strong>归并方程</strong>：将线性传函化微分方程，联立 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>=</mo><mi>r</mi><mo>−</mo><mi>c</mi></math></span> 消去中间变量，化成纯 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi></math></span>（或纯 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>c</mi></math></span>）的分段方程；</li>
+    <li><strong>画开关线</strong>：按非线性分段点标出开关线，切分 I、II、III 区；</li>
+    <li><strong>定区奇点</strong>：逐区写出平衡点、特征根、奇点类型（中心点圆/椭圆、焦点螺线、鞍点双曲线、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>¨</mo></mover><mo>=</mo><mn>0</mn></math></span> 水平线）；</li>
+    <li><strong>顺时针拼接</strong>：由题目给定初态出发，严格遵守“只在各自领土内画、跨过开关线立刻换法则”；</li>
+    <li><strong>判终态趋势</strong>：收敛至平衡点/平衡线、形成周期闭环（振荡/自振）、还是发散至无穷远。</li>
+  </ol>
+</div>
+
+<div class="recall">
+  <span class="lbl">记忆入口 · 一眼回忆</span>
+  <h3>一条链</h3>
+  <div class="chain">
+    <span class="n"><b>全局相图</b> 等倾斜线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo>α</mo></mrow></mfrac><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span></span><span class="ar">→</span>
+    <span class="n"><b>本质非线性</b> 开关线切分区</span><span class="ar">→</span>
+    <span class="n"><b>逐区拼接</b> 各自领土线性相图</span><span class="ar">→</span>
+    <span class="n"><b>闭环实战</b> 变量归并 → 跑道与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span></span>
+  </div>
+  <h3>要背的</h3>
+  <ul class="tight">
+    <li><strong>开关线</strong>：划分不同线性区域的边界线（如 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mn>0</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>x</mi></mrow><mo>˙</mo></mover><mo>=</mo><mn>0</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>=</mo><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>2</mn></math></span>），跨线立即切换方程。</li>
+    <li><strong>平衡线（奇线）</strong>：由相邻区域交界相互作用形成的连续平衡线段（如干摩擦的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math></span>、死区的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>]</mo></math></span>）。</li>
+    <li><strong>死区 + <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>/</mo><msup><mi>s</mi><mn>2</mn></msup></math></span> 三区法则</strong>：死区内 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>¨</mo></mover><mo>=</mo><mn>0</mn></math></span> 为水平滑行线；死区外 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>¨</mo></mover><mo>+</mo><mo>(</mo><mi>e</mi><mo>∓</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>)</mo><mo>=</mo><mn>0</mn></math></span> 为绕 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 的正圆弧。</li>
+  </ul>
+  <h3>两个坑</h3>
+  <ul class="tight">
+    <li>分区拼接时切忌越界乱画：例 2 右半平面虽是稳定焦点，但一跨过 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mn>0</mn></math></span> 就被左区鞍点拽向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>∞</mo></math></span>。</li>
+    <li>做闭环变量归并 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>=</mo><mi>r</mi><mo>−</mo><mi>c</mi></math></span> 时，阶跃输入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi><mo>=</mo><mn>4</mn></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>&gt;</mo><mn>0</mn></math></span> 求导归零（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>e</mi></mrow><mo>¨</mo></mover><mo>=</mo><mo form="prefix">−</mo><mover accent="true"><mrow><mi>c</mi></mrow><mo>¨</mo></mover></math></span>），但初始时刻 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>=</mo><msup><mn>0</mn><mo>+</mo></msup></math></span> 别忘用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><msup><mn>0</mn><mo>+</mo></msup><mo>)</mo><mo>=</mo><mi>r</mi><mo>(</mo><msup><mn>0</mn><mo>+</mo></msup><mo>)</mo><mo>−</mo><mi>c</mi><mo>(</mo><msup><mn>0</mn><mo>+</mo></msup><mo>)</mo><mo>=</mo><mn>4</mn></math></span> 定起点！</li>
+  </ul>
+</div>
+
+<div class="conn">
+  <div>
+    <div class="k">前置知识</div>
+    <ul>
+      <li><a href="../P071-非线性概述与相平面法一（上）/index.html">非线性概述与相平面法一（上）</a> 四大典型静态非线性（死区、饱和、间隙、继电）</li>
+      <li><a href="../P072-非线性概述与相平面法一（下）/index.html">非线性概述与相平面法一（下）</a> 等倾斜线法与二阶线性系统六类奇点总表</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">接下来</div>
+    <ul>
+      <li><a href="../P074-相平面法二（下）/index.html">相平面法二（下）</a> 7.2 相平面法（2）（下）：更多典型非线性闭环系统（饱和/继电）相平面分析与小结</li>
+      <li><a href="../P075-描述函数法一（上）/index.html">描述函数法一（上）</a> 7.3 描述函数法（1）（上）：突破二阶限制，频域分析高阶非线性系统自振</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">容易混</div>
+    <ul>
+      <li><span class="cur">开关线（划分不同线性方程的边界线）vs 平衡线/奇线（系统可静止停驻的连续线段）</span></li>
+      <li><span class="cur">孤立平衡点（如单摆 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>±</mo><mo>π</mo></math></span>）vs 连续平衡线（如库仑摩擦 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math></span>）</span></li>
+    </ul>
+  </div>
+</div>
+
+
+  <footer class="doc-foot"><span>卢京潮《自动控制原理》· 西北工业大学 · 第 73 讲</span><a href="../P072-非线性概述与相平面法一（下）/index.html">← P072</a><a href="../index.html">全部目录</a><a href="../P074-相平面法二（下）/index.html">P074 →</a></footer>
+  </article>
+  <aside class="toc">
+    <div class="toc-t">本节骨架</div>
+    <a href="#s1">一、突破局部局限：单摆系统的大范围等倾斜线相图</a>
+    <a href="#s2">二、本质非线性系统：开关线与分区线性拼接法</a>
+    <a href="#s3">三、实战：含死区非线性闭环控制系统的相平面分析</a>
+  </aside>
+</div>
+</body>
+</html>

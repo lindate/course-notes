@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>相角超前校正（下）：反算验算、揭秘 +5°~10°、微调破局与三阶大题实战 · 自动控制原理笔记</title>
+<meta name="description" content="承接上讲 ABCD 作图，把串联超前校正彻底打通到考研压轴满分水准：几何比例秒算 ωA,ωC,ωD；三线相频同框揭秘为何要加 5∘∼10∘；掌握差一两度的“投机微调”与 ωc∗ 卡脖子的破局规则；最后演练含“时域转频域”的一型三阶完整大题并总结超前校正的三频段得失。">
+<meta name="color-scheme" content="light dark">
+<style>
+/* ==========================================================================
+   自动控制原理笔记 · 设计系统  (note.css)
+   --------------------------------------------------------------------------
+   目标：一张可以长期使用的数学知识地图。
+   设计原则：
+     · 数学内容是视觉中心，界面退到后面
+     · 用「细线 + 极浅底色 + 左规则条」区分信息类型，而不是卡片堆
+     · 留白充足，长文连续阅读不疲劳
+     · 层级清晰：核心知识最容易被发现，辅助内容退到次级
+   本文件由 pipeline/notebuild.py 内联进每张独立页面，
+   因此页面零外部依赖、可离线双击打开。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 设计令牌
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* 表面：外壳灰 + 纸面白 —— 让正文像一页纸，而不是一整片白 */
+  --bg:        #f4f4f6;
+  --paper:     #ffffff;
+  --paper-2:   #fafafb;
+
+  /* 墨色梯度 */
+  --ink:       #16181d;
+  --ink-2:     #52565e;
+  --ink-3:     #8b8f98;
+  --ink-4:     #b6bac1;
+
+  /* 分隔线 */
+  --line:      #e8e8ec;
+  --line-2:    #d6d7dc;
+
+  /* 强调色：安静的靛蓝，只用于「核心」与「连接」 */
+  --accent:      #0b5fc4;
+  --accent-ink:  #0a51a8;
+  --accent-bg:   #eef4fd;
+  --accent-line: #bcd6f6;
+
+  /* 语义色：各自克制，不喧哗 */
+  --violet:      #5a49c0;
+  --violet-bg:   #f3f1fd;
+  --good:        #0e7a55;
+  --good-bg:     #eefaf4;
+  --warn:        #a85a09;
+  --warn-bg:     #fdf6ea;
+  --warn-line:   #edd9b4;
+
+  /* 记忆入口：全页唯一允许「重」的地方 */
+  --recall-bg:   #16181d;
+  --recall-ink:  #f3f4f6;
+  --recall-ink2: #a9aeb8;
+  --recall-line: #33373f;
+
+  /* 字体 */
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --math: "Latin Modern Math", "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 版面 */
+  --measure: 44rem;      /* 正文栏宽 */
+  --radius:  5px;
+  --radius-s: 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg:        #0d0e10;
+    --paper:     #141518;
+    --paper-2:   #191a1e;
+    --ink:       #eceef2;
+    --ink-2:     #a8adb6;
+    --ink-3:     #787d86;
+    --ink-4:     #565a62;
+    --line:      #24262b;
+    --line-2:    #33363c;
+    --accent:      #63a6f5;
+    --accent-ink:  #8dbcfa;
+    --accent-bg:   #16233a;
+    --accent-line: #2b466e;
+    --violet:      #a99df5;
+    --violet-bg:   #1e1c33;
+    --good:        #57c79c;
+    --good-bg:     #12271f;
+    --warn:        #e0a95e;
+    --warn-bg:     #2a2114;
+    --warn-line:   #55401f;
+    --recall-bg:   #1c1f24;
+    --recall-ink:  #eceef2;
+    --recall-ink2: #9aa0aa;
+    --recall-line: #2e3238;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. 基础
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.82;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent-bg); }
+
+/* --------------------------------------------------------------------------
+   3. 版面骨架
+   -------------------------------------------------------------------------- */
+.shell {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 3.5rem;
+}
+
+article.doc {
+  max-width: var(--measure);
+  margin: 0 auto;
+  width: 100%;
+  padding-bottom: 5rem;
+}
+
+/* 宽屏时右侧挂一条常驻小目录 */
+@media (min-width: 72rem) {
+  .shell { grid-template-columns: minmax(0, var(--measure)) 13rem; }
+  article.doc { margin: 0; }
+}
+
+aside.toc {
+  display: none;
+  align-self: start;
+  position: sticky;
+  top: 2rem;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  padding-top: 6.5rem;
+  font-size: .82rem;
+  line-height: 1.6;
+}
+@media (min-width: 72rem) { aside.toc { display: block; } }
+aside.toc .toc-t {
+  font-size: .72rem;
+  letter-spacing: .1em;
+  color: var(--ink-4);
+  margin-bottom: .7rem;
+  text-transform: uppercase;
+}
+aside.toc a {
+  display: block;
+  padding: .22rem 0 .22rem .75rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-left: 1px solid var(--line-2);
+}
+aside.toc a:hover { color: var(--accent); border-left-color: var(--accent); }
+aside.toc a.sub { padding-left: 1.5rem; font-size: .95em; color: var(--ink-3); }
+
+/* --------------------------------------------------------------------------
+   4. 页首
+   -------------------------------------------------------------------------- */
+.doc-head { padding: 4.5rem 0 2.5rem; }
+
+.crumb {
+  font-size: .78rem;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  margin-bottom: 1.15rem;
+}
+.crumb b { color: var(--ink-2); font-weight: 500; }
+.crumb .sep { margin: 0 .5em; color: var(--ink-4); }
+
+h1.title {
+  font-size: 2.05rem;
+  line-height: 1.3;
+  font-weight: 640;
+  letter-spacing: -.012em;
+  margin: 0 0 1.5rem;
+}
+h1.title .pnum {
+  display: block;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin-bottom: .7rem;
+}
+
+/* 一句话核心结论 */
+.lede {
+  margin: 0 0 1.9rem;
+  padding: .95rem 0 .95rem 1.15rem;
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(90deg, var(--accent-bg), transparent 78%);
+  font-size: 1.06rem;
+  line-height: 1.72;
+  color: var(--ink);
+}
+.lede .lbl { display: block; }
+.lede p { margin: 0; }
+
+/* 元信息条 */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.4rem;
+  align-items: baseline;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .82rem;
+  color: var(--ink-3);
+}
+.meta a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+.meta a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.meta .w { color: var(--accent); letter-spacing: .08em; }
+
+/* --------------------------------------------------------------------------
+   5. 标题层级
+   -------------------------------------------------------------------------- */
+h2 {
+  font-size: 1.42rem;
+  line-height: 1.4;
+  font-weight: 620;
+  letter-spacing: -.008em;
+  margin: 3.4rem 0 .3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+h2:first-of-type { border-top: none; padding-top: 0; margin-top: 2.6rem; }
+
+h3 {
+  font-size: 1.06rem;
+  font-weight: 620;
+  margin: 2.1rem 0 .5rem;
+  color: var(--ink);
+}
+h4 {
+  font-size: .95rem;
+  font-weight: 620;
+  margin: 1.5rem 0 .35rem;
+  color: var(--ink-2);
+}
+
+/* 章节自动编号（可选：给 <article> 加 class="numbered"） */
+article.numbered { counter-reset: sec; }
+article.numbered h2 { counter-increment: sec; }
+article.numbered h2::before {
+  content: counter(sec);
+  display: inline-block;
+  min-width: 1.5em;
+  color: var(--ink-4);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   6. 正文元素
+   -------------------------------------------------------------------------- */
+p { margin: 0 0 1.05em; }
+p:last-child { margin-bottom: 0; }
+
+strong, b { font-weight: 620; color: var(--ink); }
+em { font-style: normal; color: var(--accent-ink); }        /* 中文不用斜体 */
+del { color: var(--ink-3); }
+
+/* 术语：最轻量的一种强调 */
+.t { color: var(--accent-ink); font-weight: 560; }
+
+/* 荧光笔式强调（关键结论） */
+mark {
+  background: linear-gradient(transparent 58%, var(--accent-bg) 58%);
+  color: inherit;
+  padding: 0 .1em;
+}
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-line); }
+a:hover { border-bottom-color: var(--accent); }
+
+ul, ol { margin: 0 0 1.05em; padding-left: 1.3em; }
+li { margin: .3em 0; }
+li::marker { color: var(--ink-4); }
+ul.tight li, ol.tight li { margin: .12em 0; }
+
+hr { border: none; border-top: 1px solid var(--line); margin: 2.6rem 0; }
+
+code, kbd {
+  font-family: var(--mono);
+  font-size: .87em;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  padding: .08em .34em;
+}
+pre {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+  overflow-x: auto;
+  font-size: .85rem;
+  line-height: 1.7;
+}
+pre code { background: none; border: none; padding: 0; }
+
+/* --------------------------------------------------------------------------
+   7. 数学公式
+   -------------------------------------------------------------------------- */
+math { font-family: var(--math); font-size: 1.04em; }
+
+/* 行内公式：不换行、基线自然对齐 */
+.mi { white-space: nowrap; }
+
+/* 独立公式：充足呼吸 */
+.mb {
+  margin: 1.5em 0;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .1rem 0;
+}
+.mb > math { font-size: 1.12em; }
+
+/* 关键公式：给一点底色和左规则条，做题时一眼能找到 */
+.mb.hl {
+  text-align: left;
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: .9rem 1.2rem;
+  margin: 1.6em 0;
+}
+.mb.plain {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: .9rem 1.2rem;
+}
+
+/* 公式编号 */
+.mb { position: relative; }
+.eqno {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .82rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   8. 语义区块
+   基调：细线 + 极浅底色 + 左规则条。不做卡片堆。
+   -------------------------------------------------------------------------- */
+.blk {
+  margin: 1.6em 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--line-2);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--paper-2);
+}
+.blk > :last-child { margin-bottom: 0; }
+
+/* 区块标签 */
+.lbl {
+  display: block;
+  font-size: .76rem;
+  font-weight: 640;
+  letter-spacing: .07em;
+  color: var(--ink-3);
+  margin-bottom: .45rem;
+}
+.lbl .n {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-4);
+  margin-right: .45em;
+}
+
+/* 严格定义 */
+.def { border-left-color: var(--accent); background: var(--accent-bg); }
+.def .lbl { color: var(--accent-ink); }
+
+/* 定理 / 结论 */
+.thm { border-left-color: var(--violet); background: var(--violet-bg); }
+.thm .lbl { color: var(--violet); }
+
+/* 通俗理解 */
+.plain { border-left-color: var(--good); background: var(--good-bg); }
+.plain .lbl { color: var(--good); }
+
+/* 为什么 —— 不着底色，靠缩进与灰阶退到次级，但保留可发现性 */
+.why {
+  margin: 1.4em 0;
+  padding: .2rem 0 .2rem 1.15rem;
+  border-left: 2px solid var(--line-2);
+  color: var(--ink-2);
+  font-size: .96em;
+}
+.why .lbl { color: var(--ink-3); }
+
+/* 易错 / 反例 / 边界 */
+.trap { border-left-color: var(--warn); background: var(--warn-bg); }
+.trap .lbl { color: var(--warn); }
+.trap .bad { color: var(--warn); font-weight: 560; }
+.trap .good { color: var(--good); font-weight: 560; }
+
+/* 旁注 */
+.note {
+  margin: 1.4em 0;
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--line);
+  color: var(--ink-3);
+  font-size: .9em;
+  line-height: 1.72;
+}
+.note .lbl { color: var(--ink-4); }
+
+/* 条件 → 结论 之类的键值对 */
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3em 1.1em; margin: .7em 0; }
+.kv dt { color: var(--ink-2); font-size: .9em; padding-top: .06em; white-space: nowrap; }
+.kv dd { margin: 0; }
+
+/* --------------------------------------------------------------------------
+   9. 推理链 / 步骤
+   -------------------------------------------------------------------------- */
+ol.steps { counter-reset: st; list-style: none; padding-left: 0; margin: 1.3em 0; }
+ol.steps > li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 2.35rem;
+  margin: .9em 0;
+}
+ol.steps > li::before {
+  content: counter(st);
+  position: absolute;
+  left: 0; top: .28em;
+  width: 1.5rem; height: 1.5rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+ol.steps > li::after {
+  content: "";
+  position: absolute;
+  left: .75rem; top: 2.05em; bottom: -.9em;
+  width: 1px;
+  background: var(--line-2);
+}
+ol.steps > li:last-child::after { display: none; }
+ol.steps > li > .sh { font-weight: 600; }
+
+/* 推理链（已知 → 求 → 判据 → 步骤 → 结论） */
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .6rem;
+  margin: 1.2em 0;
+  font-size: .9rem;
+}
+.chain .n {
+  padding: .3rem .75rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-s);
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.chain .n b { color: var(--ink); font-weight: 600; }
+.chain .ar { color: var(--ink-4); }
+
+/* --------------------------------------------------------------------------
+   10. 例题
+   采用教材式「上下细线 + 无框」，与正文连续，又有独立结构
+   -------------------------------------------------------------------------- */
+.ex {
+  margin: 2.2em 0;
+  padding: 1.15rem 0;
+  border-top: 1.5px solid var(--line-2);
+  border-bottom: 1.5px solid var(--line-2);
+}
+.ex-h {
+  font-size: .95rem;
+  font-weight: 620;
+  margin: 0 0 .8rem;
+  color: var(--ink);
+}
+.ex-h .n {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 640;
+  letter-spacing: .06em;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: var(--radius-s);
+  padding: .12em .5em;
+  margin-right: .6em;
+  vertical-align: .12em;
+}
+.ex-q { color: var(--ink); }
+.ex .sol { margin-top: .9rem; }
+.ex .sol > .lbl { color: var(--ink-3); }
+
+/* --------------------------------------------------------------------------
+   11. 对比表
+   -------------------------------------------------------------------------- */
+.tbl-wrap { margin: 1.5em 0; overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  line-height: 1.68;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: .62em .85em;
+  border-bottom: 1px solid var(--line);
+}
+thead th {
+  font-weight: 620;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--line-2);
+  padding-bottom: .55em;
+}
+tbody tr:last-child td { border-bottom: none; }
+
+/* 对比表：第一列作为比较维度，退到次级 */
+table.cmp th:first-child, table.cmp td:first-child {
+  color: var(--ink-2);
+  font-weight: 500;
+  white-space: nowrap;
+  width: 1%;
+}
+table.cmp thead th:not(:first-child) { color: var(--accent-ink); }
+table.cmp tbody tr:hover td { background: var(--paper-2); }
+
+table.k th { white-space: nowrap; width: 1%; color: var(--ink-2); font-weight: 500; }
+table.k td:first-child { white-space: nowrap; }
+
+/* 分组行：公式卡里用来分族（三角 / 指数对数 / 幂型 …）
+   它不是数据行，所以退成一条小标签 + 细分隔线 */
+table tr.grp td {
+  border-bottom: 1px solid var(--line-2);
+  padding: .95em .85em .4em;
+  font-size: .74rem;
+  font-weight: 620;
+  letter-spacing: .07em;
+  color: var(--ink-3);
+}
+table tr.grp:first-child td { padding-top: .35em; }
+table tr.grp td em { color: var(--ink-4); font-style: normal; letter-spacing: 0; font-weight: 400; }
+
+/* --------------------------------------------------------------------------
+   11b. 视频溯源：时间戳 与 视频地图
+   这套讲义是「视频的替身」——回看时最需要的就是**一键跳回视频那一分钟**。
+   所以时间戳必须是可点的链接（指向 bilibili 播放页的该秒），
+   但在版面上要足够安静，不能把数学内容挤下去。
+   -------------------------------------------------------------------------- */
+.vts {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .73rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  padding: .02em .44em;
+  color: var(--ink-3);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: .1em;
+}
+.vts::before { content: "▸"; margin-right: .28em; color: var(--ink-4); font-size: .88em; }
+.vts:hover {
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-color: var(--accent-line);
+}
+.vts:hover::before { color: var(--accent); }
+
+/* 视频地图：把「这节课到底讲了什么」压成一张可扫读的清单 */
+.vmap {
+  margin: 1.7em 0;
+  padding: 1.1rem 1.3rem 1.15rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.vmap > .lbl { margin-bottom: .75rem; }
+.vmap ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.vmap li {
+  display: grid;
+  grid-template-columns: 1.6rem auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 .55rem;
+  padding: .34rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .92rem;
+  line-height: 1.62;
+}
+.vmap li:last-child { border-bottom: none; }
+.vmap li > .no {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+.vmap li > .vv { min-width: 0; }
+.vmap li b { font-weight: 620; color: var(--ink); }
+.vmap li .grp {
+  display: block;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--ink-4);
+  margin: .9rem 0 .1rem;
+}
+.vmap li.sep {
+  display: block;
+  padding-top: 1rem;
+  border-bottom: none;
+}
+
+/* 引用视频原话（老师的原话最有记忆点，逐字保留以便对上视频） */
+.said {
+  margin: 1.3em 0;
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--line-2);
+  color: var(--ink-2);
+  font-size: .95em;
+}
+.said .lbl { color: var(--ink-3); }
+.said q { quotes: "“" "”"; }
+
+/* --------------------------------------------------------------------------
+   12. 图
+   -------------------------------------------------------------------------- */
+figure.fig {
+  margin: 2em 0;
+  text-align: center;
+}
+figure.fig svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+figure.fig img { max-width: 100%; height: auto; }
+figcaption {
+  margin-top: .85rem;
+  font-size: .84rem;
+  line-height: 1.68;
+  color: var(--ink-3);
+  text-align: left;
+  max-width: 38rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+figcaption b { color: var(--ink-2); font-weight: 600; }
+
+/* SVG 内通用配色（图内元素统一用这些变量，保证暗色下可读） */
+figure.fig svg .m-line   { stroke: var(--ink-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-thin   { stroke: var(--line-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-acc    { stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-good   { stroke: var(--good); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-warn   { stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-vio    { stroke: var(--violet); stroke-linecap: round; stroke-linejoin: round; }
+/* 彩色文字标注：必须仅 fill 不 stroke，避免出现黑芯粗彩边 */
+figure.fig svg text.m-acc  { fill: var(--accent); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-good { fill: var(--good);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-warn { fill: var(--warn);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-vio  { fill: var(--violet); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-line { fill: var(--ink-2);  stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-thin { fill: var(--ink-3);  stroke: none; font-family: var(--sans); }
+figure.fig svg .m-fill   { fill: var(--ink-2); }
+figure.fig svg .m-fill-a { fill: var(--accent); }
+figure.fig svg .m-fill-g { fill: var(--good); }
+figure.fig svg .m-fill-w { fill: var(--warn); }
+figure.fig svg .m-fill-v { fill: var(--violet); }
+figure.fig svg .m-bg     { fill: var(--paper); }
+figure.fig svg .m-bg-a   { fill: var(--accent-bg); }
+figure.fig svg .m-bg-g   { fill: var(--good-bg); }
+figure.fig svg .m-bg-w   { fill: var(--warn-bg); }
+figure.fig svg .m-bg-v   { fill: var(--violet-bg); }
+/* 虚线框：注意 SVG 的「表示属性」里不能写 var()，必须走 class */
+figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-g  { fill: none; stroke: var(--good);   stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-w  { fill: none; stroke: var(--warn);   stroke-dasharray: 3 3; opacity: .55; }
+/* 区域 / 挖洞：「区域与其边界」这类关系图需要大块底色和挖空 */
+figure.fig svg .m-area   { fill: var(--accent-bg); stroke: none; }
+figure.fig svg .m-hole   { fill: var(--paper); stroke: var(--line-2); }
+/* 关系图里被强调的那个面板 */
+figure.fig svg .m-panel-hi { fill: var(--accent-bg); stroke: var(--accent); }
+/* 关系图用的面板：需要同时带 fill 和 stroke，所以单独给类 */
+figure.fig svg .m-panel   { fill: var(--paper);     stroke: var(--line-2); }
+figure.fig svg .m-panel-a { fill: var(--accent-bg); stroke: var(--accent-line); stroke-dasharray: 4 3; }
+figure.fig svg .m-panel-s { fill: var(--paper-2);   stroke: var(--line); }
+figure.fig svg .m-panel-g { fill: var(--good-bg);   stroke: var(--good); }
+figure.fig svg .m-panel-w { fill: var(--warn-bg);   stroke: var(--warn-line); }
+figure.fig svg .m-panel-v { fill: var(--violet-bg); stroke: var(--violet); }
+figure.fig svg .m-txt    { fill: var(--ink); font-family: var(--sans); }
+figure.fig svg .m-sub    { fill: var(--ink-3); font-family: var(--sans); }
+figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-style: italic; }
+
+/* --------------------------------------------------------------------------
+   13. 记忆入口（全页唯一允许重的地方）
+   -------------------------------------------------------------------------- */
+.recall {
+  margin: 4rem 0 0;
+  padding: 1.75rem 1.9rem 1.85rem;
+  border-radius: 8px;
+  background: var(--recall-bg);
+  color: var(--recall-ink);
+}
+.recall .lbl {
+  color: var(--accent);
+  font-size: .74rem;
+  letter-spacing: .14em;
+  margin-bottom: .95rem;
+}
+.recall h3 {
+  color: var(--recall-ink);
+  font-size: .95rem;
+  margin: 1.5rem 0 .55rem;
+}
+.recall h3:first-child { margin-top: 0; }
+.recall p { color: var(--recall-ink); }
+.recall strong, .recall b { color: #fff; }
+.recall .t { color: var(--accent); }
+.recall ul, .recall ol { padding-left: 1.15em; margin: .5em 0 0; }
+.recall li { color: var(--recall-ink); margin: .34em 0; line-height: 1.7; }
+.recall li::marker { color: var(--accent); }
+.recall code {
+  background: var(--recall-line);
+  border-color: transparent;
+  color: var(--recall-ink);
+}
+.recall .mb {
+  background: rgba(255, 255, 255, .06);
+  border-left-color: var(--accent);
+  color: var(--recall-ink);
+}
+.recall .mb math { color: var(--recall-ink); }
+.recall .mb.plain { background: var(--recall-line); border-color: transparent; }
+.recall mark { background: linear-gradient(transparent 58%, rgba(99, 166, 245, .35) 58%); }
+.recall .kv dt { color: var(--recall-ink2); }
+.recall .kv dd { color: var(--recall-ink); }
+.recall .eqno { color: var(--recall-ink2); }
+.recall hr { border-top-color: var(--recall-line); }
+
+/* --------------------------------------------------------------------------
+   14. 知识连接
+   -------------------------------------------------------------------------- */
+.conn {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.2rem 2rem;
+  margin: 3rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.conn .k {
+  font-size: .74rem;
+  letter-spacing: .1em;
+  color: var(--ink-4);
+  margin-bottom: .5rem;
+}
+.conn ul { list-style: none; padding: 0; margin: 0; }
+.conn li { margin: .3em 0; font-size: .9rem; line-height: 1.62; }
+.conn a { border-bottom: none; }
+.conn a:hover { border-bottom: 1px solid var(--accent); }
+.conn .cur { color: var(--ink-2); }
+
+/* 尚未撰写的课次：不制造死链，只如实标出 */
+.todo-ref {
+  color: var(--ink-3);
+  border-bottom: 1px dashed var(--line-2);
+  cursor: help;
+}
+
+/* --------------------------------------------------------------------------
+   15. 页脚
+   -------------------------------------------------------------------------- */
+.doc-foot {
+  margin-top: 3.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: .8rem;
+  color: var(--ink-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.2rem;
+}
+.doc-foot a { color: var(--ink-3); border-bottom-color: var(--line-2); }
+
+/* --------------------------------------------------------------------------
+   16. 响应式
+   -------------------------------------------------------------------------- */
+@media (max-width: 46rem) {
+  html { font-size: 16px; }
+  .shell { padding: 0 1.15rem; }
+  .doc-head { padding: 3rem 0 1.8rem; }
+  h1.title { font-size: 1.6rem; }
+  h2 { font-size: 1.24rem; margin-top: 2.8rem; }
+  .recall { padding: 1.4rem 1.25rem; margin-top: 3rem; }
+  .mb { text-align: left; }            /* 窄屏公式左对齐更好读 */
+  .eqno { position: static; display: block; text-align: right; transform: none; }
+  table { font-size: .86rem; }
+  th, td { padding: .5em .6em; }
+
+  /* 窄屏必须允许公式换行，否则一个长式子就能把整页撑出横向滚动条 */
+  .mi { white-space: normal; }
+
+  /* 注意：不要给 .mi 加 overflow-x，也不要改成 inline-block。
+     CSS 规定 overflow 非 visible 的 inline-block，其基线取「底边距边」，
+     会让内联公式整体上浮 3~5px，与周围文字错位（已实测）。
+     真正的对策只有一条：**过长的行内公式要写成独立公式块**
+     （$$. ... $$），由 .mb 的 overflow-x 接管。notecheck.py 会报出越界元素。 */
+
+  /* 键值对在小屏上改成上下排列，给值留出整行宽度 */
+  .kv { grid-template-columns: minmax(0, 1fr); gap: .1em 0; }
+  .kv dt { padding-top: .7em; font-weight: 560; color: var(--ink-3); }
+  .kv dt:first-of-type { padding-top: 0; }
+
+  /* 视频地图在窄屏去掉序号列：时间戳已经能定位，序号是冗余的 */
+  .vmap { padding: .9rem 1rem; }
+  .vmap li { grid-template-columns: auto minmax(0, 1fr); gap: 0 .5rem; }
+  .vmap li > .no { display: none; }
+  /* 行内时间戳可能出现两个并排，允许换行避免撑宽 */
+  .vts { white-space: normal; }
+}
+
+/* 打印：讲义留档 */
+@media print {
+  :root {
+    --bg: #fff; --paper: #fff; --paper-2: #fff;
+    --ink: #000; --ink-2: #333; --ink-3: #666;
+    --line: #ccc; --line-2: #999;
+  }
+  body { background: #fff; font-size: 10.5pt; }
+  aside.toc, .doc-foot { display: none; }
+  .shell { display: block; max-width: none; padding: 0; }
+  article.doc { max-width: none; }
+  h2 { page-break-after: avoid; }
+  .ex, .blk, figure.fig, .recall { page-break-inside: avoid; }
+  .recall { background: #f2f2f2 !important; color: #000 !important; }
+  .recall * { color: #000 !important; }
+  a { border-bottom: none; }
+}
+
+/* ==========================================================================
+   ↓↓↓ 以下为【自动控制原理】系列专用组件 ↓↓↓
+   与上方通用骨架并存：通用骨架管「怎么排版」，本节管「自控怎么表达」。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   17. 内容角色标记
+   本系列硬性要求区分四类内容来源，视觉上必须一眼可辨：
+     视频核心 core（靛蓝）· 前置补课 pre（紫）· 考研补充 exam（琥珀）· 知识拓展 ext（灰）
+   -------------------------------------------------------------------------- */
+.blk.core { border-left-color: var(--accent); background: var(--accent-bg); }
+.blk.core .lbl { color: var(--accent-ink); }
+.blk.pre  { border-left-color: var(--violet); background: var(--violet-bg); }
+.blk.pre  .lbl { color: var(--violet); }
+.blk.exam { border-left-color: var(--warn);   background: var(--warn-bg); }
+.blk.exam .lbl { color: var(--warn); }
+.blk.ext  { border-left-color: var(--ink-4);  background: var(--paper-2); }
+.blk.ext  .lbl { color: var(--ink-3); }
+
+/* 行内角色徽章：小圆点 + 文字，颜色即语义 */
+.role {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.role::before {
+  content: "";
+  width: .44em; height: .44em;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.role.r-core { color: var(--accent); }
+.role.r-pre  { color: var(--violet); }
+.role.r-exam { color: var(--warn); }
+.role.r-ext  { color: var(--ink-3); }
+
+/* 页首角色图例 */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.5rem;
+  margin: 1.2rem 0 0;
+  padding: .8rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  font-size: .78rem;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+.legend .role { font-size: .78rem; }
+
+/* --------------------------------------------------------------------------
+   18. 方框图组件
+   控制系统方框图的五大要素：方框 · 信号线 · 比较点 · 引出点 · 负号。
+   颜色一律走 class —— SVG 表示属性里不能写 var()。
+   -------------------------------------------------------------------------- */
+/* 方框：看得见摸得着的元部件 */
+figure.fig svg .d-box   { fill: var(--paper);     stroke: var(--ink-2);  stroke-width: 1.3; }
+figure.fig svg .d-box-a { fill: var(--accent-bg); stroke: var(--accent); stroke-width: 1.4; }
+figure.fig svg .d-box-v { fill: var(--violet-bg); stroke: var(--violet); stroke-width: 1.4; }
+figure.fig svg .d-box-w { fill: var(--warn-bg);   stroke: var(--warn);   stroke-width: 1.4; }
+
+/* 信号线 */
+figure.fig svg .d-line  { stroke: var(--ink-2);  stroke-width: 1.3; fill: none; }
+figure.fig svg .d-thin  { stroke: var(--line-2); stroke-width: 1.1; fill: none; }
+figure.fig svg .d-acc   { stroke: var(--accent); stroke-width: 1.9; fill: none; }
+figure.fig svg .d-fb    { stroke: var(--violet); stroke-width: 1.9; fill: none; }
+figure.fig svg .d-warn  { stroke: var(--warn);   stroke-width: 1.6; fill: none; }
+figure.fig svg .d-dash  { stroke-dasharray: 5 4; }
+
+/* 比较点 / 引出点 / 箭头 */
+figure.fig svg .d-sum   { fill: var(--paper); stroke: var(--ink-2);  stroke-width: 1.3; }
+figure.fig svg .d-sum-a { fill: var(--paper); stroke: var(--accent); stroke-width: 1.5; }
+figure.fig svg .d-tap   { fill: var(--ink-2); stroke: none; }
+figure.fig svg .d-arrow   { fill: var(--ink-2);  stroke: none; }
+figure.fig svg .d-arrow-a { fill: var(--accent); stroke: none; }
+figure.fig svg .d-arrow-v { fill: var(--violet); stroke: none; }
+figure.fig svg .d-arrow-w { fill: var(--warn);   stroke: none; }
+
+/* 区域底色（把前向通道 / 反馈通道整片标出来） */
+figure.fig svg .d-band   { fill: var(--accent-bg); stroke: none; opacity: .55; }
+figure.fig svg .d-band-v { fill: var(--violet-bg); stroke: none; opacity: .55; }
+
+/* 窄屏微调 */
+@media (max-width: 46rem) {
+  .legend { gap: .35rem .95rem; font-size: .74rem; }
+  .legend .role { font-size: .74rem; }
+}
+
+
+@media (max-width: 46rem) {
+  .mi.miw {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: bottom;
+  }
+  .mi.miwb {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: .55em 0;
+    padding: .1em 0;
+    text-align: left;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <article class="doc numbered">
+  <header class="doc-head">
+    <div class="crumb"><b>第 5 章  线性系统的频域分析与校正</b><span class="sep">·</span>卢京潮《自动控制原理》· 西北工业大学<span class="sep">·</span>第 52 讲</div>
+    <h1 class="title"><span class="pnum">P052</span>相角超前校正（下）：反算验算、揭秘 +5°~10°、微调破局与三阶大题实战</h1>
+    <div class="lede"><span class="lbl">一句话核心</span><p>承接上讲 ABCD 作图，把串联超前校正彻底打通到考研压轴满分水准：<strong>几何比例秒算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>A</mi></msub><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>C</mi></msub><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>D</mi></msub></math></span></strong>；三线相频同框<strong>揭秘为何要加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>5</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span></strong>；掌握差一两度的<strong>“投机微调”</strong>与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup></math></span> 卡脖子的<strong>破局规则</strong>；最后演练含“时域转频域”的一型三阶完整大题并总结超前校正的三频段得失。</p></div>
+    <div class="meta"><span>时长 49m56s</span><span class="w" title="考试权重">●●●●●</span><a href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52" target="_blank" rel="noopener">原视频 ↗</a></div>
+  </header>
+<div class="vmap">
+  <span class="lbl">视频地图 · 点时间戳可直接跳回原视频对应位置</span>
+  <ol>
+    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=50">00:50</a><span class="vv"><b>例 1 反算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>c</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span></b>：由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>8</mn><mo>.</mo><mn>5</mn><mtext>dB</mtext></math></span> 算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>A</mi></msub><mo>=</mo><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span>，几何比例秒出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mo>=</mo><mn>1</mn><mo>.</mo><mn>9</mn><mn>4</mn><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>D</mi></msub><mo>=</mo><mn>1</mn><mn>3</mn><mo>.</mo><mn>7</mn><mn>3</mn></math></span>。</span></li>
+    <li><span class="no">02</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=234">03:54</a><span class="vv"><b>三线叠加与验算</b>：黑线中频变 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>2</mn><mn>0</mn><mtext>dB/dec</mtext></math></span> 穿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mtext>dB</mtext></math></span>，算得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>γ</mo><mo>=</mo><mn>5</mn><mn>8</mn><mo>.</mo><msup><mn>8</mn><mo>∘</mo></msup></math></span>（差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><msup><mn>2</mn><mo>∘</mo></msup></math></span>）。</span></li>
+    <li class="sep"><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=462">07:42</a><span class="vv"><b>核心揭秘“<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><msup><mn>5</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>”</b>：三线相频图一眼看穿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub></math></span> 右移造成的原相角损失。</span></li>
+    <li><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=647">10:47</a><span class="vv"><b>“投机”微调与验算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi></math></span></b>：固定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub></math></span>、右延 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub><mo>:</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>3</mn><mo>.</mo><mn>7</mn><mn>3</mn><mo>→</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>5</mn></math></span> 得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>γ</mo><mo>=</mo><mn>6</mn><mn>0</mn><mo>.</mo><msup><mn>4</mn><mo>∘</mo></msup></math></span>，验 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>=</mo><mo>∞</mo></math></span>。</span></li>
+    <li class="sep"><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=880">14:40</a><span class="vv"><b>变式：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup></math></span> 卡脖子破局</b>：若要求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup><mo>=</mo><mn>7</mn><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span>，放弃 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span> 直接在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>7</mn></math></span> 处定 A 点设计。</span></li>
+    <li class="sep"><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=1475">24:35</a><span class="vv"><b>例 2（一型三阶 + 时域转频域）</b>：由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>≤</mo><mspace width="0.25em"></mspace><mn>2</mn><mn>7</mn><mo>.</mo><mn>5</mn><mo>%</mo><mo>,</mo><mspace width="0.25em"></mspace><msub><mi>t</mi><mi>s</mi></msub><mo>≤</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>.</mo><mn>7</mn><mtext>s</mtext></math></span> 倒查 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mo>γ</mo><mo>∗</mo></msup><mo>=</mo><mn>5</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>,</mo><mspace width="0.25em"></mspace><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup><mo>=</mo><mn>5</mn></math></span>。</span></li>
+    <li><span class="no">07</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=1811">30:11</a><span class="vv"><b>例 2 设计与微调</b>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>2</mn><mn>0</mn><mo>,</mo><mo form="prefix">−</mo><mn>4</mn><mn>0</mn><mo>,</mo><mo form="prefix">−</mo><mn>6</mn><mn>0</mn></math></span> 加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span> 得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi><mo>=</mo><mn>6</mn></math></span>，算出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>A</mi></msub><mo>=</mo><mn>7</mn></math></span>，微调 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub><mo>:</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>7</mn><mo>.</mo><mn>1</mn><mn>3</mn><mo>→</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>9</mn></math></span> 过关。</span></li>
+    <li><span class="no">08</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=2280">38:00</a><span class="vv"><b>例 2 验算幅值裕度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi></math></span></b>：几何中点估 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>g</mi></msub><mo>≈</mo><mspace width="0.25em"></mspace><mn>2</mn><mn>3</mn><mo>.</mo><mn>1</mn></math></span>，算得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>=</mo><mn>6</mn><mo>.</mo><mn>5</mn><mspace width="1em"></mspace><mo>(</mo><mn>1</mn><mn>6</mn><mo>.</mo><mn>2</mn><mn>6</mn><mtext>dB</mtext><mo>)</mo></math></span> 达标。</span></li>
+    <li class="sep"><span class="no">09</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=2741">45:41</a><span class="vv"><b>超前校正全篇收官小结</b>：实质、适用条件、六步 SOP 与三频段得失（甘蔗没有两头甜）。</span></li>
+  </ol>
+</div>
+
+<div class="legend">
+  <span class="role r-core">视频核心</span> 老师课上实讲内容（正文默认）
+  <span class="role r-pre">前置补课</span> 零基础直觉与符号扫盲
+  <span class="role r-exam">考研补充</span> 考点归纳与避坑提醒
+  <span class="role r-ext">知识拓展</span> 延伸视野（可跳过）
+</div>
+
+<h2 id="s1">一、例 1 下半段：反算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>c</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span>、揭秘 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><msup><mn>5</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span> 与“投机微调”</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=50">00:50</a>上一讲 <a href="../P051-相角超前校正（上）/index.html">相角超前校正（上）</a> 已经在半对数纸上为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mn>0</mn></mrow><mrow><mi>s</mi><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></span> 画出了 A、B、C、D 四个关键点，现在直接把红线翻译成传递函数，并叠加验算！</p>
+
+<div class="blk pre">
+  <span class="lbl">前置补课 · 两条几何比例秒算口诀（免查表、免硬解）</span>
+  <p>在半对数坐标纸上，只要校正前蓝线在 A 点附近斜率是 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mn>0</mn><mtext>dB/dec</mtext></math></span></strong>、超前红线斜率是 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>2</mn><mn>0</mn><mtext>dB/dec</mtext></math></span></strong>，等高（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>0</mn><mi mathvariant="normal">log</mi><mspace width="0.25em"></mspace><mi>a</mi></math></span>）下斜率比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>:</mo><mn>1</mn></math></span> 决定横向宽度比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>:</mo><mn>2</mn></math></span>，因此 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub></math></span> 恰好是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>A</mi></msub></math></span> 的几何中点，而 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>A</mi></msub></math></span> 又是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub></math></span> 的几何中点！直接套两行连环秒杀式：</p>
+  <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><msubsup><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow><mn>2</mn></msubsup></mrow><mrow><msub><mo>ω</mo><mi>A</mi></msub></mrow></mfrac><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>D</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><msubsup><mo>ω</mo><mi>A</mi><mn>2</mn></msubsup></mrow><mrow><msub><mo>ω</mo><mi>C</mi></msub></mrow></mfrac><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mo>(</mo><mtext>亦即 </mtext><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>D</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mi>a</mi><mspace width="1em"></mspace><msub><mo>ω</mo><mi>C</mi></msub><mo>)</mo></math></div>
+</div>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 1（下半段）</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=50">00:50</a>续上讲 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mn>0</mn></mrow><mrow><mi>s</mi><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>γ</mo><mn>0</mn></msub><mo>=</mo><mn>1</mn><mn>7</mn><mo>.</mo><msup><mn>6</mn><mo>∘</mo></msup></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi><mo>=</mo><mn>7</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>0</mn><mi mathvariant="normal">log</mi><mspace width="0.25em"></mspace><mi>a</mi><mo>=</mo><mn>8</mn><mo>.</mo><mn>5</mn><mtext>dB</mtext></math></span>），由 ABCD 图反算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>c</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span>，叠加绘出校正后伯德图并验算全部四项指标（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>e</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><mo>≤</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>1</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup><mo>≥</mo><mspace width="0.25em"></mspace><mn>5</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mo>γ</mo><mo>∗</mo></msup><mo>≥</mo><mspace width="0.25em"></mspace><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>h</mi><mo>∗</mo></msup><mo>≥</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mtext>dB</mtext></math></span>）。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：斜率三角形算 ωA → 几何中点秒算 ωC, ωD → 叠加验算 γ → 差 1.2° 巧用“投机微调” → 验算 h</span>
+
+    <p><span class="sh">第一步：反算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>A</mi></msub><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>C</mi></msub><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>D</mi></msub></math></span>（边算边对刻度！）。</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=96">01:36</a>蓝线过 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span> 后按 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mn>0</mn><mtext>dB/dec</mtext></math></span> 下降 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>8</mn><mo>.</mo><mn>5</mn><mtext>dB</mtext></math></span> 到 A 点：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mn>8</mn><mo>.</mo><mn>5</mn><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>4</mn><mn>0</mn><mo>(</mo><mi mathvariant="normal">log</mi><msub><mo>ω</mo><mi>A</mi></msub><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">log</mi><mspace width="0.25em"></mspace><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn><mo>)</mo><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>⟹</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>A</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn><mtext>rad/s</mtext><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>5</mn></math></div>
+    <p>套几何比例连环秒杀（算出立刻回半对数纸核对刻度，防低级笔误！）：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><msubsup><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow><mn>2</mn></msubsup></mrow><mrow><msub><mo>ω</mo><mi>A</mi></msub></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mn>1</mn><mn>0</mn></mrow><mrow><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>.</mo><mn>9</mn><mn>4</mn><mtext>rad/s</mtext><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>D</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><msubsup><mo>ω</mo><mi>A</mi><mn>2</mn></msubsup></mrow><mrow><msub><mo>ω</mo><mi>C</mi></msub></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mn>5</mn><mo>.</mo><mn>1</mn><msup><mn>6</mn><mn>2</mn></msup></mrow><mrow><mn>1</mn><mo>.</mo><mn>9</mn><mn>4</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>3</mn><mo>.</mo><mn>7</mn><mn>3</mn><mtext>rad/s</mtext></math></div>
+    <p>于是初得校正装置 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>c</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>s</mi><mo>/</mo><mn>1</mn><mo>.</mo><mn>9</mn><mn>4</mn><mo>+</mo><mn>1</mn></mrow><mrow><mi>s</mi><mo>/</mo><mn>1</mn><mn>3</mn><mo>.</mo><mn>7</mn><mn>3</mn><mo>+</mo><mn>1</mn></mrow></mfrac></math></span>，校正后开环传函 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mn>0</mn><mo>(</mo><mi>s</mi><mo>/</mo><mn>1</mn><mo>.</mo><mn>9</mn><mn>4</mn><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mi>s</mi><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>s</mi><mo>/</mo><mn>1</mn><mn>3</mn><mo>.</mo><mn>7</mn><mn>3</mn><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></span>。</p>
+
+    <p><span class="sh">第二步：三线叠加与相角裕度验算。</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=234">03:54</a>低频（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>1</mn><mo>.</mo><mn>9</mn><mn>4</mn></math></span>）黑线与蓝线完全重合，故 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span> 不变，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>e</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>.</mo><mn>1</mn></math></span> 自动保住；中频（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>9</mn><mn>4</mn><mo>∼</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>3</mn><mo>.</mo><mn>7</mn><mn>3</mn></math></span>）<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mn>0</mn><mo>+</mo><mn>2</mn><mn>0</mn><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><mn>0</mn><mtext>dB/dec</mtext></math></span> 必穿过 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub><mo>=</mo><msub><mo>ω</mo><mi>A</mi></msub><mo>=</mo><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>5</mn></math></span>；代入精确相角式验算：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>γ</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>8</mn><msup><mn>0</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mfrac><mrow><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn></mrow><mrow><mn>1</mn><mo>.</mo><mn>9</mn><mn>4</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mspace width="0.25em"></mspace><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mfrac><mrow><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn></mrow><mrow><mn>1</mn><mn>3</mn><mo>.</mo><mn>7</mn><mn>3</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>5</mn><mn>8</mn><mo>.</mo><msup><mn>8</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup></math></div>
+    <p><strong>只差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><msup><mn>2</mn><mo>∘</mo></msup></math></span>！</strong></p>
+
+    <p><span class="sh">第三步：差一两度的“投机微调”+ 验算幅值裕度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi></math></span>。</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=647">10:47</a>差得极少不必推倒返工！保持 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mo>=</mo><mn>1</mn><mo>.</mo><mn>9</mn><mn>4</mn></math></span> 不动，只把后折点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub></math></span> 沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>2</mn><mn>0</mn></math></span> 线往右稍微延一点再拉平（试调 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>3</mn><mo>.</mo><mn>7</mn><mn>3</mn><mspace width="0.25em"></mspace><mo>→</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>5</mn></math></span>），重算得：</p>
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>γ</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>8</mn><msup><mn>0</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mfrac><mrow><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn></mrow><mrow><mn>1</mn><mo>.</mo><mn>9</mn><mn>4</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mspace width="0.25em"></mspace><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mfrac><mrow><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn></mrow><mrow><mn>1</mn><mn>5</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>6</mn><mn>0</mn><mo>.</mo><msup><mn>4</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mo>(</mo><mtext>过关！</mtext><mo>)</mo></math></div>
+    <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=786">13:06</a>最后验算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi></math></span>：校正后黑线只有 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>2</mn><mn>0</mn></math></span> 和 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mn>0</mn></math></span> 两种斜率，相角归宿是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mn>8</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>、永不越过 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mn>8</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>（仅 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>→</mo><mo>∞</mo></math></span> 趋于原点），故 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>=</mo><mo>∞</mo><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mtext>dB</mtext></math></span>！四项指标全部达标，定案 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>c</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>s</mi><mo>/</mo><mn>1</mn><mo>.</mo><mn>9</mn><mn>4</mn><mo>+</mo><mn>1</mn></mrow><mrow><mi>s</mi><mo>/</mo><mn>1</mn><mn>5</mn><mo>+</mo><mn>1</mn></mrow></mfrac></math></span>（硬件另补增益 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi></math></span>）。</p>
+
+    <div class="trap">
+      <span class="lbl">“投机微调”的适用红线</span>
+      <p><span class="bad">滥用：</span>验算发现差了 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>6</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><msup><mn>8</mn><mo>∘</mo></msup></math></span> 还死硬往右拉 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub></math></span>，不仅 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>m</mi></msub></math></span> 跑偏，还会把高频平台拉得老高、抗噪彻底崩盘！</p>
+      <p><span class="good">准则：</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=2188">36:28</a>只差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>1</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><msup><mn>2</mn><mo>∘</mo></msup></math></span> 可微调 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub></math></span> 省去返工；若差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>5</mn><mo>∘</mo></msup></math></span> 以上，老老实实加大初始 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>φ</mo><mi>m</mi></msub></math></span> 补角重新做 ABCD！</p>
+    </div>
+  </div>
+</div>
+
+<div class="blk core">
+  <span class="lbl">视频核心 · 彻底揭秘：为什么公式里要额外加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>5</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>？<a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=462">07:42</a></span>
+  <p>把校正前（蓝）、超前网络（橙红）、校正后（黑）三条“下衣”相频曲线画在一起，真相瞬间大白：超前网络把幅频抬高后，<strong>校正后的新截止频率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub><mo>=</mo><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span> 比原来的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span> 往右移了！</strong>而在更靠右的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub></math></span> 处，原系统蓝线自身的相角已经比在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub></math></span> 处多滞后掉了一截（从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mn>6</mn><mn>2</mn><mo>.</mo><msup><mn>4</mn><mo>∘</mo></msup></math></span> 掉到了 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mn>6</mn><mn>9</mn><mo>.</mo><msup><mn>0</mn><mo>∘</mo></msup></math></span>，白白损失了 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>6</mn><mo>.</mo><msup><mn>6</mn><mo>∘</mo></msup></math></span>！）。计算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>φ</mo><mi>m</mi></msub><mo>=</mo><msup><mo>γ</mo><mo>∗</mo></msup><mo>−</mo><msub><mo>γ</mo><mn>0</mn></msub><mo>+</mo><mo>(</mo><msup><mn>5</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>)</mo></math></span> 时提前多加的那 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>5</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>，正是用来<strong>预支补偿“<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub></math></span> 右移导致的原系统相角损失”</strong>的！</p>
+  <p><strong>何时加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>5</mn><mo>∘</mo></msup></math></span>、何时加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>？</strong><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=601">10:01</a>看校正前蓝线后面的斜率：若只有 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>2</mn><mn>0</mn><mo>→</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>4</mn><mn>0</mn></math></span>，相角底线是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mn>8</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span> 掉不了多少，加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>5</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><msup><mn>7</mn><mo>∘</mo></msup></math></span> 即可（本例加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>5</mn><mo>∘</mo></msup></math></span> 稍保守、加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>7</mn><mo>∘</mo></msup></math></span> 一次过）；若后面还有 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>6</mn><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>8</mn><mn>0</mn></math></span>，相角掉得又急又狠，必须加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>（如下面例 2）！</p>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 282" role="img" aria-label="例1完整三线叠加伯德图与+5°~10°根源透视图：上半幅频图展示校正前蓝线、超前红线与校正后黑线（中频-20dB/dec过ωc=5.16）；下半相频图精确绘出三条相频曲线，高亮标出因截止频率从3.16右移至5.16导致的原系统相角损失Δφ损，彻底解释为何φm须额外加5°~10°">
+    <defs>
+      <marker id="p52f1k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+    </defs>
+
+    <rect x="8" y="8" width="624" height="266" rx="5" class="m-panel-s"/>
+    <text x="320" y="25" class="m-txt" font-size="11.5" text-anchor="middle">例 1 三线叠加伯德图：一眼看透“为何要加 5°~10°”</text>
+
+    <!-- 上幅频 0dB at y=84 -->
+    <line x1="52" y1="84" x2="612" y2="84" class="m-line" marker-end="url(#p52f1k)"/>
+    <line x1="58" y1="136" x2="58" y2="36" class="m-line" marker-end="url(#p52f1k)"/>
+    <text x="52" y="88" class="m-txt" font-size="10.5" text-anchor="end">0dB</text>
+    <text x="52" y="45" class="m-math" font-size="10.5" text-anchor="end">L</text>
+
+    <!-- 蓝线 L0: (58,54.1)-(143.7,61.0)-(286.1,84)-(346.7,93.8)-(467.7,113.3)-(600,134.7) -->
+    <polyline fill="none" class="m-acc" stroke-width="2.0" points="58.0,54.1 143.7,61.0 286.1,84.0 346.7,93.8 467.7,113.3 600.0,134.7"/>
+    <!-- 红线 Lc: (58,84)-(225.7,84)-(467.7,64.5)-(600,64.5) -->
+    <polyline fill="none" class="m-warn" stroke-width="2.0" points="58.0,84.0 225.7,84.0 467.7,64.5 600.0,64.5"/>
+    <!-- 黑线 Ltot: (58,54.1)-(143.7,61.0)-(225.7,74.2)-(346.7,84.0)-(467.7,93.8)-(600,115.1) -->
+    <polyline fill="none" class="m-line" stroke-width="2.6" points="58.0,54.1 143.7,61.0 225.7,74.2 346.7,84.0 467.7,93.8 600.0,115.1"/>
+
+    <text x="108" y="53" class="m-txt" font-size="10.5">重合保 K=10</text>
+    <text x="347" y="75" class="m-txt" font-size="10.5" text-anchor="middle">中频 −20 过 ωc=5.16</text>
+    <text x="538" y="58" class="m-warn" font-size="10.5" text-anchor="middle">Lc (+20log 7)</text>
+    <text x="556" y="102" class="m-txt" font-size="10.5" text-anchor="middle">黑线高频抬高</text>
+    <text x="562" y="132" class="m-acc" font-size="10.5" text-anchor="middle">校正前 L₀</text>
+
+    <!-- 关键垂线 wc0=3.16(286.1), wc=5.16(346.7) -->
+    <line x1="286.1" y1="84" x2="286.1" y2="262" class="m-acc d-dash"/>
+    <line x1="346.7" y1="84" x2="346.7" y2="262" class="m-good d-dash"/>
+    <circle cx="286.1" cy="84.0" r="3.4" class="m-fill-a"/>
+    <circle cx="346.7" cy="84.0" r="3.8" class="m-fill-g"/>
+    <text x="278" y="99" class="m-acc" font-size="10.5" text-anchor="end">3.16</text>
+    <text x="353" y="99" class="m-good" font-size="10.5">5.16</text>
+
+    <!-- 下相频: 0° at 172, -90° at 217, -180° at 262 -->
+    <line x1="52" y1="172" x2="612" y2="172" class="m-line" marker-end="url(#p52f1k)"/>
+    <line x1="52" y1="217" x2="612" y2="217" class="m-thin d-dash"/>
+    <line x1="52" y1="262" x2="612" y2="262" class="m-warn d-dash" stroke-width="1.3"/>
+    <line x1="58" y1="268" x2="58" y2="140" class="m-line" marker-end="url(#p52f1k)"/>
+    <text x="52" y="176" class="m-txt" font-size="10.5" text-anchor="end">0°</text>
+    <text x="52" y="221" class="m-sub" font-size="10.5" text-anchor="end">−90°</text>
+    <text x="52" y="266" class="m-warn" font-size="10.5" text-anchor="end">−180°</text>
+
+    <!-- 超前相频 pc (橙红) -->
+    <polyline fill="none" class="m-warn" stroke-width="2.1" points="58.0,165.8 71.5,165.1 85.1,164.4 98.7,163.6 112.2,162.7 125.7,161.8 139.3,160.8 152.8,159.7 166.4,158.6 179.9,157.5 193.5,156.3 207.1,155.1 220.6,154.0 234.1,152.8 247.7,151.8 261.2,150.8 274.8,149.9 288.4,149.1 301.9,148.5 315.4,148.1 329.0,147.7 342.6,147.6 356.1,147.6 369.6,147.8 383.2,148.2 396.8,148.7 410.3,149.4 423.9,150.2 437.4,151.1 450.9,152.2 464.5,153.3 478.1,154.4 491.6,155.6 505.1,156.7 518.7,157.9 532.2,159.1 545.8,160.1 559.4,161.2 572.9,162.2 586.4,163.1 600.0,163.9"/>
+    <!-- 原系统相频 p0 (蓝) -->
+    <polyline fill="none" class="m-acc" stroke-width="2.0" points="58.0,230.3 71.5,231.6 85.1,233.0 98.7,234.4 112.2,235.9 125.7,237.4 139.3,239.0 152.8,240.6 166.4,242.1 179.9,243.6 193.5,245.1 207.1,246.5 220.6,247.9 234.1,249.1 247.7,250.3 261.2,251.4 274.8,252.4 288.4,253.4 301.9,254.2 315.4,255.0 329.0,255.7 342.6,256.3 356.1,256.9 369.6,257.4 383.2,257.9 396.8,258.3 410.3,258.7 423.9,259.0 437.4,259.3 450.9,259.6 464.5,259.9 478.1,260.1 491.6,260.3 505.1,260.5 518.7,260.6 532.2,260.8 545.8,260.9 559.4,261.0 572.9,261.1 586.4,261.2 600.0,261.3"/>
+    <!-- 校正后相频 p1 (黑粗) -->
+    <polyline fill="none" class="m-line" stroke-width="2.4" points="58.0,224.1 71.5,224.7 85.1,225.4 98.7,226.0 112.2,226.6 125.7,227.2 139.3,227.8 152.8,228.3 166.4,228.7 179.9,229.1 193.5,229.4 207.1,229.6 220.6,229.8 234.1,230.0 247.7,230.1 261.2,230.2 274.8,230.3 288.4,230.5 301.9,230.7 315.4,231.0 329.0,231.4 342.6,231.9 356.1,232.6 369.6,233.3 383.2,234.1 396.8,235.1 410.3,236.1 423.9,237.3 437.4,238.5 450.9,239.8 464.5,241.1 478.1,242.5 491.6,243.9 505.1,245.2 518.7,246.5 532.2,247.8 545.8,249.0 559.4,250.2 572.9,251.3 586.4,252.3 600.0,253.2"/>
+
+    <!-- 关键相角竖段 -->
+    <line x1="286.1" y1="253.2" x2="286.1" y2="262.0" class="m-acc" stroke-width="3"/>
+    <line x1="346.7" y1="232.1" x2="346.7" y2="262.0" class="m-good" stroke-width="3"/>
+    <line x1="346.7" y1="147.6" x2="346.7" y2="172.0" class="m-warn" stroke-width="2.4"/>
+    <circle cx="346.7" cy="147.6" r="3.4" class="m-fill-w"/>
+    <circle cx="346.7" cy="232.1" r="3.4" class="m-fill-g"/>
+
+    <text x="356" y="156" class="m-warn" font-size="10.5">φc 峰顶恰好对准 ωc=5.16</text>
+    <text x="278" y="256" class="m-acc" font-size="10.5" text-anchor="end">原 γ₀=17.6°</text>
+    <text x="356" y="232" class="m-good" font-size="10.5">校正后 γ=58.8°</text>
+    <text x="488" y="254" class="m-acc" font-size="10.5" text-anchor="middle">原系统在 5.16 处仅剩 11°（损失 6.6°！）</text>
+    <text x="150" y="220" class="m-txt" font-size="10.5">校正后 φ(ω)</text>
+  </svg>
+  <figcaption><b>三线相频同框，悬念水落石出：</b>新截止频率右移让原系统相角掉了 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>6</mn><mo>.</mo><msup><mn>6</mn><mo>∘</mo></msup></math></span>，刚才只预加了 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>5</mn><mo>∘</mo></msup></math></span> 才会差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><msup><mn>2</mn><mo>∘</mo></msup></math></span>！这正是“加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>5</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span> 预支角”的全部物理根源。</figcaption>
+</figure>
+
+<h2 id="s2">二、两种必会实战变式：微调 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup></math></span> 卡脖子破局</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=880">14:40</a>除了上述“差一两度往右微调 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub></math></span>”，考场上还常撞见另一种情形：若把例 1 的截止频率指标从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup><mo>≥</mo><mspace width="0.25em"></mspace><mn>5</mn></math></span> 提高到 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup><mo>≥</mo><mspace width="0.25em"></mspace><mn>7</mn><mtext>rad/s</mtext></math></span></strong>，其余不变，按 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mn>0</mn><mi mathvariant="normal">log</mi><mspace width="0.25em"></mspace><mi>a</mi><mo>=</mo><mo form="prefix">−</mo><mn>8</mn><mo>.</mo><mn>5</mn><mtext>dB</mtext></math></span> 截出的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>A</mi></msub><mo>=</mo><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span> 竟比要求的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>7</mn></math></span> 小——<strong>截止频率卡了脖子！</strong></p>
+<p><strong>破局法则（谁卡脖子按谁设计）</strong>：果断放弃 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span>，<strong>直接在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup><mo>=</mo><mn>7</mn></math></span> 处定 A 点</strong>做 ABCD 镜像作图！因为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>=</mo><mn>7</mn></math></span> 处蓝线掉得更深（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mn>3</mn><mo>.</mo><mn>8</mn><mtext>dB</mtext></math></span>），镜像拉出的倍频比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi></math></span> 更大，算下来不仅 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub><mo>=</mo><mn>7</mn></math></span> 稳稳达标，相角裕度更是冲到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>7</mn><mn>5</mn><mo>.</mo><msup><mn>1</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>，一举双赢！</p>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 226" role="img" aria-label="超前校正两大实战变式对比图：左图展示差1.2°时固定ωC=1.94、将ωD从13.73右延至15使超前相频峰略右移并抬高，在ωc=5.16处顺带多拉起1.6°达60.4°；右图展示当要求ωc*=7大于5.16时，放弃5.16改在ω=7处直接定A点作ABCD设计，同时满足ωc与γ">
+    <defs>
+      <marker id="p52f2k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p52f2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-fill-g"/></marker>
+    </defs>
+
+    <!-- 左图：投机微调 wD: 13.73 -> 15 -->
+    <rect x="8" y="8" width="306" height="210" rx="5" class="m-panel-s"/>
+    <text x="161" y="25" class="m-txt" font-size="11.5" text-anchor="middle">变式 1：差 1°~2° 时右延 ωD 投机微调</text>
+
+    <line x1="36" y1="200" x2="304" y2="200" class="m-line" marker-end="url(#p52f2k)"/>
+    <line x1="42" y1="206" x2="42" y2="42" class="m-line" marker-end="url(#p52f2k)"/>
+    <text x="37" y="204" class="m-sub" font-size="10.5" text-anchor="end">0°</text>
+    <text x="37" y="78" class="m-sub" font-size="10.5" text-anchor="end">60°</text>
+    <text x="37" y="52" class="m-math" font-size="10.5" text-anchor="end">φc</text>
+
+    <!-- 原相频 c1 (蓝虚) 与微调后 c2 (绿实) -->
+    <polyline fill="none" class="m-acc d-dash" stroke-width="1.9" points="42.0,151.5 50.5,146.8 58.9,141.9 67.4,136.8 75.9,131.7 84.3,126.6 92.8,121.6 101.3,116.9 109.7,112.4 118.2,108.4 126.7,104.9 135.1,102.1 143.6,99.8 152.1,98.4 160.5,97.6 169.0,97.6 177.5,98.4 185.9,99.9 194.4,102.2 202.9,105.1 211.3,108.6 219.8,112.6 228.3,117.1 236.7,121.9 245.2,126.9 253.7,132.0 262.1,137.1 270.6,142.1 279.1,147.0 287.5,151.7 296.0,156.1"/>
+    <polyline fill="none" class="m-good" stroke-width="2.4" points="42.0,150.7 50.5,146.0 58.9,141.0 67.4,135.8 75.9,130.6 84.3,125.3 92.8,120.2 101.3,115.3 109.7,110.6 118.2,106.4 126.7,102.7 135.1,99.6 143.6,97.2 152.1,95.4 160.5,94.4 169.0,94.1 177.5,94.6 185.9,95.8 194.4,97.7 202.9,100.4 211.3,103.7 219.8,107.5 228.3,111.8 236.7,116.6 245.2,121.6 253.7,126.7 262.1,132.0 270.6,137.2 279.1,142.3 287.5,147.3 296.0,152.0"/>
+
+    <line x1="164.5" y1="66" x2="164.5" y2="200" class="m-warn d-dash"/>
+    <circle cx="164.5" cy="97.5" r="3.2" class="m-fill-a"/>
+    <circle cx="164.5" cy="94.1" r="3.4" class="m-fill-g"/>
+    <text x="164" y="213" class="m-warn" font-size="10.5" text-anchor="middle">ωc = 5.16（不变）</text>
+    <text x="164" y="59" class="m-good" font-size="10.5" text-anchor="middle">ωD: 13.73 → 15 峰略右移且抬高</text>
+    <text x="164" y="75" class="m-good" font-size="10.5" text-anchor="middle">顺带多补 1.6° ⇒ γ = 60.4° ✓</text>
+    <text x="242" y="176" class="m-acc" font-size="10.5" text-anchor="middle">虚线: 原设计</text>
+
+    <!-- 右图：wc*=7 卡脖子 -->
+    <rect x="322" y="8" width="310" height="210" rx="5" class="m-panel-s"/>
+    <text x="477" y="25" class="m-txt" font-size="11.5" text-anchor="middle">变式 2：ωc* = 7 卡脖子 → 按 7 直接设计</text>
+
+    <line x1="352" y1="128" x2="622" y2="128" class="m-line" marker-end="url(#p52f2k)"/>
+    <line x1="358" y1="204" x2="358" y2="42" class="m-line" marker-end="url(#p52f2k)"/>
+    <text x="352" y="132" class="m-txt" font-size="10.5" text-anchor="end">0</text>
+    <text x="352" y="52" class="m-math" font-size="10.5" text-anchor="end">L</text>
+
+    <!-- 蓝线 L0: (358,92)-(436.6,128)-(470.1,143.3)-(490.9,152.8)-(580,193.6) -->
+    <polyline fill="none" class="m-acc" stroke-width="2.2" points="358.0,92.0 436.6,128.0 470.1,143.3 490.9,152.8 580.0,193.6"/>
+    <!-- 放弃的 5.16 -->
+    <line x1="358" y1="143.3" x2="470.1" y2="143.3" class="m-thin d-dash"/>
+    <circle cx="470.1" cy="143.3" r="3.2" class="m-fill"/>
+    <text x="454" y="158" class="m-sub" font-size="10.5" text-anchor="end">5.16(弃!)</text>
+
+    <!-- 改按 w=7 定 A' 与镜像 B'、红线 C'-B'-D' -->
+    <line x1="490.9" y1="103.2" x2="490.9" y2="152.8" class="m-good" stroke-width="2.2"/>
+    <polyline fill="none" class="m-warn" stroke-width="2.3" points="358.0,128.0 382.4,128.0 490.9,103.2 599.5,78.3 618.0,78.3"/>
+    <circle cx="490.9" cy="152.8" r="3.8" class="m-fill-g"/>
+    <circle cx="490.9" cy="103.2" r="3.8" class="m-fill-w"/>
+    <circle cx="382.4" cy="128.0" r="3.4" class="m-fill-w"/>
+    <circle cx="599.5" cy="78.3" r="3.4" class="m-fill-w"/>
+
+    <text x="500" y="156" class="m-good" font-size="10.5">A'(ω=7)</text>
+    <text x="488" y="96" class="m-warn" font-size="10.5" text-anchor="end">B'(+13.8dB)</text>
+    <text x="546" y="70" class="m-warn" font-size="10.5" text-anchor="middle">新红线 Lc</text>
+    <rect x="370" y="176" width="246" height="34" rx="4" class="m-panel-g"/>
+    <text x="493" y="191" class="m-good" font-size="10.5" text-anchor="middle">黄金口诀：ωA = max(ω−10log a, ωc*)</text>
+    <text x="493" y="205" class="m-txt" font-size="10.5" text-anchor="middle">按 7 设计后：ωc=7，γ=75.1° 双达标！</text>
+  </svg>
+  <figcaption><b>考场最常见的两类突发情况都有干净利落的解法：</b>差一点点就右延 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub></math></span> 微调，截止频率不够就直接按 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup></math></span> 定 A 点，绝不死板套公式。</figcaption>
+</figure>
+
+<h2 id="s3">三、例 2：一型三阶系统 + 时域转频域压轴大题实战</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=1475">24:35</a>考研压轴题常常不直接给你 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup><mo>,</mo><mspace width="0.25em"></mspace><msup><mo>γ</mo><mo>∗</mo></msup></math></span>，而是给出<strong>时域指标 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>,</mo><mspace width="0.25em"></mspace><msub><mi>t</mi><mi>s</mi></msub></math></span></strong>，还把对象升级成带 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>6</mn><mn>0</mn><mtext>dB/dec</mtext></math></span> 的一型三阶系统！跟着卢老师把这道完整综合题走一遍，所有套路一次齐活。</p>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 2</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=1475">24:35</a>单位负反馈一型三阶系统 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>K</mi></mrow><mrow><mi>s</mi><mo>(</mo><mi>s</mi><mo>/</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>s</mi><mo>/</mo><mn>3</mn><mn>0</mn><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></span>。指标要求：① 单位斜坡输入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>e</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><mo>≤</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>1</mn></math></span>；② 超调量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>≤</mo><mspace width="0.25em"></mspace><mn>2</mn><mn>7</mn><mo>.</mo><mn>5</mn><mo>%</mo></math></span>；③ 调节时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>≤</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>.</mo><mn>7</mn><mtext>s</mtext></math></span>；④ 幅值裕度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>≥</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mtext>dB</mtext></math></span>。试用串联超前校正设计 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>c</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span>。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：时域指标倒查频域指标 → 定 K=10 并验校正前 → −60 斜率加 10° 算 a=6 → ABCD 定位与微调 → 试算 ωg 验算 h</span>
+
+    <p><span class="sh">第 0 步：时域指标倒查转为频域指标（必会！）。</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=1526">25:26</a>倒查高阶估算曲线（见下图）：</p>
+    <ul class="tight">
+      <li>由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mspace width="0.25em"></mspace><mo>≤</mo><mspace width="0.25em"></mspace><mn>2</mn><mn>7</mn><mo>.</mo><mn>5</mn><mo>%</mo></math></span> 倒查得 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mo>γ</mo><mo>∗</mo></msup><mspace width="0.25em"></mspace><mo>≥</mo><mspace width="0.25em"></mspace><mn>5</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span></strong>；</li>
+      <li>由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mo>γ</mo><mo>∗</mo></msup><mo>=</mo><mn>5</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span> 查出乘积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub><mspace width="0.25em"></mspace><msub><mi>t</mi><mi>s</mi></msub><mspace width="0.25em"></mspace><mo>≈</mo><mspace width="0.25em"></mspace><mn>8</mn><mo>.</mo><mn>5</mn></math></span>，结合 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>≤</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>.</mo><mn>7</mn><mtext>s</mtext></math></span> 反推出 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup><mspace width="0.25em"></mspace><mo>≥</mo><mspace width="0.25em"></mspace><mfrac><mrow><mn>8</mn><mo>.</mo><mn>5</mn></mrow><mrow><mn>1</mn><mo>.</mo><mn>7</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>5</mn><mtext>rad/s</mtext></math></span></strong>。</li>
+    </ul>
+
+    <p><span class="sh">第一步：定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 并算校正前指标。</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=1671">27:51</a>由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>e</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>K</mi></mrow></mfrac><mo>≤</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>1</mn></math></span> 紧着沿取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span>。校正前 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mn>0</mn></mrow><mrow><mi>s</mi><mo>(</mo><mi>s</mi><mo>/</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>s</mi><mo>/</mo><mn>3</mn><mn>0</mn><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></span> 斜率在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>=</mo><mn>2</mn></math></span> 折为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mn>0</mn></math></span>、在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>=</mo><mn>3</mn><mn>0</mn></math></span> 折为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>6</mn><mn>0</mn></math></span>：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub><mo>=</mo><msqrt><mrow><mn>2</mn><mo>×</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn></mrow></msqrt><mo>≈</mo><mspace width="0.25em"></mspace><mn>4</mn><mo>.</mo><mn>4</mn><mn>7</mn><mtext>rad/s</mtext><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mo>γ</mo><mn>0</mn></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mfrac><mrow><mn>4</mn><mo>.</mo><mn>4</mn><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mfrac><mrow><mn>4</mn><mo>.</mo><mn>4</mn><mn>7</mn></mrow><mrow><mn>3</mn><mn>0</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>5</mn><mo>.</mo><msup><mn>6</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>5</mn><msup><mn>0</mn><mo>∘</mo></msup></math></div>
+    <p>（注：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mrow><mi>g</mi><mn>0</mn></mrow></msub><mo>=</mo><msqrt><mrow><mn>6</mn><mn>0</mn></mrow></msqrt><mo>≈</mo><mspace width="0.25em"></mspace><mn>7</mn><mo>.</mo><mn>7</mn><mn>5</mn><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub></math></span>，校正前虽稳定但 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>γ</mo><mn>0</mn></msub></math></span> 双不足，用超前！）</p>
+
+    <p><span class="sh">第二步：因含 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>6</mn><mn>0</mn></math></span> 斜率，预加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span> 算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi></math></span>！</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=1811">30:11</a></p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mo>φ</mo><mi>m</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>5</mn><msup><mn>0</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>5</mn><mo>.</mo><msup><mn>6</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>4</mn><mn>4</mn><mo>.</mo><msup><mn>4</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>⟹</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mi>a</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mn>4</mn><mn>4</mn><mo>.</mo><msup><mn>4</mn><mo>∘</mo></msup></mrow><mrow><mn>1</mn><mo>−</mo><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mn>4</mn><mn>4</mn><mo>.</mo><msup><mn>4</mn><mo>∘</mo></msup></mrow></mfrac><mo>≈</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>.</mo><mn>6</mn><mn>6</mn><mspace width="0.25em"></mspace><mtext>取整 </mtext><mspace width="0.25em"></mspace><mi>a</mi><mo>=</mo><mn>6</mn></math></div>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mn>1</mn><mn>0</mn><mi mathvariant="normal">log</mi><mspace width="0.25em"></mspace><mn>6</mn><mspace width="0.25em"></mspace><mo>≈</mo><mspace width="0.25em"></mspace><mn>7</mn><mo>.</mo><mn>8</mn><mtext>dB</mtext></math></div>
+
+    <p><span class="sh">第三步：ABCD 几何作图与反算。</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=1857">30:57</a>在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>7</mn><mo>.</mo><mn>8</mn><mtext>dB</mtext></math></span> 处截蓝线得 A 点：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mn>7</mn><mo>.</mo><mn>8</mn><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>4</mn><mn>0</mn><mo>(</mo><mi mathvariant="normal">log</mi><msub><mo>ω</mo><mi>A</mi></msub><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">log</mi><mspace width="0.25em"></mspace><mn>4</mn><mo>.</mo><mn>4</mn><mn>7</mn><mo>)</mo><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>⟹</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>A</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>7</mn><mo>.</mo><mn>0</mn><mtext>rad/s</mtext><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>5</mn><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mo>(</mo><mtext>不卡脖子！</mtext><mo>)</mo></math></div>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><msubsup><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow><mn>2</mn></msubsup></mrow><mrow><msub><mo>ω</mo><mi>A</mi></msub></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mn>2</mn><mn>0</mn></mrow><mrow><mn>7</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>≈</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>.</mo><mn>8</mn><mn>6</mn><mtext>rad/s</mtext><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>D</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><msubsup><mo>ω</mo><mi>A</mi><mn>2</mn></msubsup></mrow><mrow><msub><mo>ω</mo><mi>C</mi></msub></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mn>4</mn><mn>9</mn></mrow><mrow><mn>2</mn><mo>.</mo><mn>8</mn><mn>6</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>7</mn><mo>.</mo><mn>1</mn><mn>3</mn><mtext>rad/s</mtext></math></div>
+
+    <p><span class="sh">第四步：验算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>γ</mo></math></span> 并微调 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub></math></span>。</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=2138">35:38</a>把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub><mo>=</mo><mn>7</mn></math></span> 代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mn>0</mn><mo>(</mo><mi>s</mi><mo>/</mo><mn>2</mn><mo>.</mo><mn>8</mn><mn>6</mn><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mi>s</mi><mo>(</mo><mi>s</mi><mo>/</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>s</mi><mo>/</mo><mn>3</mn><mn>0</mn><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>s</mi><mo>/</mo><mn>1</mn><mn>7</mn><mo>.</mo><mn>1</mn><mn>3</mn><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></span> 算得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>γ</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>4</mn><mn>8</mn><mo>.</mo><mn>3</mn><msup><mn>8</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>5</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>（只差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>6</mn><msup><mn>2</mn><mo>∘</mo></msup></math></span>！）。再次投机微调，把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub></math></span> 从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>7</mn><mo>.</mo><mn>1</mn><mn>3</mn></math></span> 略右延至 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>9</mn></math></span>（老师提醒：别拉太宽以免高频抗噪太差！），重算得：</p>
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>γ</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>8</mn><msup><mn>0</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn><mo>.</mo><mn>8</mn><mn>6</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mfrac><mrow><mn>7</mn></mrow><mrow><mn>3</mn><mn>0</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">arctan</mi><mfrac><mrow><mn>7</mn></mrow><mrow><mn>1</mn><mn>9</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>5</mn><mn>0</mn><mo>.</mo><mn>3</mn><msup><mn>8</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>5</mn><msup><mn>0</mn><mo>∘</mo></msup><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mo>(</mo><mtext>过关！</mtext><mo>)</mo></math></div>
+
+    <p><span class="sh">第五步：三阶必真算幅值裕度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi></math></span>！</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=2280">38:00</a>校正后黑线在折点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>.</mo><mn>8</mn><mn>6</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>9</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>3</mn><mn>0</mn></math></span> 处斜率依次为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>2</mn><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>4</mn><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>2</mn><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>4</mn><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>6</mn><mn>0</mn></math></span>。因 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>∼</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>.</mo><mn>8</mn><mn>6</mn></math></span> 极短小拐弯影响很小，先拿后两折点几何中点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>1</mn><mn>9</mn><mo>×</mo><mspace width="0.25em"></mspace><mn>3</mn><mn>0</mn></mrow></msqrt><mo>≈</mo><mspace width="0.25em"></mspace><mn>2</mn><mn>3</mn><mo>.</mo><mn>8</mn><mn>7</mn></math></span> 作试算入口（实际应略偏左）：</p>
+    <ul class="tight">
+      <li>试 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>=</mo><mn>2</mn><mn>3</mn><mo>.</mo><mn>8</mn><mn>7</mn><mspace width="0.25em"></mspace><mo>⇒</mo><mspace width="0.25em"></mspace><mo>φ</mo><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mn>8</mn><mn>2</mn><mo>.</mo><msup><mn>4</mn><mo>∘</mo></msup></math></span>（偏右）；试 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>=</mo><mn>2</mn><mn>3</mn><mspace width="0.25em"></mspace><mo>⇒</mo><mspace width="0.25em"></mspace><mo>φ</mo><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mn>7</mn><mn>9</mn><mo>.</mo><msup><mn>5</mn><mo>∘</mo></msup></math></span>（略偏左）<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>⇒</mo></math></span> 取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>g</mi></msub><mo>≈</mo><mspace width="0.25em"></mspace><mn>2</mn><mn>3</mn><mo>.</mo><mn>1</mn><mtext>rad/s</mtext></math></span>；</li>
+      <li>代入开环模倒数算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi></math></span>：
+      <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>h</mi><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mn>1</mn></mrow><mrow><mo>|</mo><mi>G</mi><mo>(</mo><mi>j</mi><mn>2</mn><mn>3</mn><mo>.</mo><mn>1</mn><mo>)</mo><mo>|</mo></mrow></mfrac><mspace width="0.25em"></mspace><mo>≈</mo><mspace width="0.25em"></mspace><mn>6</mn><mo>.</mo><mn>5</mn><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>⟹</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mn>2</mn><mn>0</mn><mi mathvariant="normal">log</mi><mspace width="0.25em"></mspace><mn>6</mn><mo>.</mo><mn>5</mn><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>6</mn><mo>.</mo><mn>2</mn><mn>6</mn><mtext>dB</mtext><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mtext>dB</mtext><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mo>(</mo><mtext>全通关！</mtext><mo>)</mo></math></div></li>
+    </ul>
+    <p>最终定案：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>c</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>s</mi><mo>/</mo><mn>2</mn><mo>.</mo><mn>8</mn><mn>6</mn><mo>+</mo><mn>1</mn></mrow><mrow><mi>s</mi><mo>/</mo><mn>1</mn><mn>9</mn><mo>+</mo><mn>1</mn></mrow></mfrac></math></span>（实际 RC 硬件另补回增益 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi></math></span>）。</p>
+  </div>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 218" role="img" aria-label="例2时域指标倒查转为频域指标示意图：绘制高阶系统超调量σ%和调节时间积ωc·ts随相角裕度γ变化的双曲线，用清晰折线演示从σ%≤27.5%倒查出γ*≥50°，再由γ*=50°查得ωc·ts≈8.5除以ts=1.7s算出ωc*≥5的完整逆查路径">
+    <defs>
+      <marker id="p52f3k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p52f3w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-w"/></marker>
+      <marker id="p52f3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-fill-g"/></marker>
+    </defs>
+
+    <rect x="8" y="8" width="624" height="202" rx="5" class="m-panel-s"/>
+    <text x="320" y="25" class="m-txt" font-size="11.5" text-anchor="middle">例 2 第 0 步：把时域指标（σ%, tₛ）倒查翻译成频域指标（γ*, ωc*）</text>
+
+    <!-- 坐标轴 x: gamma 25..75 (58..578); 左轴 sigma% 0..70 (198..58); 右轴 wc*ts 0..20 (198..58) -->
+    <line x1="58" y1="198" x2="578" y2="198" class="m-line"/>
+    <line x1="58" y1="198" x2="58" y2="42" class="m-line" marker-end="url(#p52f3k)"/>
+    <line x1="578" y1="198" x2="578" y2="42" class="m-line" marker-end="url(#p52f3k)"/>
+
+    <text x="52" y="54" class="m-acc" font-size="10.5" text-anchor="end">σ%</text>
+    <text x="52" y="145" class="m-acc" font-size="10.5" text-anchor="end">27.5%</text>
+    <text x="52" y="98" class="m-sub" font-size="10.5" text-anchor="end">50%</text>
+    <text x="584" y="54" class="m-warn" font-size="10.5">ωc tₛ</text>
+    <text x="584" y="142" class="m-warn" font-size="10.5">8.5</text>
+    <text x="584" y="94" class="m-sub" font-size="10.5">15</text>
+
+    <text x="110" y="209" class="m-sub" font-size="10.5" text-anchor="middle">30°</text>
+    <text x="318" y="209" class="m-good" font-size="11" text-anchor="middle">γ* = 50°</text>
+    <text x="526" y="209" class="m-sub" font-size="10.5" text-anchor="middle">70°</text>
+
+    <!-- 蓝线 sigma%(gamma) 与橙红线 wc*ts(gamma) -->
+    <polyline fill="none" class="m-acc" stroke-width="2.3" points="110.0,86.0 128.7,94.2 147.4,101.4 166.2,107.9 184.9,113.7 203.6,118.9 222.3,123.6 241.0,127.8 259.8,131.7 278.5,135.2 297.2,138.3 315.9,141.3 334.6,143.9 353.4,146.4 372.1,148.6 390.8,150.6 409.5,152.5 428.2,154.2 447.0,155.7 465.7,157.1 484.4,158.4 503.1,159.6 521.8,160.6 540.6,161.6 559.3,162.4 578.0,163.2"/>
+    <polyline fill="none" class="m-warn" stroke-width="2.3" points="110.0,66.1 128.7,80.1 147.4,91.6 166.2,101.1 184.9,108.9 203.6,115.5 222.3,121.1 241.0,125.7 259.8,129.7 278.5,133.1 297.2,136.0 315.9,138.6 334.6,140.7 353.4,142.6 372.1,144.2 390.8,145.6 409.5,146.9 428.2,147.9 447.0,148.9 465.7,149.7 484.4,150.4 503.1,151.0 521.8,151.6 540.6,152.0 559.3,152.4 578.0,152.8"/>
+
+    <!-- 倒查箭头路径 -->
+    <line x1="58" y1="141.6" x2="314" y2="141.6" class="m-acc d-dash" stroke-width="1.6" marker-end="url(#p52f3k)"/>
+    <line x1="318" y1="141.6" x2="318" y2="195" class="m-good" stroke-width="1.8" marker-end="url(#p52f3g)"/>
+    <line x1="322" y1="138.9" x2="574" y2="138.9" class="m-warn d-dash" stroke-width="1.6" marker-end="url(#p52f3w)"/>
+    <circle cx="318.0" cy="141.6" r="3.6" class="m-fill-a"/>
+    <circle cx="318.0" cy="138.9" r="3.6" class="m-fill-w"/>
+
+    <text x="176" y="135" class="m-acc" font-size="10.5" text-anchor="middle">① 由 σ%=27.5% 横查蓝线</text>
+    <text x="446" y="132" class="m-warn" font-size="10.5" text-anchor="middle">② 由 γ*=50° 查红线得 ωc·tₛ≈8.5</text>
+    <rect x="358" y="48" width="206" height="44" rx="4" class="m-panel-g"/>
+    <text x="461" y="65" class="m-good" font-size="10.5" text-anchor="middle">③ 反算截止频率指标：</text>
+    <text x="461" y="83" class="m-txt" font-size="10.5" text-anchor="middle">ωc* = 8.5 / 1.7 = 5 rad/s</text>
+    <text x="150" y="70" class="m-warn" font-size="10.5">ωc·tₛ 曲线</text>
+    <text x="174" y="100" class="m-acc" font-size="10.5">σ% 曲线</text>
+  </svg>
+  <figcaption><b>正查做分析，倒查做校正：</b>先由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 定下相角裕度门槛 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mo>γ</mo><mo>∗</mo></msup></math></span>，再顺着同一条 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mo>γ</mo><mo>∗</mo></msup></math></span> 竖线查出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub><mspace width="0.25em"></mspace><msub><mi>t</mi><mi>s</mi></msub></math></span> 并除以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span>，时域要求就无损翻译成了频域设计指标。</figcaption>
+</figure>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 264" role="img" aria-label="例2一型三阶系统完整三线伯德图与幅值裕度验算图：上幅频绘出校正前蓝线（-20/-40/-60）、微调后超前红线（2.86到19）与校正后黑线（中频-20过ωc=7.0），标出ωg=23.1处20log h=16.26dB；下相频绘出校正前蓝线与校正后黑线，标出ωc0=4.47处γ0=15.6°、ωc=7处γ=50.38°与ωg=23.1过-180°线">
+    <defs>
+      <marker id="p52f4k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+    </defs>
+
+    <rect x="8" y="8" width="624" height="248" rx="5" class="m-panel-s"/>
+    <text x="320" y="25" class="m-txt" font-size="11.5" text-anchor="middle">例 2（一型三阶）全流程三线伯德图与 ωg=23.1 幅值裕度验算</text>
+
+    <!-- 上幅频 0dB at y=86 -->
+    <line x1="52" y1="86" x2="612" y2="86" class="m-line" marker-end="url(#p52f4k)"/>
+    <line x1="58" y1="142" x2="58" y2="36" class="m-line" marker-end="url(#p52f4k)"/>
+    <text x="52" y="90" class="m-txt" font-size="10.5" text-anchor="end">0dB</text>
+    <text x="52" y="45" class="m-math" font-size="10.5" text-anchor="end">L</text>
+
+    <!-- 蓝线 L0: (58,58.7)-(199.8,71.3)-(282.1,86)-(328.0,94.2)-(476.8,120.7)-(547.7,139.7) -->
+    <polyline fill="none" class="m-acc" stroke-width="2.0" points="58.0,58.7 199.8,71.3 282.1,86.0 328.0,94.2 476.8,120.7 547.7,139.7"/>
+    <!-- 红线 Lc (2.86 -> 19): (58,86)-(236.4,86)-(430.1,68.7)-(596,68.7) -->
+    <polyline fill="none" class="m-warn" stroke-width="2.0" points="58.0,86.0 236.4,86.0 430.1,68.7 596.0,68.7"/>
+    <!-- 黑线 Ltot: (58,58.7)-(199.8,71.3)-(236.4,77.8)-(328.0,86.0)-(430.1,95.1)-(476.8,103.4)-(547.7,122.4) -->
+    <polyline fill="none" class="m-line" stroke-width="2.6" points="58.0,58.7 199.8,71.3 236.4,77.8 328.0,86.0 430.1,95.1 476.8,103.4 547.7,122.4"/>
+
+    <!-- 关键垂线: wc0=4.47(282.1), wc=7(328.0), wg=23.1(450.1) -->
+    <line x1="282.1" y1="86" x2="282.1" y2="201" class="m-acc d-dash"/>
+    <line x1="328.0" y1="86" x2="328.0" y2="201" class="m-good d-dash"/>
+    <line x1="450.1" y1="86" x2="450.1" y2="201" class="m-warn d-dash"/>
+    <line x1="450.1" y1="86" x2="450.1" y2="98.7" class="m-warn" stroke-width="2.8"/>
+
+    <circle cx="282.1" cy="86.0" r="3.2" class="m-fill-a"/>
+    <circle cx="328.0" cy="86.0" r="3.8" class="m-fill-g"/>
+    <circle cx="450.1" cy="98.7" r="3.4" class="m-fill-w"/>
+
+    <text x="199" y="64" class="m-sub" font-size="10.5" text-anchor="middle">2</text>
+    <text x="236" y="100" class="m-warn" font-size="10.5" text-anchor="middle">2.86</text>
+    <text x="275" y="100" class="m-acc" font-size="10.5" text-anchor="end">4.47</text>
+    <text x="333" y="78" class="m-good" font-size="10.5">ωc=7.0</text>
+    <text x="430" y="62" class="m-warn" font-size="10.5" text-anchor="middle">ωD=19(调)</text>
+    <text x="477" y="96" class="m-sub" font-size="10.5" text-anchor="middle">30</text>
+    <text x="456" y="114" class="m-warn" font-size="10.5">16.26dB</text>
+    <text x="554" y="62" class="m-warn" font-size="10.5" text-anchor="middle">Lc</text>
+    <text x="572" y="124" class="m-txt" font-size="10.5">黑线(−60)</text>
+
+    <!-- 下相频 -90 at 156, -180 at 201, -270 at 246 -->
+    <line x1="52" y1="201" x2="612" y2="201" class="m-warn d-dash" stroke-width="1.3"/>
+    <line x1="58" y1="248" x2="58" y2="148" class="m-line" marker-end="url(#p52f4k)"/>
+    <text x="52" y="160" class="m-sub" font-size="10.5" text-anchor="end">−90°</text>
+    <text x="52" y="205" class="m-warn" font-size="10.5" text-anchor="end">−180°</text>
+    <text x="52" y="246" class="m-sub" font-size="10.5" text-anchor="end">−270°</text>
+
+    <!-- 蓝线原相频 p0 -->
+    <polyline fill="none" class="m-acc" stroke-width="2.0" points="58.0,163.5 71.5,164.5 85.1,165.6 98.6,166.9 112.2,168.3 125.8,169.9 139.3,171.5 152.8,173.3 166.4,175.3 179.9,177.3 193.5,179.4 207.1,181.6 220.6,183.7 234.2,185.9 247.7,188.0 261.2,190.1 274.8,192.1 288.3,194.1 301.9,196.0 315.4,197.9 329.0,199.7 342.6,201.6 356.1,203.4 369.6,205.3 383.2,207.2 396.8,209.1 410.3,211.1 423.9,213.2 437.4,215.3 450.9,217.5 464.5,219.6 478.1,221.8 491.6,223.9 505.1,226.0 518.7,227.9 532.2,229.8 545.8,231.5 559.4,233.1 572.9,234.6 586.4,235.9 600.0,237.1"/>
+    <!-- 黑线校正后相频 p1 -->
+    <polyline fill="none" class="m-line" stroke-width="2.4" points="58.0,159.3 71.5,159.7 85.1,160.2 98.6,160.7 112.2,161.3 125.8,162.0 139.3,162.6 152.8,163.3 166.4,164.1 179.9,164.8 193.5,165.6 207.1,166.3 220.6,167.1 234.2,167.9 247.7,168.7 261.2,169.6 274.8,170.5 288.3,171.6 301.9,172.9 315.4,174.3 329.0,176.0 342.6,177.8 356.1,180.0 369.6,182.4 383.2,185.0 396.8,187.9 410.3,191.1 423.9,194.4 437.4,197.8 450.9,201.4 464.5,204.9 478.1,208.5 491.6,211.9 505.1,215.2 518.7,218.3 532.2,221.3 545.8,224.0 559.4,226.4 572.9,228.7 586.4,230.7 600.0,232.5"/>
+
+    <line x1="282.1" y1="193.2" x2="282.1" y2="201.0" class="m-acc" stroke-width="2.8"/>
+    <line x1="328.0" y1="175.8" x2="328.0" y2="201.0" class="m-good" stroke-width="3"/>
+    <circle cx="328.0" cy="175.8" r="3.6" class="m-fill-g"/>
+    <circle cx="450.1" cy="201.0" r="3.8" class="m-fill-w"/>
+
+    <text x="276" y="216" class="m-acc" font-size="10.5" text-anchor="end">原 γ₀=15.6°</text>
+    <text x="336" y="182" class="m-good" font-size="10.5">校正后 γ=50.38° ✓</text>
+    <text x="458" y="194" class="m-warn" font-size="10.5">ωg≈23.1 → h=16.26dB ✓</text>
+    <text x="150" y="182" class="m-acc" font-size="10.5">原 φ₀(ω)</text>
+    <text x="150" y="156" class="m-txt" font-size="10.5">校正后 φ(ω)</text>
+  </svg>
+  <figcaption><b>一型三阶系统经超前校正后脱胎换骨：</b>在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub><mo>=</mo><mn>7</mn><mo>.</mo><mn>0</mn></math></span> 处原系统相角已掉到近 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mn>8</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>（只剩 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>.</mo><msup><mn>8</mn><mo>∘</mo></msup></math></span>），全靠超前网络硬生生把相角裕度抬到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn><mn>0</mn><mo>.</mo><mn>3</mn><msup><mn>8</mn><mo>∘</mo></msup></math></span>，同时 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>g</mi></msub></math></span> 右推至 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mn>3</mn><mo>.</mo><mn>1</mn></math></span> 保住 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>6</mn><mo>.</mo><mn>2</mn><mn>6</mn><mtext>dB</mtext></math></span> 幅值裕度。</figcaption>
+</figure>
+
+<h2 id="s4">四、串联超前校正收官：考场 SOP 与三频段得失</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=2741">45:41</a>课末卢老师用一句大白话点破工程设计的本质——<strong>“甘蔗没有两头甜！”</strong>串联超前校正虽能把中频动态性能大幅改善，却必然付出高频段抬升的代价。下表与流程图把整整两讲（<a href="../P051-相角超前校正（上）/index.html">相角超前校正（上）</a> + 本讲）的全部精华压进一张考场作战图：</p>
+
+<div class="tbl-wrap">
+  <table class="cmp">
+    <thead><tr><th>频段</th><th>叠加后的图形变化</th><th>对闭环性能的影响</th><th>得 / 失</th></tr></thead>
+    <tbody>
+      <tr><td><strong>低频段</strong></td><td>黑线与蓝线完全重合（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>L</mi><mi>c</mi></msub><mo>=</mo><mn>0</mn><mtext>dB</mtext></math></span>）</td><td>开环增益 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 不变，稳态精度完全保住</td><td>稳稳保底 ✓</td></tr>
+      <tr><td><strong>中频段</strong></td><td>由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mn>0</mn></math></span> 改为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>2</mn><mn>0</mn><mtext>dB/dec</mtext></math></span> 穿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mtext>dB</mtext></math></span> 并拉开宽度</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub><mo>↑</mo><mo>,</mo><mspace width="0.25em"></mspace><mo>γ</mo><mo>↑</mo></math></span> 使 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>↓</mo></math></span>（更稳）、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>↓</mo></math></span>（更快）</td><td>最大收获 ✓</td></tr>
+      <tr><td><strong>高频段</strong></td><td>黑线被整体抬高 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>2</mn><mn>0</mn><mi mathvariant="normal">log</mi><mspace width="0.25em"></mspace><mi>a</mi></math></span> 落于蓝线上方</td><td>高频增益变大，抗高频噪声干扰能力下降</td><td>固有代价 ✗</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 232" role="img" aria-label="串联超前校正完整考场SOP与三频段得失总览图：左侧展示六步标准流程（稳态定K→算ωc0/γ0确认双不足→加5°或10°算φm与a→选max(ω-10loga, ωc*)作ABCD→验算γ微调或返工→验算h）；右侧展示低中高频三频段得失对比卡片">
+    <defs>
+      <marker id="p52f5k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p52f5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+    </defs>
+
+    <rect x="8" y="8" width="624" height="216" rx="5" class="m-panel-s"/>
+    <text x="320" y="25" class="m-txt" font-size="11.5" text-anchor="middle">串联超前校正考场 SOP（左）与三频段得失总览（右）</text>
+
+    <!-- 左列：步骤 1-3 -->
+    <rect x="18" y="38" width="182" height="44" rx="4" class="m-panel"/>
+    <text x="109" y="55" class="m-acc" font-size="11" text-anchor="middle">① 定 K（紧着沿取）</text>
+    <text x="109" y="72" class="m-sub" font-size="10.5" text-anchor="middle">若给 σ%,tₛ 先倒查 γ*,ωc*</text>
+
+    <line x1="109" y1="82" x2="109" y2="96" class="d-acc" marker-end="url(#p52f5a)"/>
+    <rect x="18" y="98" width="182" height="44" rx="4" class="m-panel"/>
+    <text x="109" y="115" class="m-acc" font-size="11" text-anchor="middle">② 验校正前 ωc0, γ₀</text>
+    <text x="109" y="132" class="m-sub" font-size="10.5" text-anchor="middle">两者全不足 ⇒ 选超前</text>
+
+    <line x1="109" y1="142" x2="109" y2="156" class="d-acc" marker-end="url(#p52f5a)"/>
+    <rect x="18" y="158" width="182" height="54" rx="4" class="m-panel-a"/>
+    <text x="109" y="175" class="m-acc" font-size="11" text-anchor="middle">③ 算 φm, a, 10log a</text>
+    <text x="109" y="191" class="m-txt" font-size="10.5" text-anchor="middle">φm = γ* − γ₀ + (5°~10°)</text>
+    <text x="109" y="205" class="m-sub" font-size="10.5" text-anchor="middle">−40加5° / −60加10°</text>
+
+    <!-- 连接左列到中列 -->
+    <polyline fill="none" class="d-acc" points="200,185 214,185 214,60 226,60" marker-end="url(#p52f5a)"/>
+
+    <!-- 中列：步骤 4-6 -->
+    <rect x="228" y="38" width="196" height="50" rx="4" class="m-panel-w"/>
+    <text x="326" y="55" class="m-warn" font-size="11" text-anchor="middle">④ ABCD 几何作图反算</text>
+    <text x="326" y="71" class="m-txt" font-size="10.5" text-anchor="middle">ωA = max(ω−10loga, ωc*)</text>
+    <text x="326" y="84" class="m-sub" font-size="10.5" text-anchor="middle">ωC=ωc0²/ωA · ωD=ωA²/ωC</text>
+
+    <line x1="326" y1="88" x2="326" y2="102" class="d-acc" marker-end="url(#p52f5a)"/>
+    <rect x="228" y="104" width="196" height="48" rx="4" class="m-panel-g"/>
+    <text x="326" y="121" class="m-good" font-size="11" text-anchor="middle">⑤ 验算 γ（微调/返工）</text>
+    <text x="326" y="137" class="m-txt" font-size="10.5" text-anchor="middle">差 1°~2° 右延 ωD 投机</text>
+    <text x="326" y="149" class="m-sub" font-size="10.5" text-anchor="middle">差 ≥5° 加大补角返工</text>
+
+    <line x1="326" y1="152" x2="326" y2="166" class="d-line" marker-end="url(#p52f5k)"/>
+    <rect x="228" y="168" width="196" height="44" rx="4" class="m-panel"/>
+    <text x="326" y="185" class="m-txt" font-size="11" text-anchor="middle">⑥ 验算幅值裕度 h</text>
+    <text x="326" y="202" class="m-sub" font-size="10.5" text-anchor="middle">无 −60 则 ∞；三阶试算 ωg</text>
+
+    <!-- 右列：三频段得失卡 -->
+    <rect x="440" y="38" width="182" height="52" rx="4" class="m-panel-g"/>
+    <text x="531" y="56" class="m-good" font-size="11" text-anchor="middle">低频段：重合保底 ✓</text>
+    <text x="531" y="76" class="m-txt" font-size="10.5" text-anchor="middle">K 不变 ⇒ 稳态精度保持</text>
+
+    <rect x="440" y="98" width="182" height="56" rx="4" class="m-panel-a"/>
+    <text x="531" y="116" class="m-acc" font-size="11" text-anchor="middle">中频段：稳快双升 ✓</text>
+    <text x="531" y="133" class="m-txt" font-size="10.5" text-anchor="middle">−20 穿 0 dB 拉开宽度</text>
+    <text x="531" y="148" class="m-good" font-size="10.5" text-anchor="middle">ωc↑ γ↑ ⇒ σ%↓ tₛ↓</text>
+
+    <rect x="440" y="162" width="182" height="50" rx="4" class="m-panel-w"/>
+    <text x="531" y="180" class="m-warn" font-size="11" text-anchor="middle">高频段：抗噪受损 ✗</text>
+    <text x="531" y="198" class="m-txt" font-size="10.5" text-anchor="middle">整体抬高 +20log a（代价）</text>
+  </svg>
+  <figcaption><b>串联超前校正的本质是“保低频、强中频、牺牲一点高频”。</b>当系统高频干扰本来就很重、或者稳态精度要求把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 逼得太高时，就要换下一讲 <a href="../P053-相角滞后校正（上）/index.html">相角滞后校正（上）</a> 的相角滞后校正出马！</figcaption>
+</figure>
+
+<div class="why">
+  <span class="lbl">为什么例 2 里算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub></math></span> 还是能直接用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mo>=</mo><msubsup><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow><mn>2</mn></msubsup><mo>/</mo><msub><mo>ω</mo><mi>A</mi></msub></math></span>，不受后面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>=</mo><mn>3</mn><mn>0</mn></math></span> 那个 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>6</mn><mn>0</mn></math></span> 折点影响？</span>
+  <p>因为这个几何比例公式只看 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>A</mi></msub></math></span> 这三个点之间蓝线的斜率！例 2 里 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mo>=</mo><mn>2</mn><mo>.</mo><mn>8</mn><mn>6</mn><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub><mo>=</mo><mn>4</mn><mo>.</mo><mn>4</mn><mn>7</mn><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>A</mi></msub><mo>=</mo><mn>7</mn><mo>.</mo><mn>0</mn></math></span> 全都落在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>3</mn><mn>0</mn><mo>)</mo></math></span> 这一段纯 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mn>0</mn><mtext>dB/dec</mtext></math></span> 线段上，离 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>=</mo><mn>3</mn><mn>0</mn></math></span> 远着呢——只要 A 点和 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub></math></span> 都在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mn>0</mn></math></span> 线段上，连环秒杀式就丝毫不差！</p>
+</div>
+
+<div class="why">
+  <span class="lbl">为什么例 2 验算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>g</mi></msub></math></span> 时，可以直接拿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>1</mn><mn>9</mn><mo>×</mo><mspace width="0.25em"></mspace><mn>3</mn><mn>0</mn></mrow></msqrt><mo>=</mo><mn>2</mn><mn>3</mn><mo>.</mo><mn>8</mn><mn>7</mn></math></span> 当试算起点？</span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=2328">38:48</a>把校正后黑线的高频尾巴单拎出来看：从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>=</mo><mn>2</mn><mo>.</mo><mn>8</mn><mn>6</mn></math></span> 到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>=</mo><mn>1</mn><mn>9</mn></math></span> 是很宽的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>2</mn><mn>0</mn></math></span> 段，之后 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>9</mn></math></span> 折 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mn>0</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mn>0</mn></math></span> 折 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>6</mn><mn>0</mn></math></span>——极像 <a href="../P046-频域稳定判据二与稳定裕度下/index.html">频域稳定判据二与稳定裕度下</a> 学过的纯 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>2</mn><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>4</mn><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>6</mn><mn>0</mn></math></span> 系统（精确 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>g</mi></msub><mo>=</mo><msqrt><mrow><msub><mo>ω</mo><mn>1</mn></msub><msub><mo>ω</mo><mn>2</mn></msub></mrow></msqrt></math></span>）！前面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>∼</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>.</mo><mn>8</mn><mn>6</mn></math></span> 极短的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mn>0</mn></math></span> 小拐弯只贡献了不到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>3</mn><mo>∘</mo></msup></math></span> 的额外滞后，所以真实 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>g</mi></msub></math></span> 必然就在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mn>3</mn><mo>.</mo><mn>8</mn><mn>7</mn></math></span> 稍微偏左一点（一试 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mn>3</mn><mo>.</mo><mn>1</mn></math></span> 立中），极大节省考场试算时间！</p>
+</div>
+
+<div class="blk exam">
+  <span class="lbl">考研补充 · 超前校正计算大题四条满分检核</span>
+  <ul class="tight">
+    <li><strong>核对转折频率位置</strong>：每次算出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>A</mi></msub><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>C</mi></msub><mo>,</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>D</mi></msub></math></span>，必须确认 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>A</mi></msub><mspace width="0.25em"></mspace><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>D</mi></msub></math></span> 且 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><msub><mo>ω</mo><mi>D</mi></msub></mrow><mrow><msub><mo>ω</mo><mi>C</mi></msub></mrow></mfrac><mspace width="0.25em"></mspace><mo>≈</mo><mspace width="0.25em"></mspace><mi>a</mi></math></span>，防算术乌龙。</li>
+    <li><strong>验算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>γ</mo></math></span> 必用校正后全式</strong>：<a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=52&amp;t=2045">34:05</a>老师强调“算谁的裕度就代谁的传函”，验算时必须把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>c</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 的分子正角与分母负角<strong>全部写进去</strong>！</li>
+    <li><strong>切忌忘写硬件增益说明</strong>：如果题目问“用无源 RC 网络实现”，答卷结尾务必补一句“需在串联通道另加放大倍数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi></math></span> 的放大器补偿无源衰减”。</li>
+    <li><strong>若 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow></msub></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>A</mi></msub></math></span> 跨了折点</strong>：比如 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>A</mi></msub></math></span> 已经越过第二个转折频率进了 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>6</mn><mn>0</mn></math></span> 段，就不能套 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mo>=</mo><msubsup><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow><mn>2</mn></msubsup><mo>/</mo><msub><mo>ω</mo><mi>A</mi></msub></math></span>，改用通用式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mo>=</mo><msub><mo>ω</mo><mi>A</mi></msub><mo>/</mo><msqrt><mrow><mi>a</mi></mrow></msqrt><mo>,</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>D</mi></msub><mo>=</mo><msub><mo>ω</mo><mi>A</mi></msub><msqrt><mrow><mi>a</mi></mrow></msqrt></math></span> 永远成立！</li>
+  </ul>
+</div>
+
+<div class="blk ext">
+  <span class="lbl">知识拓展 · 如果按 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup></math></span> 卡脖子设计后，发现高频抬升太大怎么办？</span>
+  <p>在变式 2（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup><mo>=</mo><mn>7</mn></math></span>）中，直接按 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ω</mo><mo>=</mo><mn>7</mn></math></span> 做 ABCD 虽然 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>γ</mo></math></span> 冲到了 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>7</mn><mn>5</mn><mo>.</mo><msup><mn>1</mn><mo>∘</mo></msup></math></span>，但等效倍频比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi></math></span> 暴涨到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mn>4</mn></math></span>，高频噪声平台飙到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>2</mn><mn>7</mn><mo>.</mo><mn>6</mn><mtext>dB</mtext></math></span>！真实工程里此时往往不硬用一级超前，而是改用“两级较小 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi></math></span> 的超前”或“超前 + 高频滤波”，或在允许范围内与甲方协商下调 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup></math></span>。</p>
+</div>
+
+<div class="recall">
+  <span class="lbl">记忆入口 · 一眼回忆</span>
+  <h3>一条链</h3>
+  <div class="chain">
+    <span class="n"><b>指标翻译</b> σ%,tₛ倒查γ*,ωc*</span><span class="ar">→</span>
+    <span class="n"><b>预支补角</b> −40加5°/−60加10°</span><span class="ar">→</span>
+    <span class="n"><b>ABCD反算</b> ωA取大·秒出ωC,ωD</span><span class="ar">→</span>
+    <span class="n"><b>双验微调</b> 差少延ωD·验算h</span>
+  </div>
+  <h3>要背的</h3>
+  <ul class="tight">
+    <li><strong>连环反算公式</strong>：通用式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>A</mi></msub><mo>/</mo><msqrt><mrow><mi>a</mi></mrow></msqrt></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><msub><mo>ω</mo><mi>A</mi></msub><msqrt><mrow><mi>a</mi></mrow></msqrt></math></span>；若蓝线在 A 点段斜率为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mn>0</mn><mtext>dB/dec</mtext></math></span>，还有 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>C</mi></msub><mo>=</mo><msubsup><mo>ω</mo><mrow><mi>c</mi><mn>0</mn></mrow><mn>2</mn></msubsup><mo>/</mo><msub><mo>ω</mo><mi>A</mi></msub></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub><mo>=</mo><msubsup><mo>ω</mo><mi>A</mi><mn>2</mn></msubsup><mo>/</mo><msub><mo>ω</mo><mi>C</mi></msub></math></span>。</li>
+    <li><strong>预支角经验</strong>：补足截止频率右移造成的原系统相角损失——校正前为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>2</mn><mn>0</mn><mo>,</mo><mo form="prefix">−</mo><mn>4</mn><mn>0</mn></math></span> 加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>5</mn><mo>∘</mo></msup></math></span>，含 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>6</mn><mn>0</mn></math></span> 加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>。</li>
+    <li><strong>卡脖子规则</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>A</mi></msub><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mo largeop="true" movablelimits="true">max</mo><mo>(</mo><msub><mo>ω</mo><mrow><mo form="prefix">−</mo><mn>1</mn><mn>0</mn><mi mathvariant="normal">log</mi><mspace width="0.25em"></mspace><mi>a</mi></mrow></msub><mo>,</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><msubsup><mo>ω</mo><mi>c</mi><mo>∗</mo></msubsup><mo>)</mo></math></span>，谁卡脖子就按谁作图。</li>
+  </ul>
+  <h3>两个坑</h3>
+  <ul class="tight">
+    <li>验算校正后相角裕度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>γ</mo></math></span> 时，忘了把校正装置 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>c</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 自身的分子 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mi mathvariant="normal">arctan</mi><mo>(</mo><msub><mo>ω</mo><mi>c</mi></msub><mo>/</mo><msub><mo>ω</mo><mi>C</mi></msub><mo>)</mo></math></span> 与分母 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi mathvariant="normal">arctan</mi><mo>(</mo><msub><mo>ω</mo><mi>c</mi></msub><mo>/</mo><msub><mo>ω</mo><mi>D</mi></msub><mo>)</mo></math></span> 一起代进去算！</li>
+    <li>微调时为了凑够 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>γ</mo></math></span> 把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub></math></span> 往右拉得太远（甚至差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>6</mn><mo>∘</mo></msup></math></span> 以上还硬拉），导致高频段抬升失控、抗噪性能严重恶化。</li>
+  </ul>
+</div>
+
+<div class="conn">
+  <div>
+    <div class="k">前置知识</div>
+    <ul>
+      <li><a href="../P051-相角超前校正（上）/index.html">相角超前校正（上）</a> 相角超前校正（上）：无源超前网络、三大公式与 ABCD 几何机理</li>
+      <li><a href="../P047-开环对数幅频分析性能（上）/index.html">开环对数幅频分析性能（上）</a> 开环对数幅频分析系统性能（上）：高阶估算图（正查做分析、倒查做校正）</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">接下来</div>
+    <ul>
+      <li><a href="../P053-相角滞后校正（上）/index.html">相角滞后校正（上）</a> 相角滞后校正（上）：当超前抬高高频行不通、或只需保稳态压中频时如何用滞后校正</li>
+      <li><a href="../P054-相角滞后校正（下）/index.html">相角滞后校正（下）</a> 相角滞后校正（下）：滞后校正例题实战与超前/滞后全面对比</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">容易混</div>
+    <ul>
+      <li>差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>1</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><msup><mn>2</mn><mo>∘</mo></msup></math></span> 右延 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>D</mi></msub></math></span> 投机微调（省事、几乎不改 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub></math></span>）<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>↔</mo></math></span> 差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>≥</mo><mspace width="0.25em"></mspace><msup><mn>5</mn><mo>∘</mo></msup></math></span> 必须加大补角重新作图</li>
+      <li>超前校正“保低频、强中频、抬高频（抗噪变差）”<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>↔</mo></math></span> 滞后校正“保低频、压高频（抗噪变好、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>c</mi></msub></math></span> 变小）”</li>
+    </ul>
+  </div>
+</div>
+
+  <footer class="doc-foot"><span>卢京潮《自动控制原理》· 西北工业大学 · 第 52 讲</span><a href="../P051-相角超前校正（上）/index.html">← P051</a><a href="../index.html">全部目录</a><a href="../P053-相角滞后校正（上）/index.html">P053 →</a></footer>
+  </article>
+  <aside class="toc">
+    <div class="toc-t">本节骨架</div>
+    <a href="#s1">一、例 1 下半段：反算 Gc(s)、揭秘 +5∘∼10∘ 与“投机微调”</a>
+    <a href="#s2">二、两种必会实战变式：微调 ωD 与 ωc∗ 卡脖子破局</a>
+    <a href="#s3">三、例 2：一型三阶系统 + 时域转频域压轴大题实战</a>
+    <a href="#s4">四、串联超前校正收官：考场 SOP 与三频段得失</a>
+  </aside>
+</div>
+</body>
+</html>

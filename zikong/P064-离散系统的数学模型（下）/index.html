@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>离散系统的数学模型（下）：零阶保持器与闭环脉冲传递函数 · 自动控制原理笔记</title>
+<meta name="description" content="本节攻克离散系统建模的压轴两关：推导出含零阶保持器（ZOH）的开环公式（不增阶数、不改极点、只改零点）；用反例证伪梅森增益公式在离散系统的通用性，并牢记由后往前规范推法与两大安全套梅森特例。">
+<meta name="color-scheme" content="light dark">
+<style>
+/* ==========================================================================
+   自动控制原理笔记 · 设计系统  (note.css)
+   --------------------------------------------------------------------------
+   目标：一张可以长期使用的数学知识地图。
+   设计原则：
+     · 数学内容是视觉中心，界面退到后面
+     · 用「细线 + 极浅底色 + 左规则条」区分信息类型，而不是卡片堆
+     · 留白充足，长文连续阅读不疲劳
+     · 层级清晰：核心知识最容易被发现，辅助内容退到次级
+   本文件由 pipeline/notebuild.py 内联进每张独立页面，
+   因此页面零外部依赖、可离线双击打开。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 设计令牌
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* 表面：外壳灰 + 纸面白 —— 让正文像一页纸，而不是一整片白 */
+  --bg:        #f4f4f6;
+  --paper:     #ffffff;
+  --paper-2:   #fafafb;
+
+  /* 墨色梯度 */
+  --ink:       #16181d;
+  --ink-2:     #52565e;
+  --ink-3:     #8b8f98;
+  --ink-4:     #b6bac1;
+
+  /* 分隔线 */
+  --line:      #e8e8ec;
+  --line-2:    #d6d7dc;
+
+  /* 强调色：安静的靛蓝，只用于「核心」与「连接」 */
+  --accent:      #0b5fc4;
+  --accent-ink:  #0a51a8;
+  --accent-bg:   #eef4fd;
+  --accent-line: #bcd6f6;
+
+  /* 语义色：各自克制，不喧哗 */
+  --violet:      #5a49c0;
+  --violet-bg:   #f3f1fd;
+  --good:        #0e7a55;
+  --good-bg:     #eefaf4;
+  --warn:        #a85a09;
+  --warn-bg:     #fdf6ea;
+  --warn-line:   #edd9b4;
+
+  /* 记忆入口：全页唯一允许「重」的地方 */
+  --recall-bg:   #16181d;
+  --recall-ink:  #f3f4f6;
+  --recall-ink2: #a9aeb8;
+  --recall-line: #33373f;
+
+  /* 字体 */
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --math: "Latin Modern Math", "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 版面 */
+  --measure: 44rem;      /* 正文栏宽 */
+  --radius:  5px;
+  --radius-s: 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg:        #0d0e10;
+    --paper:     #141518;
+    --paper-2:   #191a1e;
+    --ink:       #eceef2;
+    --ink-2:     #a8adb6;
+    --ink-3:     #787d86;
+    --ink-4:     #565a62;
+    --line:      #24262b;
+    --line-2:    #33363c;
+    --accent:      #63a6f5;
+    --accent-ink:  #8dbcfa;
+    --accent-bg:   #16233a;
+    --accent-line: #2b466e;
+    --violet:      #a99df5;
+    --violet-bg:   #1e1c33;
+    --good:        #57c79c;
+    --good-bg:     #12271f;
+    --warn:        #e0a95e;
+    --warn-bg:     #2a2114;
+    --warn-line:   #55401f;
+    --recall-bg:   #1c1f24;
+    --recall-ink:  #eceef2;
+    --recall-ink2: #9aa0aa;
+    --recall-line: #2e3238;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. 基础
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.82;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent-bg); }
+
+/* --------------------------------------------------------------------------
+   3. 版面骨架
+   -------------------------------------------------------------------------- */
+.shell {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 3.5rem;
+}
+
+article.doc {
+  max-width: var(--measure);
+  margin: 0 auto;
+  width: 100%;
+  padding-bottom: 5rem;
+}
+
+/* 宽屏时右侧挂一条常驻小目录 */
+@media (min-width: 72rem) {
+  .shell { grid-template-columns: minmax(0, var(--measure)) 13rem; }
+  article.doc { margin: 0; }
+}
+
+aside.toc {
+  display: none;
+  align-self: start;
+  position: sticky;
+  top: 2rem;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  padding-top: 6.5rem;
+  font-size: .82rem;
+  line-height: 1.6;
+}
+@media (min-width: 72rem) { aside.toc { display: block; } }
+aside.toc .toc-t {
+  font-size: .72rem;
+  letter-spacing: .1em;
+  color: var(--ink-4);
+  margin-bottom: .7rem;
+  text-transform: uppercase;
+}
+aside.toc a {
+  display: block;
+  padding: .22rem 0 .22rem .75rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-left: 1px solid var(--line-2);
+}
+aside.toc a:hover { color: var(--accent); border-left-color: var(--accent); }
+aside.toc a.sub { padding-left: 1.5rem; font-size: .95em; color: var(--ink-3); }
+
+/* --------------------------------------------------------------------------
+   4. 页首
+   -------------------------------------------------------------------------- */
+.doc-head { padding: 4.5rem 0 2.5rem; }
+
+.crumb {
+  font-size: .78rem;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  margin-bottom: 1.15rem;
+}
+.crumb b { color: var(--ink-2); font-weight: 500; }
+.crumb .sep { margin: 0 .5em; color: var(--ink-4); }
+
+h1.title {
+  font-size: 2.05rem;
+  line-height: 1.3;
+  font-weight: 640;
+  letter-spacing: -.012em;
+  margin: 0 0 1.5rem;
+}
+h1.title .pnum {
+  display: block;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin-bottom: .7rem;
+}
+
+/* 一句话核心结论 */
+.lede {
+  margin: 0 0 1.9rem;
+  padding: .95rem 0 .95rem 1.15rem;
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(90deg, var(--accent-bg), transparent 78%);
+  font-size: 1.06rem;
+  line-height: 1.72;
+  color: var(--ink);
+}
+.lede .lbl { display: block; }
+.lede p { margin: 0; }
+
+/* 元信息条 */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.4rem;
+  align-items: baseline;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .82rem;
+  color: var(--ink-3);
+}
+.meta a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+.meta a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.meta .w { color: var(--accent); letter-spacing: .08em; }
+
+/* --------------------------------------------------------------------------
+   5. 标题层级
+   -------------------------------------------------------------------------- */
+h2 {
+  font-size: 1.42rem;
+  line-height: 1.4;
+  font-weight: 620;
+  letter-spacing: -.008em;
+  margin: 3.4rem 0 .3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+h2:first-of-type { border-top: none; padding-top: 0; margin-top: 2.6rem; }
+
+h3 {
+  font-size: 1.06rem;
+  font-weight: 620;
+  margin: 2.1rem 0 .5rem;
+  color: var(--ink);
+}
+h4 {
+  font-size: .95rem;
+  font-weight: 620;
+  margin: 1.5rem 0 .35rem;
+  color: var(--ink-2);
+}
+
+/* 章节自动编号（可选：给 <article> 加 class="numbered"） */
+article.numbered { counter-reset: sec; }
+article.numbered h2 { counter-increment: sec; }
+article.numbered h2::before {
+  content: counter(sec);
+  display: inline-block;
+  min-width: 1.5em;
+  color: var(--ink-4);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   6. 正文元素
+   -------------------------------------------------------------------------- */
+p { margin: 0 0 1.05em; }
+p:last-child { margin-bottom: 0; }
+
+strong, b { font-weight: 620; color: var(--ink); }
+em { font-style: normal; color: var(--accent-ink); }        /* 中文不用斜体 */
+del { color: var(--ink-3); }
+
+/* 术语：最轻量的一种强调 */
+.t { color: var(--accent-ink); font-weight: 560; }
+
+/* 荧光笔式强调（关键结论） */
+mark {
+  background: linear-gradient(transparent 58%, var(--accent-bg) 58%);
+  color: inherit;
+  padding: 0 .1em;
+}
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-line); }
+a:hover { border-bottom-color: var(--accent); }
+
+ul, ol { margin: 0 0 1.05em; padding-left: 1.3em; }
+li { margin: .3em 0; }
+li::marker { color: var(--ink-4); }
+ul.tight li, ol.tight li { margin: .12em 0; }
+
+hr { border: none; border-top: 1px solid var(--line); margin: 2.6rem 0; }
+
+code, kbd {
+  font-family: var(--mono);
+  font-size: .87em;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  padding: .08em .34em;
+}
+pre {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+  overflow-x: auto;
+  font-size: .85rem;
+  line-height: 1.7;
+}
+pre code { background: none; border: none; padding: 0; }
+
+/* --------------------------------------------------------------------------
+   7. 数学公式
+   -------------------------------------------------------------------------- */
+math { font-family: var(--math); font-size: 1.04em; }
+
+/* 行内公式：不换行、基线自然对齐 */
+.mi { white-space: nowrap; }
+
+/* 独立公式：充足呼吸 */
+.mb {
+  margin: 1.5em 0;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .1rem 0;
+}
+.mb > math { font-size: 1.12em; }
+
+/* 关键公式：给一点底色和左规则条，做题时一眼能找到 */
+.mb.hl {
+  text-align: left;
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: .9rem 1.2rem;
+  margin: 1.6em 0;
+}
+.mb.plain {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: .9rem 1.2rem;
+}
+
+/* 公式编号 */
+.mb { position: relative; }
+.eqno {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .82rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   8. 语义区块
+   基调：细线 + 极浅底色 + 左规则条。不做卡片堆。
+   -------------------------------------------------------------------------- */
+.blk {
+  margin: 1.6em 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--line-2);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--paper-2);
+}
+.blk > :last-child { margin-bottom: 0; }
+
+/* 区块标签 */
+.lbl {
+  display: block;
+  font-size: .76rem;
+  font-weight: 640;
+  letter-spacing: .07em;
+  color: var(--ink-3);
+  margin-bottom: .45rem;
+}
+.lbl .n {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-4);
+  margin-right: .45em;
+}
+
+/* 严格定义 */
+.def { border-left-color: var(--accent); background: var(--accent-bg); }
+.def .lbl { color: var(--accent-ink); }
+
+/* 定理 / 结论 */
+.thm { border-left-color: var(--violet); background: var(--violet-bg); }
+.thm .lbl { color: var(--violet); }
+
+/* 通俗理解 */
+.plain { border-left-color: var(--good); background: var(--good-bg); }
+.plain .lbl { color: var(--good); }
+
+/* 为什么 —— 不着底色，靠缩进与灰阶退到次级，但保留可发现性 */
+.why {
+  margin: 1.4em 0;
+  padding: .2rem 0 .2rem 1.15rem;
+  border-left: 2px solid var(--line-2);
+  color: var(--ink-2);
+  font-size: .96em;
+}
+.why .lbl { color: var(--ink-3); }
+
+/* 易错 / 反例 / 边界 */
+.trap { border-left-color: var(--warn); background: var(--warn-bg); }
+.trap .lbl { color: var(--warn); }
+.trap .bad { color: var(--warn); font-weight: 560; }
+.trap .good { color: var(--good); font-weight: 560; }
+
+/* 旁注 */
+.note {
+  margin: 1.4em 0;
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--line);
+  color: var(--ink-3);
+  font-size: .9em;
+  line-height: 1.72;
+}
+.note .lbl { color: var(--ink-4); }
+
+/* 条件 → 结论 之类的键值对 */
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3em 1.1em; margin: .7em 0; }
+.kv dt { color: var(--ink-2); font-size: .9em; padding-top: .06em; white-space: nowrap; }
+.kv dd { margin: 0; }
+
+/* --------------------------------------------------------------------------
+   9. 推理链 / 步骤
+   -------------------------------------------------------------------------- */
+ol.steps { counter-reset: st; list-style: none; padding-left: 0; margin: 1.3em 0; }
+ol.steps > li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 2.35rem;
+  margin: .9em 0;
+}
+ol.steps > li::before {
+  content: counter(st);
+  position: absolute;
+  left: 0; top: .28em;
+  width: 1.5rem; height: 1.5rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+ol.steps > li::after {
+  content: "";
+  position: absolute;
+  left: .75rem; top: 2.05em; bottom: -.9em;
+  width: 1px;
+  background: var(--line-2);
+}
+ol.steps > li:last-child::after { display: none; }
+ol.steps > li > .sh { font-weight: 600; }
+
+/* 推理链（已知 → 求 → 判据 → 步骤 → 结论） */
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .6rem;
+  margin: 1.2em 0;
+  font-size: .9rem;
+}
+.chain .n {
+  padding: .3rem .75rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-s);
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.chain .n b { color: var(--ink); font-weight: 600; }
+.chain .ar { color: var(--ink-4); }
+
+/* --------------------------------------------------------------------------
+   10. 例题
+   采用教材式「上下细线 + 无框」，与正文连续，又有独立结构
+   -------------------------------------------------------------------------- */
+.ex {
+  margin: 2.2em 0;
+  padding: 1.15rem 0;
+  border-top: 1.5px solid var(--line-2);
+  border-bottom: 1.5px solid var(--line-2);
+}
+.ex-h {
+  font-size: .95rem;
+  font-weight: 620;
+  margin: 0 0 .8rem;
+  color: var(--ink);
+}
+.ex-h .n {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 640;
+  letter-spacing: .06em;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: var(--radius-s);
+  padding: .12em .5em;
+  margin-right: .6em;
+  vertical-align: .12em;
+}
+.ex-q { color: var(--ink); }
+.ex .sol { margin-top: .9rem; }
+.ex .sol > .lbl { color: var(--ink-3); }
+
+/* --------------------------------------------------------------------------
+   11. 对比表
+   -------------------------------------------------------------------------- */
+.tbl-wrap { margin: 1.5em 0; overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  line-height: 1.68;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: .62em .85em;
+  border-bottom: 1px solid var(--line);
+}
+thead th {
+  font-weight: 620;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--line-2);
+  padding-bottom: .55em;
+}
+tbody tr:last-child td { border-bottom: none; }
+
+/* 对比表：第一列作为比较维度，退到次级 */
+table.cmp th:first-child, table.cmp td:first-child {
+  color: var(--ink-2);
+  font-weight: 500;
+  white-space: nowrap;
+  width: 1%;
+}
+table.cmp thead th:not(:first-child) { color: var(--accent-ink); }
+table.cmp tbody tr:hover td { background: var(--paper-2); }
+
+table.k th { white-space: nowrap; width: 1%; color: var(--ink-2); font-weight: 500; }
+table.k td:first-child { white-space: nowrap; }
+
+/* 分组行：公式卡里用来分族（三角 / 指数对数 / 幂型 …）
+   它不是数据行，所以退成一条小标签 + 细分隔线 */
+table tr.grp td {
+  border-bottom: 1px solid var(--line-2);
+  padding: .95em .85em .4em;
+  font-size: .74rem;
+  font-weight: 620;
+  letter-spacing: .07em;
+  color: var(--ink-3);
+}
+table tr.grp:first-child td { padding-top: .35em; }
+table tr.grp td em { color: var(--ink-4); font-style: normal; letter-spacing: 0; font-weight: 400; }
+
+/* --------------------------------------------------------------------------
+   11b. 视频溯源：时间戳 与 视频地图
+   这套讲义是「视频的替身」——回看时最需要的就是**一键跳回视频那一分钟**。
+   所以时间戳必须是可点的链接（指向 bilibili 播放页的该秒），
+   但在版面上要足够安静，不能把数学内容挤下去。
+   -------------------------------------------------------------------------- */
+.vts {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .73rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  padding: .02em .44em;
+  color: var(--ink-3);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: .1em;
+}
+.vts::before { content: "▸"; margin-right: .28em; color: var(--ink-4); font-size: .88em; }
+.vts:hover {
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-color: var(--accent-line);
+}
+.vts:hover::before { color: var(--accent); }
+
+/* 视频地图：把「这节课到底讲了什么」压成一张可扫读的清单 */
+.vmap {
+  margin: 1.7em 0;
+  padding: 1.1rem 1.3rem 1.15rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.vmap > .lbl { margin-bottom: .75rem; }
+.vmap ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.vmap li {
+  display: grid;
+  grid-template-columns: 1.6rem auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 .55rem;
+  padding: .34rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .92rem;
+  line-height: 1.62;
+}
+.vmap li:last-child { border-bottom: none; }
+.vmap li > .no {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+.vmap li > .vv { min-width: 0; }
+.vmap li b { font-weight: 620; color: var(--ink); }
+.vmap li .grp {
+  display: block;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--ink-4);
+  margin: .9rem 0 .1rem;
+}
+.vmap li.sep {
+  display: block;
+  padding-top: 1rem;
+  border-bottom: none;
+}
+
+/* 引用视频原话（老师的原话最有记忆点，逐字保留以便对上视频） */
+.said {
+  margin: 1.3em 0;
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--line-2);
+  color: var(--ink-2);
+  font-size: .95em;
+}
+.said .lbl { color: var(--ink-3); }
+.said q { quotes: "“" "”"; }
+
+/* --------------------------------------------------------------------------
+   12. 图
+   -------------------------------------------------------------------------- */
+figure.fig {
+  margin: 2em 0;
+  text-align: center;
+}
+figure.fig svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+figure.fig img { max-width: 100%; height: auto; }
+figcaption {
+  margin-top: .85rem;
+  font-size: .84rem;
+  line-height: 1.68;
+  color: var(--ink-3);
+  text-align: left;
+  max-width: 38rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+figcaption b { color: var(--ink-2); font-weight: 600; }
+
+/* SVG 内通用配色（图内元素统一用这些变量，保证暗色下可读） */
+figure.fig svg .m-line   { stroke: var(--ink-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-thin   { stroke: var(--line-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-acc    { stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-good   { stroke: var(--good); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-warn   { stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-vio    { stroke: var(--violet); stroke-linecap: round; stroke-linejoin: round; }
+/* 彩色文字标注：必须仅 fill 不 stroke，避免出现黑芯粗彩边 */
+figure.fig svg text.m-acc  { fill: var(--accent); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-good { fill: var(--good);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-warn { fill: var(--warn);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-vio  { fill: var(--violet); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-line { fill: var(--ink-2);  stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-thin { fill: var(--ink-3);  stroke: none; font-family: var(--sans); }
+figure.fig svg .m-fill   { fill: var(--ink-2); }
+figure.fig svg .m-fill-a { fill: var(--accent); }
+figure.fig svg .m-fill-g { fill: var(--good); }
+figure.fig svg .m-fill-w { fill: var(--warn); }
+figure.fig svg .m-fill-v { fill: var(--violet); }
+figure.fig svg .m-bg     { fill: var(--paper); }
+figure.fig svg .m-bg-a   { fill: var(--accent-bg); }
+figure.fig svg .m-bg-g   { fill: var(--good-bg); }
+figure.fig svg .m-bg-w   { fill: var(--warn-bg); }
+figure.fig svg .m-bg-v   { fill: var(--violet-bg); }
+/* 虚线框：注意 SVG 的「表示属性」里不能写 var()，必须走 class */
+figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-g  { fill: none; stroke: var(--good);   stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-w  { fill: none; stroke: var(--warn);   stroke-dasharray: 3 3; opacity: .55; }
+/* 区域 / 挖洞：「区域与其边界」这类关系图需要大块底色和挖空 */
+figure.fig svg .m-area   { fill: var(--accent-bg); stroke: none; }
+figure.fig svg .m-hole   { fill: var(--paper); stroke: var(--line-2); }
+/* 关系图里被强调的那个面板 */
+figure.fig svg .m-panel-hi { fill: var(--accent-bg); stroke: var(--accent); }
+/* 关系图用的面板：需要同时带 fill 和 stroke，所以单独给类 */
+figure.fig svg .m-panel   { fill: var(--paper);     stroke: var(--line-2); }
+figure.fig svg .m-panel-a { fill: var(--accent-bg); stroke: var(--accent-line); stroke-dasharray: 4 3; }
+figure.fig svg .m-panel-s { fill: var(--paper-2);   stroke: var(--line); }
+figure.fig svg .m-panel-g { fill: var(--good-bg);   stroke: var(--good); }
+figure.fig svg .m-panel-w { fill: var(--warn-bg);   stroke: var(--warn-line); }
+figure.fig svg .m-panel-v { fill: var(--violet-bg); stroke: var(--violet); }
+figure.fig svg .m-txt    { fill: var(--ink); font-family: var(--sans); }
+figure.fig svg .m-sub    { fill: var(--ink-3); font-family: var(--sans); }
+figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-style: italic; }
+
+/* --------------------------------------------------------------------------
+   13. 记忆入口（全页唯一允许重的地方）
+   -------------------------------------------------------------------------- */
+.recall {
+  margin: 4rem 0 0;
+  padding: 1.75rem 1.9rem 1.85rem;
+  border-radius: 8px;
+  background: var(--recall-bg);
+  color: var(--recall-ink);
+}
+.recall .lbl {
+  color: var(--accent);
+  font-size: .74rem;
+  letter-spacing: .14em;
+  margin-bottom: .95rem;
+}
+.recall h3 {
+  color: var(--recall-ink);
+  font-size: .95rem;
+  margin: 1.5rem 0 .55rem;
+}
+.recall h3:first-child { margin-top: 0; }
+.recall p { color: var(--recall-ink); }
+.recall strong, .recall b { color: #fff; }
+.recall .t { color: var(--accent); }
+.recall ul, .recall ol { padding-left: 1.15em; margin: .5em 0 0; }
+.recall li { color: var(--recall-ink); margin: .34em 0; line-height: 1.7; }
+.recall li::marker { color: var(--accent); }
+.recall code {
+  background: var(--recall-line);
+  border-color: transparent;
+  color: var(--recall-ink);
+}
+.recall .mb {
+  background: rgba(255, 255, 255, .06);
+  border-left-color: var(--accent);
+  color: var(--recall-ink);
+}
+.recall .mb math { color: var(--recall-ink); }
+.recall .mb.plain { background: var(--recall-line); border-color: transparent; }
+.recall mark { background: linear-gradient(transparent 58%, rgba(99, 166, 245, .35) 58%); }
+.recall .kv dt { color: var(--recall-ink2); }
+.recall .kv dd { color: var(--recall-ink); }
+.recall .eqno { color: var(--recall-ink2); }
+.recall hr { border-top-color: var(--recall-line); }
+
+/* --------------------------------------------------------------------------
+   14. 知识连接
+   -------------------------------------------------------------------------- */
+.conn {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.2rem 2rem;
+  margin: 3rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.conn .k {
+  font-size: .74rem;
+  letter-spacing: .1em;
+  color: var(--ink-4);
+  margin-bottom: .5rem;
+}
+.conn ul { list-style: none; padding: 0; margin: 0; }
+.conn li { margin: .3em 0; font-size: .9rem; line-height: 1.62; }
+.conn a { border-bottom: none; }
+.conn a:hover { border-bottom: 1px solid var(--accent); }
+.conn .cur { color: var(--ink-2); }
+
+/* 尚未撰写的课次：不制造死链，只如实标出 */
+.todo-ref {
+  color: var(--ink-3);
+  border-bottom: 1px dashed var(--line-2);
+  cursor: help;
+}
+
+/* --------------------------------------------------------------------------
+   15. 页脚
+   -------------------------------------------------------------------------- */
+.doc-foot {
+  margin-top: 3.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: .8rem;
+  color: var(--ink-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.2rem;
+}
+.doc-foot a { color: var(--ink-3); border-bottom-color: var(--line-2); }
+
+/* --------------------------------------------------------------------------
+   16. 响应式
+   -------------------------------------------------------------------------- */
+@media (max-width: 46rem) {
+  html { font-size: 16px; }
+  .shell { padding: 0 1.15rem; }
+  .doc-head { padding: 3rem 0 1.8rem; }
+  h1.title { font-size: 1.6rem; }
+  h2 { font-size: 1.24rem; margin-top: 2.8rem; }
+  .recall { padding: 1.4rem 1.25rem; margin-top: 3rem; }
+  .mb { text-align: left; }            /* 窄屏公式左对齐更好读 */
+  .eqno { position: static; display: block; text-align: right; transform: none; }
+  table { font-size: .86rem; }
+  th, td { padding: .5em .6em; }
+
+  /* 窄屏必须允许公式换行，否则一个长式子就能把整页撑出横向滚动条 */
+  .mi { white-space: normal; }
+
+  /* 注意：不要给 .mi 加 overflow-x，也不要改成 inline-block。
+     CSS 规定 overflow 非 visible 的 inline-block，其基线取「底边距边」，
+     会让内联公式整体上浮 3~5px，与周围文字错位（已实测）。
+     真正的对策只有一条：**过长的行内公式要写成独立公式块**
+     （$$. ... $$），由 .mb 的 overflow-x 接管。notecheck.py 会报出越界元素。 */
+
+  /* 键值对在小屏上改成上下排列，给值留出整行宽度 */
+  .kv { grid-template-columns: minmax(0, 1fr); gap: .1em 0; }
+  .kv dt { padding-top: .7em; font-weight: 560; color: var(--ink-3); }
+  .kv dt:first-of-type { padding-top: 0; }
+
+  /* 视频地图在窄屏去掉序号列：时间戳已经能定位，序号是冗余的 */
+  .vmap { padding: .9rem 1rem; }
+  .vmap li { grid-template-columns: auto minmax(0, 1fr); gap: 0 .5rem; }
+  .vmap li > .no { display: none; }
+  /* 行内时间戳可能出现两个并排，允许换行避免撑宽 */
+  .vts { white-space: normal; }
+}
+
+/* 打印：讲义留档 */
+@media print {
+  :root {
+    --bg: #fff; --paper: #fff; --paper-2: #fff;
+    --ink: #000; --ink-2: #333; --ink-3: #666;
+    --line: #ccc; --line-2: #999;
+  }
+  body { background: #fff; font-size: 10.5pt; }
+  aside.toc, .doc-foot { display: none; }
+  .shell { display: block; max-width: none; padding: 0; }
+  article.doc { max-width: none; }
+  h2 { page-break-after: avoid; }
+  .ex, .blk, figure.fig, .recall { page-break-inside: avoid; }
+  .recall { background: #f2f2f2 !important; color: #000 !important; }
+  .recall * { color: #000 !important; }
+  a { border-bottom: none; }
+}
+
+/* ==========================================================================
+   ↓↓↓ 以下为【自动控制原理】系列专用组件 ↓↓↓
+   与上方通用骨架并存：通用骨架管「怎么排版」，本节管「自控怎么表达」。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   17. 内容角色标记
+   本系列硬性要求区分四类内容来源，视觉上必须一眼可辨：
+     视频核心 core（靛蓝）· 前置补课 pre（紫）· 考研补充 exam（琥珀）· 知识拓展 ext（灰）
+   -------------------------------------------------------------------------- */
+.blk.core { border-left-color: var(--accent); background: var(--accent-bg); }
+.blk.core .lbl { color: var(--accent-ink); }
+.blk.pre  { border-left-color: var(--violet); background: var(--violet-bg); }
+.blk.pre  .lbl { color: var(--violet); }
+.blk.exam { border-left-color: var(--warn);   background: var(--warn-bg); }
+.blk.exam .lbl { color: var(--warn); }
+.blk.ext  { border-left-color: var(--ink-4);  background: var(--paper-2); }
+.blk.ext  .lbl { color: var(--ink-3); }
+
+/* 行内角色徽章：小圆点 + 文字，颜色即语义 */
+.role {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.role::before {
+  content: "";
+  width: .44em; height: .44em;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.role.r-core { color: var(--accent); }
+.role.r-pre  { color: var(--violet); }
+.role.r-exam { color: var(--warn); }
+.role.r-ext  { color: var(--ink-3); }
+
+/* 页首角色图例 */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.5rem;
+  margin: 1.2rem 0 0;
+  padding: .8rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  font-size: .78rem;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+.legend .role { font-size: .78rem; }
+
+/* --------------------------------------------------------------------------
+   18. 方框图组件
+   控制系统方框图的五大要素：方框 · 信号线 · 比较点 · 引出点 · 负号。
+   颜色一律走 class —— SVG 表示属性里不能写 var()。
+   -------------------------------------------------------------------------- */
+/* 方框：看得见摸得着的元部件 */
+figure.fig svg .d-box   { fill: var(--paper);     stroke: var(--ink-2);  stroke-width: 1.3; }
+figure.fig svg .d-box-a { fill: var(--accent-bg); stroke: var(--accent); stroke-width: 1.4; }
+figure.fig svg .d-box-v { fill: var(--violet-bg); stroke: var(--violet); stroke-width: 1.4; }
+figure.fig svg .d-box-w { fill: var(--warn-bg);   stroke: var(--warn);   stroke-width: 1.4; }
+
+/* 信号线 */
+figure.fig svg .d-line  { stroke: var(--ink-2);  stroke-width: 1.3; fill: none; }
+figure.fig svg .d-thin  { stroke: var(--line-2); stroke-width: 1.1; fill: none; }
+figure.fig svg .d-acc   { stroke: var(--accent); stroke-width: 1.9; fill: none; }
+figure.fig svg .d-fb    { stroke: var(--violet); stroke-width: 1.9; fill: none; }
+figure.fig svg .d-warn  { stroke: var(--warn);   stroke-width: 1.6; fill: none; }
+figure.fig svg .d-dash  { stroke-dasharray: 5 4; }
+
+/* 比较点 / 引出点 / 箭头 */
+figure.fig svg .d-sum   { fill: var(--paper); stroke: var(--ink-2);  stroke-width: 1.3; }
+figure.fig svg .d-sum-a { fill: var(--paper); stroke: var(--accent); stroke-width: 1.5; }
+figure.fig svg .d-tap   { fill: var(--ink-2); stroke: none; }
+figure.fig svg .d-arrow   { fill: var(--ink-2);  stroke: none; }
+figure.fig svg .d-arrow-a { fill: var(--accent); stroke: none; }
+figure.fig svg .d-arrow-v { fill: var(--violet); stroke: none; }
+figure.fig svg .d-arrow-w { fill: var(--warn);   stroke: none; }
+
+/* 区域底色（把前向通道 / 反馈通道整片标出来） */
+figure.fig svg .d-band   { fill: var(--accent-bg); stroke: none; opacity: .55; }
+figure.fig svg .d-band-v { fill: var(--violet-bg); stroke: none; opacity: .55; }
+
+/* 窄屏微调 */
+@media (max-width: 46rem) {
+  .legend { gap: .35rem .95rem; font-size: .74rem; }
+  .legend .role { font-size: .74rem; }
+}
+
+
+@media (max-width: 46rem) {
+  .mi.miw {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: bottom;
+  }
+  .mi.miwb {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: .55em 0;
+    padding: .1em 0;
+    text-align: left;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <article class="doc numbered">
+  <header class="doc-head">
+    <div class="crumb"><b>第 6 章  线性离散系统的分析与校正</b><span class="sep">·</span>卢京潮《自动控制原理》· 西北工业大学<span class="sep">·</span>第 64 讲</div>
+    <h1 class="title"><span class="pnum">P064</span>离散系统的数学模型（下）：零阶保持器与闭环脉冲传递函数</h1>
+    <div class="lede"><span class="lbl">一句话核心</span><p>本节攻克离散系统建模的压轴两关：推导出<strong>含零阶保持器（ZOH）的开环公式</strong>（不增阶数、不改极点、只改零点）；用反例证伪<strong>梅森增益公式在离散系统的通用性</strong>，并牢记<strong>由后往前规范推法</strong>与<strong>两大安全套梅森特例</strong>。</p></div>
+    <div class="meta"><span>时长 41m22s</span><span class="w" title="考试权重">●●●●●</span><a href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64" target="_blank" rel="noopener">原视频 ↗</a></div>
+  </header>
+<div class="vmap">
+  <span class="lbl">视频地图 · 点时间戳可直接跳回原视频对应位置</span>
+  <ol>
+    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=22">00:22</a><span class="vv"><b>含零阶保持器（ZOH）的开环模型</b>：拆开 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>/</mo><mi>s</mi></math></span> 的精妙原理。</span></li>
+    <li><span class="no">02</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=163">02:43</a><span class="vv"><b>斜坡信号波形验证</b>：为何 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup><mo>)</mo></math></span> 后可等效加开关、先变 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>−</mo><msup><mi>z</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msup></math></span>。</span></li>
+    <li><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=301">05:01</a><span class="vv"><b>完整计算与三者对比</b>：ZOH 不增阶数、不改极点，只改变零点。</span></li>
+    <li class="sep"><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=483">08:03</a><span class="vv"><b>闭环脉冲传递函数警示</b>：梅森增益公式在离散域不再保证成立！</span></li>
+    <li><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=530">08:50</a><span class="vv"><b>例 1（单回路偏差采样）</b>：偏差开关等效外移，从后往前消元推导。</span></li>
+    <li><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=898">14:58</a><span class="vv"><b>例 2（双回路系统）</b>：3 个实际开关逐步消去中间变量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>。</span></li>
+    <li><span class="no">07</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=1224">20:24</a><span class="vv"><b>例 3（重磅反例）</b>：含前馈与干扰系统，多余两项断口不同消不掉！</span></li>
+    <li class="sep"><span class="no">08</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=1777">29:37</a><span class="vv"><b>两大安全用梅森特例</b>：单回路（附连续输入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>δ</mo><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 技巧）与全方框隔开。</span></li>
+    <li><span class="no">09</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=2283">38:03</a><span class="vv"><b>全节小结与本章三大考研核心</b>：模型、稳定性、稳态误差。</span></li>
+  </ol>
+</div>
+
+<div class="legend">
+  <span class="role r-core">视频核心</span> 老师课上实讲内容（正文默认）
+  <span class="role r-pre">前置补课</span> 零基础直觉与符号扫盲
+  <span class="role r-exam">考研补充</span> 考点归纳与避坑提醒
+  <span class="role r-ext">知识拓展</span> 延伸视野（可跳过）
+</div>
+
+<h2 id="s1">一、含零阶保持器（ZOH）的开环脉冲传递函数</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=22">00:22</a>上讲 <a href="../P063-离散系统的数学模型（上）/index.html">离散系统的数学模型（上）</a> 算了串联环节“有开关”和“无开关”两种情况，但真实计算机控制系统里，采样开关后面往往紧跟一个<strong>零阶保持器</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>h</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup></mrow><mrow><mi>s</mi></mrow></mfrac></math></span>（把离散脉冲拉平保持一拍成阶梯波，见 <a href="../P060-离散系统与信号采样保持（下）/index.html">离散系统与信号采样保持（下）</a>），再去驱动连续对象 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span>。<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>h</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 里带指数项 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup></math></span>，直接查表查不到，怎么破？</p>
+
+<h3 id="s2">1.1 拆解秘诀：为什么能把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup><mo>)</mo></math></span> 先拎出来？</h3>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=69">01:09</a>卢老师把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>h</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup><mo>)</mo><mo>⋅</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></mfrac></math></span> 拆成前后两截：前截并联支路 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup><mo>)</mo></math></span>，后截积分器 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></mfrac></math></span>。<a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=163">02:43</a>拿一个<strong>单位斜坡输入</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>t</mi></math></span> 试跑一遍立刻豁然开朗：</p>
+<ul class="tight">
+  <li>采样后 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>r</mi><mo>∗</mo></msup><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 在各拍的脉冲幅度是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>3</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>…</mo></math></span>；</li>
+  <li>走下支路延迟一拍 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup></math></span>，幅度变成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>…</mo></math></span>；</li>
+  <li>两者相减得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>…</mo></math></span> ——<strong>输出依然是纯离散脉冲序列</strong>！既然已经是离散信号，在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup><mo>)</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></mfrac></math></span> 之间就可以无损等效地切开（相当于有虚拟开关），前截直接先取 z 变换成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msup><mo>)</mo></math></span>，后截 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></mfrac></math></span> 并入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 一起取 z 变换！</li>
+  <li><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=301">05:01</a>最后这个恒定脉冲序列 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>,</mo><mspace width="0.25em"></mspace><mo>…</mo></math></span> 灌进积分器 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></mfrac></math></span>，每来一个面积为 1 的脉冲就往上爬一级台阶，正好变回斜坡采样后的<strong>阶梯保持波形</strong>！</li>
+</ul>
+
+<div class="blk core">
+  <span class="lbl">视频核心 · 含零阶保持器的开环脉冲传递函数必背公式</span>
+  <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mrow><mrow><mi>Z</mi></mrow></mrow><mrow><mo stretchy="true">[</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup></mrow><mrow><mi>s</mi></mrow></mfrac><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo stretchy="true">]</mo></mrow><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mo>(</mo><mn>1</mn><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><msup><mi>z</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msup><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>Z</mi></mrow></mrow><mrow><mo stretchy="true">[</mo><mfrac><mrow><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>s</mi></mrow></mfrac><mo stretchy="true">]</mo></mrow><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>z</mi></mrow></mfrac><mspace width="1em"></mspace><mrow><mrow><mi>Z</mi></mrow></mrow><mrow><mo stretchy="true">[</mo><mfrac><mrow><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>s</mi></mrow></mfrac><mo stretchy="true">]</mo></mrow></math></div>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 248" role="img" aria-label="零阶保持器等效拆解方框图与斜坡信号波形验证图">
+    <defs>
+      <marker id="p64f1k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p64f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+      <marker id="p64f1w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-w"/></marker>
+    </defs>
+
+    <!-- 上半区：ZOH 拆解方框图 -->
+    <rect x="10" y="8" width="620" height="106" rx="5" class="m-panel-s"/>
+    <text x="22" y="25" class="m-acc" font-size="11">零阶保持器 Gₕ(s) = (1−e⁻ᵀˢ)/s 等效拆解（中段仍为离散信号，可等效切开）</text>
+
+    <text x="28" y="64" class="m-math" font-size="11.5" text-anchor="middle">r*(t)</text>
+    <line x1="46" y1="60" x2="88" y2="60" class="d-acc"/>
+    <circle cx="88" cy="60" r="3.2" class="d-tap"/>
+
+    <!-- 上支路 1 -->
+    <polyline points="88,60 88,42 210,42 210,48" class="d-acc" marker-end="url(#p64f1a)"/>
+    <text x="148" y="37" class="m-acc" font-size="11" text-anchor="middle">1（原样直通）</text>
+
+    <!-- 下支路 e^-Ts -->
+    <polyline points="88,60 88,88 118,88" class="d-acc" marker-end="url(#p64f1a)"/>
+    <rect x="122" y="72" width="62" height="30" rx="4" class="d-box-v"/>
+    <text x="153" y="91" class="m-txt" font-size="11.5" text-anchor="middle">e⁻ᵀˢ</text>
+    <polyline points="184,88 210,88 210,72" class="d-acc" marker-end="url(#p64f1a)"/>
+    <text x="202" y="83" class="m-sub" font-size="12">−</text>
+
+    <!-- 比较点 -->
+    <circle cx="210" cy="60" r="10" class="d-sum-a"/>
+    <text x="210" y="64" class="m-sub" font-size="11" text-anchor="middle">+</text>
+
+    <!-- 等效开关虚框 -->
+    <line x1="220" y1="60" x2="262" y2="60" class="d-acc"/>
+    <rect x="262" y="36" width="54" height="44" rx="4" class="m-box-w"/>
+    <circle cx="270" cy="60" r="2.8" class="m-fill-w"/>
+    <line x1="270" y1="60" x2="300" y2="46" class="d-warn d-dash"/>
+    <circle cx="306" cy="60" r="2.8" class="m-fill-w"/>
+    <text x="289" y="95" class="m-warn" font-size="10.5" text-anchor="middle">等效断开</text>
+
+    <!-- 合并虚框 1/s 与 G0(s) -->
+    <line x1="309" y1="60" x2="352" y2="60" class="d-acc" marker-end="url(#p64f1a)"/>
+    <rect x="348" y="34" width="218" height="54" rx="5" class="m-box-a"/>
+    <rect x="358" y="42" width="68" height="36" rx="4" class="d-box-a"/>
+    <text x="392" y="65" class="m-txt" font-size="12" text-anchor="middle">1 / s</text>
+    <line x1="426" y1="60" x2="458" y2="60" class="d-line" marker-end="url(#p64f1k)"/>
+    <rect x="462" y="42" width="94" height="36" rx="4" class="d-box"/>
+    <text x="509" y="65" class="m-txt" font-size="12" text-anchor="middle">对象 G₀(s)</text>
+    <text x="457" y="102" class="m-acc" font-size="10.5" text-anchor="middle">并成整体取 Z[G₀(s)/s]</text>
+
+    <line x1="556" y1="60" x2="616" y2="60" class="d-line" marker-end="url(#p64f1k)"/>
+    <text x="606" y="52" class="m-math" font-size="11.5">c</text>
+
+    <!-- 下半区三幅小波形：r*、相减脉冲、积分阶梯 -->
+    <!-- 面板1：r*(t) = 0,1,2,3 -->
+    <rect x="10" y="124" width="194" height="114" rx="5" class="m-panel"/>
+    <text x="107" y="141" class="m-txt" font-size="11" text-anchor="middle">① 斜坡采样 r*(t)：0, 1, 2, 3</text>
+    <line x1="26" y1="216" x2="192" y2="216" class="m-line" stroke-width="1.1" marker-end="url(#p64f1k)"/>
+    <line x1="42" y1="224" x2="42" y2="152" class="m-line" stroke-width="1.1" marker-end="url(#p64f1k)"/>
+    <circle cx="42" cy="216" r="3" class="m-fill-a"/>
+    <line x1="84" y1="216" x2="84" y2="198" class="m-acc" stroke-width="2"/><circle cx="84" cy="198" r="3" class="m-fill-a"/>
+    <line x1="126" y1="216" x2="126" y2="180" class="m-acc" stroke-width="2"/><circle cx="126" cy="180" r="3" class="m-fill-a"/>
+    <line x1="168" y1="216" x2="168" y2="162" class="m-acc" stroke-width="2"/><circle cx="168" cy="162" r="3" class="m-fill-a"/>
+    <text x="84" y="191" class="m-acc" font-size="10.5" text-anchor="middle">1</text>
+    <text x="126" y="173" class="m-acc" font-size="10.5" text-anchor="middle">2</text>
+    <text x="168" y="156" class="m-acc" font-size="10.5" text-anchor="middle">3</text>
+    <text x="42" y="230" class="m-sub" font-size="10" text-anchor="middle">0</text>
+    <text x="84" y="230" class="m-sub" font-size="10" text-anchor="middle">T</text>
+    <text x="126" y="230" class="m-sub" font-size="10" text-anchor="middle">2T</text>
+    <text x="168" y="230" class="m-sub" font-size="10" text-anchor="middle">3T</text>
+
+    <!-- 面板2：相减 (1-e^-Ts)r* = 0,1,1,1 -->
+    <rect x="218" y="124" width="204" height="114" rx="5" class="m-panel"/>
+    <text x="320" y="141" class="m-warn" font-size="11" text-anchor="middle">② 减延迟一拍：仍是离散 0, 1, 1, 1</text>
+    <line x1="234" y1="216" x2="408" y2="216" class="m-line" stroke-width="1.1" marker-end="url(#p64f1k)"/>
+    <line x1="252" y1="224" x2="252" y2="152" class="m-line" stroke-width="1.1" marker-end="url(#p64f1k)"/>
+    <circle cx="252" cy="216" r="3" class="m-fill-w"/>
+    <line x1="296" y1="216" x2="296" y2="180" class="m-warn" stroke-width="2"/><circle cx="296" cy="180" r="3" class="m-fill-w"/>
+    <line x1="340" y1="216" x2="340" y2="180" class="m-warn" stroke-width="2"/><circle cx="340" cy="180" r="3" class="m-fill-w"/>
+    <line x1="384" y1="216" x2="384" y2="180" class="m-warn" stroke-width="2"/><circle cx="384" cy="180" r="3" class="m-fill-w"/>
+    <text x="296" y="172" class="m-warn" font-size="10.5" text-anchor="middle">1</text>
+    <text x="340" y="172" class="m-warn" font-size="10.5" text-anchor="middle">1</text>
+    <text x="384" y="172" class="m-warn" font-size="10.5" text-anchor="middle">1</text>
+    <text x="252" y="230" class="m-sub" font-size="10" text-anchor="middle">0</text>
+    <text x="296" y="230" class="m-sub" font-size="10" text-anchor="middle">T</text>
+    <text x="340" y="230" class="m-sub" font-size="10" text-anchor="middle">2T</text>
+    <text x="384" y="230" class="m-sub" font-size="10" text-anchor="middle">3T</text>
+
+    <!-- 面板3：经 1/s 积分成阶梯波 -->
+    <rect x="436" y="124" width="194" height="114" rx="5" class="m-panel"/>
+    <text x="533" y="141" class="m-good" font-size="11" text-anchor="middle">③ 过积分器 1/s：完美阶梯波</text>
+    <line x1="450" y1="216" x2="618" y2="216" class="m-line" stroke-width="1.1" marker-end="url(#p64f1k)"/>
+    <line x1="464" y1="224" x2="464" y2="152" class="m-line" stroke-width="1.1" marker-end="url(#p64f1k)"/>
+    <path d="M464,216 L500,216 L500,198 L536,198 L536,180 L572,180 L572,162 L606,162" class="m-good" stroke-width="2.2" fill="none"/>
+    <text x="464" y="230" class="m-sub" font-size="10" text-anchor="middle">0</text>
+    <text x="500" y="230" class="m-sub" font-size="10" text-anchor="middle">T</text>
+    <text x="536" y="230" class="m-sub" font-size="10" text-anchor="middle">2T</text>
+    <text x="572" y="230" class="m-sub" font-size="10" text-anchor="middle">3T</text>
+  </svg>
+  <figcaption><b>零阶保持器拆解一目了然。</b>前级 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup><mo>)</mo></math></span> 输出仍为纯离散序列，可直接先变 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msup><mo>)</mo></math></span>；后级 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></mfrac></math></span> 把单位脉冲逐拍积成阶梯波，并入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 统一取 z 变换。</figcaption>
+</figure>
+
+<h3 id="s3">1.2 实战计算与三种开环大对比</h3>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=301">05:01</a>继续沿用上讲对象 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mi>K</mi></mrow><mrow><mi>s</mi><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></span>，前面串入零阶保持器 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>h</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span>：</p>
+
+<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>s</mi></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mi>K</mi></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mi>K</mi><mrow><mo stretchy="true">(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></mfrac><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true">)</mo></mrow></math></div>
+
+<p>逐项查 z 变换表再乘 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>z</mi></mrow></mfrac></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi></math></span> 优雅约掉，通分整理得：</p>
+
+<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mi>K</mi><mfrac><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>z</mi></mrow></mfrac><mrow><mo stretchy="true">[</mo><mfrac><mrow><mi>T</mi><mi>z</mi></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>1</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mfrac><mrow><mi>z</mi></mrow><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><mfrac><mrow><mi>z</mi></mrow><mrow><mi>z</mi><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup></mrow></mfrac><mo stretchy="true">]</mo></mrow><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mi>K</mi><mfrac><mrow><mo>(</mo><mi>T</mi><mo>−</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup><mo>)</mo><mi>z</mi><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup><mo>−</mo><mi>T</mi><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>z</mi><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup><mo>)</mo></mrow></mfrac></math></div>
+
+<div class="tbl-wrap">
+<table class="cmp">
+  <thead><tr><th>开环结构（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mi>K</mi></mrow><mrow><mi>s</mi></mrow></mfrac><mo>,</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math></span>）</th><th>开环脉冲传递函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span></th><th>阶数与极点</th></tr></thead>
+  <tbody>
+    <tr><td><strong>① 中间有开关</strong>（<a href="../P063-离散系统的数学模型（上）/index.html">离散系统的数学模型（上）</a>）</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mi>K</mi><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>z</mi><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup><mo>)</mo></mrow></mfrac></math></span></td><td>二阶；极点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>,</mo><mspace width="0.25em"></mspace><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup></math></span></td></tr>
+    <tr><td><strong>② 中间无开关</strong>（<a href="../P063-离散系统的数学模型（上）/index.html">离散系统的数学模型（上）</a>）</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mi>K</mi><mi>z</mi><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>z</mi><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup><mo>)</mo></mrow></mfrac></math></span></td><td>二阶；极点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>,</mo><mspace width="0.25em"></mspace><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup></math></span></td></tr>
+    <tr><td><strong>③ 前加零阶保持器 ZOH</strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mfrac><mrow><mo>(</mo><mi>T</mi><mo>−</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup><mo>)</mo><mi>z</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup><mo>−</mo><mi>T</mi><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>z</mi><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup><mo>)</mo></mrow></mfrac></math></span></td><td><strong>仍是二阶；极点仍为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>,</mo><mspace width="0.25em"></mspace><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi></mrow></msup></math></span>！</strong></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="why">
+  <span class="lbl">为什么零阶保持器分母明明多了个 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>/</mo><mi>s</mi></math></span>，却既不增加系统阶数，也不增加极点？</span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=391">06:31</a>因为 ZOH 分子上的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup><mo>)</mo></math></span> 化到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi></math></span> 域变成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>z</mi></mrow></mfrac></math></span>，恰好把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></mfrac></math></span> 多引入的一个 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></span> 极点<strong>当场约掉</strong>！记住黄金结论：<mark>加零阶保持器不改变阶数，不改变极点，只改变零点位置</mark>。</p>
+</div>
+
+<h2 id="s4">二、闭环脉冲传递函数与“梅森公式失效反例”</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=483">08:03</a>连续系统求闭环传递函数，一招梅森增益公式（<a href="../P014-信号流图与系统传递函数上/index.html">信号流图与系统传递函数上</a>）走遍天下；但卢老师开宗明义泼了一盆冷水：<strong>在离散系统中，梅森增益公式一般不可用！</strong> 因为采样开关个数、位置组合千变万化，数学上无法保证梅森公式处处成立。规范做法是<strong>从输出离散口出发，由后往前找离散源头，逐步消去中间变量</strong>。</p>
+
+<h3 id="s5">2.1 例 1 与例 2：先用规范法推单回路与双回路</h3>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=530">08:50</a>实际闭环系统大多把采样开关装在<strong>偏差口</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mo>∗</mo></msup><mo>(</mo><mi>t</mi><mo>)</mo></math></span>。由于线性叠加，可以把偏差口开关<strong>等效外移</strong>到输入口 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>r</mi><mo>∗</mo></msup><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 与反馈口 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>b</mi><mo>∗</mo></msup><mo>(</mo><mi>t</mi><mo>)</mo></math></span>，立刻写出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mi>R</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><mi>B</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>。</p>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 198" role="img" aria-label="典型单回路误差采样闭环系统及开关等效外移方框图">
+    <defs>
+      <marker id="p64f2k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p64f2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+      <marker id="p64f2v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-v"/></marker>
+    </defs>
+
+    <!-- 输入与等效开关 -->
+    <text x="20" y="54" class="m-math" font-size="12">r(t)</text>
+    <line x1="14" y1="66" x2="48" y2="66" class="d-line"/>
+    <rect x="46" y="42" width="44" height="38" rx="4" class="m-box-w"/>
+    <circle cx="52" cy="66" r="2.5" class="m-fill-w"/>
+    <line x1="52" y1="66" x2="78" y2="52" class="d-warn d-dash"/>
+    <circle cx="82" cy="66" r="2.5" class="m-fill-w"/>
+    <text x="68" y="36" class="m-warn" font-size="10.5" text-anchor="middle">等效外移</text>
+    <line x1="85" y1="66" x2="116" y2="66" class="d-acc" marker-end="url(#p64f2a)"/>
+    <text x="100" y="56" class="m-acc" font-size="11" text-anchor="middle">r*</text>
+
+    <!-- 比较点 -->
+    <circle cx="132" cy="66" r="13" class="d-sum-a"/>
+    <line x1="119" y1="66" x2="145" y2="66" class="d-line"/>
+    <line x1="132" y1="53" x2="132" y2="79" class="d-line"/>
+    <text x="115" y="60" class="m-sub" font-size="11.5" text-anchor="end">+</text>
+    <text x="125" y="92" class="m-sub" font-size="12.5" text-anchor="end">−</text>
+
+    <!-- 实际偏差开关 -->
+    <line x1="145" y1="66" x2="176" y2="66" class="d-line"/>
+    <circle cx="180" cy="66" r="3" class="d-tap"/>
+    <line x1="180" y1="66" x2="210" y2="50" class="d-acc"/>
+    <circle cx="214" cy="66" r="3" class="d-tap"/>
+    <text x="197" y="42" class="m-acc" font-size="10.5" text-anchor="middle">实际开关 T</text>
+    <line x1="217" y1="66" x2="270" y2="66" class="d-acc" marker-end="url(#p64f2a)"/>
+    <text x="244" y="56" class="m-math" font-size="11.5" text-anchor="middle">e*(t)</text>
+
+    <!-- 前向通道 G(s) -->
+    <rect x="274" y="46" width="96" height="40" rx="4" class="d-box-a"/>
+    <text x="322" y="71" class="m-txt" font-size="12.5" text-anchor="middle">G(s)</text>
+
+    <!-- 连续输出 + 引出点 + 虚设开关 -->
+    <line x1="370" y1="66" x2="462" y2="66" class="d-line"/>
+    <circle cx="424" cy="66" r="3.5" class="d-tap"/>
+    <text x="398" y="56" class="m-math" font-size="11.5" text-anchor="middle">c(t)</text>
+
+    <circle cx="466" cy="66" r="2.6" class="m-fill-w"/>
+    <line x1="466" y1="66" x2="494" y2="52" class="d-warn d-dash"/>
+    <circle cx="498" cy="66" r="2.6" class="m-fill-w"/>
+    <text x="482" y="42" class="m-warn" font-size="10.5" text-anchor="middle">虚设开关</text>
+    <line x1="501" y1="66" x2="554" y2="66" class="d-acc" marker-end="url(#p64f2a)"/>
+    <text x="530" y="56" class="m-acc" font-size="11.5" text-anchor="middle">c*(t)</text>
+
+    <!-- 反馈通道 H(s)：注意 G 与 H 之间无实际开关 -->
+    <line x1="424" y1="66" x2="424" y2="144" class="d-fb"/>
+    <line x1="424" y1="144" x2="368" y2="144" class="d-fb" marker-end="url(#p64f2v)"/>
+    <rect x="274" y="126" width="90" height="36" rx="4" class="d-box-v"/>
+    <text x="319" y="149" class="m-txt" font-size="12.5" text-anchor="middle">H(s)</text>
+    <line x1="274" y1="144" x2="132" y2="144" class="d-fb"/>
+    <!-- 反馈等效开关 -->
+    <circle cx="132" cy="128" r="2.5" class="m-fill-w"/>
+    <line x1="132" y1="128" x2="146" y2="106" class="d-warn d-dash"/>
+    <circle cx="132" cy="100" r="2.5" class="m-fill-w"/>
+    <line x1="132" y1="144" x2="132" y2="82" class="d-fb" marker-end="url(#p64f2v)"/>
+    <text x="200" y="136" class="m-vio" font-size="11" text-anchor="middle">b(t) → b*(t)</text>
+
+    <!-- 右侧结果卡 -->
+    <rect x="444" y="108" width="186" height="80" rx="5" class="m-panel-hi"/>
+    <text x="537" y="127" class="m-acc" font-size="11.5" text-anchor="middle">由后往前三行推出：</text>
+    <text x="537" y="146" class="m-txt" font-size="11" text-anchor="middle">C(z) = G(z)E(z)</text>
+    <text x="537" y="162" class="m-txt" font-size="11" text-anchor="middle">E(z) = R(z) − GH(z)E(z)</text>
+    <text x="537" y="180" class="m-acc" font-size="11.5" text-anchor="middle">Φ(z) = G(z) / [1 + GH(z)]</text>
+  </svg>
+  <figcaption><b>典型单回路误差采样系统。</b>最易犯错之处在于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>H</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 之间没有实际开关（输出端的开关只是虚设），因此反馈回路必须合写为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，绝不能拆成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>！</figcaption>
+</figure>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 2</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=898">14:58</a>双回路离散系统（图 3 上半）：外环与内环偏差口、以及 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>H</mi><mn>2</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 入口处共 3 个实际采样开关，输出虚设开关。求闭环脉冲传递函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>/</mo><mi>R</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span> 往回找离它最近的离散节点，依次消去内环 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></math></span> 与外环 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span></span>
+    <ol class="steps">
+      <li><span class="sh">列写输出与内环方程：</span><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 输入端是两路离散信号之差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，而 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>1</mn></msub></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>H</mi><mn>1</mn></msub></math></span> 间无开关，故：
+        <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mo>[</mo><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mo>]</mo><mo>,</mo><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mspace width="0.25em"></mspace><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mo>[</mo><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mo>]</mo></math></div>
+      </li>
+      <li><span class="sh">消去 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></math></span>：</span>由第二式解出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mn>1</mn><mo>+</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mfrac><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，代回第一式化简：
+        <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mn>1</mn><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mfrac><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></div>
+      </li>
+      <li><span class="sh">代入外环方程消去 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>：</span>因 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>H</mi><mn>2</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 入口有实际开关，故 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>B</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><msub><mi>H</mi><mn>2</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，即 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mi>R</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><msub><mi>H</mi><mn>2</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>。代入整理得：
+        <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Φ</mo><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mi>R</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mfrac><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mn>1</mn><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><msub><mi>H</mi><mn>2</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mfrac></math></div>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<h3 id="s6">2.2 例 3：一例反例推翻“梅森公式万能论”</h3>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=1224">20:24</a>前两例似乎都能和梅森公式对上，但卢老师紧接着抛出一个<strong>含前馈支路 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>H</mi><mn>2</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 与干扰 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>n</mi><mo>∗</mo></msup><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 的多通道系统</strong>（图 3 下半），当场推翻幻觉：</p>
+<ul>
+  <li><strong>求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>R</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>→</mo><mspace width="0.25em"></mspace><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>（令 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>N</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>0</mn></math></span>）</strong>：从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span> 往回找全部离散源头，列出：
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>0</mn></msub><msub><mi>H</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mi>R</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></div>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>0</mn></msub><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mi>R</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>−</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>0</mn></msub><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><msub><mi>H</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mi>R</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></div>
+    消去 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>E</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span> 并通分，分母虽为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>+</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，但分子除两条前向通道 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>0</mn></msub><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>0</mn></msub><msub><mi>H</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></math></span> 外，<strong>多出一正一负两项</strong>：
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo form="prefix">+</mo><mspace width="1em"></mspace><msub><mi>G</mi><mn>0</mn></msub><msub><mi>H</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mo>⋅</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>−</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mo>⋅</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>0</mn></msub><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><msub><mi>H</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></math></div>
+    两项所含字母一模一样，但<strong>开关断口位置不同，不能相消！</strong>（在连续系统里没有开关，两者相等恰好抵消，所以连续梅森成立，离散梅森报错！）
+  </li>
+  <li><strong>求干扰 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>N</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>→</mo><mspace width="0.25em"></mspace><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>（令 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>R</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>0</mn></math></span>）</strong>：同样消元后，分子比梅森公式多出两项断口不同的余项无法抵消：
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo form="prefix">+</mo><mspace width="1em"></mspace><msub><mi>H</mi><mn>3</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mo>⋅</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>−</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mo>⋅</mo><mspace width="0.25em"></mspace><msub><mi>G</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><msub><mi>H</mi><mn>3</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></math></div>
+  </li>
+</ul>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 286" role="img" aria-label="例2双回路系统与例3梅森公式失效反例结构图">
+    <defs>
+      <marker id="p64f3k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p64f3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+      <marker id="p64f3v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-v"/></marker>
+      <marker id="p64f3w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-w"/></marker>
+    </defs>
+
+    <!-- 上半：例2 双回路 -->
+    <rect x="10" y="6" width="620" height="122" rx="5" class="m-panel-s"/>
+    <text x="22" y="23" class="m-acc" font-size="11">例 2 双回路系统（3 处实际开关，规范消元结果恰与梅森一致）</text>
+
+    <text x="24" y="45" class="m-math" font-size="11">r</text>
+    <line x1="16" y1="54" x2="54" y2="54" class="d-line" marker-end="url(#p64f3k)"/>
+    <circle cx="66" cy="54" r="10" class="d-sum-a"/>
+    <text x="53" y="48" class="m-sub" font-size="11">+</text><text x="60" y="75" class="m-sub" font-size="11">−</text>
+
+    <!-- 外环偏差开关 e* -->
+    <line x1="76" y1="54" x2="98" y2="54" class="d-line"/>
+    <circle cx="101" cy="54" r="2.5" class="d-tap"/>
+    <line x1="101" y1="54" x2="124" y2="42" class="d-acc"/>
+    <circle cx="127" cy="54" r="2.5" class="d-tap"/>
+    <line x1="130" y1="54" x2="162" y2="54" class="d-acc" marker-end="url(#p64f3a)"/>
+    <text x="146" y="45" class="m-math" font-size="10.5" text-anchor="middle">e*</text>
+
+    <!-- 内环比较点 -->
+    <circle cx="174" cy="54" r="10" class="d-sum"/>
+    <text x="167" y="74" class="m-sub" font-size="11">−</text>
+    <line x1="184" y1="54" x2="236" y2="54" class="d-acc" marker-end="url(#p64f3a)"/>
+
+    <!-- G1 -->
+    <rect x="240" y="38" width="76" height="32" rx="4" class="d-box-a"/>
+    <text x="278" y="59" class="m-txt" font-size="12" text-anchor="middle">G₁(s)</text>
+
+    <!-- 输出与双引出点 -->
+    <line x1="316" y1="54" x2="450" y2="54" class="d-line"/>
+    <circle cx="352" cy="54" r="3" class="d-tap"/>
+    <circle cx="406" cy="54" r="3" class="d-tap"/>
+    <text x="458" y="58" class="m-math" font-size="11.5">c*</text>
+
+    <!-- 内环反馈 H1 + 开关 e1* -->
+    <polyline points="352,54 352,86 312,86" class="d-fb" marker-end="url(#p64f3v)"/>
+    <rect x="244" y="74" width="64" height="24" rx="3" class="d-box-v"/>
+    <text x="276" y="90" class="m-txt" font-size="11" text-anchor="middle">H₁(s)</text>
+    <line x1="244" y1="86" x2="216" y2="86" class="d-fb"/>
+    <circle cx="213" cy="86" r="2.5" class="d-tap"/>
+    <line x1="213" y1="86" x2="192" y2="75" class="d-acc"/>
+    <circle cx="189" cy="86" r="2.5" class="d-tap"/>
+    <polyline points="186,86 174,86 174,66" class="d-fb" marker-end="url(#p64f3v)"/>
+    <text x="200" y="72" class="m-acc" font-size="10.5" text-anchor="middle">e₁*</text>
+
+    <!-- 外环反馈 开关 + H2 -->
+    <line x1="406" y1="54" x2="406" y2="112" class="d-fb"/>
+    <circle cx="406" cy="76" r="2.5" class="d-tap"/>
+    <line x1="406" y1="76" x2="418" y2="96" class="d-acc"/>
+    <circle cx="406" cy="98" r="2.5" class="d-tap"/>
+    <line x1="406" y1="112" x2="314" y2="112" class="d-fb" marker-end="url(#p64f3v)"/>
+    <rect x="244" y="102" width="66" height="22" rx="3" class="d-box-v"/>
+    <text x="277" y="117" class="m-txt" font-size="11" text-anchor="middle">H₂(s)</text>
+    <polyline points="244,112 66,112 66,66" class="d-fb" marker-end="url(#p64f3v)"/>
+
+    <rect x="480" y="34" width="140" height="82" rx="4" class="m-panel"/>
+    <text x="550" y="54" class="m-acc" font-size="11" text-anchor="middle">G₁H₁ 无开关合 z</text>
+    <text x="550" y="74" class="m-vio" font-size="11" text-anchor="middle">H₂ 前有开关独 z</text>
+    <text x="550" y="96" class="m-txt" font-size="10.5" text-anchor="middle">Φ = G₁ / (1+G₁H₁+G₁H₂)</text>
+
+    <!-- 下半：例3 梅森失效反例 -->
+    <rect x="10" y="138" width="620" height="140" rx="5" class="m-panel-w"/>
+    <text x="22" y="155" class="m-warn" font-size="11">例 3 反例：含前馈 H₂ 与干扰 n* —— 梅森公式报错！（多出两项因断口不同消不掉）</text>
+
+    <!-- 主干 r* -> G0 -> sum -> G1 -> 开关e* -> G2 -> sum2 -> G3 -> c* -->
+    <text x="24" y="210" class="m-math" font-size="11">r*</text>
+    <line x1="34" y1="214" x2="54" y2="214" class="d-acc" marker-end="url(#p64f3a)"/>
+    <rect x="58" y="200" width="46" height="28" rx="3" class="d-box"/>
+    <text x="81" y="218" class="m-txt" font-size="11" text-anchor="middle">G₀</text>
+    <line x1="104" y1="214" x2="144" y2="214" class="d-line" marker-end="url(#p64f3k)"/>
+    <circle cx="122" cy="214" r="3" class="d-tap"/>
+
+    <!-- sum1 -->
+    <circle cx="156" cy="214" r="9" class="d-sum"/>
+    <text x="148" y="234" class="m-sub" font-size="11">−</text>
+    <line x1="165" y1="214" x2="188" y2="214" class="d-line" marker-end="url(#p64f3k)"/>
+
+    <!-- G1 -->
+    <rect x="192" y="200" width="46" height="28" rx="3" class="d-box"/>
+    <text x="215" y="218" class="m-txt" font-size="11" text-anchor="middle">G₁</text>
+
+    <!-- 唯一回路开关 e* -->
+    <line x1="238" y1="214" x2="262" y2="214" class="d-line"/>
+    <circle cx="265" cy="214" r="2.8" class="d-tap"/>
+    <line x1="265" y1="214" x2="290" y2="200" class="d-warn"/>
+    <circle cx="293" cy="214" r="2.8" class="d-tap"/>
+    <text x="279" y="196" class="m-warn" font-size="10.5" text-anchor="middle">e*</text>
+    <line x1="296" y1="214" x2="322" y2="214" class="d-acc" marker-end="url(#p64f3a)"/>
+
+    <!-- G2 -->
+    <rect x="326" y="200" width="46" height="28" rx="3" class="d-box"/>
+    <text x="349" y="218" class="m-txt" font-size="11" text-anchor="middle">G₂</text>
+    <line x1="372" y1="214" x2="404" y2="214" class="d-line" marker-end="url(#p64f3k)"/>
+
+    <!-- sum2（前馈 H2 与干扰 H3 汇入） -->
+    <circle cx="416" cy="214" r="9" class="d-sum-a"/>
+    <line x1="425" y1="214" x2="454" y2="214" class="d-line" marker-end="url(#p64f3k)"/>
+
+    <!-- G3 -->
+    <rect x="458" y="200" width="46" height="28" rx="3" class="d-box-a"/>
+    <text x="481" y="218" class="m-txt" font-size="11" text-anchor="middle">G₃</text>
+    <line x1="504" y1="214" x2="574" y2="214" class="d-line" marker-end="url(#p64f3k)"/>
+    <circle cx="534" cy="214" r="3" class="d-tap"/>
+    <text x="584" y="218" class="m-math" font-size="11.5">c*</text>
+
+    <!-- 上支路前馈 H2 -->
+    <polyline points="122,214 122,174 244,174" class="d-acc" marker-end="url(#p64f3a)"/>
+    <rect x="248" y="162" width="54" height="24" rx="3" class="d-box-a"/>
+    <text x="275" y="178" class="m-txt" font-size="11" text-anchor="middle">H₂</text>
+    <polyline points="302,174 416,174 416,203" class="d-acc" marker-end="url(#p64f3a)"/>
+
+    <!-- 干扰支路 n* -> H3 -->
+    <text x="554" y="178" class="m-warn" font-size="11">n*</text>
+    <line x1="546" y1="174" x2="518" y2="174" class="d-warn" marker-end="url(#p64f3w)"/>
+    <rect x="462" y="162" width="52" height="24" rx="3" class="d-box-w"/>
+    <text x="488" y="178" class="m-txt" font-size="11" text-anchor="middle">H₃</text>
+    <polyline points="462,174 434,174 422,205" class="d-warn" marker-end="url(#p64f3w)"/>
+
+    <!-- 下支路反馈 H1 -->
+    <polyline points="534,214 534,256 364,256" class="d-fb" marker-end="url(#p64f3v)"/>
+    <rect x="304" y="244" width="56" height="24" rx="3" class="d-box-v"/>
+    <text x="332" y="260" class="m-txt" font-size="11" text-anchor="middle">H₁</text>
+    <polyline points="304,256 156,256 156,225" class="d-fb" marker-end="url(#p64f3v)"/>
+    <text x="456" y="268" class="m-warn" font-size="10.5" text-anchor="middle">前馈绕过开关 e*，导致两交叉项无法抵消</text>
+  </svg>
+  <figcaption><b>同样是复杂结构，例 2 碰巧对、例 3 彻底翻车。</b>例 3 前馈支路 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>H</mi><mn>2</mn></msub></math></span> 绕过了回路开关 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mo>∗</mo></msup></math></span>，使消元分子冒出断口不同的交叉余项，一举证伪离散梅森通用性。</figcaption>
+</figure>
+
+<h2 id="s7">三、两大“保底安全用梅森”特例与连续输入技巧</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=1777">29:37</a>虽然梅森公式不能乱套，但卢老师总结出<strong>两种经数学严格证明、永远可以放心大胆套梅森公式</strong>的黄金情形，刚好覆盖了绝大多数考研真题！</p>
+
+<h3 id="s8">3.1 安全特例一：单回路（附“连续输入求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>”神技巧）</h3>
+
+<p><strong>条件</strong>：系统为<strong>单回路、无前馈通道</strong>，且<strong>前向通道中至少存在 1 个实际采样开关</strong>。此时直接套梅森公式，保证 100% 正确！</p>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=1823">30:23</a>这里暗藏一个高频压轴考法：若唯一的采样开关不在偏差口，而是夹在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>2</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 之间，那么输入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 是连续信号直接进 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span>，开关搬不到输入口！此时<strong>求不出脉冲传递函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，只能求输出 z 变换 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span></strong>。</p>
+
+<div class="blk pre">
+  <span class="lbl">前置补课 · 卢老师绝妙技巧：把连续输入伪装成“<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>δ</mo><mo>(</mo><mi>t</mi><mo>)</mo></math></span> + 开关 + <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>R</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span>”</span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=1900">31:40</a>连续输入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 的拉氏变换是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>R</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span>，它恰好等于<strong>单位脉冲 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>δ</mo><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 激励传递函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>R</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 的输出</strong>！而 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>δ</mo><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 只在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>=</mo><mn>0</mn></math></span> 瞬间闪一下，前面加不加采样开关效果一模一样。于是我们在最左端添上“<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>δ</mo><mo>(</mo><mi>t</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>→</mo></math></span> 开关 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>→</mo><mspace width="0.25em"></mspace><mi>R</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span>”，整条路立刻变成了标准单回路（且输入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>Z</mi></mrow></mrow><mo>[</mo><msup><mo>δ</mo><mo>∗</mo></msup><mo>(</mo><mi>t</mi><mo>)</mo><mo>]</mo><mo>=</mo><mn>1</mn></math></span>），套梅森一秒写出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>！</p>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 190" role="img" aria-label="连续输入系统利用单位脉冲与R(s)等效变换求C(z)示意图">
+    <defs>
+      <marker id="p64f4k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p64f4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+      <marker id="p64f4v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-v"/></marker>
+    </defs>
+
+    <!-- 左侧虚线构造块：δ(t) -> 开关 -> R(s) -->
+    <rect x="10" y="12" width="166" height="86" rx="5" class="m-panel-w"/>
+    <text x="93" y="29" class="m-warn" font-size="10.5" text-anchor="middle">连续输入等效构造（Z[δ*]=1）</text>
+    <text x="24" y="54" class="m-math" font-size="11.5">δ(t)</text>
+    <line x1="16" y1="64" x2="48" y2="64" class="d-line"/>
+    <circle cx="51" cy="64" r="2.6" class="m-fill-w"/>
+    <line x1="51" y1="64" x2="76" y2="50" class="d-warn d-dash"/>
+    <circle cx="79" cy="64" r="2.6" class="m-fill-w"/>
+    <line x1="82" y1="64" x2="106" y2="64" class="d-acc" marker-end="url(#p64f4a)"/>
+    <rect x="110" y="48" width="54" height="32" rx="4" class="d-box-w"/>
+    <text x="137" y="69" class="m-txt" font-size="11.5" text-anchor="middle">R(s)</text>
+
+    <!-- 进入比较点 -->
+    <line x1="164" y1="64" x2="206" y2="64" class="d-line" marker-end="url(#p64f4k)"/>
+    <text x="188" y="54" class="m-math" font-size="11" text-anchor="middle">r(t)</text>
+
+    <circle cx="220" cy="64" r="11" class="d-sum-a"/>
+    <text x="206" y="57" class="m-sub" font-size="11">+</text>
+    <text x="213" y="88" class="m-sub" font-size="12">−</text>
+
+    <!-- G1 -->
+    <line x1="231" y1="64" x2="262" y2="64" class="d-line" marker-end="url(#p64f4k)"/>
+    <rect x="266" y="46" width="66" height="36" rx="4" class="d-box"/>
+    <text x="299" y="69" class="m-txt" font-size="12" text-anchor="middle">G₁(s)</text>
+
+    <!-- 实际开关夹在 G1 与 G2 之间 -->
+    <line x1="332" y1="64" x2="362" y2="64" class="d-line"/>
+    <circle cx="366" cy="64" r="3" class="d-tap"/>
+    <line x1="366" y1="64" x2="394" y2="48" class="d-acc"/>
+    <circle cx="398" cy="64" r="3" class="d-tap"/>
+    <text x="382" y="42" class="m-acc" font-size="10.5" text-anchor="middle">实际开关</text>
+    <line x1="401" y1="64" x2="434" y2="64" class="d-acc" marker-end="url(#p64f4a)"/>
+
+    <!-- G2 -->
+    <rect x="438" y="46" width="66" height="36" rx="4" class="d-box-a"/>
+    <text x="471" y="69" class="m-txt" font-size="12" text-anchor="middle">G₂(s)</text>
+
+    <!-- 输出与虚设开关 -->
+    <line x1="504" y1="64" x2="558" y2="64" class="d-line"/>
+    <circle cx="532" cy="64" r="3.2" class="d-tap"/>
+    <circle cx="562" cy="64" r="2.6" class="m-fill-w"/>
+    <line x1="562" y1="64" x2="588" y2="50" class="d-warn d-dash"/>
+    <circle cx="592" cy="64" r="2.6" class="m-fill-w"/>
+    <line x1="595" y1="64" x2="626" y2="64" class="d-acc" marker-end="url(#p64f4a)"/>
+    <text x="614" y="54" class="m-acc" font-size="11.5" text-anchor="middle">c*</text>
+
+    <!-- 反馈通道 H(s) -->
+    <polyline points="532,64 532,126 426,126" class="d-fb" marker-end="url(#p64f4v)"/>
+    <rect x="346" y="110" width="76" height="32" rx="4" class="d-box-v"/>
+    <text x="384" y="131" class="m-txt" font-size="12" text-anchor="middle">H(s)</text>
+    <polyline points="346,126 220,126 220,77" class="d-fb" marker-end="url(#p64f4v)"/>
+
+    <!-- 底部结论公式 -->
+    <rect x="14" y="152" width="612" height="30" rx="4" class="m-panel-hi"/>
+    <text x="320" y="172" class="m-acc" font-size="12" text-anchor="middle">直接套单回路梅森：C(z) = RG₁(z) · G₂(z) / [ 1 + G₁G₂H(z) ]　（R 与 G₁ 粘连，拆不出 R(z)，无 Φ(z)）</text>
+  </svg>
+  <figcaption><b>连续输入系统的“伪装脉冲”神技巧。</b>前向通道 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>R</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 粘在一起合取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>R</mi><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>2</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 被开关剪开独取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>2</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></math></span>；反馈回路整圈只有一个断口，合取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>。</figcaption>
+</figure>
+
+<h3 id="s9">3.2 安全特例二：所有方框两端都被开关隔开</h3>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=2097">34:57</a><strong>条件</strong>：不管系统有多少回路、多么复杂，只要<strong>每一个方框的两端都有实际开关或等效开关隔开</strong>，每个方框各自独立取 z 变换后，就可以放心大胆套用梅森增益公式！</p>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 4</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=2097">34:57</a>双回路系统（图 5 右侧）：前向为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span>，内环反馈为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>H</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span>，外环反馈为比例环节 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn></math></span>；仅在偏差口与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 输出口装了两个实际开关。求闭环脉冲传递函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mi>z</mi><mo>)</mo></math></span>。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：利用“偏差开关外移” + “比例环节无惯性可穿透开关”，把所有方框彻底隔开</span>
+    <ol class="steps">
+      <li><span class="sh">偏差开关外移：</span>将偏差口实际开关等效移到输入口、内环 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>H</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 出口及外环比例环节 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn></math></span> 的出口。</li>
+      <li><span class="sh">穿透无惯性比例环节：</span>外环反馈系数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn></math></span> 是纯放大倍数，<strong>没有储能和惯性</strong>——若它的输入端已经是离散脉冲序列（由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 出口的开关保证），输出自然也是离散序列，开关等效穿透到两端！</li>
+      <li><span class="sh">全框隔开，梅森秒解：</span>此时 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>H</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn></math></span> 三者两端全有开关，各自单独 z 变换（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>Z</mi></mrow></mrow><mo>[</mo><mn>5</mn><mo>]</mo><mo>=</mo><mn>5</mn></math></span>），两条负反馈回路分别为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>5</mn><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，前向通道为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>：
+        <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Φ</mo><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mn>1</mn><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><mn>5</mn><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mfrac></math></div>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 206" role="img" aria-label="梅森公式两大安全条件与比例环节开关穿透示例图">
+    <defs>
+      <marker id="p64f5k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p64f5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+      <marker id="p64f5v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-v"/></marker>
+    </defs>
+
+    <!-- 左侧：两大安全条件速查面板 -->
+    <rect x="10" y="8" width="234" height="190" rx="5" class="m-panel-g"/>
+    <text x="127" y="28" class="m-good" font-size="12" text-anchor="middle">放心套梅森的两大保底情形</text>
+    <line x1="22" y1="36" x2="232" y2="36" class="m-thin"/>
+
+    <text x="22" y="56" class="m-txt" font-size="11.5">✔ 情形 ① 单回路无前馈</text>
+    <text x="32" y="74" class="m-sub" font-size="10.5">前向通道至少含 1 个实际开关</text>
+    <text x="32" y="90" class="m-sub" font-size="10.5">（连续输入先套 δ→开关→R）</text>
+
+    <text x="22" y="118" class="m-txt" font-size="11.5">✔ 情形 ② 全方框两端隔开</text>
+    <text x="32" y="136" class="m-sub" font-size="10.5">每个方框两端均有实际或等效</text>
+    <text x="32" y="152" class="m-sub" font-size="10.5">开关 → 每个环节单独取 z 变换</text>
+
+    <rect x="22" y="164" width="210" height="24" rx="4" class="m-panel-w"/>
+    <text x="127" y="180" class="m-warn" font-size="10.5" text-anchor="middle">除此之外：老老实实由后往前消元！</text>
+
+    <!-- 右侧：例4 比例环节5开关穿透图 -->
+    <rect x="256" y="8" width="374" height="190" rx="5" class="m-panel-s"/>
+    <text x="443" y="27" class="m-acc" font-size="11.5" text-anchor="middle">例 4：比例环节“5”无惯性，开关等效隔开所有方框</text>
+
+    <!-- 主干 -->
+    <text x="272" y="60" class="m-math" font-size="11">r*</text>
+    <line x1="266" y1="68" x2="300" y2="68" class="d-acc" marker-end="url(#p64f5a)"/>
+    <circle cx="312" cy="68" r="10" class="d-sum-a"/>
+    <text x="299" y="62" class="m-sub" font-size="10.5">+</text>
+    <text x="306" y="88" class="m-sub" font-size="11">−</text>
+
+    <!-- 实际开关1 -->
+    <line x1="322" y1="68" x2="344" y2="68" class="d-line"/>
+    <circle cx="347" cy="68" r="2.6" class="d-tap"/>
+    <line x1="347" y1="68" x2="372" y2="54" class="d-acc"/>
+    <circle cx="375" cy="68" r="2.6" class="d-tap"/>
+    <line x1="378" y1="68" x2="412" y2="68" class="d-acc" marker-end="url(#p64f5a)"/>
+
+    <!-- G(s) -->
+    <rect x="416" y="50" width="66" height="36" rx="4" class="d-box-a"/>
+    <text x="449" y="73" class="m-txt" font-size="12" text-anchor="middle">G(s)</text>
+
+    <!-- 实际开关2（在 G 出口、引出点前） -->
+    <line x1="482" y1="68" x2="504" y2="68" class="d-line"/>
+    <circle cx="507" cy="68" r="2.6" class="d-tap"/>
+    <line x1="507" y1="68" x2="532" y2="54" class="d-acc"/>
+    <circle cx="535" cy="68" r="2.6" class="d-tap"/>
+    <line x1="538" y1="68" x2="616" y2="68" class="d-acc" marker-end="url(#p64f5a)"/>
+    <circle cx="556" cy="68" r="3.2" class="d-tap"/>
+    <circle cx="586" cy="68" r="3.2" class="d-tap"/>
+    <text x="608" y="59" class="m-acc" font-size="11" text-anchor="middle">c*</text>
+
+    <!-- 内环反馈 H(s) -->
+    <polyline points="556,68 556,118 486,118" class="d-fb" marker-end="url(#p64f5v)"/>
+    <rect x="416" y="104" width="66" height="28" rx="4" class="d-box-v"/>
+    <text x="449" y="122" class="m-txt" font-size="11.5" text-anchor="middle">H(s)</text>
+    <polyline points="416,118 320,118 312,80" class="d-fb" marker-end="url(#p64f5v)"/>
+    <!-- 等效开关标记 -->
+    <line x1="366" y1="118" x2="386" y2="108" class="d-warn d-dash"/>
+
+    <!-- 外环反馈 比例环节 5 -->
+    <polyline points="586,68 586,162 478,162" class="d-fb" marker-end="url(#p64f5v)"/>
+    <rect x="424" y="148" width="50" height="28" rx="4" class="d-box-w"/>
+    <text x="449" y="166" class="m-warn" font-size="12" text-anchor="middle">5</text>
+    <polyline points="424,162 312,162 312,80" class="d-fb"/>
+    <line x1="366" y1="162" x2="386" y2="152" class="d-warn d-dash"/>
+    <text x="530" y="184" class="m-sub" font-size="10.5" text-anchor="middle">Φ(z) = G(z) / [1 + G(z)H(z) + 5G(z)]</text>
+  </svg>
+  <figcaption><b>梅森公式安全边界与比例环节穿透演示。</b>记住两条绿灯条件即可避开所有陷阱；纯常数比例环节无惯性，等效开关可直接穿透。</figcaption>
+</figure>
+
+<div class="why">
+  <span class="lbl">为什么比例环节可以“穿透”开关，而积分/惯性环节绝对不行？</span>
+  <p>比例环节只把每一拍脉冲高度乘个常数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn></math></span>，不改变脉冲宽度也不把信号抹平（无储能元件），进的是脉冲、出的还是脉冲；而积分或惯性环节一通电就把离散脉冲“拉成连续曲线”，一旦变成连续信号，开关绝不能往回挪！</p>
+</div>
+
+<h2 id="s10">四、6.4 节收口与第 6 章考研三大硬核要点</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=64&amp;t=2283">38:03</a>至此离散系统时域与复域两套模型全部建完。卢老师在课尾专门划出了整个<strong>第 6 章（线性离散系统）的三大必考支柱</strong>，帮大家分配复习火力：</p>
+<ol class="tight">
+  <li><strong>数学模型（本节与 <a href="../P063-离散系统的数学模型（上）/index.html">离散系统的数学模型（上）</a>）</strong>：给结构图熟练写出开/闭环脉冲传递函数（含 ZOH、有无开关、连续输入），配齐 z 变换与反变换计算功底；</li>
+  <li><strong>稳定性分析（下一讲 <a href="../P065-离散系统稳定性分析（上）/index.html">离散系统稳定性分析（上）</a>、<a href="../P066-离散系统稳定性分析（下）/index.html">离散系统稳定性分析（下）</a>）</strong>：基于闭环特征方程 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mspace width="0.25em"></mspace><mo>+</mo><mspace width="0.25em"></mspace><mi>G</mi><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi></math></span> 平面单位圆内判断稳定；</li>
+  <li><strong>稳态误差计算（<a href="../P067-离散稳态误差与动态性能（上）/index.html">离散稳态误差与动态性能（上）</a>）</strong>：判稳 + 写出误差脉冲传递函数 + 用 <a href="../P062-z变换（下）/index.html">z变换（下）</a> 终值定理一步到位！（动态分析与校正了解理解即可）。</li>
+</ol>
+
+<div class="blk exam">
+  <span class="lbl">考研补充 · 闭环脉冲传递函数“三秒防错检查单”</span>
+  <p>下笔前扫三眼：<strong>① 误差口有开关吗？</strong>没开关别乱写 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，赶紧求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>；<strong>② 回路里每两个相邻方框之间有实际开关吗？</strong>有就拆开 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，没就抱团 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>（输出端虚设开关不算实际开关！）；<strong>③ 有前馈或干扰支路吗？</strong>有就果断放弃梅森，老实由后往前消元！</p>
+</div>
+
+<div class="blk ext">
+  <span class="lbl">知识拓展 · 为什么实际工程几乎总是把采样开关放在偏差口？</span>
+  <p>现代数字控制系统里，传感器测得的反馈信号 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>b</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 与给定信号 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 经模数转换（A/D）进单片机后，直接在代码里做减法算误差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>r</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>−</mo><mi>b</mi><mo>(</mo><mi>k</mi><mo>)</mo></math></span>，再经数字控制器算控制量，最后经数模转换（D/A，本质就是零阶保持器）驱动执行机构——所以“偏差采样 + 零阶保持器 + 单回路”正是工业界最标准的黄金骨架。</p>
+</div>
+
+<div class="recall">
+  <span class="lbl">记忆入口 · 一眼回忆</span>
+  <h3>一条链</h3>
+  <div class="chain">
+    <span class="n"><b>ZOH 公式</b> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msup><mo>)</mo><mrow><mrow><mi>Z</mi></mrow></mrow><mo>[</mo><msub><mi>G</mi><mn>0</mn></msub><mo>/</mo><mi>s</mi><mo>]</mo></math></span></span><span class="ar">→</span>
+    <span class="n"><b>ZOH 铁律</b> 不增阶不改极点</span><span class="ar">→</span>
+    <span class="n"><b>闭环规范法</b> 由后往前消元</span><span class="ar">→</span>
+    <span class="n"><b>梅森反例</b> 前馈断口不消</span><span class="ar">→</span>
+    <span class="n"><b>两大绿灯</b> 单回路 / 全隔开</span>
+  </div>
+  <h3>核心必背公式</h3>
+  <ul class="tight">
+    <li><strong>含零阶保持器开环</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msup><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>Z</mi></mrow></mrow><mo>[</mo><msub><mi>G</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>/</mo><mi>s</mi><mo>]</mo></math></span>（不增阶、不改极点、只改零点）。</li>
+    <li><strong>经典单回路误差采样</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>G</mi><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mfrac></math></span>（若 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>,</mo><mspace width="0.25em"></mspace><mi>H</mi></math></span> 间无实际开关，分母必为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>）。</li>
+    <li><strong>连续输入开关夹中间</strong>：无 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，只能求输出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><mfrac><mrow><mi>R</mi><msub><mi>G</mi><mn>1</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mspace width="1em"></mspace><msub><mi>G</mi><mn>2</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mn>1</mn><mo>+</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mfrac></math></span>。</li>
+  </ul>
+  <h3>避坑清单</h3>
+  <ul class="tight">
+    <li>输出端虚设开关不是实际开关，绝不能拿它去剪断 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>H</mi><mo>(</mo><mi>s</mi><mo>)</mo></math></span>！</li>
+    <li>离散系统切忌无脑套梅森公式：仅“单回路无前馈且前向有开关”或“所有方框两端全被开关隔开”两种情况 100% 安全。</li>
+    <li>无惯性的纯比例常数（如 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn></math></span>）可被等效开关穿透，有惯性的动态环节（如 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math></span>）绝不可穿透。</li>
+  </ul>
+</div>
+
+<div class="conn">
+  <div>
+    <div class="k">前置知识</div>
+    <ul>
+      <li><a href="../P014-信号流图与系统传递函数上/index.html">信号流图与系统传递函数上</a> 连续系统信号流图与梅森增益公式</li>
+      <li><a href="../P060-离散系统与信号采样保持（下）/index.html">离散系统与信号采样保持（下）</a> 零阶保持器（ZOH）传递函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>h</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>T</mi><mi>s</mi></mrow></msup></mrow><mrow><mi>s</mi></mrow></mfrac></math></span> 推导</li>
+      <li><a href="../P063-离散系统的数学模型（上）/index.html">离散系统的数学模型（上）</a> 脉冲传递函数定义与开环串联有/无开关对比</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">接下来</div>
+    <ul>
+      <li><a href="../P065-离散系统稳定性分析（上）/index.html">离散系统稳定性分析（上）</a> 离散系统稳定性分析（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi></math></span> 平面映射与单位圆判据）</li>
+      <li><a href="../P066-离散系统稳定性分析（下）/index.html">离散系统稳定性分析（下）</a> 双线性变换与劳斯判据判断离散系统稳定性</li>
+      <li><a href="../P067-离散稳态误差与动态性能（上）/index.html">离散稳态误差与动态性能（上）</a> 离散系统稳态误差计算（本章第三大核心）</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">容易混</div>
+    <ul>
+      <li>有 ZOH vs 无 ZOH：极点与阶数完全相同，仅零点位置变化</li>
+      <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mi>z</mi><mo>)</mo></math></span> vs <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span>：偏差口有开关才能求闭环传函 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mi>z</mi><mo>)</mo></math></span>，连续输入只能求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo></math></span></li>
+      <li>连续梅森 vs 离散梅森：连续系统普适，离散系统遇前馈/干扰可能失效</li>
+    </ul>
+  </div>
+</div>
+
+  <footer class="doc-foot"><span>卢京潮《自动控制原理》· 西北工业大学 · 第 64 讲</span><a href="../P063-离散系统的数学模型（上）/index.html">← P063</a><a href="../index.html">全部目录</a><a href="../P065-离散系统稳定性分析（上）/index.html">P065 →</a></footer>
+  </article>
+  <aside class="toc">
+    <div class="toc-t">本节骨架</div>
+    <a href="#s1">一、含零阶保持器（ZOH）的开环脉冲传递函数</a>
+    <a class="sub" href="#s2">1.1 拆解秘诀：为什么能把 (1−e−Ts) 先拎出来？</a>
+    <a class="sub" href="#s3">1.2 实战计算与三种开环大对比</a>
+    <a href="#s4">二、闭环脉冲传递函数与“梅森公式失效反例”</a>
+    <a class="sub" href="#s5">2.1 例 1 与例 2：先用规范法推单回路与双回路</a>
+    <a class="sub" href="#s6">2.2 例 3：一例反例推翻“梅森公式万能论”</a>
+    <a href="#s7">三、两大“保底安全用梅森”特例与连续输入技巧</a>
+    <a class="sub" href="#s8">3.1 安全特例一：单回路（附“连续输入求 C(z)”神技巧）</a>
+    <a class="sub" href="#s9">3.2 安全特例二：所有方框两端都被开关隔开</a>
+    <a href="#s10">四、6.4 节收口与第 6 章考研三大硬核要点</a>
+  </aside>
+</div>
+</body>
+</html>

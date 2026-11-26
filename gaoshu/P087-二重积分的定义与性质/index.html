@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>二重积分：把「曲顶柱体的体积」写成一次四步的极限 · 高等数学笔记</title>
-<meta name="description" content="这一页只做一件事——给「曲顶柱体的体积」和「不均匀薄片的质量」找一个共同的算法：分割、近似、求和、取极限。两步例子形式完全不同，却逼出了同一个式子，于是把它抽象成定义 ∬Dfdσ=limλ→0∑f(ξi,ηi)Δσi。里面的每个符号都在防错，尤其是 λ：它取的是所有小块直径的最大者，趋于零的是它，不">
+<title>二重积分的定义与性质：四步求和与七条性质 · 高等数学笔记</title>
+<meta name="description" content="分割、近似、求和、取极限，四步统一了曲顶柱体体积与薄片质量。极限要求最大直径 λ→0，而非块数 n→∞。">
 <meta name="color-scheme" content="light dark">
 <style>
 /* ==========================================================================
@@ -695,6 +695,10 @@ figcaption {
 figcaption b { color: var(--ink-2); font-weight: 600; }
 
 /* SVG 内通用配色（图内元素统一用这些变量，保证暗色下可读） */
+figure.fig svg path,
+figure.fig svg line,
+figure.fig svg polyline { stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg text     { font-family: var(--sans); stroke: none; }
 figure.fig svg .m-line   { stroke: var(--ink-2); }
 figure.fig svg .m-thin   { stroke: var(--line-2); }
 figure.fig svg .m-acc    { stroke: var(--accent); }
@@ -706,12 +710,22 @@ figure.fig svg .m-fill-g { fill: var(--good); }
 figure.fig svg .m-fill-w { fill: var(--warn); }
 figure.fig svg .m-vio    { stroke: var(--violet); }
 figure.fig svg .m-fill-v { fill: var(--violet); }
+/* 文字用描边语义类时只上色不描边，防止浏览器把文字画成发粗重影 */
+figure.fig svg text.m-acc  { fill: var(--accent); stroke: none; font-weight: 500; }
+figure.fig svg text.m-good { fill: var(--good); stroke: none; font-weight: 500; }
+figure.fig svg text.m-warn { fill: var(--warn); stroke: none; font-weight: 500; }
+figure.fig svg text.m-vio  { fill: var(--violet); stroke: none; font-weight: 500; }
+figure.fig svg text.m-line { fill: var(--ink-2); stroke: none; }
+figure.fig svg text.m-thin { fill: var(--ink-3); stroke: none; }
 figure.fig svg .m-bg     { fill: var(--paper); }
 figure.fig svg .m-bg-a   { fill: var(--accent-bg); }
 figure.fig svg .m-bg-g   { fill: var(--good-bg); }
+figure.fig svg .m-bg-w   { fill: var(--warn-bg); }
+figure.fig svg .m-bg-v   { fill: var(--violet-bg); }
 /* 虚线框：注意 SVG 的「表示属性」里不能写 var()，必须走 class */
 figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .45; }
 figure.fig svg .m-box-g  { fill: none; stroke: var(--good); stroke-dasharray: 3 3; opacity: .45; }
+figure.fig svg .m-box-w  { fill: none; stroke: var(--warn); stroke-dasharray: 3 3; opacity: .55; }
 /* 区域 / 挖洞：「区域与其边界」这类关系图需要大块底色和挖空 */
 figure.fig svg .m-area   { fill: var(--accent-bg); stroke: none; }
 figure.fig svg .m-hole   { fill: var(--paper); stroke: var(--line-2); }
@@ -720,6 +734,8 @@ figure.fig svg .m-panel-hi { fill: var(--accent-bg); stroke: var(--accent); }
 /* 关系图用的面板：需要同时带 fill 和 stroke，所以单独给类 */
 figure.fig svg .m-panel   { fill: var(--paper); stroke: var(--line-2); }
 figure.fig svg .m-panel-a { fill: var(--accent-bg); stroke: var(--accent-line); stroke-dasharray: 4 3; }
+figure.fig svg .m-panel-g { fill: var(--good-bg); stroke: var(--good); }
+figure.fig svg .m-panel-w { fill: var(--warn-bg); stroke: var(--warn-line); }
 figure.fig svg .m-panel-s { fill: var(--paper-2); stroke: var(--line); }
 figure.fig svg .m-txt    { fill: var(--ink); font-family: var(--sans); }
 figure.fig svg .m-sub    { fill: var(--ink-3); font-family: var(--sans); }
@@ -897,367 +913,269 @@ figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-styl
   <article class="doc numbered">
   <header class="doc-head">
     <div class="crumb"><b>第 10 章 重积分与曲线曲面积分</b><span class="sep">·</span>宋浩《高等数学》全程教学 2.0版<span class="sep">·</span>第 87 讲</div>
-    <h1 class="title"><span class="pnum">P087</span>二重积分：把「曲顶柱体的体积」写成一次四步的极限</h1>
-    <div class="lede"><span class="lbl">一句话核心</span><p>这一页只做一件事——<strong>给「曲顶柱体的体积」和「不均匀薄片的质量」找一个共同的算法</strong>：分割、近似、求和、取极限。两步例子形式完全不同，却逼出了同一个式子，于是把它抽象成定义 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mo>λ</mo><mo>→</mo><mn>0</mn></mrow></munder><mo largeop="true" movablelimits="true">∑</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>。里面的每个符号都在防错，尤其是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo></math></span>：<mark>它取的是所有小块直径的最大者，趋于零的是它，不是块数</mark>。算这种积分靠的不是定义，而是它的七条性质——而那些性质，几乎是把定积分那一套原样搬过来的。</p></div>
+    <h1 class="title"><span class="pnum">P087</span>二重积分的定义与性质：四步求和与七条性质</h1>
+    <div class="lede"><span class="lbl">一句话核心</span><p>分割、近似、求和、取极限，四步统一了<strong>曲顶柱体体积</strong>与<strong>薄片质量</strong>。<mark>极限要求最大直径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span>，而非块数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi><mo>→</mo><mo>∞</mo></math></span>。</mark></p></div>
     <div class="meta"><span>时长 35m42s</span><span class="w" title="考试权重">●●●●○</span><a href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87" target="_blank" rel="noopener">原视频 ↗</a></div>
   </header>
 <div class="vmap">
-  <span class="lbl">视频地图 · 点时间戳可直接跳回原视频的对应位置</span>
+  <span class="lbl">视频地图 · 点时间戳跳回原视频</span>
   <ol>
-    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=7">00:07</a><span class="vv">第一个引例：<b>曲顶柱体的体积</b>——任意划线把区域切开。</span></li>
-    <li><span class="no">02</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=77">01:17</a><span class="vv">在每小块上取一点，用那一点的函数值<b>当高</b>，切成平顶柱体。</span></li>
-    <li><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=216">03:36</a><span class="vv">为什么极限写 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mn>0</mn></math></span> 而不是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi><mo>→</mo><mo>∞</mo></math></span>：<b>块多不等于块小</b>。</span></li>
-    <li><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=273">04:33</a><span class="vv">「直径」这个词用在<b>不规则的小块</b>上是什么意思。</span></li>
-    <li><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=459">07:39</a><span class="vv">第二个引例：<b>平面薄片的质量</b>（密度逐点不同）。</span></li>
-    <li><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=619">10:19</a><span class="vv"><b>定义</b>：极限存在且与分法、取点法无关；顺带解释 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span> 为什么能写成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>。</span></li>
-    <li><span class="no">07</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=811">13:31</a><span class="vv"><b>几何意义</b>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≥</mo><mn>0</mn></math></span> 是体积，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mn>0</mn></math></span> 是「体积的相反数」。</span></li>
-    <li><span class="no">08</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=951">15:51</a><span class="vv">性质一<b>线性</b>；以及一个当场被否掉的错误公式。</span></li>
-    <li><span class="no">09</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1127">18:47</a><span class="vv">性质二<b>区域可加</b>：从体积的角度看就是「左边加右边」。</span></li>
-    <li><span class="no">10</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1240">20:40</a><span class="vv">性质三 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mo>σ</mo></math></span>：<b>课本那句「数值上等于」其实非常严谨</b>。</span></li>
-    <li><span class="no">11</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1342">22:22</a><span class="vv">性质四<b>保号性</b>：从体积看、从定义看，两种理解。</span></li>
-    <li><span class="no">12</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1700">28:20</a><span class="vv">性质五<b>估值</b>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>M</mi></math></span> 两边夹住，三边同时取积分。</span></li>
-    <li><span class="no">13</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1991">33:11</a><span class="vv"><b>中值定理</b>：从一元介值定理一路推过来。</span></li>
-    <li><span class="no">14</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=2061">34:21</a><span class="vv">用体积解释中值定理：一定找得到一个点，它的平顶柱体体积与曲顶的相等。</span></li>
+    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=7">00:07</a><span class="vv">引例一：曲顶柱体体积的四步求法。</span></li>
+    <li><span class="no">02</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=216">03:36</a><span class="vv">为何取极限写 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span> 而非 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi><mo>→</mo><mo>∞</mo></math></span>。</span></li>
+    <li><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=459">07:39</a><span class="vv">引例二：非均匀平面薄片的质量。</span></li>
+    <li><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=619">10:19</a><span class="vv">二重积分定义与直角坐标面积元素。</span></li>
+    <li><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=811">13:31</a><span class="vv">几何意义：正负体积与相抵。</span></li>
+    <li><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=951">15:51</a><span class="vv">性质一至四：线性、可加、面积、保号。</span></li>
+    <li><span class="no">07</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1700">28:20</a><span class="vv">性质五：估值不等式与中值定理。</span></li>
   </ol>
 </div>
 
-<h2 id="s1">引例一：曲顶柱体的体积</h2>
+<h2 id="s1">一、两个引例：体积与质量</h2>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=7">00:07</a>所谓<strong>曲顶柱体</strong>，是这样一个立体：底面是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 平面上的一个区域 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span>，侧面是过 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 的边界且平行于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi></math></span> 轴的柱面，顶面是一张曲面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span>（课上画的是「曲曲弯弯、上面不规则」的那种）。它的体积怎么求？</p>
-
-<p>老师用的办法是<strong>四步走</strong>，这四步值得背下来，因为它就是全部二重积分的思想：</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=7">00:07</a><strong>引例一（曲顶柱体体积）：</strong>底面是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 面上的区域 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span>，顶面是弯曲的曲面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span>，直接算不了体积，用「以平代曲」四步走：</p>
 
 <ol class="steps">
-  <li><span class="sh">分割。</span>在区域 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 上「任意的划线」，把它分成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi></math></span> 个小块。注意是「任意」——横着切、竖着切、斜着切都行，因为后面会证明结果与切法无关。第 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>i</mi></math></span> 块的面积记作 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>。</li>
-  <li><span class="sh">近似。</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=77">01:17</a>在第 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>i</mi></math></span> 块里<strong>任取一点</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span>，把这一点的函数值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span> 拿来<strong>当高</strong>。「底还是原来的底，高用这一点上的函数值」——于是曲曲弯弯的顶被换成了一块水平的平顶。平顶柱体的体积是底乘高：
-    <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><msub><mi>V</mi><mi>i</mi></msub><mo>≈</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mspace width="1em"></mspace><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></div>
+  <li><span class="sh">分割：</span>在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 上任意划线分成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi></math></span> 个小区域，第 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>i</mi></math></span> 块面积记为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>。</li>
+  <li><span class="sh">近似：</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=77">01:17</a>每小块上方仍是曲顶，在块内任取一点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span>，用该点函数值作平顶高，变成平顶柱体，体积近似为「底面积 × 高」：
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><msub><mi>V</mi><mi>i</mi></msub><mo>≈</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mspace width="1em"></mspace><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></div>
   </li>
-  <li><span class="sh">求和。</span>每一小块都这么算，再把它们加起来，得到整个体积的近似值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>。</li>
-  <li><span class="sh">取极限。</span>让每一块都「特别特别小」，近似值就趋向精确值。</li>
+  <li><span class="sh">求和：</span>把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi></math></span> 块近似体积相加，得总体积近似值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mspace width="1em"></mspace><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>。</li>
+  <li><span class="sh">取极限：</span>让每一小块都无限缩小，和式的极限即为精确体积。</li>
 </ol>
 
 <figure class="fig">
-  <svg viewBox="0 0 640 300" role="img" aria-label="曲顶柱体被切成许多小块，其中一块被换成平顶柱体">
-    <path d="M 96 214 C 96 188 200 170 320 170 C 444 170 544 186 544 214 C 544 246 440 268 320 268 C 196 268 96 246 96 214 Z" class="m-bg-a"></path>
-    <line x1="180" y1="187" x2="180" y2="253" class="m-thin" stroke-width="1"></line>
-    <line x1="250" y1="178" x2="250" y2="262" class="m-thin" stroke-width="1"></line>
-    <line x1="320" y1="170" x2="320" y2="268" class="m-thin" stroke-width="1"></line>
-    <line x1="390" y1="178" x2="390" y2="262" class="m-thin" stroke-width="1"></line>
-    <line x1="460" y1="187" x2="460" y2="253" class="m-thin" stroke-width="1"></line>
-    <line x1="138" y1="198" x2="502" y2="198" class="m-thin" stroke-width="1"></line>
-    <line x1="138" y1="242" x2="502" y2="242" class="m-thin" stroke-width="1"></line>
-    <path d="M 96 200 C 150 96 240 148 330 100 C 400 62 480 138 544 104" fill="none" class="m-acc" stroke-width="1.9"></path>
-    <line x1="96" y1="214" x2="96" y2="200" class="m-thin" stroke-width="1" stroke-dasharray="4 3"></line>
-    <line x1="544" y1="214" x2="544" y2="104" class="m-thin" stroke-width="1" stroke-dasharray="4 3"></line>
-    <rect x="252" y="116" width="66" height="83" class="m-panel-a"></rect>
-    <text x="118" y="264" class="m-sub" font-size="11.5">D（积分区域）</text>
-    <text x="262" y="146" class="m-acc" font-size="12">Δσᵢ</text>
-    <text x="120" y="136" class="m-good" font-size="11.5">高 = f(ξᵢ, ηᵢ)</text>
-    <line x1="212" y1="132" x2="250" y2="140" class="m-good" stroke-width="1.1"></line>
-    <text x="352" y="74" class="m-sub" font-size="11.5">顶面 z = f(x, y) 是一张曲面</text>
-    <text x="356" y="92" class="m-sub" font-size="11.5">被积函数就是它的高度</text>
-    <text x="56" y="290" class="m-txt" font-size="11.5">把曲顶换成平顶：ΔV ≈ f(ξ, η) · Δσ，块块相加再取极限</text>
+  <svg viewBox="0 0 640 285" role="img" aria-label="曲顶柱体被切成许多小块，其中一块被换成平顶柱体">
+    <text x="46" y="24" class="m-txt" font-size="12">以平代曲：把曲顶柱体切分成小块，逐块用平顶柱体近似</text>
+
+    <ellipse cx="320" cy="212" rx="210" ry="42" class="m-bg-a"></ellipse>
+    <line x1="180" y1="181" x2="180" y2="243" class="m-thin" stroke-width="1"></line>
+    <line x1="240" y1="173" x2="240" y2="251" class="m-thin" stroke-width="1"></line>
+    <line x1="300" y1="170" x2="300" y2="254" class="m-thin" stroke-width="1"></line>
+    <line x1="360" y1="171" x2="360" y2="253" class="m-thin" stroke-width="1"></line>
+    <line x1="420" y1="175" x2="420" y2="249" class="m-thin" stroke-width="1"></line>
+    <line x1="475" y1="184" x2="475" y2="240" class="m-thin" stroke-width="1"></line>
+    <line x1="135" y1="192" x2="505" y2="192" class="m-thin" stroke-width="1"></line>
+    <line x1="110" y1="212" x2="530" y2="212" class="m-thin" stroke-width="1"></line>
+    <line x1="135" y1="232" x2="505" y2="232" class="m-thin" stroke-width="1"></line>
+    <ellipse cx="320" cy="212" rx="210" ry="42" fill="none" class="m-acc" stroke-width="1.3"></ellipse>
+
+    <line x1="110" y1="212" x2="110" y2="120" class="m-thin" stroke-width="1.1" stroke-dasharray="4 3"></line>
+    <line x1="530" y1="212" x2="530" y2="96" class="m-thin" stroke-width="1.1" stroke-dasharray="4 3"></line>
+
+    <path d="M 110 120 C 180 68 265 92 335 72 C 410 50 475 88 530 96 C 475 124 415 148 335 138 C 255 128 175 148 110 120 Z" class="m-bg-a" opacity="0.65"></path>
+    <path d="M 110 120 C 180 68 265 92 335 72 C 410 50 475 88 530 96" fill="none" class="m-acc" stroke-width="1.2" stroke-dasharray="4 3"></path>
+    <path d="M 110 120 C 175 148 255 128 335 138 C 415 148 475 124 530 96" fill="none" class="m-acc" stroke-width="1.9"></path>
+
+    <polygon points="240,212 296,212 296,113 240,113" class="m-bg-g"></polygon>
+    <polygon points="296,212 310,194 310,95 296,113" class="m-bg-g"></polygon>
+    <polygon points="240,212 296,212 296,113 240,113" fill="none" class="m-good" stroke-width="1.4"></polygon>
+    <polygon points="296,212 310,194 310,95 296,113" fill="none" class="m-good" stroke-width="1.4"></polygon>
+    <polygon points="240,113 296,113 310,95 254,95" class="m-panel-g" stroke-width="1.5"></polygon>
+    <polygon points="240,212 296,212 310,194 254,194" class="m-bg-w"></polygon>
+    <polygon points="240,212 296,212 310,194 254,194" fill="none" class="m-warn" stroke-width="1.3"></polygon>
+
+    <line x1="275" y1="203" x2="275" y2="104" class="m-warn" stroke-width="1.4" stroke-dasharray="4 3"></line>
+    <circle cx="275" cy="203" r="3.2" class="m-fill-w"></circle>
+    <circle cx="275" cy="104" r="3" class="m-fill-g"></circle>
+
+    <text x="366" y="48" class="m-acc" font-size="11.5">顶面 z = f(x, y)（曲面）</text>
+    <text x="122" y="160" class="m-good" font-size="11.5">平顶高 = f(ξᵢ, ηᵢ)</text>
+    <line x1="220" y1="156" x2="238" y2="156" class="m-good" stroke-width="1.2"></line>
+    <text x="330" y="226" class="m-warn" font-size="11.5">底面 Δσᵢ，内取点 (ξᵢ, ηᵢ)</text>
+    <line x1="326" y1="221" x2="294" y2="205" class="m-warn" stroke-width="1.1"></line>
+    <text x="114" y="254" class="m-sub" font-size="11.5">D（积分区域）</text>
+    <text x="46" y="276" class="m-txt" font-size="11.5">把曲顶换成平顶：ΔVᵢ ≈ f(ξᵢ, ηᵢ) · Δσᵢ，n 块相加再令 λ → 0 取极限</text>
   </svg>
-  <figcaption><b>二重积分的全部几何来源都在这一张图里。</b>底面是被切成小块的区域 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span>，顶面是曲面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span>。图中被框住的那一小块被单独「抬」成一个柱体：它的底面积是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>，高取的是块内某一点的函数值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span>——<em>曲顶被压成了一块平板，代价是引入了误差</em>。当所有的块都被压得足够小，这些误差就会一起消失。</figcaption>
+  <figcaption><b>以平代曲：</b>每小块底面积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>，高取块内一点的函数值。</figcaption>
 </figure>
 
-<h2 id="s2">引例二：不均匀薄片的质量</h2>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=459">07:39</a><strong>引例二（非均匀薄片质量）：</strong>一块无厚度平面薄片，每点密度不同，面密度函数为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>μ</mo><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span>。密度均匀时质量 = 密度 × 面积；不均匀就照样分割、在每块取点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span> 用该点密度近似整块、求和 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo>μ</mo><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mspace width="1em"></mspace><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>、取极限。两个问题背景全不同，数学式完全一样。</p>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=459">07:39</a>第二个例子换了个完全不同的物理背景：有一块「没有厚度」的平面薄片，上面<strong>每一点的密度都不一样</strong>，密度函数记作 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>μ</mo><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span>，求它的质量。</p>
-
-<p>如果密度是常数，答案是「密度 × 面积」，小学就会算。可惜密度逐点不同，所以还要走同样四步：把薄片分成很多小块；在第 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>i</mi></math></span> 块上取一点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span>，<strong>用这一点的密度代表整块的密度</strong>（这就是近似）；于是那一小块的质量约等于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>μ</mo><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>；再加起来、再取极限。</p>
-
-<div class="why">
-  <span class="lbl">两个例子为什么要放在一起讲</span>
-  <p>一个是几何量（体积），一个是物理量（质量），一个是「底面积乘高」，一个是「面积乘密度」——<strong>背景、单位、直观图像全都不一样</strong>。可是把它们写成求和式，形式<em>一模一样</em>：</p>
-  <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mspace width="1em"></mspace><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></div>
-  <p>区别只在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi></math></span> 的含义：那里是柱体的高，这里是薄片的密度。</p>
-  <p>数学在这里做的事就是<strong>把「外壳」剥掉、只留下公共结构</strong>：定义域 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span>、被分割的方式、每块上的一个代表值、乘上面积再求和。剥完之后剩下的这个东西，就是二重积分。<mark>所以定义不是凭空规定的，它是从两个具体问题里「逼」出来的。</mark></p>
-</div>
-
-<h2 id="s3">定义：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mn>0</mn></math></span> 里面的每个字都要看清</h2>
+<h2 id="s2">二、二重积分的定义与几何意义</h2>
 
 <div class="blk def">
   <span class="lbl">定义 · 二重积分</span>
-  <p>设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 是<strong>有界闭区域</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 上的<strong>有界函数</strong>。把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 任意分成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi></math></span> 个小区域，第 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>i</mi></math></span> 块的面积记为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>；在每一块上任取一点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span>，作和式</p>
-  <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mspace width="1em"></mspace><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></div>
-  <p>记 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo></math></span> 为所有小区域的<strong>直径中的最大者</strong>。如果当 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mn>0</mn></math></span> 时这个和式的极限<strong>总存在</strong>，并且与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 的分法、与点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span> 的取法都<strong>无关</strong>，就称这个极限为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 上的<strong>二重积分</strong>：</p>
-  <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mo>λ</mo><mo>→</mo><mn>0</mn></mrow></munder><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mspace width="1em"></mspace><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></div>
-</div>
-
-<dl class="kv">
-  <dt><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder></math></span></dt>
-  <dd>两个积分号叠起来（因为要在两个方向上「积」），下标 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 指明积分区域。区域不一定叫 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span>，也可能是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>D</mi><mn>1</mn></msub></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>D</mi><mn>2</mn></msub></math></span>，看题目怎么给。</dd>
-  <dt><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span></dt>
-  <dd><strong>被积函数</strong>，题目一定给你。在几何解释里它就是「高度」。</dd>
-  <dt><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span></dt>
-  <dd><strong>面积元素</strong>（也叫面积微元）。它的来历下面单独说。</dd>
-  <dt><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span></dt>
-  <dd>每一小块里<strong>任取</strong>的一个点。定义里说「与取法无关」，所以随便取——做题时如果真要取，就取最方便的那个点。</dd>
-  <dt><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo></math></span></dt>
-  <dd>所有小块<strong>直径</strong>里的最大值。这里藏着一个容易被忽略的知识点，下面细说。</dd>
-  <dt>「总存在」与「无关」</dt>
-  <dd>这两句保证了积分值是<strong>唯一</strong>的、由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 和 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi></math></span> 决定的数，而不依赖你怎么切、怎么取点。</dd>
-</dl>
-
-<div class="why">
-  <span class="lbl">先说「不规则的块怎么会有直径」</span>
-  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=273">04:33</a>老师先替大家问了这个疑惑：半径、直径不是圆才有的吗？把一个区域切成奇形怪状的小块，哪儿来的直径？</p>
-  <p>答案很干脆：<strong>直径的定义被推广了</strong>——<mark>一个小块上距离最远的两个点之间的距离，就叫它的直径</mark>。对圆来说，这个定义正好回到通常的直径，所以它不是一个新概念，只是把老概念用在这种形状上。</p>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=619">10:19</a>设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 是<strong>有界闭区域</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 上的<strong>有界函数</strong>。把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 任意分成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi></math></span> 个小闭区域（面积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>），每块任取一点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span>，记 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo></math></span> 为各小块<strong>直径的最大者</strong>。若 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span> 时和式极限总存在，且与分法、取点法都无关，就称它为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 上的<strong>二重积分</strong>：</p>
+  <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mo>λ</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>0</mn></mrow></munder><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mspace width="1em"></mspace><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></div>
 </div>
 
 <div class="why">
-  <span class="lbl">再说为什么取极限用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mn>0</mn></math></span>，不用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi><mo>→</mo><mo>∞</mo></math></span></span>
-  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=216">03:36</a>这是全课最值得停下来想三十秒的地方。<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi><mo>→</mo><mo>∞</mo></math></span> 看起来挺合理：分成无穷多块，每块不就无穷小了吗？</p>
-  <p><strong>不成立。</strong>你可以把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 切得块数非常多，但只要其中<strong>有一块很大</strong>，这块上的近似误差就很大——而且改变分法可以让这一块越切越大，和式的极限就跟着变，<mark>那就不是一个「与分法无关」的数了</mark>。</p>
-  <p><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mn>0</mn></math></span> 就绕开了这个漏洞：它要求<strong>所有小块的直径的最大值</strong>趋于零，等于同时保证了两件事——<em>每一块都很小</em>，以及<em>块数自然趋于无穷多</em>（因为区域有界，单块越来越小，块数只能越来越多）。</p>
+  <span class="lbl">为什么写 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span>，不写 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi><mo>→</mo><mo>∞</mo></math></span></span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=216">03:36</a>不规则小块的<strong>直径</strong>指区域内距离最远的两点间距（<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=273">04:33</a>）。若只写块数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi><mo>→</mo><mo>∞</mo></math></span>，完全可以切出无穷多极小块，却留下一大块不切，那一块误差降不下来；而<mark><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span> 同时保证了「每块都很小」且「块数趋于无穷」</mark>。</p>
 </div>
 
 <figure class="fig">
-  <svg viewBox="0 40 640 245" role="img" aria-label="左边每块都很小，右边块数很多但有一块特别大，所以最大直径仍然不小">
-    <text x="52" y="60" class="m-good" font-size="12">每块都小 → λ 小</text>
-    <circle cx="80" cy="110" r="14" class="m-panel-a"></circle>
-    <circle cx="130" cy="96" r="13" class="m-panel-a"></circle>
-    <circle cx="180" cy="112" r="15" class="m-panel-a"></circle>
-    <circle cx="76" cy="168" r="15" class="m-panel-a"></circle>
-    <circle cx="128" cy="186" r="13" class="m-panel-a"></circle>
-    <circle cx="182" cy="170" r="14" class="m-panel-a"></circle>
-    <line x1="69" y1="99" x2="91" y2="121" class="m-warn" stroke-width="1.4"></line>
-    <line x1="167" y1="99" x2="194" y2="125" class="m-warn" stroke-width="1.4"></line>
-    <text x="86" y="146" class="m-warn" font-size="11.5">直径 dᵢ</text>
-    <text x="52" y="86" class="m-sub" font-size="11.5">块数多、每块小</text>
-    <text x="352" y="60" class="m-warn" font-size="12">有一块特别大 → λ 大</text>
-    <circle cx="430" cy="140" r="42" class="m-panel-a"></circle>
-    <circle cx="502" cy="102" r="9" class="m-panel-a"></circle>
-    <circle cx="522" cy="140" r="8" class="m-panel-a"></circle>
-    <circle cx="498" cy="180" r="9" class="m-panel-a"></circle>
-    <circle cx="370" cy="196" r="8" class="m-panel-a"></circle>
-    <circle cx="358" cy="96" r="8" class="m-panel-a"></circle>
-    <line x1="400" y1="110" x2="460" y2="170" class="m-warn" stroke-width="1.6"></line>
-    <text x="404" y="94" class="m-warn" font-size="11.5">d = λ 就这么大</text>
-    <text x="360" y="86" class="m-sub" font-size="11.5">小块再多也救不回来</text>
-    <text x="52" y="252" class="m-txt" font-size="11.5">λ 是所有小块直径里的最大者，趋于零的是它，不是块数 n。</text>
-    <text x="52" y="274" class="m-sub" font-size="11.5">只要有一块没切小，这一块的近似误差就把整个和式拖偏。</text>
+  <svg viewBox="0 0 640 274" role="img" aria-label="左边每块都很小，右边块数很多但有一块特别大，所以最大直径仍然不小">
+    <rect x="24" y="12" width="284" height="204" rx="8" class="m-panel-s"></rect>
+    <text x="40" y="36" class="m-good" font-size="12.5">每块都切小 → λ → 0</text>
+    <text x="40" y="54" class="m-sub" font-size="11">块数多，且每块直径 dᵢ 都很小</text>
+
+    <path d="M 54 88 C 96 72 170 72 212 88 C 224 116 224 148 210 176 C 168 190 96 190 54 176 C 42 148 42 116 54 88 Z" class="m-bg-a"></path>
+    <rect x="133" y="112" width="45" height="38" class="m-bg-g"></rect>
+    <line x1="88" y1="79" x2="88" y2="184" class="m-thin" stroke-width="1"></line>
+    <line x1="133" y1="76" x2="133" y2="187" class="m-thin" stroke-width="1"></line>
+    <line x1="178" y1="79" x2="178" y2="184" class="m-thin" stroke-width="1"></line>
+    <line x1="46" y1="112" x2="220" y2="112" class="m-thin" stroke-width="1"></line>
+    <line x1="46" y1="150" x2="220" y2="150" class="m-thin" stroke-width="1"></line>
+    <rect x="133" y="112" width="45" height="38" fill="none" class="m-good" stroke-width="1.3"></rect>
+    <path d="M 54 88 C 96 72 170 72 212 88 C 224 116 224 148 210 176 C 168 190 96 190 54 176 C 42 148 42 116 54 88 Z" fill="none" class="m-acc" stroke-width="1.6"></path>
+    <line x1="135" y1="114" x2="176" y2="148" class="m-warn" stroke-width="1.8"></line>
+    <circle cx="135" cy="114" r="2.6" class="m-fill-w"></circle>
+    <circle cx="176" cy="148" r="2.6" class="m-fill-w"></circle>
+    <line x1="228" y1="121" x2="176" y2="131" class="m-warn" stroke-width="1.1"></line>
+    <text x="232" y="124" class="m-warn" font-size="11.5">直径 dᵢ</text>
+    <text x="232" y="144" class="m-good" font-size="11">每块都小</text>
+    <text x="40" y="206" class="m-sub" font-size="11">区域 D 被均匀切细，近似误差趋于 0</text>
+
+    <rect x="332" y="12" width="284" height="204" rx="8" class="m-panel-s"></rect>
+    <text x="348" y="36" class="m-warn" font-size="12.5">有一块特别大 → λ 降不下</text>
+    <text x="348" y="54" class="m-sub" font-size="11">哪怕 n → ∞，大块误差仍拖偏和式</text>
+
+    <path d="M 362 88 C 404 72 478 72 520 88 C 532 116 532 148 518 176 C 476 190 404 190 362 176 C 350 148 350 116 362 88 Z" class="m-bg-a"></path>
+    <path d="M 362 88 C 398 74 446 74 476 78 L 476 185 C 446 189 398 189 362 176 C 350 148 350 116 362 88 Z" class="m-bg-w"></path>
+    <line x1="476" y1="78" x2="476" y2="185" class="m-warn" stroke-width="1.4"></line>
+    <line x1="490" y1="80" x2="490" y2="183" class="m-thin" stroke-width="0.9"></line>
+    <line x1="504" y1="83" x2="504" y2="180" class="m-thin" stroke-width="0.9"></line>
+    <line x1="518" y1="89" x2="518" y2="174" class="m-thin" stroke-width="0.9"></line>
+    <line x1="476" y1="96" x2="522" y2="96" class="m-thin" stroke-width="0.9"></line>
+    <line x1="476" y1="112" x2="527" y2="112" class="m-thin" stroke-width="0.9"></line>
+    <line x1="476" y1="128" x2="529" y2="128" class="m-thin" stroke-width="0.9"></line>
+    <line x1="476" y1="144" x2="528" y2="144" class="m-thin" stroke-width="0.9"></line>
+    <line x1="476" y1="160" x2="524" y2="160" class="m-thin" stroke-width="0.9"></line>
+    <line x1="476" y1="174" x2="518" y2="174" class="m-thin" stroke-width="0.9"></line>
+    <path d="M 362 88 C 404 72 478 72 520 88 C 532 116 532 148 518 176 C 476 190 404 190 362 176 C 350 148 350 116 362 88 Z" fill="none" class="m-acc" stroke-width="1.6"></path>
+    <line x1="366" y1="94" x2="470" y2="176" class="m-warn" stroke-width="2"></line>
+    <circle cx="366" cy="94" r="3" class="m-fill-w"></circle>
+    <circle cx="470" cy="176" r="3" class="m-fill-w"></circle>
+    <text x="410" y="116" class="m-warn" font-size="11.5">最大直径 λ</text>
+    <text x="538" y="108" class="m-sub" font-size="11">右缘切出</text>
+    <text x="538" y="126" class="m-sub" font-size="11">无数小块</text>
+    <text x="538" y="154" class="m-warn" font-size="11">大块留着</text>
+    <text x="538" y="172" class="m-warn" font-size="11">λ 降不下</text>
+    <text x="348" y="206" class="m-sub" font-size="11">小块再多也救不回大块的误差</text>
+
+    <text x="24" y="242" class="m-txt" font-size="11.5">λ = max{d₁, d₂, …, dₙ}（直径 = 块内最远两点距离），趋于零的是 λ，不是块数 n。</text>
+    <text x="24" y="262" class="m-sub" font-size="11.5">λ → 0 同时保证了「每块都很小」且「块数 n → ∞」，缺一不可。</text>
   </svg>
-  <figcaption><b>把「块多」和「块小」分开看。</b>左图里所有的块直径都很小，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo></math></span> 就是其中最大那个，它自然趋于零；右图里小块数量其实一点都不少，可是<em>有一块的直径特别大</em>，于是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo></math></span> 就被它顶着降不下来。<b>定义里之所以强调「与分法无关」，防的就是右图这种「挑一块不切」的做法。</b></figcaption>
+  <figcaption><b>块多不等于块小：</b>右图块数再多，只要留一大块，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo></math></span> 就降不下。</figcaption>
 </figure>
 
-<h2 id="s4">几何意义与「面积元素」的写法</h2>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=668">11:08</a><strong>符号与面积元素：</strong>积分号下方的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 是积分区域（有时记 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>D</mi><mn>1</mn></msub></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>D</mi><mn>2</mn></msub></math></span>），<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 是被积函数，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span> 叫<strong>面积元素</strong>。因为分法任意，直角坐标下横竖切出小矩形，面积 = 长 × 宽，故 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>，常写成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>（极坐标切法不同，下讲再学）。</p>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=811">13:31</a>几何意义分两种情形，都很直白：</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=811">13:31</a><strong>几何意义：</strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≥</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span> 时积分值就是曲顶柱体体积；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span> 时柱体朝下，<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=867">14:27</a>定义和式中 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mo>&lt;</mo><mn>0</mn></math></span> 而面积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></math></span>，乘积全为负，故积分值等于体积的<strong>相反数</strong>；有正有负时正负体积相抵。</p>
 
-<ul class="tight">
-  <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>≥</mo><mn>0</mn></math></span></strong>：曲顶柱体在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 平面上方，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span> 就是这个柱体的<strong>体积</strong>（非负）。</li>
-  <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>≤</mo><mn>0</mn></math></span></strong>：柱体朝下，积分值是<strong>负的</strong>——准确地说，等于这个柱体体积的<strong>相反数</strong>。</li>
-  <li><strong>有正有负</strong>：一部分在上、一部分在下，最后「正的部分减去负的部分」，符号要看哪一部分更占上风。</li>
-</ul>
+<h2 id="s3">三、七条性质（与定积分平行对照）</h2>
 
-<div class="why">
-  <span class="lbl">为什么 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mn>0</mn></math></span> 时积分是负数</span>
-  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=867">14:27</a>别用面积去想，用定义去想最快：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span> 是<strong>负的</strong>，而 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span> 是<strong>正的面积</strong>，每个乘积项 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span> 都是负的；一堆负数相加还是负的，取极限仍然是负的。</p>
-  <p>所以「负的积分值」不是什么玄学——<mark>它只是「负的高 × 正的底」这个乘法一路带下来的结果</mark>。几何上把它读成「体积的相反数」最方便。</p>
-</div>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=668">11:08</a>那 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span> 为什么在直角坐标里就可以写成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>？定义里说分割的方式是<strong>任意</strong>的，那我们就挑最省事的一种——横着切一刀、竖着切一刀，切出来全是小长方形。小长方形的面积就是「长乘宽」，长是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi></math></span>、宽是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>，于是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>。所以</p>
-
-<div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></div>
-
-<p>这也是为什么老师说「直角坐标系是最简单的」。等换到极坐标时，切法变了（用射线和同心圆），<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span> 也就<em>不再是</em> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>r</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>θ</mo></math></span>，而要<strong>多出一个 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi></math></span></strong>——那是下一讲的重头戏。</p>
-
-<h2 id="s5">七条性质，与定积分逐条对照</h2>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=951">15:51</a>定义部分讲完了，但老师说得很实在：<strong>做题时几乎用不到定义</strong>。算二重积分靠的是性质。而这些性质你会觉得眼熟——它们和定积分「一模一样」。</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=951">15:51</a>二重积分做题极少直接套定义，主要靠性质，与一元定积分（<a href="../P046-定积分的性质/index.html">定积分的性质</a>）一一对应：</p>
 
 <div class="tbl-wrap">
   <table class="cmp">
     <thead>
-      <tr><th>性质</th><th>定积分（一元）</th><th>二重积分（二元）</th><th>一句话解释</th></tr>
+      <tr><th>性质</th><th>定积分（一元）</th><th>二重积分（二元）</th></tr>
     </thead>
     <tbody>
-      <tr><td>① 线性</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∫</mo><mo>(</mo><mo>α</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>+</mo><mo>β</mo><mspace width="0.25em"></mspace><mi>g</mi><mo>)</mo><mo>=</mo><mo>α</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>+</mo><mo>β</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>g</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mo>(</mo><mo>α</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>+</mo><mo>β</mo><mspace width="0.25em"></mspace><mi>g</mi><mo>)</mo><mo>=</mo><mo>α</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>+</mo><mo>β</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>g</mi></math></span></td><td>常数系数可以提出来，加减可以拆开</td></tr>
-      <tr><td>② 区域可加</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munderover><mo largeop="true" movablelimits="true">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></munderover><mo>=</mo><munderover><mo largeop="true" movablelimits="true">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>c</mi></mrow></munderover><mo>+</mo><munderover><mo largeop="true" movablelimits="true">∫</mo><mrow><mi>c</mi></mrow><mrow><mi>b</mi></mrow></munderover></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mo>=</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><msub><mi>D</mi><mn>1</mn></msub></mrow></munder><mo>+</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><msub><mi>D</mi><mn>2</mn></msub></mrow></munder></math></span></td><td>从左半边体积加右半边体积</td></tr>
-      <tr><td>③ 常数</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munderover><mo largeop="true" movablelimits="true">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></munderover><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>a</mi></math></span>（区间长）</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mo>σ</mo></math></span>（区域面积）</td><td>高为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 的平顶柱体，体积数值上等于底面积</td></tr>
-      <tr><td>④ 保号</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>g</mi><mo>⇒</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>≤</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>g</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>g</mi><mo>⇒</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>g</mi></math></span></td><td>函数更高，柱体体积更大</td></tr>
-      <tr><td>⑤ 绝对值</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mo stretchy="true">|</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>f</mi><mo stretchy="true">|</mo></mrow><mo>≤</mo><mo largeop="true" movablelimits="true">∫</mo><mo>|</mo><mi>f</mi><mo>|</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mo stretchy="true">|</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo stretchy="true">|</mo></mrow><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mo>|</mo><mi>f</mi><mo>|</mo></math></span></td><td>正负抵消之后，剩下的不会比全都取正更大</td></tr>
-      <tr><td>⑥ 估值</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>≤</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi><mo>σ</mo><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi><mo>σ</mo></math></span></td><td>把函数值换成它的最小、最大，夹住积分值</td></tr>
-      <tr><td>⑦ 中值定理</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munderover><mo largeop="true" movablelimits="true">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></munderover><mi>f</mi><mo>=</mo><mi>f</mi><mo>(</mo><mo>ξ</mo><mo>)</mo><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>=</mo><mi>f</mi><mo>(</mo><mo>ξ</mo><mo>,</mo><mo>η</mo><mo>)</mo><mspace width="1em"></mspace><mo>σ</mo></math></span></td><td>一定有一个点，它的函数值正好是「平均值」</td></tr>
+      <tr><td>① 线性</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∫</mo><mo>(</mo><mo>α</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>+</mo><mo>β</mo><mspace width="0.25em"></mspace><mi>g</mi><mo>)</mo><mo>=</mo><mo>α</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>+</mo><mo>β</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>g</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mo>(</mo><mo>α</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>+</mo><mo>β</mo><mspace width="0.25em"></mspace><mi>g</mi><mo>)</mo><mo>=</mo><mo>α</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>+</mo><mo>β</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>g</mi></math></span></td></tr>
+      <tr><td>② 区域可加</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munderover><mo largeop="true" movablelimits="true">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></munderover><mo>=</mo><munderover><mo largeop="true" movablelimits="true">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>c</mi></mrow></munderover><mo>+</mo><munderover><mo largeop="true" movablelimits="true">∫</mo><mrow><mi>c</mi></mrow><mrow><mi>b</mi></mrow></munderover></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mo>=</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><msub><mi>D</mi><mn>1</mn></msub></mrow></munder><mo>+</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><msub><mi>D</mi><mn>2</mn></msub></mrow></munder></math></span></td></tr>
+      <tr><td>③ 常数面积</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munderover><mo largeop="true" movablelimits="true">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></munderover><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>a</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mo>σ</mo></math></span>（区域面积）</td></tr>
+      <tr><td>④ 保号性</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>g</mi><mo>⇒</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>≤</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>g</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>g</mi><mo>⇒</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>g</mi></math></span></td></tr>
+      <tr><td>⑤ 绝对值</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>|</mo><mo>≤</mo><mo largeop="true" movablelimits="true">∫</mo><mo>|</mo><mi>f</mi><mo>|</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>|</mo><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mo>|</mo><mi>f</mi><mo>|</mo></math></span></td></tr>
+      <tr><td>⑥ 估值</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>≤</mo><mo largeop="true" movablelimits="true">∫</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi><mo>σ</mo><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi><mo>σ</mo></math></span></td></tr>
+      <tr><td>⑦ 中值定理</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munderover><mo largeop="true" movablelimits="true">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></munderover><mi>f</mi><mo>=</mo><mi>f</mi><mo>(</mo><mo>ξ</mo><mo>)</mo><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>=</mo><mi>f</mi><mo>(</mo><mo>ξ</mo><mo>,</mo><mo>η</mo><mo>)</mo><mspace width="1em"></mspace><mo>σ</mo></math></span></td></tr>
     </tbody>
   </table>
 </div>
 
-<p>逐条讲一遍，重点放在「为什么」和「哪一条最容易错」上。</p>
+<h3 id="s4">课上重点交代的细节与推导</h3>
 
-<p><strong>① 线性。</strong><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=951">15:51</a>常数系数往外提、加减直接拆开，这两件事都没问题。但同一段话里老师顺手否掉了一个错误公式：<span class="bad"><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>⋅</mo><mspace width="0.25em"></mspace><mi>g</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span> 不等于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>⋅</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>g</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span></span>——两个函数先相乘再积分，不能拆成两个积分相乘。</p>
-
-<div class="said">
-  <span class="lbl">视频原话（大意）</span>
-  <p><q><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1091">18:11</a>幸好你没记对吧——幸亏我没记，对不对？大家记住：<strong>如果这些是对的，书上一定会写。</strong>你比方说这些定理，什么时候说是必要条件、什么时候说是充分条件，你记住：它只要这么说，就一定不是充要条件。如果它是充要条件，它赶紧得说「谁是谁的充要条件」，对不对？它没有说，那就说明这条性质根本不存在。</q></p>
-</div>
-
-<p><strong>② 区域可加。</strong><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1127">18:47</a>这条最容易理解：从中间把积分区域切成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>D</mi><mn>1</mn></msub></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>D</mi><mn>2</mn></msub></math></span>，左边那块求一次、右边那块求一次，两块体积加起来就是总体积。做题时它非常常用——<em>区域的形状一复杂，就先想能不能拆成两块简单的</em>。</p>
-
-<p><strong>③ 常数与面积。</strong><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1240">20:40</a><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span> 的被积函数恒等于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>，几何上就是一个「高为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 的平顶柱体」，它的体积等于底面积乘 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>，所以在<strong>数值上</strong>等于区域 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 的面积。更一般地，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>k</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mi>k</mi><mo>σ</mo></math></span>。</p>
-
-<div class="note">
-  <span class="lbl">「数值上相等」这四个字为什么必须留着</span>
-  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1298">21:38</a>老师专门夸了课本这句表述严谨：体积是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 立方米、底面积是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 平方米，数值都是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>，但它们<strong>当然不是同一个东西</strong>——单位不同，一个是立方米、一个是平方米。所以只能说「在数值上相等」。这句话提醒我们：<mark>二重积分是一个数，面积也是一个数，等式只在数值层面成立</mark>。</p>
-</div>
-
-<p><strong>④ 保号性。</strong><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1342">22:22</a>如果 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>g</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span>，那么 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>g</mi></math></span>。两种理解方式：从体积看，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>g</mi></math></span> 的函数值更大，柱体更高，体积自然更大；从定义看，<em>用同一种分法把区域切好</em>，每一块上都有 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>g</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span>，乘上同一个正数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span> 后不等号方向不变，逐项相加、取极限，结论保持。</p>
-
-<div class="why">
-  <span class="lbl">定义解读里那个「小心机」</span>
-  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1777">29:37</a>用定义证保号性时，有一句话绝不能漏：<strong>「因为面积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span> 是正的，所以两边同乘不等号方向不变」</strong>。老师当场追问了一句：「一个不等式两边都乘以一个数，不等号方向一定不变吗？」——当然不一定，乘以负数就要变号。</p>
-  <p>这里之所以不变，靠的是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></math></span>（面积恒正）。<mark>这类「条件必须交代清楚」的地方，就是定义题真正考的东西。</mark></p>
-</div>
-
-<p><strong>⑤ 绝对值不等式。</strong><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1489">24:49</a>出发点是高中就学过的一句老话：任何一个数都夹在「它的相反数」和「它自己」之间，也就是</p>
-
-<div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo form="prefix">−</mo><mo>|</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>|</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>≤</mo><mo>|</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>|</mo></math></div>
-
-<p>三边同时取二重积分，用第 ④ 条保号性，就得到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mo stretchy="true">|</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo stretchy="true">|</mo></mrow><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mo>|</mo><mi>f</mi><mo>|</mo></math></span>。直观上也好懂：<em>先把正负抵消掉再取绝对值，一定不会比「先把负数全都翻成正数再相加」来得大</em>。</p>
-
-<p><strong>⑥ 估值。</strong><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1700">28:20</a>设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>M</mi></math></span> 分别是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 上的最小值和最大值，则对任意一点都有 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi></math></span>。三边同乘 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span>（正数，不等号不变），求和时 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>M</mi></math></span> 是常数可以提到求和号外面，而 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∑</mo><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span> 正是总面积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo></math></span>，于是</p>
-
-<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>m</mi><mo>σ</mo><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi><mo>σ</mo></math></div>
-
-<p><strong>⑦ 中值定理。</strong><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1991">33:11</a>把估值式三边同除以面积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo></math></span>（正数），得</p>
-
-<div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>m</mi><mo>≤</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo>σ</mo></mrow></mfrac><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi></math></div>
-
-<p>中间那个数是一个夹在最小值和最大值之间的<strong>具体数值</strong>。而二元函数也有介值定理：在连通区域上连续的函数，可以取到最小值与最大值之间的任何值。所以一定存在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 内某点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo>ξ</mo><mo>,</mo><mo>η</mo><mo>)</mo></math></span>，使它的函数值正好等于那个数：</p>
-
-<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mi>f</mi><mo>(</mo><mo>ξ</mo><mo>,</mo><mo>η</mo><mo>)</mo><mspace width="1em"></mspace><mo>σ</mo></math></div>
+<ul class="tight">
+  <li><strong>① 乘积不能拆</strong>（<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=951">15:51</a>）：线性只管加减和常数系数，两个函数先乘再积分不能拆开：
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>⋅</mo><mspace width="0.25em"></mspace><mi>g</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>≠</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>⋅</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>g</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></div>
+  </li>
+  <li><strong>② 区域可加</strong>（<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1127">18:47</a>）：把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 切分成不重叠的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>D</mi><mn>1</mn></msub></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>D</mi><mn>2</mn></msub></math></span>，总体积等于两块体积之和，计算复杂区域时最常用。</li>
+  <li><strong>③ 仅在数值上等于面积</strong>（<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1240">20:40</a>）：一般有 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>k</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mi>k</mi><mo>σ</mo></math></span>。当 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>=</mo><mn>1</mn></math></span> 时是高为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 的平顶柱体，体积单位是立方米、面积单位是平方米，<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1298">21:38</a>所以仅在<strong>数值上</strong>相等。</li>
+  <li><strong>④⑤ 保号与绝对值推导</strong>（<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1342">22:22</a>）：取同一分法，每块 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>g</mi></math></span> 同乘正面积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span> 不等号不变，求和取极限得保号性。<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1489">24:49</a>由任意实数满足 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>|</mo><mi>f</mi><mo>|</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mo>|</mo><mi>f</mi><mo>|</mo></math></span>，三边取积分得
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo form="prefix">−</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mo>|</mo><mi>f</mi><mo>|</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mo>|</mo><mi>f</mi><mo>|</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></div>
+    <a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1567">26:07</a>用「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi>a</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>a</mi><mo>⇔</mo><mspace width="0.25em"></mspace><mo>|</mo><mi>x</mi><mo>|</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>a</mi></math></span>」立得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>|</mo><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mo>|</mo><mi>f</mi><mo>|</mo></math></span>（几何上：先取绝对值不能正负抵消，故更大）。</li>
+  <li><strong>⑥ 估值定理</strong>（<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1700">28:20</a>）：设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>M</mi></math></span> 为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 上的最值，由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi></math></span> 同乘 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></math></span>（<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1777">29:37</a><strong>必须交代面积为正，不等号才不变</strong>），求和时提出常数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>M</mi></math></span> 并利用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub><mo>=</mo><mo>σ</mo></math></span>，取极限即得
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>m</mi><mo>σ</mo><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi><mo>σ</mo></math></div>
+  </li>
+  <li><strong>⑦ 中值定理</strong>（<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=87&amp;t=1991">33:11</a>）：估值式三边同除 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>&gt;</mo><mn>0</mn></math></span> 得
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>m</mi><mo>≤</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo>σ</mo></mrow></mfrac><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi></math></div>
+    由有界闭区域上连续函数的介值定理，必存在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo>ξ</mo><mo>,</mo><mo>η</mo><mo>)</mo><mo>∈</mo><mspace width="0.25em"></mspace><mi>D</mi></math></span> 使得
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mi>f</mi><mo>(</mo><mo>ξ</mo><mo>,</mo><mo>η</mo><mo>)</mo><mspace width="1em"></mspace><mo>σ</mo></math></div>
+  </li>
+</ul>
 
 <figure class="fig">
   <svg viewBox="0 0 640 270" role="img" aria-label="中值定理的几何含义：曲顶柱体的体积等于同底、高为f(ξ,η)的平顶柱体">
-    <path d="M 40 195 C 40 176 90 164 150 164 C 210 164 260 176 260 195 C 260 214 210 226 150 226 C 90 226 40 214 40 195 Z" class="m-bg-a"></path>
-    <line x1="40" y1="195" x2="40" y2="116" class="m-thin" stroke-width="1" stroke-dasharray="4 3"></line>
-    <line x1="260" y1="195" x2="260" y2="112" class="m-thin" stroke-width="1" stroke-dasharray="4 3"></line>
-    <path d="M 40 116 C 78 66 118 106 150 84 C 186 58 226 100 260 112" fill="none" class="m-acc" stroke-width="1.9"></path>
-    <text x="48" y="46" class="m-sub" font-size="11.5">曲顶柱体：体积是真的，算不出来</text>
-    <text x="96" y="152" class="m-acc" font-size="12">f 在变</text>
-    <text x="292" y="178" class="m-sub" font-size="18">=</text>
-    <path d="M 380 195 C 380 176 430 164 490 164 C 550 164 600 176 600 195 C 600 214 550 226 490 226 C 430 226 380 214 380 195 Z" class="m-bg-a"></path>
-    <line x1="380" y1="195" x2="380" y2="112" class="m-thin" stroke-width="1" stroke-dasharray="4 3"></line>
-    <line x1="600" y1="195" x2="600" y2="112" class="m-thin" stroke-width="1" stroke-dasharray="4 3"></line>
-    <line x1="380" y1="112" x2="600" y2="112" class="m-good" stroke-width="2"></line>
-    <circle cx="490" cy="200" r="4" class="m-fill-w"></circle>
-    <text x="498" y="204" class="m-warn" font-size="11.5">(ξ, η)</text>
-    <line x1="490" y1="196" x2="490" y2="112" class="m-good" stroke-width="1.2" stroke-dasharray="4 3"></line>
-    <text x="508" y="158" class="m-good" font-size="11.5">高 = f(ξ, η)</text>
-    <text x="368" y="46" class="m-sub" font-size="11.5">平顶柱体：同一个底，高取一个常数</text>
-    <text x="48" y="256" class="m-txt" font-size="11.5">两者体积相等，所以一定找得到一个点 (ξ, η)：∬ f dσ = σ · f(ξ, η)</text>
+    <text x="46" y="28" class="m-txt" font-size="11.5">曲顶柱体：顶面 z = f(x, y) 起伏不定</text>
+    <ellipse cx="156" cy="196" rx="106" ry="28" class="m-bg-a"></ellipse>
+    <ellipse cx="156" cy="196" rx="106" ry="28" fill="none" class="m-acc" stroke-width="1.4"></ellipse>
+    <line x1="50" y1="196" x2="50" y2="104" class="m-thin" stroke-width="1.1" stroke-dasharray="4 3"></line>
+    <line x1="262" y1="196" x2="262" y2="100" class="m-thin" stroke-width="1.1" stroke-dasharray="4 3"></line>
+    <path d="M 50 104 C 95 62 140 94 185 68 C 220 50 246 84 262 100 C 244 116 216 128 182 120 C 138 110 92 128 50 104 Z" class="m-bg-a" opacity="0.7"></path>
+    <path d="M 50 104 C 95 62 140 94 185 68 C 220 50 246 84 262 100" fill="none" class="m-acc" stroke-width="1.2" stroke-dasharray="4 3"></path>
+    <path d="M 50 104 C 92 128 138 110 182 120 C 216 128 244 116 262 100" fill="none" class="m-acc" stroke-width="1.9"></path>
+    <text x="156" y="156" text-anchor="middle" class="m-acc" font-size="11.5">高 f(x, y) 随点变化</text>
+    <text x="156" y="200" text-anchor="middle" class="m-sub" font-size="11.5">底面积 σ</text>
+
+    <text x="320" y="150" text-anchor="middle" class="m-txt" font-size="22">=</text>
+    <text x="320" y="170" text-anchor="middle" class="m-sub" font-size="11">体积相等</text>
+
+    <text x="378" y="28" class="m-txt" font-size="11.5">平顶柱体：同底 σ，高取常数 f(ξ, η)</text>
+    <ellipse cx="484" cy="196" rx="106" ry="28" class="m-bg-a"></ellipse>
+    <ellipse cx="484" cy="196" rx="106" ry="28" fill="none" class="m-acc" stroke-width="1.4"></ellipse>
+    <line x1="378" y1="196" x2="378" y2="98" class="m-good" stroke-width="1.4"></line>
+    <line x1="590" y1="196" x2="590" y2="98" class="m-good" stroke-width="1.4"></line>
+    <ellipse cx="484" cy="98" rx="106" ry="28" class="m-bg-g"></ellipse>
+    <ellipse cx="484" cy="98" rx="106" ry="28" fill="none" class="m-good" stroke-width="1.8"></ellipse>
+    <line x1="464" y1="198" x2="464" y2="100" class="m-good" stroke-width="1.4" stroke-dasharray="4 3"></line>
+    <circle cx="464" cy="200" r="3.8" class="m-fill-w"></circle>
+    <circle cx="464" cy="100" r="3" class="m-fill-g"></circle>
+    <text x="474" y="204" class="m-warn" font-size="11.5">(ξ, η)</text>
+    <text x="476" y="154" class="m-good" font-size="11.5">高 = f(ξ, η)</text>
+
+    <text x="46" y="254" class="m-txt" font-size="11.5">体积相等 ⇒ 必存在一点 (ξ, η) ∈ D，使得 ∬ f(x, y) dσ = f(ξ, η) · σ</text>
   </svg>
-  <figcaption><b>中值定理说的是：曲顶柱体一定能被「等体积的平顶柱体」替换。</b>左边是真实的曲顶柱体，顶面高低起伏；右边这个平顶柱体底面积完全相同，只是高度取成了某个常数值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mo>ξ</mo><mo>,</mo><mo>η</mo><mo>)</mo></math></span>。<em>定理保证的不是「大概相等」，而是「一定存在这样的一个点」</em>——这个高度不是随便选的，它恰好等于该区域上函数值的加权平均，位置就在区域内部某个地方。</figcaption>
+  <figcaption><b>中值定理几何意义：</b>曲顶柱体必能换成等体积的平顶柱体。</figcaption>
 </figure>
-
-<h2 id="s6">两道例题：用性质能做什么</h2>
-
-<div class="ex">
-  <p class="ex-h"><span class="n">例 1</span><span class="ex-q">已知 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mn>4</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>g</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math></span>，区域 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 的面积为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn></math></span>，求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mrow><mo stretchy="true">[</mo><mn>2</mn><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>−</mo><mn>3</mn><mi>g</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>+</mo><mn>1</mn><mo stretchy="true">]</mo></mrow><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span>。</span></p>
-  <div class="sol">
-    <span class="lbl">思路：整个式子拆成三块，每块各用一条性质</span>
-    <p>由<strong>线性</strong>（性质 ①），加减可以拆开、常数系数可以提到积分号外：</p>
-    <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mrow><mo stretchy="true">[</mo><mn>2</mn><mi>f</mi><mo>−</mo><mn>3</mn><mi>g</mi><mo>+</mo><mn>1</mn><mo stretchy="true">]</mo></mrow><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mn>2</mn><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>−</mo><mn>3</mn><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>g</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>+</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></div>
-    <p>前两块直接把已知数代进去；第三块用<strong>性质 ③</strong>，它是「高为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 的平顶柱体」，数值上等于区域面积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn></math></span>：</p>
-    <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>=</mo><mn>2</mn><mo>×</mo><mn>4</mn><mo>−</mo><mn>3</mn><mo>×</mo><mo>(</mo><mo form="prefix">−</mo><mn>2</mn><mo>)</mo><mo>+</mo><mn>3</mn><mo>=</mo><mn>8</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>1</mn><mn>7</mn></math></div>
-    <div class="trap">
-      <span class="lbl">这一步最容易错</span>
-      <p><span class="bad">把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>3</mn><mo>×</mo><mo>(</mo><mo form="prefix">−</mo><mn>2</mn><mo>)</mo></math></span> 算成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>6</mn></math></span>。</span><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>g</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math></span> 是个负数，函数前面又有一个负号，两者相乘是正数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>6</mn></math></span>。另外别漏掉那个孤独的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>——它不是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>，它代表 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mo>σ</mo></math></span>，这一步正好考「性质③有没有记住」。</p>
-    </div>
-  </div>
-</div>
-
-<div class="ex">
-  <p class="ex-h"><span class="n">例 2</span><span class="ex-q">估计二重积分 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>I</mi><mo>=</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span> 的值，其中 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi><mo>:</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>≤</mo><mn>1</mn></math></span>。</span></p>
-  <div class="sol">
-    <span class="lbl">思路：估值性质要三个数——最小值、最大值、面积</span>
-    <p>区域 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 是单位圆盘，面积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>=</mo><mo>π</mo></math></span>。</p>
-    <p>再看被积函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></span>。分母在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 上从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 变到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span>：</p>
-    <ul class="tight">
-      <li>在圆心 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 处 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>0</mn></math></span>，分母最小，函数取到<strong>最大值</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>M</mi><mo>=</mo><mn>1</mn></math></span>；</li>
-      <li>在圆周上 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></math></span>，分母最大，函数取到<strong>最小值</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>。</li>
-    </ul>
-    <p>代入估值性质 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi><mo>σ</mo><mo>≤</mo><mspace width="0.25em"></mspace><mi>I</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi><mo>σ</mo></math></span>，得</p>
-    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>π</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≤</mo><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>≤</mo><mo>π</mo></math></div>
-    <p><strong>连一次原函数都没求，就得到了积分的上下界。</strong>这就是估值的用处——当被积函数根本积不出来、或者只是想知道个大概数量级时，它能立刻给答案。</p>
-    <div class="why">
-      <span class="lbl">为什么极值点出现在「圆心」和「圆周」上</span>
-      <p>因为函数只通过 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></math></span> 这个整体依赖 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span>，而 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></math></span> 在圆盘上的最小值、最大值分别是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span> 和 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>。分母最小对应函数最大，所以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>M</mi><mo>=</mo><mn>1</mn></math></span> 出现在圆心；分母最大对应函数最小，所以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span> 在整条圆周上都取到。</p>
-      <p>顺带说一句，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi></math></span> 在<strong>一整条曲线</strong>上取到没关系，估值性质只要求存在最小值，不要求它唯一。</p>
-    </div>
-  </div>
-</div>
 
 <div class="recall">
   <span class="lbl">记忆入口 · 一眼回忆</span>
-
-  <h3>一句话</h3>
-  <p>二重积分 = <strong>把区域切碎、每块取一点当代表、乘面积求和、再让每块都变小</strong>。</p>
-
-  <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mi>f</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mo>λ</mo><mo>→</mo><mn>0</mn></mrow></munder><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></div>
-
-  <h3>四步</h3>
-  <ol class="tight">
-    <li>分割：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>D</mi></math></span> 任意切成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi></math></span> 块，面积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span></li>
-    <li>近似：块内任取一点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span>，用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo></math></span> 当高</li>
-    <li>求和：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∑</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mo>ξ</mo><mi>i</mi></msub><mo>,</mo><msub><mo>η</mo><mi>i</mi></msub><mo>)</mo><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span></li>
-    <li>取极限：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mn>0</mn></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo></math></span> = 小块直径的最大者）</li>
-  </ol>
-
-  <h3>三个必须说清的点</h3>
-  <dl class="kv">
-    <dt><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo></math></span> 是什么</dt><dd>小块上<strong>最远两点</strong>的距离叫直径，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo></math></span> 是所有直径里的<strong>最大者</strong></dd>
-    <dt>为什么不用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi><mo>→</mo><mo>∞</mo></math></span></dt><dd>块多 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>≠</mo></math></span> 块小；有一块没切小，误差就压不住</dd>
-    <dt><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span> 怎么写</dt><dd>直角坐标下切成小长方形，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>；换成极坐标会多一个 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi></math></span></dd>
-  </dl>
-
-  <h3>几何意义</h3>
+  <div class="chain">
+    <span class="n"><b>分割</b> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi></math></span> 块</span><span class="ar">→</span>
+    <span class="n"><b>近似</b> 取点当高</span><span class="ar">→</span>
+    <span class="n"><b>求和</b> 乘 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub></math></span></span><span class="ar">→</span>
+    <span class="n"><b>取极限</b> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span></span>
+  </div>
   <ul class="tight">
-    <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≥</mo><mn>0</mn></math></span>：积分值 = 曲顶柱体体积</li>
-    <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mn>0</mn></math></span>：积分值 = 体积的<strong>相反数</strong>（因为「负高 × 正面」一路都是负的）</li>
-    <li>有正有负：正负部分相抵，看谁占上风</li>
-  </ul>
-
-  <h3>七条性质（照着一元记）</h3>
-  <ul class="tight">
-    <li>线性；区域可加；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mo>σ</mo></math></span>（面积）</li>
-    <li>保号 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>g</mi><mo>⇒</mo><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>≤</mo><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>g</mi></math></span>；<strong>注意 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mo>σ</mo><mo>&gt;</mo><mn>0</mn></math></span> 才不变号</strong></li>
-    <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mo stretchy="true">|</mo><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>f</mi><mo stretchy="true">|</mo></mrow><mo>≤</mo><mo largeop="true" movablelimits="true">∬</mo><mo>|</mo><mi>f</mi><mo>|</mo></math></span></li>
-    <li>估值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi><mo>σ</mo><mo>≤</mo><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi><mo>σ</mo></math></span>；中值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>=</mo><mi>f</mi><mo>(</mo><mo>ξ</mo><mo>,</mo><mo>η</mo><mo>)</mo><mo>σ</mo></math></span></li>
-  </ul>
-
-  <h3>两个坑</h3>
-  <ul class="tight">
-    <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>⋅</mo><mspace width="0.25em"></mspace><mi>g</mi></math></span> <strong>不能</strong>拆成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>⋅</mo><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>g</mi></math></span>（先乘后积 ≠ 先积后乘）</li>
-    <li>「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo></math></span> 等于面积」是<strong>数值上</strong>相等，体积和面积的量纲并不相同</li>
+    <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo></math></span> 是最大直径，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span> 不可换成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi><mo>→</mo><mo>∞</mo></math></span>；直角坐标下 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>。</li>
+    <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>f</mi><mi>g</mi><mo>≠</mo><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>⋅</mo><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>g</mi></math></span>；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mo>σ</mo></math></span> 仅在数值上相等。</li>
+    <li>保号、估值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>m</mi><mo>σ</mo><mo>≤</mo><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mi>M</mi><mo>σ</mo></math></span> 与中值定理 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo largeop="true" movablelimits="true">∬</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>=</mo><mi>f</mi><mo>(</mo><mo>ξ</mo><mo>,</mo><mo>η</mo><mo>)</mo><mo>σ</mo></math></span> 均依赖 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><msub><mo>σ</mo><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></math></span>。</li>
   </ul>
 </div>
 
 <div class="conn">
   <div>
-    <div class="k">前置知识</div>
+    <div class="k">前置</div>
     <ul>
-      <li><a href="../P045-定积分的定义/index.html">定积分的定义</a> 定积分的定义（分割、近似、求和、取极限）</li>
-      <li><a href="../P046-定积分的性质/index.html">定积分的性质</a> 定积分的性质（七条性质的原型都在这里）</li>
-      <li><span class="cur">二元函数的定义域、有界闭区域、连续与介值定理</span></li>
+      <li><a href="../P045-定积分的定义/index.html">定积分的定义</a> 定积分的定义</li>
+      <li><a href="../P046-定积分的性质/index.html">定积分的性质</a> 定积分的性质</li>
     </ul>
   </div>
   <div>
-    <div class="k">接下来</div>
+    <div class="k">后续</div>
     <ul>
-      <li><a href="../P088-二重积分｜直角坐标/index.html">二重积分｜直角坐标</a> 二重积分·直角坐标（化为累次积分、交换次序）</li>
-      <li><a href="../P089-二重积分｜极坐标/index.html">二重积分｜极坐标</a> 二重积分·极坐标（面积元素为什么多一个 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>r</mi></math></span>）</li>
-      <li><span class="cur">富比尼定理与累次积分的上下限确定</span></li>
+      <li><a href="../P088-二重积分｜直角坐标/index.html">二重积分｜直角坐标</a> 二重积分·直角坐标</li>
+      <li><a href="../P089-二重积分｜极坐标/index.html">二重积分｜极坐标</a> 二重积分·极坐标</li>
     </ul>
   </div>
   <div>
-    <div class="k">容易混</div>
+    <div class="k">易混</div>
     <ul>
-      <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mn>0</mn></math></span> <strong>不是</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi><mo>→</mo><mo>∞</mo></math></span>：极限是对「每块都小」取的</li>
-      <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mn>0</mn></math></span> 时积分是负的，不是「面积」，是体积的相反数</li>
-      <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><munder><mo largeop="true" movablelimits="true">∬</mo><mrow><mi>D</mi></mrow></munder><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mo>σ</mo><mo>=</mo><mo>σ</mo></math></span> 里的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo></math></span> 是<strong>区域面积</strong>，不是某个函数</li>
+      <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>λ</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span> vs <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi><mo>→</mo><mo>∞</mo></math></span></li>
+      <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>≤</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span> 时积分为体积相反数</li>
+      <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo></math></span> 是区域面积，非函数</li>
     </ul>
   </div>
 </div>
@@ -1266,12 +1184,10 @@ figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-styl
   </article>
   <aside class="toc">
     <div class="toc-t">本节骨架</div>
-    <a href="#s1">引例一：曲顶柱体的体积</a>
-    <a href="#s2">引例二：不均匀薄片的质量</a>
-    <a href="#s3">定义：λ→0 里面的每个字都要看清</a>
-    <a href="#s4">几何意义与「面积元素」的写法</a>
-    <a href="#s5">七条性质，与定积分逐条对照</a>
-    <a href="#s6">两道例题：用性质能做什么</a>
+    <a href="#s1">一、两个引例：体积与质量</a>
+    <a href="#s2">二、二重积分的定义与几何意义</a>
+    <a href="#s3">三、七条性质（与定积分平行对照）</a>
+    <a class="sub" href="#s4">课上重点交代的细节与推导</a>
   </aside>
 </div>
 </body>

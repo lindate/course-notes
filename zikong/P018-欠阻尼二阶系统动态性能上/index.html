@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>欠阻尼二阶系统的动态性能指标：超调、峰值时间与阻尼比（上） · 自动控制原理笔记</title>
-<meta name="description" content="（待 Agent 撰写）">
+<title>欠阻尼二阶系统：极点表示、阶跃响应与三大核心公式 · 自动控制原理笔记</title>
+<meta name="description" content="这是《自动控制原理》最硬核的一节之一。从闭环极点的直角 / 极坐标双表示出发，完整推导出欠阻尼单位阶跃响应，最终凝练出必须记一辈子的动态性能三大公式——tp=πωd、σ%=e−ξπ1−ξ2×100%、ts=3.5ξωn，并记住三条速检锚点线。">
 <meta name="color-scheme" content="light dark">
 <style>
 /* ==========================================================================
@@ -695,32 +695,45 @@ figcaption {
 figcaption b { color: var(--ink-2); font-weight: 600; }
 
 /* SVG 内通用配色（图内元素统一用这些变量，保证暗色下可读） */
-figure.fig svg .m-line   { stroke: var(--ink-2); }
-figure.fig svg .m-thin   { stroke: var(--line-2); }
-figure.fig svg .m-acc    { stroke: var(--accent); }
-figure.fig svg .m-good   { stroke: var(--good); }
-figure.fig svg .m-warn   { stroke: var(--warn); }
+figure.fig svg .m-line   { stroke: var(--ink-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-thin   { stroke: var(--line-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-acc    { stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-good   { stroke: var(--good); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-warn   { stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-vio    { stroke: var(--violet); stroke-linecap: round; stroke-linejoin: round; }
+/* 彩色文字标注：必须仅 fill 不 stroke，避免出现黑芯粗彩边 */
+figure.fig svg text.m-acc  { fill: var(--accent); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-good { fill: var(--good);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-warn { fill: var(--warn);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-vio  { fill: var(--violet); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-line { fill: var(--ink-2);  stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-thin { fill: var(--ink-3);  stroke: none; font-family: var(--sans); }
 figure.fig svg .m-fill   { fill: var(--ink-2); }
 figure.fig svg .m-fill-a { fill: var(--accent); }
 figure.fig svg .m-fill-g { fill: var(--good); }
 figure.fig svg .m-fill-w { fill: var(--warn); }
-figure.fig svg .m-vio    { stroke: var(--violet); }
 figure.fig svg .m-fill-v { fill: var(--violet); }
 figure.fig svg .m-bg     { fill: var(--paper); }
 figure.fig svg .m-bg-a   { fill: var(--accent-bg); }
 figure.fig svg .m-bg-g   { fill: var(--good-bg); }
+figure.fig svg .m-bg-w   { fill: var(--warn-bg); }
+figure.fig svg .m-bg-v   { fill: var(--violet-bg); }
 /* 虚线框：注意 SVG 的「表示属性」里不能写 var()，必须走 class */
-figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .45; }
-figure.fig svg .m-box-g  { fill: none; stroke: var(--good); stroke-dasharray: 3 3; opacity: .45; }
+figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-g  { fill: none; stroke: var(--good);   stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-w  { fill: none; stroke: var(--warn);   stroke-dasharray: 3 3; opacity: .55; }
 /* 区域 / 挖洞：「区域与其边界」这类关系图需要大块底色和挖空 */
 figure.fig svg .m-area   { fill: var(--accent-bg); stroke: none; }
 figure.fig svg .m-hole   { fill: var(--paper); stroke: var(--line-2); }
 /* 关系图里被强调的那个面板 */
 figure.fig svg .m-panel-hi { fill: var(--accent-bg); stroke: var(--accent); }
 /* 关系图用的面板：需要同时带 fill 和 stroke，所以单独给类 */
-figure.fig svg .m-panel   { fill: var(--paper); stroke: var(--line-2); }
+figure.fig svg .m-panel   { fill: var(--paper);     stroke: var(--line-2); }
 figure.fig svg .m-panel-a { fill: var(--accent-bg); stroke: var(--accent-line); stroke-dasharray: 4 3; }
-figure.fig svg .m-panel-s { fill: var(--paper-2); stroke: var(--line); }
+figure.fig svg .m-panel-s { fill: var(--paper-2);   stroke: var(--line); }
+figure.fig svg .m-panel-g { fill: var(--good-bg);   stroke: var(--good); }
+figure.fig svg .m-panel-w { fill: var(--warn-bg);   stroke: var(--warn-line); }
+figure.fig svg .m-panel-v { fill: var(--violet-bg); stroke: var(--violet); }
 figure.fig svg .m-txt    { fill: var(--ink); font-family: var(--sans); }
 figure.fig svg .m-sub    { fill: var(--ink-3); font-family: var(--sans); }
 figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-style: italic; }
@@ -993,28 +1006,471 @@ figure.fig svg .d-band-v { fill: var(--violet-bg); stroke: none; opacity: .55; }
   <article class="doc numbered">
   <header class="doc-head">
     <div class="crumb"><b>第 3 章  线性系统的时域分析与校正</b><span class="sep">·</span>卢京潮《自动控制原理》· 西北工业大学<span class="sep">·</span>第 18 讲</div>
-    <h1 class="title"><span class="pnum">P018</span>欠阻尼二阶系统的动态性能指标：超调、峰值时间与阻尼比（上）</h1>
-    <div class="lede"><span class="lbl">一句话核心</span><p>（待 Agent 撰写）</p></div>
-    <div class="meta"><span>时长 46m37s</span><span class="w" title="考试权重">●●●●○</span><a href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18" target="_blank" rel="noopener">原视频 ↗</a></div>
+    <h1 class="title"><span class="pnum">P018</span>欠阻尼二阶系统：极点表示、阶跃响应与三大核心公式</h1>
+    <div class="lede"><span class="lbl">一句话核心</span><p>这是《自动控制原理》最硬核的一节之一。从<strong>闭环极点的直角 / 极坐标双表示</strong>出发，完整推导出欠阻尼单位阶跃响应，最终凝练出必须记一辈子的<strong>动态性能三大公式</strong>——<mark><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><msub><mo>ω</mo><mi>d</mi></msub></mrow></mfrac></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mfrac><mrow><mo>ξ</mo><mo>π</mo></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></msup><mo>×</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mo>.</mo><mn>5</mn></mrow><mrow><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></mrow></mfrac></math></span></mark>，并记住三条速检锚点线。</p></div>
+    <div class="meta"><span>时长 46m37s</span><span class="w" title="考试权重">●●●●●</span><a href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18" target="_blank" rel="noopener">原视频 ↗</a></div>
   </header>
 <div class="vmap">
-  <span class="lbl">视频地图 · 点时间戳可直接跳回原视频的对应位置</span>
+  <span class="lbl">视频地图 · 点时间戳可直接跳回原视频对应位置</span>
   <ol>
-    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=1">00:01</a><span class="vv"><b>开场</b>：本节要点。</span></li>
+    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=6">00:06</a><span class="vv"><b>开场与回顾</b>：复盘一阶 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mi>T</mi></math></span> 与过阻尼查图法，进入欠阻尼核心。</span></li>
+    <li><span class="no">02</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=421">07:01</a><span class="vv"><b>极点双表示</b>：直角坐标 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>±</mo><mspace width="0.25em"></mspace><mi>j</mi><msub><mo>ω</mo><mi>d</mi></msub></math></span> 与极坐标模 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span>、极角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span>。</span></li>
+    <li><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=698">11:38</a><span class="vv"><b>推导阶跃响应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span></b>：配项、复位移反变换与三角和角公式合成。</span></li>
+    <li><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=1018">16:58</a><span class="vv"><b>零阻尼特例（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn></math></span>）</b>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>t</mi></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mo>∞</mo></math></span>，工程不可用。</span></li>
+    <li><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=1156">19:16</a><span class="vv"><b>包络线与巧求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span></b>：用脉冲响应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>h</mi><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn></math></span> 捷径推出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mo>π</mo><mo>/</mo><msub><mo>ω</mo><mi>d</mi></msub></math></span>。</span></li>
+    <li><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=1617">26:57</a><span class="vv"><b>推导超调量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span></b>：仅与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>（即 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span>）有关，同射线极点超调相同。</span></li>
+    <li><span class="no">07</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=1896">31:36</a><span class="vv"><b>调节时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 困境与包络法</b>：60 分 vs 59.9 分跳变，工程化简 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>5</mn><mo>/</mo><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>)</mo></math></span>。</span></li>
+    <li><span class="no">08</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=2317">38:37</a><span class="vv"><b>三大核心公式定型</b>：实部管 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span>、虚部管 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span>、实虚比管 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span>。</span></li>
+    <li><span class="no">09</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=2410">40:10</a><span class="vv"><b>例题（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span> 与调参 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span>）</b>：套公式算三指标，附三大必背锚点。</span></li>
   </ol>
 </div>
 
 <div class="legend">
-  <span class="role r-core">视频核心</span>
-  <span class="role r-pre">前置补课</span>
-  <span class="role r-exam">考研补充</span>
-  <span class="role r-ext">知识拓展</span>
+  <span class="role r-core">视频核心</span> 老师课上实际讲授（正文默认）
+  <span class="role r-pre">前置补课</span> 零基础直觉与最小够用数学
+  <span class="role r-exam">考研补充</span> 记忆口诀与速检锚点
+  <span class="role r-ext">知识拓展</span> 有价值但当前可跳过
 </div>
 
-<p>（本课 page.html 等待 Agent 填充正文）</p>
+<h2 id="s1">一、闭环极点的两种表示：直角坐标 vs 极坐标</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=421">07:01</a>承接 <a href="../P017-一阶与过阻尼二阶系统下/index.html">一阶与过阻尼二阶系统下</a> 的标准闭环传函，当阻尼比落在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mo>ξ</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>1</mn></math></span> 时，系统称为<strong>欠阻尼二阶系统</strong>——这是全书最核心、最具代表性的系统。先写出其标准闭环传函并解特征方程 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>s</mi><mo>+</mo><msubsup><mo>ω</mo><mi>n</mi><mn>2</mn></msubsup><mo>=</mo><mn>0</mn></math></span>，得到左半 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面上一对共轭复根（因上下关于实轴镜像对称，通常只画上半平面一根 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>λ</mo><mn>1</mn></msub></math></span>）：</p>
+
+<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Φ</mo><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msubsup><mo>ω</mo><mi>n</mi><mn>2</mn></msubsup></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>s</mi><mo>+</mo><msubsup><mo>ω</mo><mi>n</mi><mn>2</mn></msubsup></mrow></mfrac><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mo>λ</mo><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>±</mo><mspace width="0.25em"></mspace><mi>j</mi><msub><mo>ω</mo><mi>n</mi></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mo form="prefix">−</mo><mo>σ</mo><mo>±</mo><mspace width="0.25em"></mspace><mi>j</mi><msub><mo>ω</mo><mi>d</mi></msub></math></div>
+
+<p>其中实部大小 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>=</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></math></span>，虚部 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>d</mi></msub><mo>=</mo><msub><mo>ω</mo><mi>n</mi></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></math></span>（称<strong>阻尼振荡频率</strong>）。这是<strong>直角坐标表示</strong>。若从原点画一条矢量指向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>λ</mo><mn>1</mn></msub></math></span>，马上得出极坐标两要素：矢量的模（离原点距离）恰好是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span>；而从<strong>负实轴顺时针</strong>转到该矢量的夹角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>∈</mo><mo>(</mo><msup><mn>0</mn><mo>∘</mo></msup><mo>,</mo><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>)</mo></math></span>（老师特称带引号的“极角”），满足：</p>
+
+<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>|</mo><msub><mo>λ</mo><mn>1</mn></msub><mo>|</mo><mo>=</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mi mathvariant="normal">cos</mi><mo>β</mo><mo>=</mo><mo>ξ</mo><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mi mathvariant="normal">sin</mi><mo>β</mo><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></math></div>
+
+<div class="blk pre">
+  <span class="lbl">前置补课 · 零基础看懂复平面上的直角三角形</span>
+  <p>把复数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>+</mo><mi>j</mi><msub><mo>ω</mo><mi>d</mi></msub></math></span> 直接当成平面上的坐标点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">−</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>,</mo><mspace width="1em"></mspace><msub><mo>ω</mo><mi>d</mi></msub><mo>)</mo></math></span>：横边长 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></math></span>，竖边长 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></math></span>。用勾股定理一算斜边：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msubsup><mo>ω</mo><mi>n</mi><mn>2</mn></msubsup><mo>(</mo><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup><mo>)</mo></mrow></msqrt><mo>=</mo><msub><mo>ω</mo><mi>n</mi></msub></math></span>！再看夹角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span>：邻边比斜边就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>β</mo><mo>=</mo><mo>ξ</mo></math></span>，对边比斜边就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mo>β</mo><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></math></span>——整个极坐标关系全在这一张初三直角三角形里。</p>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 218" role="img" aria-label="欠阻尼二阶系统闭环极点在s平面上半平面的直角坐标与极坐标几何关系图：标出实部负ξωn、虚部jωn根号1减ξ平方、矢量模ωn以及从负实轴顺时针量取的夹角β">
+    <defs>
+      <marker id="p18f1k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p18f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+    </defs>
+
+    <rect x="10" y="10" width="334" height="198" rx="5" class="m-panel-s"/>
+    <text x="177" y="28" class="m-txt" font-size="11.5" text-anchor="middle">上半 s 平面：极点 λ₁ 的几何骨架</text>
+    <line x1="28" y1="176" x2="324" y2="176" class="d-line" marker-end="url(#p18f1k)"/>
+    <line x1="284" y1="194" x2="284" y2="42" class="d-line" marker-end="url(#p18f1k)"/>
+    <text x="328" y="180" class="m-math" font-size="11">σ</text>
+    <text x="292" y="48" class="m-math" font-size="11">jω</text>
+    <text x="292" y="190" class="m-sub" font-size="10.5">0</text>
+
+    <polygon points="284,176 154,176 154,74" class="m-area"/>
+    <line x1="284" y1="176" x2="158" y2="77" class="d-acc" marker-end="url(#p18f1a)"/>
+    <line x1="154" y1="74" x2="154" y2="176" class="m-vio d-dash"/>
+    <line x1="154" y1="74" x2="284" y2="74" class="m-thin d-dash"/>
+    <rect x="154" y="166" width="10" height="10" class="m-line" fill="none"/>
+
+    <text x="154" y="78" class="m-acc" font-size="15" text-anchor="middle">×</text>
+    <text x="128" y="64" class="m-acc" font-size="11.5" text-anchor="middle">λ₁</text>
+
+    <path d="M244,176 A40,40 0 0,1 253,151" class="m-warn" fill="none" stroke-width="1.8"/>
+    <text x="234" y="164" class="m-warn" font-size="12" text-anchor="middle">β</text>
+
+    <text x="214" y="112" class="m-acc" font-size="12" text-anchor="middle">模 = ωₙ</text>
+    <text x="218" y="194" class="m-txt" font-size="11" text-anchor="middle">−ξωₙ（实部）</text>
+    <text x="96" y="128" class="m-vio" font-size="11" text-anchor="middle">ω<tspan font-size="10.5" dy="2.5">d</tspan><tspan dy="-2.5"> = ωₙ√(1−ξ²)</tspan></text>
+    <text x="96" y="144" class="m-sub" font-size="10.5" text-anchor="middle">（虚部）</text>
+
+    <rect x="356" y="10" width="274" height="94" rx="5" class="m-panel-hi"/>
+    <text x="493" y="30" class="m-acc" font-size="11.5" text-anchor="middle">两种坐标互换（推导必用）</text>
+    <text x="493" y="54" class="m-math" font-size="12" text-anchor="middle">直角：λ₁ = −ξωₙ + jωₙ√(1−ξ²)</text>
+    <text x="493" y="78" class="m-math" font-size="12" text-anchor="middle">极坐标：模 = ωₙ，cosβ = ξ</text>
+    <text x="493" y="96" class="m-sub" font-size="10.5" text-anchor="middle">sinβ = √(1−ξ²)，β 从负实轴顺时针量</text>
+
+    <rect x="356" y="114" width="274" height="94" rx="5" class="m-panel-w"/>
+    <text x="493" y="135" class="m-warn" font-size="11.5" text-anchor="middle">几何直觉一眼通（为后文埋伏笔）</text>
+    <text x="493" y="158" class="m-txt" font-size="11" text-anchor="middle">• 离虚轴距离 ξωₙ → 管收敛快慢（tₛ）</text>
+    <text x="493" y="178" class="m-txt" font-size="11" text-anchor="middle">• 离实轴高度 ω<tspan font-size="10.5" dy="2.5">d</tspan><tspan dy="-2.5"> → 管振荡快慢（tₚ）</tspan></text>
+    <text x="493" y="198" class="m-txt" font-size="11" text-anchor="middle">• 射线夹角 β（ξ）→ 独自管超调（σ%）</text>
+  </svg>
+  <figcaption><b>记住这张直角三角形，本节和下节一半的推导都迎刃而解。</b>注意 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 是从<strong>负实轴顺时针</strong>量的，不同于普通数学从正实轴逆时针量的极角。</figcaption>
+</figure>
+
+<h2 id="s2">二、单位阶跃响应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 推导与零阻尼特例</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=698">11:38</a>按时域套路，先求精确的单位阶跃响应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span>，再去按定义量超调量与调节时间。老师因为这一段格外重要，把每一步配项都拆得很细：给闭环传函乘以单位阶跃像函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>/</mo><mi>s</mi></math></span>，在分子里先加上再减去 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>s</mi></math></span>，把分式拆开，再将分母配方成广义平方和 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi>s</mi><mo>+</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msubsup><mo>ω</mo><mi>d</mi><mn>2</mn></msubsup></math></span>：</p>
+
+<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>H</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msubsup><mo>ω</mo><mi>n</mi><mn>2</mn></msubsup></mrow><mrow><mi>s</mi><mo>(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>s</mi><mo>+</mo><msubsup><mo>ω</mo><mi>n</mi><mn>2</mn></msubsup><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>s</mi><mo>+</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></mrow><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msubsup><mo>ω</mo><mi>d</mi><mn>2</mn></msubsup></mrow></mfrac><mo>−</mo><mfrac><mrow><mo>ξ</mo></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>⋅</mo><mfrac><mrow><msub><mo>ω</mo><mi>d</mi></msub></mrow><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msubsup><mo>ω</mo><mi>d</mi><mn>2</mn></msubsup></mrow></mfrac></math></div>
+
+<div class="blk pre">
+  <span class="lbl">前置补课 · 这一步只需会套哪两条拉氏反变换？</span>
+  <p>零基础同学不必怕这一长串分式，核心就两件事：先按 <a href="../P008-拉氏反变换与传递函数（上）/index.html">拉氏反变换与传递函数（上）</a> 的<strong>复位移定理</strong>（把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 换成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi><mo>+</mo><mi>a</mi></math></span>，时域就多乘衰减因子 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>a</mi><mi>t</mi></mrow></msup></math></span>）查表反变换：</p>
+  <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mi>s</mi><mo>+</mo><mi>a</mi></mrow><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mi>a</mi><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msup><mo>ω</mo><mn>2</mn></msup></mrow></mfrac><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>→</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>a</mi><mi>t</mi></mrow></msup><mi mathvariant="normal">cos</mi><mo>ω</mo><mspace width="0.25em"></mspace><mi>t</mi><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mfrac><mrow><mo>ω</mo></mrow><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mi>a</mi><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msup><mo>ω</mo><mn>2</mn></msup></mrow></mfrac><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>→</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>a</mi><mi>t</mi></mrow></msup><mi mathvariant="normal">sin</mi><mo>ω</mo><mspace width="0.25em"></mspace><mi>t</mi></math></div>
+  <p>取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi><mo>=</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>,</mo><mspace width="1em"></mspace><mo>ω</mo><mo>=</mo><msub><mo>ω</mo><mi>d</mi></msub></math></span> 反变换后，提取公因子 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>t</mi></mrow></msup></math></span>，把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mi mathvariant="normal">sin</mi><mo>β</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mi mathvariant="normal">cos</mi><mo>β</mo></math></span> 代入，再用高中两角和公式合成一项正弦：</p>
+  <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi mathvariant="normal">sin</mi><mo>β</mo><mi mathvariant="normal">cos</mi><msub><mo>ω</mo><mi>d</mi></msub><mspace width="0.25em"></mspace><mi>t</mi><mo>+</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mi mathvariant="normal">sin</mi><msub><mo>ω</mo><mi>d</mi></msub><mspace width="0.25em"></mspace><mi>t</mi><mo>=</mo><mi mathvariant="normal">sin</mi><mo>(</mo><msub><mo>ω</mo><mi>d</mi></msub><mspace width="0.25em"></mspace><mi>t</mi><mo>+</mo><mo>β</mo><mo>)</mo></math></div>
+</div>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=927">15:27</a>做完拉氏反变换并提公因子、合角化简，得到欠阻尼二阶系统的<strong>单位阶跃响应公式</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mo>ξ</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>1</mn></math></span>）：</p>
+
+<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>t</mi></mrow></msup><mi mathvariant="normal">sin</mi><mo>(</mo><msub><mo>ω</mo><mi>d</mi></msub><mspace width="0.25em"></mspace><mi>t</mi><mo>+</mo><mo>β</mo><mo>)</mo></math></div>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=1018">16:58</a>先代入特例 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn></math></span>（此时 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>）看<strong>零阻尼系统</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">sin</mi><mo>(</mo><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>t</mi><mo>+</mo><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>t</mi></math></span>。曲线在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span> 和 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span> 之间永不停歇地来回晃荡，因此 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mo>−</mo><mn>1</mn></mrow><mrow><mn>1</mn></mrow></mfrac><mo>=</mo><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mo>∞</mo></math></span></strong>。老师拿高射炮打比方：炮口瞄准飞机却始终左右猛晃停不下来，工程上根本没法用——之后便专心研究欠阻尼（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mo>ξ</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>1</mn></math></span>）。</p>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 228" role="img" aria-label="左图为欠阻尼二阶系统单位阶跃响应曲线与上下指数衰减包络线，标出峰值时间tp、超调量与包络进入误差带时刻ts；右图为零阻尼系统在0到2之间等幅持续振荡曲线对比">
+    <defs>
+      <marker id="p18f2k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p18f2w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-w"/></marker>
+    </defs>
+
+    <rect x="10" y="10" width="414" height="208" rx="5" class="m-panel-s"/>
+    <text x="217" y="28" class="m-txt" font-size="11.5" text-anchor="middle">欠阻尼响应 h(t) 被锁在上下指数包络线之间（ξ = 0.35）</text>
+
+    <rect x="52" y="91.5" width="360" height="10.7" class="m-area"/>
+    <line x1="46" y1="204" x2="416" y2="204" class="d-line" marker-end="url(#p18f2k)"/>
+    <line x1="52" y1="210" x2="52" y2="38" class="d-line" marker-end="url(#p18f2k)"/>
+    <line x1="52" y1="96.9" x2="412" y2="96.9" class="m-thin d-dash"/>
+    <text x="45" y="101" class="m-sub" font-size="10.5" text-anchor="end">1</text>
+    <text x="45" y="208" class="m-sub" font-size="10.5" text-anchor="end">0</text>
+    <text x="414" y="216" class="m-math" font-size="11" text-anchor="end">t</text>
+
+    <path d="M52.0,41.2 L58.0,41.2 L64.0,41.2 L70.0,41.2 L76.0,41.2 L82.0,41.2 L88.0,41.2 L94.0,41.2 L100.0,41.2 L106.0,41.2 L112.0,41.2 L118.0,44.0 L124.0,47.5 L130.0,50.9 L136.0,54.0 L142.0,56.9 L148.0,59.6 L154.0,62.1 L160.0,64.5 L166.0,66.7 L172.0,68.7 L178.0,70.6 L184.0,72.4 L190.0,74.1 L196.0,75.6 L202.0,77.0 L208.0,78.4 L214.0,79.6 L220.0,80.8 L226.0,81.9 L232.0,82.9 L238.0,83.8 L244.0,84.7 L250.0,85.6 L256.0,86.3 L262.0,87.0 L268.0,87.7 L274.0,88.3 L280.0,88.9 L286.0,89.4 L292.0,90.0 L298.0,90.4 L304.0,90.9 L310.0,91.3 L316.0,91.6 L322.0,92.0 L328.0,92.3 L334.0,92.6 L340.0,92.9 L346.0,93.2 L352.0,93.5 L358.0,93.7 L364.0,93.9 L370.0,94.1 L376.0,94.3 L382.0,94.5 L388.0,94.6 L394.0,94.8 L400.0,94.9 L406.0,95.1 L412.0,95.2" class="m-vio d-dash" fill="none" stroke-width="1.3"/>
+    <path d="M52.0,201.9 L58.0,201.9 L64.0,196.3 L70.0,189.6 L76.0,183.3 L82.0,177.5 L88.0,172.0 L94.0,166.9 L100.0,162.2 L106.0,157.8 L112.0,153.7 L118.0,149.8 L124.0,146.3 L130.0,142.9 L136.0,139.8 L142.0,136.9 L148.0,134.2 L154.0,131.7 L160.0,129.3 L166.0,127.1 L172.0,125.1 L178.0,123.2 L184.0,121.4 L190.0,119.8 L196.0,118.2 L202.0,116.8 L208.0,115.4 L214.0,114.2 L220.0,113.0 L226.0,111.9 L232.0,110.9 L238.0,110.0 L244.0,109.1 L250.0,108.3 L256.0,107.5 L262.0,106.8 L268.0,106.1 L274.0,105.5 L280.0,104.9 L286.0,104.4 L292.0,103.9 L298.0,103.4 L304.0,102.9 L310.0,102.5 L316.0,102.2 L322.0,101.8 L328.0,101.5 L334.0,101.2 L340.0,100.9 L346.0,100.6 L352.0,100.4 L358.0,100.1 L364.0,99.9 L370.0,99.7 L376.0,99.5 L382.0,99.3 L388.0,99.2 L394.0,99.0 L400.0,98.9 L406.0,98.7 L412.0,98.6" class="m-vio d-dash" fill="none" stroke-width="1.3"/>
+    <path d="M52.0,204.0 L58.0,202.0 L64.0,196.3 L70.0,187.6 L76.0,176.8 L82.0,164.3 L88.0,151.0 L94.0,137.4 L100.0,124.1 L106.0,111.5 L112.0,100.0 L118.0,89.9 L124.0,81.4 L130.0,74.6 L136.0,69.4 L142.0,66.0 L148.0,64.2 L154.0,63.8 L160.0,64.7 L166.0,66.7 L172.0,69.6 L178.0,73.1 L184.0,77.0 L190.0,81.1 L196.0,85.3 L202.0,89.4 L208.0,93.2 L214.0,96.7 L220.0,99.7 L226.0,102.2 L232.0,104.2 L238.0,105.7 L244.0,106.6 L250.0,107.1 L256.0,107.1 L262.0,106.7 L268.0,106.1 L274.0,105.1 L280.0,104.0 L286.0,102.8 L292.0,101.5 L298.0,100.2 L304.0,98.9 L310.0,97.8 L316.0,96.7 L322.0,95.8 L328.0,95.1 L334.0,94.5 L340.0,94.1 L346.0,93.9 L352.0,93.7 L358.0,93.8 L364.0,93.9 L370.0,94.1 L376.0,94.4 L382.0,94.8 L388.0,95.2 L394.0,95.6 L400.0,96.0 L406.0,96.4 L412.0,96.7" class="m-acc" fill="none" stroke-width="2.1"/>
+
+    <line x1="152.6" y1="63.8" x2="152.6" y2="204" class="m-warn d-dash"/>
+    <circle cx="152.6" cy="63.8" r="3.5" class="m-fill-w"/>
+    <text x="152.6" y="216" class="m-warn" font-size="10.5" text-anchor="middle">tₚ</text>
+    <text x="190" y="54" class="m-warn" font-size="10.5">峰值 1 + σ%</text>
+
+    <line x1="352" y1="93.5" x2="352" y2="204" class="m-good d-dash"/>
+    <circle cx="352" cy="93.5" r="3.5" class="m-fill-g"/>
+    <text x="352" y="216" class="m-good" font-size="10.5" text-anchor="middle">tₛ（包络进 ±5%）</text>
+    <text x="278" y="68" class="m-vio" font-size="10.5" text-anchor="middle">上包络 1 + e⁻ξωₙᵗ/√(1−ξ²)</text>
+    <text x="240" y="156" class="m-vio" font-size="10.5" text-anchor="middle">下包络 1 − e⁻ξωₙᵗ/√(1−ξ²)</text>
+
+    <rect x="434" y="10" width="196" height="208" rx="5" class="m-panel-w"/>
+    <text x="532" y="28" class="m-warn" font-size="11.5" text-anchor="middle">零阻尼特例（ξ = 0）</text>
+    <line x1="448" y1="204" x2="620" y2="204" class="d-line" marker-end="url(#p18f2k)"/>
+    <line x1="454" y1="210" x2="454" y2="42" class="d-line" marker-end="url(#p18f2k)"/>
+    <line x1="454" y1="131.3" x2="616" y2="131.3" class="m-thin d-dash"/>
+    <line x1="454" y1="58.5" x2="616" y2="58.5" class="m-thin d-dash"/>
+    <text x="448" y="135" class="m-sub" font-size="10.5" text-anchor="end">1</text>
+    <text x="448" y="62" class="m-sub" font-size="10.5" text-anchor="end">2</text>
+    <path d="M454.0,204.0 L457.7,200.3 L461.4,189.8 L465.0,173.3 L468.7,152.6 L472.4,129.8 L476.1,107.1 L479.8,86.9 L483.5,71.1 L487.1,61.3 L490.8,58.6 L494.5,63.2 L498.2,74.6 L501.9,91.7 L505.5,112.7 L509.2,135.7 L512.9,158.1 L516.6,177.9 L520.3,193.0 L524.0,202.0 L527.6,203.8 L531.3,198.3 L535.0,186.1 L538.7,168.4 L542.4,147.0 L546.0,124.0 L549.7,101.7 L553.4,82.4 L557.1,68.0 L560.8,60.0 L564.5,59.1 L568.1,65.4 L571.8,78.4 L575.5,96.7 L579.2,118.4 L582.9,141.5 L586.5,163.5 L590.2,182.3 L593.9,195.9 L597.6,203.1 L601.3,203.1 L605.0,195.8 L608.6,182.1 L612.3,163.3 L616.0,141.2" class="m-warn" fill="none" stroke-width="1.8"/>
+    <text x="536" y="48" class="m-warn" font-size="10.5" text-anchor="middle">1 − cos(ωₙt)</text>
+    <text x="536" y="215" class="m-warn" font-size="10.5" text-anchor="middle">σ% = 100%，tₛ = ∞</text>
+  </svg>
+  <figcaption><b>正弦项只负责在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>1</mn></math></span> 间摇摆，指数项 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>t</mi></mrow></msup></math></span> 负责把振幅一路压扁到稳态值 1。</b>若 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn></math></span>，包络线不再收紧，系统便在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>∼</mo><mspace width="0.25em"></mspace><mn>2</mn></math></span> 间永久等幅振荡。</figcaption>
+</figure>
+
+<h2 id="s3">三、峰值时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span> 与超调量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 推导</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=1293">21:33</a>找第一个波峰（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span>）按微积分要令 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn></math></span>。直接对 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 求导有乘积法则很繁琐，老师教了一招<strong>绕道绝活</strong>：<a href="../P016-一阶与过阻尼二阶系统上/index.html">一阶与过阻尼二阶系统上</a> 刚证明过，<strong>阶跃响应的导数就是单位脉冲响应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span></strong>，而 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 就是闭环传函 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mi>s</mi><mo>)</mo></math></span> 直接做拉氏反变换！</p>
+
+<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>k</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>h</mi><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msup><mrow><mrow><mi>L</mi></mrow></mrow><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true">[</mo><mfrac><mrow><msubsup><mo>ω</mo><mi>n</mi><mn>2</mn></msubsup></mrow><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msubsup><mo>ω</mo><mi>d</mi><mn>2</mn></msubsup></mrow></mfrac><mo stretchy="true">]</mo></mrow><mo>=</mo><mfrac><mrow><msub><mo>ω</mo><mi>n</mi></msub></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>t</mi></mrow></msup><mi mathvariant="normal">sin</mi><mo>(</mo><msub><mo>ω</mo><mi>d</mi></msub><mspace width="0.25em"></mspace><mi>t</mi><mo>)</mo></math></div>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=1432">23:52</a>令 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn></math></span>：前面指数和系数永不为零，只能是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mo>(</mo><msub><mo>ω</mo><mi>d</mi></msub><mspace width="0.25em"></mspace><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn></math></span>，解得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>d</mi></msub><mspace width="0.25em"></mspace><mi>t</mi><mo>=</mo><mi>k</mi><mo>π</mo><mspace width="1em"></mspace><mo>(</mo><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>)</mo></math></span>。其中 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>=</mo><mn>0</mn></math></span> 是起点，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>=</mo><mn>1</mn></math></span> 是<strong>第一个最高峰</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>=</mo><mn>2</mn></math></span> 是第一个波谷，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>=</mo><mn>3</mn></math></span> 是第二个波峰……），立得<strong>峰值时间</strong>：</p>
+
+<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><msub><mo>ω</mo><mi>d</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><msub><mo>ω</mo><mi>n</mi></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></math></div>
+
+<p>一句话记住几何意义：<strong>峰值时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span> ＝ <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>π</mo></math></span> 除以根的虚部</strong>。只要把欠阻尼特征根求出来，拿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>π</mo></math></span> 直接除虚部，一秒出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span>！</p>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 248" role="img" aria-label="阶跃响应h(t)与脉冲响应k(t)=h'(t)上下对齐图：上方曲线的峰顶、谷底、次峰恰好分别对应下方脉冲响应的第1、2、3个过零点ω_d·t等于π、2π、3π">
+    <defs>
+      <marker id="p18f3k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+    </defs>
+
+    <rect x="10" y="10" width="620" height="228" rx="5" class="m-panel-s"/>
+    <text x="542" y="26" class="m-acc" font-size="11" text-anchor="middle">上：单位阶跃响应 h(t)</text>
+    <text x="534" y="158" class="m-vio" font-size="11" text-anchor="middle">下：单位脉冲响应 k(t) = h'(t)</text>
+
+    <line x1="54" y1="116" x2="612" y2="116" class="d-line" marker-end="url(#p18f3k)"/>
+    <line x1="62" y1="122" x2="62" y2="24" class="d-line" marker-end="url(#p18f3k)"/>
+    <line x1="62" y1="53.9" x2="604" y2="53.9" class="m-thin d-dash"/>
+    <text x="55" y="58" class="m-sub" font-size="10.5" text-anchor="end">1</text>
+
+    <line x1="54" y1="198.6" x2="612" y2="198.6" class="d-line" marker-end="url(#p18f3k)"/>
+    <line x1="62" y1="234" x2="62" y2="142" class="d-line" marker-end="url(#p18f3k)"/>
+    <text x="55" y="202" class="m-sub" font-size="10.5" text-anchor="end">0</text>
+    <text x="614" y="212" class="m-math" font-size="11" text-anchor="end">t</text>
+
+    <line x1="193.7" y1="30.8" x2="193.7" y2="224" class="m-warn d-dash"/>
+    <line x1="325.5" y1="62.5" x2="325.5" y2="224" class="m-thin d-dash"/>
+    <line x1="457.2" y1="50.7" x2="457.2" y2="224" class="m-thin d-dash"/>
+
+    <path d="M62.0,116.0 L71.0,114.5 L80.0,110.3 L89.0,104.0 L98.0,96.2 L107.0,87.3 L116.0,78.0 L125.0,68.7 L134.0,59.9 L143.0,51.9 L152.0,45.1 L161.0,39.5 L170.0,35.3 L179.0,32.5 L188.0,31.1 L197.0,30.9 L206.0,31.8 L215.0,33.7 L224.0,36.3 L233.0,39.4 L242.0,42.8 L251.0,46.2 L260.0,49.6 L269.0,52.8 L278.0,55.7 L287.0,58.0 L296.0,59.9 L305.0,61.3 L314.0,62.2 L323.0,62.5 L332.0,62.4 L341.0,61.9 L350.0,61.1 L359.0,60.1 L368.0,58.9 L377.0,57.6 L386.0,56.3 L395.0,55.1 L404.0,53.9 L413.0,52.9 L422.0,52.1 L431.0,51.5 L440.0,51.0 L449.0,50.8 L458.0,50.7 L467.0,50.8 L476.0,51.0 L485.0,51.4 L494.0,51.8 L503.0,52.3 L512.0,52.7 L521.0,53.2 L530.0,53.7 L539.0,54.1 L548.0,54.4 L557.0,54.7 L566.0,54.9 L575.0,55.0 L584.0,55.1 L593.0,55.1 L602.0,55.1" class="m-acc" fill="none" stroke-width="2.1"/>
+    <path d="M62.0,198.6 L71.0,185.2 L80.0,174.1 L89.0,165.6 L98.0,159.7 L107.0,156.4 L116.0,155.5 L125.0,156.7 L134.0,159.8 L143.0,164.3 L152.0,169.9 L161.0,176.1 L170.0,182.6 L179.0,189.0 L188.0,195.1 L197.0,200.5 L206.0,205.2 L215.0,209.0 L224.0,211.9 L233.0,213.7 L242.0,214.6 L251.0,214.6 L260.0,213.9 L269.0,212.6 L278.0,210.7 L287.0,208.5 L296.0,206.2 L305.0,203.7 L314.0,201.4 L323.0,199.2 L332.0,197.3 L341.0,195.6 L350.0,194.4 L359.0,193.4 L368.0,192.9 L377.0,192.7 L386.0,192.8 L395.0,193.1 L404.0,193.7 L413.0,194.4 L422.0,195.3 L431.0,196.2 L440.0,197.1 L449.0,197.9 L458.0,198.7 L467.0,199.4 L476.0,200.0 L485.0,200.4 L494.0,200.7 L503.0,200.8 L512.0,200.9 L521.0,200.8 L530.0,200.6 L539.0,200.4 L548.0,200.1 L557.0,199.8 L566.0,199.4 L575.0,199.1 L584.0,198.8 L593.0,198.5 L602.0,198.3" class="m-vio" fill="none" stroke-width="2"/>
+
+    <circle cx="193.7" cy="30.8" r="4" class="m-fill-w"/>
+    <circle cx="193.7" cy="198.6" r="3.5" class="m-fill-w"/>
+    <circle cx="325.5" cy="62.5" r="3" class="m-fill"/>
+    <circle cx="325.5" cy="198.6" r="3" class="m-fill"/>
+    <circle cx="457.2" cy="50.7" r="3" class="m-fill"/>
+    <circle cx="457.2" cy="198.6" r="3" class="m-fill"/>
+
+    <text x="193.7" y="22" class="m-warn" font-size="11" text-anchor="middle">最高峰（k=1）</text>
+    <text x="193.7" y="233" class="m-warn" font-size="10.5" text-anchor="middle">tₚ = π / ω<tspan font-size="10.5" dy="2.5">d</tspan></text>
+    <text x="325.5" y="78" class="m-sub" font-size="10.5" text-anchor="middle">谷底（k=2）</text>
+    <text x="325.5" y="233" class="m-sub" font-size="10.5" text-anchor="middle">2π / ω<tspan font-size="10.5" dy="2.5">d</tspan></text>
+    <text x="457.2" y="42" class="m-sub" font-size="10.5" text-anchor="middle">次峰（k=3）</text>
+    <text x="457.2" y="233" class="m-sub" font-size="10.5" text-anchor="middle">3π / ω<tspan font-size="10.5" dy="2.5">d</tspan></text>
+  </svg>
+  <figcaption><b>利用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>h</mi><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 求极值点，一步避开繁琐求导。</b><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>k</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 首次从正变负过零处（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>d</mi></msub><mspace width="0.25em"></mspace><mi>t</mi><mo>=</mo><mo>π</mo></math></span>）正是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 的最高峰，直接锁定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mo>π</mo><mo>/</mo><msub><mo>ω</mo><mi>d</mi></msub></math></span>。</figcaption>
+</figure>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=1617">26:57</a>把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><msub><mo>ω</mo><mi>d</mi></msub></mrow></mfrac></math></span> 代回 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span>，利用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mo>(</mo><mo>π</mo><mo>+</mo><mo>β</mo><mo>)</mo><mo>=</mo><mo form="prefix">−</mo><mi mathvariant="normal">sin</mi><mo>β</mo><mo>=</mo><mo form="prefix">−</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></math></span> 与分母 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></math></span> 恰好约掉，得峰值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>(</mo><msub><mi>t</mi><mi>p</mi></msub><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mfrac><mrow><mo>ξ</mo><mo>π</mo></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></msup></math></span>。再减去稳态值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>、除以稳态值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>，立得<strong>超调量公式</strong>（指数上刚好是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>π</mo></math></span> 乘以“根的实部绝对值 ÷ 根的虚部”）：</p>
+
+<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>σ</mo><mo>%</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mfrac><mrow><mo>ξ</mo><mo>π</mo></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></msup><mo>×</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo><mspace width="0.25em"></mspace><mo>=</mo><mspace width="0.25em"></mspace><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mo>π</mo><mfrac><mrow><mo>σ</mo></mrow><mrow><msub><mo>ω</mo><mi>d</mi></msub></mrow></mfrac></mrow></msup><mo>×</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo></math></div>
+
+<div class="why">
+  <span class="lbl">为什么同一条射线上的所有极点，超调量完全一样？</span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=1728">28:48</a>盯住 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 公式：<strong>里面压根没有 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span>，只跟 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>（即夹角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span>）有关</strong>！几何上，实部大小与虚部之比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>/</mo><msub><mo>ω</mo><mi>d</mi></msub><mo>=</mo><mi mathvariant="normal">cot</mi><mo>β</mo></math></span>。只要极点落在同一条从原点射出的斜线上，夹角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 不变、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span> 不变，无论离原点多远，冲过头的百分比一模一样！</p>
+</div>
+
+<h2 id="s4">四、调节时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span>：从“60 分困境”到包络近似</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=1896">31:36</a>轮到算调节时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 时，严格按“曲线最后一次进入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>%</mo></math></span> 误差带”的定义会碰上一个棘手怪象——老师打了个极为传神的<strong>“60 分及格线”比喻</strong>：</p>
+<ul class="tight">
+  <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn></math></span> 的系统</strong>：波峰恰好贴在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>0</mn><mn>5</mn></math></span> 下方没冲出去（像考了 <strong>60 分刚好及格</strong>），首次跨过 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>9</mn><mn>5</mn></math></span> 就直接算调节时间（约 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>.</mo><mn>9</mn><mn>0</mn><mo>/</mo><msub><mo>ω</mo><mi>n</mi></msub></math></span>）。</li>
+  <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>6</mn><mn>5</mn></math></span> 的系统</strong>：波峰只冒出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>0</mn><mn>5</mn></math></span> 一丁点（像考了 <strong>59.9 分差一点及格</strong>），被迫多等整整半个波峰落回来才算进带（骤跳到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn><mo>.</mo><mn>0</mn><mn>3</mn><mo>/</mo><msub><mo>ω</mo><mi>n</mi></msub></math></span>）！</li>
+</ul>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=2037">33:57</a>阻尼比连续变，精确 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 却像锯齿一样剧烈跳变，工程上既不好算也没必要这么“死抠”。于是工程界改用<strong>包络线进带法</strong>：规定<strong>上包络线</strong>（与下包络对称）进入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>%</mo></math></span> 误差带的时刻作为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span>——曲线被包络夹在里头，包络进带时真实曲线<strong>早已进带</strong>，既连续又安全保守（最“冤枉”的就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span>）。令 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><msub><mi>t</mi><mi>s</mi></msub></mrow></msup><mo>=</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>5</mn></math></span>，两边取对数解得：</p>
+
+<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mo form="prefix">−</mo><mi mathvariant="normal">ln</mi><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>0</mn><mn>5</mn><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup><mo>)</mo></mrow><mrow><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></mrow></mfrac></math></div>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=2179">36:19</a>因为实际工程系统阻尼比大都落在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>3</mn><mo>≤</mo><mo>ξ</mo><mo>≤</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>8</mn></math></span>，此时 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi mathvariant="normal">ln</mi><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>0</mn><mn>5</mn><mo>≈</mo><mspace width="0.25em"></mspace><mn>3</mn><mo>.</mo><mn>0</mn></math></span>，而 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup><mo>)</mo></math></span> 近似取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn></math></span>（保守略偏大），合并分子为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>5</mn></math></span>，得到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>%</mo></math></span> 误差带下的终极简化公式（注：约四分之一教材取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>%</mo></math></span> 误差带，分子改为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>.</mo><mn>5</mn></math></span>；本课程统一用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>%</mo></math></span>）：</p>
+
+<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mo>.</mo><mn>5</mn></mrow><mrow><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mo>.</mo><mn>5</mn></mrow><mrow><mo>σ</mo></mrow></mfrac></math></div>
+
+<p>一句话记住几何意义：<strong>调节时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> ＝ <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>5</mn></math></span> 除以根的实部绝对值</strong>。工程上定动态指标宁可保守一点（按公式算出的时间比实际进带时间更长），反倒有利于最终产品稳稳达标。</p>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 228" role="img" aria-label="左图为超调量随阻尼比单调衰减曲线并标出0.5、0.707、0.866三大必背锚点；右图为局部放大图，对比阻尼比0.70刚好擦在1.05下方的60分及格线与0.65略冒出1.05导致的调节时间骤跳">
+    <defs>
+      <marker id="p18f4k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+    </defs>
+
+    <rect x="10" y="10" width="298" height="208" rx="5" class="m-panel-s"/>
+    <text x="159" y="28" class="m-txt" font-size="11.5" text-anchor="middle">超调量 σ% 随阻尼比 ξ 变化曲线</text>
+    <line x1="46" y1="204" x2="298" y2="204" class="d-line" marker-end="url(#p18f4k)"/>
+    <line x1="52" y1="210" x2="52" y2="36" class="d-line" marker-end="url(#p18f4k)"/>
+    <text x="45" y="44" class="m-sub" font-size="10.5" text-anchor="end">100%</text>
+    <text x="45" y="126" class="m-sub" font-size="10.5" text-anchor="end">50%</text>
+    <text x="45" y="208" class="m-sub" font-size="10.5" text-anchor="end">0</text>
+    <text x="292" y="216" class="m-math" font-size="11" text-anchor="end">ξ</text>
+    <text x="172" y="216" class="m-sub" font-size="10.5" text-anchor="middle">0.5</text>
+    <text x="222" y="216" class="m-good" font-size="10.5" text-anchor="middle">0.707</text>
+    <text x="262" y="216" class="m-sub" font-size="10.5" text-anchor="middle">0.866</text>
+
+    <path d="M52.0,40.0 L57.9,52.3 L63.9,63.6 L69.8,74.2 L75.8,84.0 L81.7,93.2 L87.6,101.7 L93.6,109.6 L99.5,117.1 L105.5,124.0 L111.4,130.5 L117.3,136.6 L123.3,142.3 L129.2,147.6 L135.2,152.6 L141.1,157.3 L147.0,161.7 L153.0,165.8 L158.9,169.7 L164.9,173.2 L170.8,176.6 L176.7,179.7 L182.7,182.7 L188.6,185.4 L194.6,187.9 L200.5,190.2 L206.4,192.3 L212.4,194.2 L218.3,196.0 L224.3,197.6 L230.2,199.0 L236.1,200.2 L242.1,201.2 L248.0,202.1 L254.0,202.8 L259.9,203.3 L265.8,203.7 L271.8,203.9 L277.7,204.0 L283.7,204.0 L289.6,204.0" class="m-acc" fill="none" stroke-width="2.2"/>
+
+    <circle cx="172.0" cy="177.3" r="3.8" class="m-fill-a"/>
+    <text x="208" y="152" class="m-acc" font-size="10.5" text-anchor="middle">β=60° → 16.3%</text>
+    <line x1="172" y1="177.3" x2="190" y2="156" class="m-thin"/>
+
+    <circle cx="221.7" cy="196.9" r="3.8" class="m-fill-g"/>
+    <text x="236" y="176" class="m-good" font-size="10.5" text-anchor="middle">β=45° → 4.33%</text>
+    <line x1="221.7" y1="196.9" x2="229" y2="181" class="m-thin"/>
+
+    <circle cx="259.8" cy="203.3" r="3.5" class="m-fill-v"/>
+    <text x="242" y="130" class="m-vio" font-size="10.5" text-anchor="middle">β=30° → 0.43%</text>
+
+    <rect x="320" y="10" width="310" height="208" rx="5" class="m-panel-s"/>
+    <text x="475" y="28" class="m-txt" font-size="11.5" text-anchor="middle">60 分 vs 59.9 分：精确 tₛ 跳变困境（局部放大）</text>
+
+    <rect x="356" y="71.0" width="260" height="44.4" class="m-area"/>
+    <line x1="350" y1="204" x2="620" y2="204" class="d-line" marker-end="url(#p18f4k)"/>
+    <line x1="356" y1="210" x2="356" y2="38" class="d-line" marker-end="url(#p18f4k)"/>
+    <line x1="356" y1="71.0" x2="616" y2="71.0" class="m-warn d-dash"/>
+    <line x1="356" y1="93.2" x2="616" y2="93.2" class="m-thin d-dash"/>
+    <line x1="356" y1="115.4" x2="616" y2="115.4" class="m-warn d-dash"/>
+    <text x="351" y="75" class="m-warn" font-size="10.5" text-anchor="end">1.05</text>
+    <text x="351" y="97" class="m-sub" font-size="10.5" text-anchor="end">1.00</text>
+    <text x="351" y="119" class="m-warn" font-size="10.5" text-anchor="end">0.95</text>
+
+    <path d="M356.0,204.0 L361.8,204.0 L367.6,197.2 L373.3,176.0 L379.1,157.0 L384.9,140.5 L390.7,126.1 L396.4,113.9 L402.2,103.7 L408.0,95.3 L413.8,88.5 L419.6,83.2 L425.3,79.2 L431.1,76.3 L436.9,74.4 L442.7,73.2 L448.4,72.8 L454.2,72.9 L460.0,73.5 L465.8,74.4 L471.6,75.6 L477.3,76.9 L483.1,78.3 L488.9,79.8 L494.7,81.3 L500.4,82.8 L506.2,84.2 L512.0,85.5 L517.8,86.7 L523.6,87.9 L529.3,88.9 L535.1,89.8 L540.9,90.7 L546.7,91.4 L552.4,92.0 L558.2,92.5 L564.0,92.9 L569.8,93.3 L575.6,93.5 L581.3,93.7 L587.1,93.9 L592.9,94.0 L598.7,94.1 L604.4,94.1 L610.2,94.1 L616.0,94.1" class="m-good" fill="none" stroke-width="2"/>
+    <path d="M356.0,204.0 L361.8,204.0 L367.6,184.2 L373.3,162.0 L379.1,142.3 L384.9,125.3 L390.7,110.6 L396.4,98.4 L402.2,88.3 L408.0,80.2 L413.8,74.0 L419.6,69.3 L425.3,66.1 L431.1,64.1 L436.9,63.2 L442.7,63.1 L448.4,63.7 L454.2,64.9 L460.0,66.5 L465.8,68.5 L471.6,70.6 L477.3,72.9 L483.1,75.2 L488.9,77.5 L494.7,79.7 L500.4,81.8 L506.2,83.8 L512.0,85.6 L517.8,87.3 L523.6,88.7 L529.3,90.0 L535.1,91.2 L540.9,92.1 L546.7,93.0 L552.4,93.6 L558.2,94.1 L564.0,94.6 L569.8,94.9 L575.6,95.1 L581.3,95.2 L587.1,95.2 L592.9,95.2 L598.7,95.2 L604.4,95.1 L610.2,95.0 L616.0,94.8" class="m-warn" fill="none" stroke-width="2"/>
+
+    <line x1="395.7" y1="115.4" x2="395.7" y2="204" class="m-good d-dash"/>
+    <circle cx="395.7" cy="115.4" r="3.5" class="m-fill-g"/>
+    <text x="406" y="196" class="m-good" font-size="10.5">ξ=0.70 擦边</text>
+
+    <line x1="472.6" y1="71.0" x2="472.6" y2="204" class="m-warn d-dash"/>
+    <circle cx="472.6" cy="71.0" r="3.5" class="m-fill-w"/>
+    <text x="530" y="55" class="m-warn" font-size="10.5" text-anchor="middle">ξ=0.65 冒出一点点</text>
+    <text x="540" y="196" class="m-warn" font-size="10.5" text-anchor="middle">精确 tₛ 骤跳一大截！</text>
+  </svg>
+  <figcaption><b>包络法化解了精确 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 的锯齿跳变，换来简洁又保守的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>5</mn><mo>/</mo><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>)</mo></math></span>。</b>左边三大锚点（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>4</mn><mn>3</mn><mo>%</mo></math></span>）是做题时的免费验算尺。</figcaption>
+</figure>
+
+<div class="blk core">
+  <span class="lbl">视频核心 · 老师叮嘱“记一辈子”的三大公式（极点记忆法）</span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=2317">38:37</a>卢老师把这组公式比作中学的一元二次方程求根公式——只要找到左半平面极点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>λ</mo><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mo>σ</mo><mo>±</mo><mspace width="0.25em"></mspace><mi>j</mi><msub><mo>ω</mo><mi>d</mi></msub></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>=</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>,</mo><mspace width="1em"></mspace><msub><mo>ω</mo><mi>d</mi></msub><mo>=</mo><msub><mo>ω</mo><mi>n</mi></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></math></span>），三个指标一口气写出：</p>
+  <div class="tbl-wrap">
+  <table class="cmp">
+    <thead><tr><th>指标</th><th>参数公式</th><th>极点几何口诀</th><th>物理角色</th></tr></thead>
+    <tbody>
+      <tr><td><strong>峰值时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span></strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mo>π</mo></mrow><mrow><msub><mo>ω</mo><mi>n</mi></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>π</mo><mspace width="0.25em"></mspace><mo>÷</mo></math></span> <strong>根的虚部</strong></td><td>首个波峰何时到来</td></tr>
+      <tr><td><strong>超调量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span></strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mfrac><mrow><mo>ξ</mo><mo>π</mo></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></msup><mo>×</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mo>π</mo><mo>σ</mo><mo>/</mo><msub><mo>ω</mo><mi>d</mi></msub></mrow></msup></math></span>（实部比虚部）</td><td>平稳性（仅取决于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span> 或 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span>）</td></tr>
+      <tr><td><strong>调节时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span></strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>3</mn><mo>.</mo><mn>5</mn></mrow><mrow><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></mrow></mfrac></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>%</mo></math></span>）</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>5</mn><mspace width="0.25em"></mspace><mo>÷</mo></math></span> <strong>根的实部绝对值</strong></td><td>迅速性（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>%</mo></math></span> 时分子改 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>.</mo><mn>5</mn></math></span>）</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<h2 id="s5">五、课堂例题与三大必背验算锚点</h2>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 1</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=2410">40:10</a>单位负反馈系统开环传函为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>K</mi></mrow><mrow><mi>s</mi><mo>(</mo><mn>0</mn><mo>.</mo><mn>1</mn><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></span>。（1）当开环增益 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span> 时，求系统动态性能指标 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>,</mo><mspace width="1em"></mspace><mo>σ</mo><mo>%</mo><mo>,</mo><mspace width="1em"></mspace><msub><mi>t</mi><mi>s</mi></msub></math></span>；（2）欲使阻尼比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span>（极点落在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span> 线上），开环增益 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 应取何值？</span></p>
+  <div class="sol">
+    <span class="lbl">思路：写闭环 → 化首一形 → 读 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>,</mo><mo>ξ</mo><mo>)</mo></math></span> → 套三大公式</span>
+    <p><strong>（1）<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span> 求动态指标</strong>：闭环分子照搬、分母相加，再分子分母同乘 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>0</mn></math></span> 化为<strong>首一标准形</strong>：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Φ</mo><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mn>0</mn></mrow><mrow><mn>0</mn><mo>.</mo><mn>1</mn><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>s</mi><mo>+</mo><mn>1</mn><mn>0</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mn>0</mn><mn>0</mn></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mn>0</mn><mi>s</mi><mo>+</mo><mn>1</mn><mn>0</mn><mn>0</mn></mrow></mfrac></math></div>
+    <p>对号入座：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><msqrt><mrow><mn>1</mn><mn>0</mn><mn>0</mn></mrow></msqrt><mo>=</mo><mn>1</mn><mn>0</mn></math></span>；由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>1</mn><mn>0</mn></math></span> 得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span>（属欠阻尼，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>），根的实部大小为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>5</mn></math></span>，虚部为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>d</mi></msub><mo>=</mo><mn>5</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></math></span>。套三大公式：</p>
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>1</mn><mn>0</mn><msqrt><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mo>.</mo><msup><mn>5</mn><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>=</mo><mn>0</mn><mo>.</mo><mn>3</mn><mn>6</mn><mn>3</mn><mspace width="1em"></mspace><mrow><mrow><mi>s</mi></mrow></mrow><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mo>σ</mo><mo>%</mo><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mfrac><mrow><mn>0</mn><mo>.</mo><mn>5</mn><mo>π</mo></mrow><mrow><msqrt><mrow><mn>0</mn><mo>.</mo><mn>7</mn><mn>5</mn></mrow></msqrt></mrow></mfrac></mrow></msup><mo>×</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo><mo>=</mo><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mo>.</mo><mn>5</mn></mrow><mrow><mn>0</mn><mo>.</mo><mn>5</mn><mo>×</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn></mrow></mfrac><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mspace width="1em"></mspace><mrow><mrow><mi>s</mi></mrow></mrow></math></div>
+    <p><strong>（2）调 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 使 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span></strong>：保留未知数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 写首一闭环传函 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mn>0</mn><mi>K</mi></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mn>0</mn><mi>s</mi><mo>+</mo><mn>1</mn><mn>0</mn><mi>K</mi></mrow></mfrac></math></span>，得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><msqrt><mrow><mn>1</mn><mn>0</mn><mi>K</mi></mrow></msqrt></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>1</mn><mn>0</mn></math></span>，代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>ξ</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mn>0</mn></mrow><mrow><mn>2</mn><msqrt><mrow><mn>1</mn><mn>0</mn><mi>K</mi></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><msqrt><mrow><mn>1</mn><mn>0</mn><mi>K</mi></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mi>K</mi><mo>=</mo><mn>5</mn><mn>0</mn><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mi>K</mi><mo>=</mo><mn>5</mn></math></div>
+    <div class="blk trap">
+      <span class="lbl">最容易错</span>
+      <p><span class="bad">忘了把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn><msup><mi>s</mi><mn>2</mn></msup></math></span> 化成首一形</span>：直接拿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>s</mi><mo>+</mo><mn>1</mn><mn>0</mn></math></span> 里的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>0</mn></math></span> 开方当 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span> 会整题全错！另外 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 分母是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>5</mn></math></span>，不是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>1</mn><mn>0</mn></math></span>，别漏除以 2。</p>
+    </div>
+  </div>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 218" role="img" aria-label="例题系统方框图与K等于10时的精确单位阶跃响应曲线：左图为单位负反馈K除以s乘0.1s加1，右图画出精确响应曲线并标出峰值时间0.363秒、峰顶1.163以及包络估算调节时间0.7秒与实际更早进带对比">
+    <defs>
+      <marker id="p18f5k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p18f5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+      <marker id="p18f5v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-v"/></marker>
+    </defs>
+
+    <rect x="10" y="10" width="278" height="198" rx="5" class="m-panel-s"/>
+    <text x="149" y="29" class="m-txt" font-size="11.5" text-anchor="middle">例 1 系统结构与调参结果</text>
+    <line x1="20" y1="74" x2="48" y2="74" class="d-line" marker-end="url(#p18f5k)"/>
+    <circle cx="62" cy="74" r="11" class="d-sum-a"/>
+    <line x1="51" y1="74" x2="73" y2="74" class="d-line"/>
+    <line x1="62" y1="63" x2="62" y2="85" class="d-line"/>
+    <text x="55" y="99" class="m-sub" font-size="12" text-anchor="end">−</text>
+
+    <line x1="73" y1="74" x2="98" y2="74" class="d-acc" marker-end="url(#p18f5a)"/>
+    <rect x="102" y="50" width="120" height="48" rx="4" class="d-box-a"/>
+    <text x="162" y="69" class="m-math" font-size="12" text-anchor="middle">K</text>
+    <line x1="114" y1="75" x2="210" y2="75" class="m-line"/>
+    <text x="162" y="90" class="m-math" font-size="11.5" text-anchor="middle">s(0.1s + 1)</text>
+    <line x1="222" y1="74" x2="274" y2="74" class="d-acc" marker-end="url(#p18f5a)"/>
+    <circle cx="246" cy="74" r="3" class="d-tap"/>
+    <polyline points="246,74 246,112 62,112 62,87" class="d-fb" fill="none" marker-end="url(#p18f5v)"/>
+
+    <rect x="24" y="128" width="250" height="68" rx="4" class="m-panel-hi"/>
+    <text x="149" y="147" class="m-acc" font-size="11" text-anchor="middle">首一形：10K / (s² + 10s + 10K)</text>
+    <text x="149" y="167" class="m-txt" font-size="10.5" text-anchor="middle">• K = 10 ⇒ ωₙ = 10，ξ = 0.5（β=60°）</text>
+    <text x="149" y="185" class="m-good" font-size="10.5" text-anchor="middle">• K = 5 ⇒ ξ = 0.707（落在 45° 线）</text>
+
+    <rect x="298" y="10" width="332" height="198" rx="5" class="m-panel-s"/>
+    <text x="464" y="29" class="m-txt" font-size="11.5" text-anchor="middle">K = 10 单位阶跃响应（ξ = 0.5，ωₙ = 10）</text>
+    <rect x="318" y="72.0" width="298" height="12.0" class="m-area"/>
+    <line x1="312" y1="198" x2="620" y2="198" class="d-line" marker-end="url(#p18f5k)"/>
+    <line x1="318" y1="204" x2="318" y2="40" class="d-line" marker-end="url(#p18f5k)"/>
+    <line x1="318" y1="78.0" x2="616" y2="78.0" class="m-thin d-dash"/>
+    <text x="313" y="82" class="m-sub" font-size="10.5" text-anchor="end">1</text>
+
+    <path d="M318.0,198.0 L325.4,194.6 L332.9,185.5 L340.4,172.5 L347.8,157.2 L355.2,140.9 L362.7,124.7 L370.1,109.6 L377.6,96.1 L385.1,84.5 L392.5,75.2 L399.9,68.1 L407.4,63.1 L414.9,60.0 L422.3,58.6 L429.8,58.6 L437.2,59.6 L444.6,61.5 L452.1,63.8 L459.5,66.4 L467.0,69.0 L474.5,71.6 L481.9,74.0 L489.4,76.0 L496.8,77.7 L504.2,79.1 L511.7,80.1 L519.1,80.7 L526.6,81.1 L534.0,81.2 L541.5,81.1 L549.0,80.9 L556.4,80.5 L563.9,80.1 L571.3,79.7 L578.8,79.3 L586.2,78.8 L593.7,78.5 L601.1,78.2 L608.5,77.9 L616.0,77.7" class="m-acc" fill="none" stroke-width="2.2"/>
+
+    <line x1="426.2" y1="58.4" x2="426.2" y2="198" class="m-warn d-dash"/>
+    <circle cx="426.2" cy="58.4" r="3.8" class="m-fill-w"/>
+    <text x="426" y="48" class="m-warn" font-size="10.5" text-anchor="middle">峰顶 1.163（σ%=16.3%）</text>
+    <text x="426" y="207" class="m-warn" font-size="10.5" text-anchor="middle">0.363 s</text>
+
+    <line x1="526.6" y1="78" x2="526.6" y2="198" class="m-good d-dash"/>
+    <circle cx="526.6" cy="81.1" r="3.5" class="m-fill-g"/>
+    <text x="526.6" y="207" class="m-good" font-size="10.5" text-anchor="middle">tₛ = 0.7 s</text>
+    <text x="556" y="132" class="m-sub" font-size="10.5" text-anchor="middle">实际进带比 0.7 s 更早</text>
+    <text x="556" y="148" class="m-sub" font-size="10.5" text-anchor="middle">（包络公式偏保守）</text>
+  </svg>
+  <figcaption><b>从曲线一眼核验三个数：峰高 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>1</mn><mn>6</mn><mn>3</mn></math></span> 落在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>3</mn><mn>6</mn><mn>3</mn></math></span> s，公式算出的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn></math></span> s 确实略保守于曲线实际进带点。</b></figcaption>
+</figure>
+
+<div class="blk exam">
+  <span class="lbl">考研补充 · 老师强调的三大验算锚点（考场防算错神器）</span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=18&amp;t=2643">44:03</a>老师要求把这三组对应关系背成条件反射，以后算完 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 立刻比照区间，只要出现矛盾就知道肯定算错了：</p>
+  <ul class="tight">
+    <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span> 对应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span></strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace></math></span> <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span></strong>（例 1 刚算过，最常用基准点）。</li>
+    <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span> 对应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span></strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>）<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace></math></span> <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo></math></span></strong>（工程常约作 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn><mo>%</mo></math></span>，刚好擦在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>0</mn><mn>5</mn></math></span> 误差线底下）。</li>
+    <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span> 对应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>8</mn><mn>6</mn><mn>6</mn></math></span></strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>）<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace></math></span> <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>4</mn><mn>3</mn><mo>%</mo></math></span></strong>（几乎看不出超调，接近临界阻尼）。</li>
+  </ul>
+</div>
+
+<div class="blk ext">
+  <span class="lbl">知识拓展 · 为什么调小开环增益 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span>，阻尼比反而增大了？</span>
+  <p>回看例 1 两问：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>0</mn></math></span> 降到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn></math></span>，阻尼比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><msqrt><mrow><mn>1</mn><mn>0</mn><mi>K</mi></mrow></msqrt></mrow></mfrac></math></span> 反倒从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn></math></span> 升到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span>，超调量从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span> 大幅降到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo></math></span>！直觉上把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 想成“油门放大倍数”：油门踩得太猛（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 太大），冲劲过足刹不住车就会反复超调；把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 适当收小，系统立刻稳重许多——但代价是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><msqrt><mrow><mn>1</mn><mn>0</mn><mi>K</mi></mrow></msqrt></math></span> 变小，这也埋下了后面“稳、准、快互相制约”的伏笔。</p>
+</div>
+
+<div class="why">
+  <span class="lbl">为什么本节把三大公式称为“记一辈子”的核心？</span>
+  <p>后面第 3 章高阶主导极点估算、第 4 章根轨迹配极点、第 5 章频域相角裕度换算阻尼比，全都要回到这三道公式上把闭环极点翻译成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 和 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span>。它们是经典控制理论的通用货币，老师甚至直言：只要以后干控制不改行，这三道公式得像求根公式一样刻进骨子里。</p>
+</div>
+
+<div class="recall">
+  <span class="lbl">记忆入口 · 一眼回忆</span>
+  <h3>一条链</h3>
+  <div class="chain">
+    <span class="n"><b>极点双表示</b> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">−</mo><mo>σ</mo><mo>,</mo><msub><mo>ω</mo><mi>d</mi></msub><mo>)</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>,</mo><mo>β</mo><mo>)</mo></math></span></span><span class="ar">→</span>
+    <span class="n"><b>阶跃响应</b> 衰减正弦包络</span><span class="ar">→</span>
+    <span class="n"><b>脉冲过零</b> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><msub><mo>ω</mo><mi>d</mi></msub></mrow></mfrac></math></span></span><span class="ar">→</span>
+    <span class="n"><b>超调</b> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mo>π</mo><mo>σ</mo><mo>/</mo><msub><mo>ω</mo><mi>d</mi></msub></mrow></msup></math></span></span><span class="ar">→</span>
+    <span class="n"><b>包络进带</b> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mo>.</mo><mn>5</mn></mrow><mrow><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></mrow></mfrac></math></span></span>
+  </div>
+  <h3>要背的</h3>
+  <ul class="tight">
+    <li>三大核心公式：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><msub><mo>ω</mo><mi>n</mi></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mfrac><mrow><mo>ξ</mo><mo>π</mo></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></msup><mo>×</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mo>.</mo><mn>5</mn></mrow><mrow><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></mrow></mfrac></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>%</mo></math></span>）/ <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>4</mn><mo>.</mo><mn>5</mn></mrow><mrow><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></mrow></mfrac></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>%</mo></math></span>）。</li>
+    <li>几何速记：<strong>虚部定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span>，实部定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span>，实虚比（即 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 或 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>）定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span></strong>。</li>
+    <li>三大锚点：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn><mspace width="1em"></mspace><mo>(</mo><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>)</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span>；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn><mspace width="1em"></mspace><mo>(</mo><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup><mo>)</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo></math></span>；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>8</mn><mn>6</mn><mn>6</mn><mspace width="1em"></mspace><mo>(</mo><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>)</mo><mo>→</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>4</mn><mn>3</mn><mo>%</mo></math></span>。</li>
+    <li>零阻尼（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn></math></span>）：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>t</mi></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mo>∞</mo></math></span>。</li>
+  </ul>
+  <h3>两个坑</h3>
+  <ul class="tight">
+    <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 分母是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></math></span> 不是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></math></span></strong>：看到分母 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mn>0</mn><mi>s</mi><mo>+</mo><mn>1</mn><mn>0</mn><mn>0</mn></math></span>，一次项系数 10 要先除以 2 得实部 5。</li>
+    <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 是从负实轴顺时针量的</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span> 越大，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 越小，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 越小（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 增减相反）。</li>
+  </ul>
+</div>
+
+<div class="conn">
+  <div>
+    <div class="k">前置知识</div>
+    <ul>
+      <li><a href="../P017-一阶与过阻尼二阶系统下/index.html">一阶与过阻尼二阶系统下</a> 二阶首一标准形、四类阻尼与过阻尼</li>
+      <li><a href="../P016-一阶与过阻尼二阶系统上/index.html">一阶与过阻尼二阶系统上</a> 阶跃响应求导等于脉冲响应</li>
+      <li><a href="../P008-拉氏反变换与传递函数（上）/index.html">拉氏反变换与传递函数（上）</a> 拉氏反变换与复位移定理</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">接下来</div>
+    <ul>
+      <li><a href="../P019-欠阻尼二阶系统动态性能下/index.html">欠阻尼二阶系统动态性能下</a> 最佳阻尼比 0.707、反求参数与极点移动规律</li>
+      <li><a href="../P020-高阶系统与稳定性分析上/index.html">高阶系统与稳定性分析上</a> 高阶系统闭环主导极点与稳定性分析</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">容易混</div>
+    <ul>
+      <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span>（无阻尼自然频率，矢量模）vs <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>d</mi></msub><mo>=</mo><msub><mo>ω</mo><mi>n</mi></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></math></span>（阻尼振荡频率，根的虚部）</li>
+      <li>工程近似 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>5</mn><mo>/</mo><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>)</mo></math></span>（偏保守）vs 精确进带时间（存在跳变）</li>
+    </ul>
+  </div>
+</div>
 
   <footer class="doc-foot"><span>卢京潮《自动控制原理》· 西北工业大学 · 第 18 讲</span><a href="../P017-一阶与过阻尼二阶系统下/index.html">← P017</a><a href="../index.html">全部目录</a><a href="../P019-欠阻尼二阶系统动态性能下/index.html">P019 →</a></footer>
   </article>
+  <aside class="toc">
+    <div class="toc-t">本节骨架</div>
+    <a href="#s1">一、闭环极点的两种表示：直角坐标 vs 极坐标</a>
+    <a href="#s2">二、单位阶跃响应 h(t) 推导与零阻尼特例</a>
+    <a href="#s3">三、峰值时间 tp 与超调量 σ% 推导</a>
+    <a href="#s4">四、调节时间 ts：从“60 分困境”到包络近似</a>
+    <a href="#s5">五、课堂例题与三大必背验算锚点</a>
+  </aside>
 </div>
 </body>
 </html>

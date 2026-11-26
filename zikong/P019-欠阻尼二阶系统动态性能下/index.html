@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>欠阻尼二阶系统的动态性能指标：超调、峰值时间与阻尼比（下） · 自动控制原理笔记</title>
-<meta name="description" content="（待 Agent 撰写）">
+<title>最佳阻尼比、反求参数与 s 平面极点移动规律 · 自动控制原理笔记</title>
+<meta name="description" content="上半节把欠阻尼三大公式推了出来，本节让公式真正“活起来”：先揭秘最佳阻尼比 ξ=0.707 的双视角真相与民航/歼击机辩证；再练熟从响应曲线反求未知参数的逆向题型；最后吃透贯穿全书的s 平面极点位置 ⇄ 动态性能变化规律（直通第 4 章根轨迹）。">
 <meta name="color-scheme" content="light dark">
 <style>
 /* ==========================================================================
@@ -695,32 +695,45 @@ figcaption {
 figcaption b { color: var(--ink-2); font-weight: 600; }
 
 /* SVG 内通用配色（图内元素统一用这些变量，保证暗色下可读） */
-figure.fig svg .m-line   { stroke: var(--ink-2); }
-figure.fig svg .m-thin   { stroke: var(--line-2); }
-figure.fig svg .m-acc    { stroke: var(--accent); }
-figure.fig svg .m-good   { stroke: var(--good); }
-figure.fig svg .m-warn   { stroke: var(--warn); }
+figure.fig svg .m-line   { stroke: var(--ink-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-thin   { stroke: var(--line-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-acc    { stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-good   { stroke: var(--good); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-warn   { stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-vio    { stroke: var(--violet); stroke-linecap: round; stroke-linejoin: round; }
+/* 彩色文字标注：必须仅 fill 不 stroke，避免出现黑芯粗彩边 */
+figure.fig svg text.m-acc  { fill: var(--accent); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-good { fill: var(--good);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-warn { fill: var(--warn);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-vio  { fill: var(--violet); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-line { fill: var(--ink-2);  stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-thin { fill: var(--ink-3);  stroke: none; font-family: var(--sans); }
 figure.fig svg .m-fill   { fill: var(--ink-2); }
 figure.fig svg .m-fill-a { fill: var(--accent); }
 figure.fig svg .m-fill-g { fill: var(--good); }
 figure.fig svg .m-fill-w { fill: var(--warn); }
-figure.fig svg .m-vio    { stroke: var(--violet); }
 figure.fig svg .m-fill-v { fill: var(--violet); }
 figure.fig svg .m-bg     { fill: var(--paper); }
 figure.fig svg .m-bg-a   { fill: var(--accent-bg); }
 figure.fig svg .m-bg-g   { fill: var(--good-bg); }
+figure.fig svg .m-bg-w   { fill: var(--warn-bg); }
+figure.fig svg .m-bg-v   { fill: var(--violet-bg); }
 /* 虚线框：注意 SVG 的「表示属性」里不能写 var()，必须走 class */
-figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .45; }
-figure.fig svg .m-box-g  { fill: none; stroke: var(--good); stroke-dasharray: 3 3; opacity: .45; }
+figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-g  { fill: none; stroke: var(--good);   stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-w  { fill: none; stroke: var(--warn);   stroke-dasharray: 3 3; opacity: .55; }
 /* 区域 / 挖洞：「区域与其边界」这类关系图需要大块底色和挖空 */
 figure.fig svg .m-area   { fill: var(--accent-bg); stroke: none; }
 figure.fig svg .m-hole   { fill: var(--paper); stroke: var(--line-2); }
 /* 关系图里被强调的那个面板 */
 figure.fig svg .m-panel-hi { fill: var(--accent-bg); stroke: var(--accent); }
 /* 关系图用的面板：需要同时带 fill 和 stroke，所以单独给类 */
-figure.fig svg .m-panel   { fill: var(--paper); stroke: var(--line-2); }
+figure.fig svg .m-panel   { fill: var(--paper);     stroke: var(--line-2); }
 figure.fig svg .m-panel-a { fill: var(--accent-bg); stroke: var(--accent-line); stroke-dasharray: 4 3; }
-figure.fig svg .m-panel-s { fill: var(--paper-2); stroke: var(--line); }
+figure.fig svg .m-panel-s { fill: var(--paper-2);   stroke: var(--line); }
+figure.fig svg .m-panel-g { fill: var(--good-bg);   stroke: var(--good); }
+figure.fig svg .m-panel-w { fill: var(--warn-bg);   stroke: var(--warn-line); }
+figure.fig svg .m-panel-v { fill: var(--violet-bg); stroke: var(--violet); }
 figure.fig svg .m-txt    { fill: var(--ink); font-family: var(--sans); }
 figure.fig svg .m-sub    { fill: var(--ink-3); font-family: var(--sans); }
 figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-style: italic; }
@@ -993,28 +1006,484 @@ figure.fig svg .d-band-v { fill: var(--violet-bg); stroke: none; opacity: .55; }
   <article class="doc numbered">
   <header class="doc-head">
     <div class="crumb"><b>第 3 章  线性系统的时域分析与校正</b><span class="sep">·</span>卢京潮《自动控制原理》· 西北工业大学<span class="sep">·</span>第 19 讲</div>
-    <h1 class="title"><span class="pnum">P019</span>欠阻尼二阶系统的动态性能指标：超调、峰值时间与阻尼比（下）</h1>
-    <div class="lede"><span class="lbl">一句话核心</span><p>（待 Agent 撰写）</p></div>
-    <div class="meta"><span>时长 40m32s</span><span class="w" title="考试权重">●●●●○</span><a href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19" target="_blank" rel="noopener">原视频 ↗</a></div>
+    <h1 class="title"><span class="pnum">P019</span>最佳阻尼比、反求参数与 s 平面极点移动规律</h1>
+    <div class="lede"><span class="lbl">一句话核心</span><p>上半节把欠阻尼三大公式推了出来，本节让公式真正“活起来”：先揭秘<strong>最佳阻尼比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span></strong> 的双视角真相与民航/歼击机辩证；再练熟<strong>从响应曲线反求未知参数</strong>的逆向题型；最后吃透贯穿全书的<mark>s 平面极点位置 ⇄ 动态性能变化规律</mark>（直通第 4 章根轨迹）。</p></div>
+    <div class="meta"><span>时长 40m32s</span><span class="w" title="考试权重">●●●●●</span><a href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19" target="_blank" rel="noopener">原视频 ↗</a></div>
   </header>
 <div class="vmap">
-  <span class="lbl">视频地图 · 点时间戳可直接跳回原视频的对应位置</span>
+  <span class="lbl">视频地图 · 点时间戳可直接跳回原视频对应位置</span>
   <ol>
-    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1">00:01</a><span class="vv"><b>开场</b>：本节要点。</span></li>
+    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1">00:01</a><span class="vv"><b>最佳阻尼比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span></b>：固定实部看精确 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span>，在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span> 处取最小值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>/</mo><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>)</mo></math></span>。</span></li>
+    <li><span class="no">02</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=373">06:13</a><span class="vv"><b>第二视角（固定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span>）</b>：沿圆弧增 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span> 仍最快，在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>1</mn></math></span> 衔接 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>.</mo><mn>7</mn><mn>5</mn></math></span>。</span></li>
+    <li><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=557">09:17</a><span class="vv"><b>理论 vs 工程</b>：民航客机宁要平稳过阻尼，歼击机格斗允许大超调。</span></li>
+    <li><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=693">11:33</a><span class="vv"><b>例 1（曲线反求参数）</b>：由稳态值 2、峰顶 2.18、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>5</mn></math></span> s 定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mn>1</mn></msub><mo>,</mo><msub><mi>K</mi><mn>2</mn></msub><mo>,</mo><mi>a</mi></math></span>。</span></li>
+    <li><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1066">17:46</a><span class="vv"><b>极点移动实验（上移/左移/射线）</b>：基准点对比，看清实部、虚部与射线各自作用。</span></li>
+    <li><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1572">26:12</a><span class="vv"><b>四方向规律汇总</b>：直角坐标（左移/上移）与极坐标（沿弧/沿射线）。</span></li>
+    <li><span class="no">07</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1851">30:51</a><span class="vv"><b>例 2（指标定极点区域）</b>：由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span> 范围反画 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面环形扇区。</span></li>
+    <li><span class="no">08</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1989">33:09</a><span class="vv"><b>扩展到全 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面</b>：负实轴、虚轴、原点二重根（抛物线）与右半平面发散。</span></li>
+    <li><span class="no">09</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=2265">37:45</a><span class="vv"><b>本节总收口</b>：牢记两大核心——三大公式 + 极点移动定性规律。</span></li>
   </ol>
 </div>
 
 <div class="legend">
-  <span class="role r-core">视频核心</span>
-  <span class="role r-pre">前置补课</span>
-  <span class="role r-exam">考研补充</span>
-  <span class="role r-ext">知识拓展</span>
+  <span class="role r-core">视频核心</span> 老师课上实际讲授（正文默认）
+  <span class="role r-pre">前置补课</span> 零基础直觉与符号扫盲
+  <span class="role r-exam">考研补充</span> 考场陷阱与速解题路
+  <span class="role r-ext">知识拓展</span> 有价值但当前可跳过
 </div>
 
-<p>（本课 page.html 等待 Agent 填充正文）</p>
+<h2 id="s1">一、最佳阻尼比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span>）的由来</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1">00:01</a>上一讲 <a href="../P018-欠阻尼二阶系统动态性能上/index.html">欠阻尼二阶系统动态性能上</a> 说包络公式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mo>.</mo><mn>5</mn></mrow><mrow><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></mrow></mfrac></math></span> 对 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span> “最冤枉”，到底冤在哪？老师从<strong>两个角度</strong>把精确定义的调节时间（真实曲线最后进 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>%</mo></math></span> 带）算出来一比，谜底瞬间揭晓：</p>
+<ul class="tight">
+  <li><strong>视角一（固定实部 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>/</mo><mi>T</mi></math></span>，沿竖直线移动）</strong>：按近似公式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>5</mn><mi>T</mi></math></span>，整条竖线上调节时间都一样；但真实精确 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>/</mo><mi>T</mi></math></span> 呈锯齿下降，恰好在 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span> 线）跌到最低谷 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>.</mo><mn>0</mn></math></span></strong>，即精确 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>≈</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></mrow></mfrac></math></span>！同时可见整条精确曲线都在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>5</mn></math></span> 之下，再次印证近似公式偏保守。</li>
+  <li><strong>视角二（固定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span>，沿圆弧增大 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>）</strong>：<a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=373">06:13</a>即便沿着以原点为圆心的弧线增大 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>（极点离虚轴越来越远），精确 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>⋅</mo><msub><mo>ω</mo><mi>n</mi></msub></math></span> 依然在 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span> 处达到全局最短</strong>；过了 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span> 再增大阻尼，响应反而变肉、调节时间拉长，在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>1</mn></math></span> 处无缝接上 <a href="../P017-一阶与过阻尼二阶系统下/index.html">一阶与过阻尼二阶系统下</a> 讲过的临界阻尼值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>.</mo><mn>7</mn><mn>5</mn></math></span>，继续进入过阻尼一路爬升。</li>
+</ul>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 228" role="img" aria-label="最佳阻尼比0.707双视角精确调节时间曲线：左图固定实部，锯齿状精确ts/T曲线全程位于3.5保守线下方并在0.707处跌至最低谷2.0；右图固定自然频率，精确ts乘ωn同样在0.707处达最低谷，并在阻尼比等于1处衔接4.75">
+    <defs>
+      <marker id="p19f1k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+    </defs>
+
+    <rect x="10" y="10" width="302" height="208" rx="5" class="m-panel-s"/>
+    <text x="161" y="28" class="m-txt" font-size="11.5" text-anchor="middle">视角一：固定实部（−ξωₙ = −1/T）</text>
+    <line x1="44" y1="204" x2="304" y2="204" class="d-line" marker-end="url(#p19f1k)"/>
+    <line x1="48" y1="210" x2="48" y2="36" class="d-line" marker-end="url(#p19f1k)"/>
+    <text x="42" y="42" class="m-math" font-size="10.5" text-anchor="end">tₛ/T</text>
+    <text x="300" y="216" class="m-math" font-size="11" text-anchor="end">ξ</text>
+
+    <line x1="48" y1="67.3" x2="298" y2="67.3" class="m-warn d-dash"/>
+    <text x="43" y="71" class="m-warn" font-size="10.5" text-anchor="end">3.5</text>
+    <text x="144" y="61" class="m-warn" font-size="10.5" text-anchor="middle">包络保守线 tₛ = 3.5T</text>
+
+    <line x1="48" y1="125.9" x2="212" y2="125.9" class="m-good d-dash"/>
+    <text x="43" y="130" class="m-good" font-size="10.5" text-anchor="end">2.0</text>
+
+    <path d="M48.0,89.3 L50.9,98.8 L53.9,93.2 L56.8,88.3 L59.8,101.4 L62.7,96.7 L65.6,92.3 L68.6,88.4 L71.5,86.0 L74.5,102.4 L77.4,98.7 L80.4,95.1 L83.3,91.8 L86.2,88.8 L89.2,86.3 L92.1,85.3 L95.1,107.6 L98.0,104.7 L100.9,101.8 L103.9,99.0 L106.8,96.3 L109.8,93.7 L112.7,91.3 L115.6,89.0 L118.6,86.9 L121.5,85.2 L124.5,83.8 L127.4,83.3 L130.4,85.8 L133.3,114.1 L136.2,111.8 L139.2,109.6 L142.1,107.3 L145.1,105.1 L148.0,102.9 L150.9,100.7 L153.9,98.6 L156.8,96.5 L159.8,94.4 L162.7,92.3 L165.6,90.3 L168.6,88.4 L171.5,86.5 L174.5,84.8 L177.4,83.1 L180.4,81.5 L183.3,80.1 L186.2,78.8 L189.2,77.7 L192.1,76.8 L195.1,76.3 L198.0,76.3 L200.9,76.8 L203.9,78.6 L206.8,85.9 L209.8,124.8 L212.7,122.4 L215.6,120.1 L218.6,117.6 L221.5,115.1 L224.5,112.5 L227.4,109.8 L230.4,107.1 L233.3,104.2 L236.2,101.3 L239.2,98.3 L242.1,95.2 L245.1,92.0 L248.0,88.7 L250.9,85.3 L253.9,81.8 L256.8,78.2 L259.8,74.5 L262.7,70.8 L265.6,66.9 L268.6,62.9 L271.5,58.9 L274.5,54.8 L277.4,50.5 L280.4,46.2 L283.3,41.8" class="m-acc" fill="none" stroke-width="1.9"/>
+
+    <line x1="211.8" y1="125" x2="211.8" y2="204" class="m-good d-dash"/>
+    <circle cx="211.8" cy="124.8" r="4" class="m-fill-g"/>
+    <text x="211.8" y="216" class="m-good" font-size="10.5" text-anchor="middle">0.707</text>
+    <text x="214" y="150" class="m-good" font-size="10.5" text-anchor="middle">最低谷 2T（最快！）</text>
+
+    <rect x="324" y="10" width="306" height="208" rx="5" class="m-panel-s"/>
+    <text x="477" y="28" class="m-txt" font-size="11.5" text-anchor="middle">视角二：固定 ωₙ（沿圆弧增大 ξ）</text>
+    <line x1="360" y1="204" x2="622" y2="204" class="d-line" marker-end="url(#p19f1k)"/>
+    <line x1="366" y1="210" x2="366" y2="36" class="d-line" marker-end="url(#p19f1k)"/>
+    <text x="360" y="42" class="m-math" font-size="10.5" text-anchor="end">tₛωₙ</text>
+    <text x="618" y="216" class="m-math" font-size="11" text-anchor="end">ξ</text>
+
+    <path d="M366.0,60.4 L369.6,61.6 L373.2,63.1 L376.9,65.4 L380.5,68.8 L384.1,108.8 L387.7,108.4 L391.4,108.1 L395.0,107.8 L398.6,107.6 L402.2,107.5 L405.9,107.5 L409.5,107.6 L413.1,107.8 L416.7,108.2 L420.3,108.7 L424.0,109.6 L427.6,110.7 L431.2,112.3 L434.8,114.8 L438.5,119.1 L442.1,151.2 L445.7,149.9 L449.3,148.5 L453.0,147.1 L456.6,145.6 L460.2,144.0 L463.8,142.3 L467.4,140.6 L471.1,138.8 L474.7,136.9 L478.3,135.0 L481.9,132.9 L485.6,130.9 L489.2,128.7 L492.8,126.6 L496.4,124.3 L500.1,122.1 L503.7,119.8 L507.3,117.6 L510.9,115.3 L514.6,113.0 L518.2,110.7 L521.8,108.5 L525.4,106.2 L529.0,104.0 L532.7,101.7 L536.3,99.5 L539.9,97.3 L543.5,95.1 L547.2,92.9 L550.8,90.8 L554.4,88.6 L558.0,86.5 L561.7,84.4 L565.3,82.2 L568.9,80.1 L572.5,78.0 L576.1,76.0 L579.8,73.9 L583.4,71.8 L587.0,69.8 L590.6,67.7 L594.3,65.7 L597.9,63.6 L601.5,61.6 L605.1,59.6 L608.8,57.6 L612.4,55.6 L616.0,53.6" class="m-acc" fill="none" stroke-width="2"/>
+
+    <line x1="443.6" y1="151.2" x2="443.6" y2="204" class="m-good d-dash"/>
+    <circle cx="443.6" cy="151.2" r="4" class="m-fill-g"/>
+    <text x="443.6" y="216" class="m-good" font-size="10.5" text-anchor="middle">0.707</text>
+    <text x="444" y="176" class="m-good" font-size="10.5" text-anchor="middle">全局最短 ≈ 2.9</text>
+
+    <line x1="507.3" y1="117.6" x2="507.3" y2="204" class="m-vio d-dash"/>
+    <circle cx="507.3" cy="117.6" r="3.8" class="m-fill-v"/>
+    <text x="507.3" y="216" class="m-vio" font-size="10.5" text-anchor="middle">1.0</text>
+    <text x="556" y="138" class="m-vio" font-size="10.5" text-anchor="middle">ξ=1 接临界 4.75</text>
+    <text x="564" y="96" class="m-sub" font-size="10.5" text-anchor="middle">过阻尼一路变慢</text>
+  </svg>
+  <figcaption><b>无论固定实部还是固定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span> 都是精确调节时间最短且 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>5</mn><mo>%</mo></math></span> 的黄金折中点。</b></figcaption>
+</figure>
+
+<div class="why">
+  <span class="lbl">理论上 0.707 最佳，工程上是不是所有机器都按 0.707 设计？</span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=557">09:17</a>绝不是！卢老师用两架飞机点破工程辩证法：<strong>民航客机</strong>载着未经专业训练的乘客，拉升高度时哪怕 5% 超调也会引发不适，宁可把阻尼做大甚至做成过阻尼，换极致的平稳安全；<strong>歼击机</strong>空战格斗要躲导弹、抢战位，机动灵活是生命线，0.707 还嫌太肉，甚至允许 50% 的大超调！记住：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span> 是<strong>脱离具体工程约束的理论最佳值</strong>，考试算调节时间依然统一用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>5</mn><mo>/</mo><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>)</mo></math></span>。</p>
+</div>
+
+<div class="blk pre">
+  <span class="lbl">前置补课 · 为什么“已知输出反推参数”在工程里叫“系统辨识”？</span>
+  <p>现实里拿到一台黑盒电机或飞行器，结构原理图往往清楚，但里面的摩擦系数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi></math></span>、放大倍数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mn>1</mn></msub><mo>,</mo><msub><mi>K</mi><mn>2</mn></msub></math></span> 未必测得出。最直接的办法就是做一次<strong>阶跃实验</strong>：给它一个标准台阶指令，用示波器录下输出曲线，再像侦探一样从稳态高度、波峰高度、出峰时刻三条线索把未知参数全部反算出来。考研极爱正反两头一起考，既考“给参数算指标”，也考“给曲线反求参数”。</p>
+</div>
+
+<h2 id="s2">二、逆向题型：从阶跃响应曲线反求系统参数</h2>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 1</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=693">11:33</a>二阶系统结构如下图左，未知参数为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mn>1</mn></msub><mo>,</mo><msub><mi>K</mi><mn>2</mn></msub><mo>,</mo><mi>a</mi></math></span>。测得系统单位阶跃响应曲线如下图右（稳态值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span>，峰值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>.</mo><mn>1</mn><mn>8</mn></math></span> 发生在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>5</mn></math></span> s），求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mn>1</mn></msub><mo>,</mo><msub><mi>K</mi><mn>2</mn></msub><mo>,</mo><mi>a</mi></math></span>。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：写闭环首一形 → 读出三个实验条件（终值、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span>）→ 逐一反解</span>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 218" role="img" aria-label="反求参数例题方框图与实验阶跃响应曲线：左图含前置增益K1与单位负反馈回路K2除以s乘s加a；右图精确画出稳态值2、在0.75秒达到峰顶2.18的响应曲线，标出超调高度0.18须除以稳态值2得9%">
+        <defs>
+          <marker id="p19f2k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+          <marker id="p19f2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+          <marker id="p19f2v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-v"/></marker>
+        </defs>
+
+        <rect x="10" y="10" width="302" height="198" rx="5" class="m-panel-s"/>
+        <text x="161" y="29" class="m-txt" font-size="11.5" text-anchor="middle">已知结构（求 K₁、K₂、a）</text>
+        <line x1="18" y1="80" x2="36" y2="80" class="d-line" marker-end="url(#p19f2k)"/>
+        <rect x="40" y="64" width="38" height="32" rx="4" class="d-box"/>
+        <text x="59" y="85" class="m-math" font-size="12" text-anchor="middle">K₁</text>
+        <line x1="78" y1="80" x2="98" y2="80" class="d-acc" marker-end="url(#p19f2a)"/>
+
+        <circle cx="111" cy="80" r="11" class="d-sum-a"/>
+        <line x1="100" y1="80" x2="122" y2="80" class="d-line"/>
+        <line x1="111" y1="69" x2="111" y2="91" class="d-line"/>
+        <text x="104" y="104" class="m-sub" font-size="12" text-anchor="end">−</text>
+
+        <line x1="122" y1="80" x2="144" y2="80" class="d-acc" marker-end="url(#p19f2a)"/>
+        <rect x="148" y="56" width="106" height="48" rx="4" class="d-box-a"/>
+        <text x="201" y="74" class="m-math" font-size="12" text-anchor="middle">K₂</text>
+        <line x1="160" y1="80" x2="242" y2="80" class="m-line"/>
+        <text x="201" y="96" class="m-math" font-size="12" text-anchor="middle">s(s + a)</text>
+
+        <line x1="254" y1="80" x2="300" y2="80" class="d-acc" marker-end="url(#p19f2a)"/>
+        <circle cx="274" cy="80" r="3" class="d-tap"/>
+        <polyline points="274,80 274,120 111,120 111,93" class="d-fb" fill="none" marker-end="url(#p19f2v)"/>
+
+        <rect x="24" y="136" width="274" height="58" rx="4" class="m-panel-hi"/>
+        <text x="161" y="156" class="m-acc" font-size="11.5" text-anchor="middle">闭环传函 Φ(s) = K₁K₂ / (s² + as + K₂)</text>
+        <text x="161" y="178" class="m-sub" font-size="11" text-anchor="middle">对应：Φ(0)=K₁，ωₙ²=K₂，2ξωₙ=a</text>
+
+        <rect x="322" y="10" width="308" height="198" rx="5" class="m-panel-s"/>
+        <text x="476" y="29" class="m-txt" font-size="11.5" text-anchor="middle">实验测得单位阶跃响应 h(t)</text>
+        <line x1="340" y1="198" x2="620" y2="198" class="d-line" marker-end="url(#p19f2k)"/>
+        <line x1="346" y1="204" x2="346" y2="40" class="d-line" marker-end="url(#p19f2k)"/>
+        <line x1="346" y1="74.8" x2="616" y2="74.8" class="m-thin d-dash"/>
+        <line x1="346" y1="63.7" x2="458.5" y2="63.7" class="m-warn d-dash"/>
+        <text x="342" y="79" class="m-sub" font-size="10.5" text-anchor="end">2</text>
+        <text x="342" y="65" class="m-warn" font-size="10.5" text-anchor="end">2.18</text>
+
+        <path d="M346.0,198.0 L352.8,194.9 L359.5,186.6 L366.2,175.0 L373.0,161.4 L379.8,147.0 L386.5,132.7 L393.2,119.2 L400.0,106.9 L406.8,96.1 L413.5,87.0 L420.2,79.5 L427.0,73.7 L433.8,69.5 L440.5,66.5 L447.2,64.7 L454.0,63.8 L460.8,63.7 L467.5,64.2 L474.2,65.0 L481.0,66.2 L487.8,67.4 L494.5,68.7 L501.2,70.0 L508.0,71.2 L514.8,72.3 L521.5,73.2 L528.2,73.9 L535.0,74.6 L541.8,75.0 L548.5,75.4 L555.2,75.6 L562.0,75.7 L568.8,75.8 L575.5,75.8 L582.2,75.7 L589.0,75.6 L595.8,75.5 L602.5,75.4 L609.2,75.3 L616.0,75.2" class="m-acc" fill="none" stroke-width="2.2"/>
+
+        <line x1="458.5" y1="63.7" x2="458.5" y2="198" class="m-warn d-dash"/>
+        <circle cx="458.5" cy="63.7" r="3.8" class="m-fill-w"/>
+        <text x="458.5" y="207" class="m-warn" font-size="10.5" text-anchor="middle">tₚ = 0.75 s</text>
+        <rect x="470" y="96" width="144" height="52" rx="4" class="m-panel-w"/>
+        <text x="542" y="114" class="m-warn" font-size="10.5" text-anchor="middle">别直接当 18%！</text>
+        <text x="542" y="131" class="m-txt" font-size="10.5" text-anchor="middle">σ% = (2.18−2) / 2</text>
+        <text x="542" y="145" class="m-good" font-size="11" text-anchor="middle">= 9%</text>
+      </svg>
+      <figcaption><b>三未知数需要三条件：稳态值定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mn>1</mn></msub></math></span>，超调量定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>，峰值时间定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span>。</b></figcaption>
+    </figure>
+
+    <p><strong>① 写闭环首一形</strong>：只有一个前向通道 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><msub><mi>K</mi><mn>1</mn></msub><mspace width="0.25em"></mspace><msub><mi>K</mi><mn>2</mn></msub></mrow><mrow><mi>s</mi><mo>(</mo><mi>s</mi><mo>+</mo><mi>a</mi><mo>)</mo></mrow></mfrac></math></span> 和一个反馈回路 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mfrac><mrow><msub><mi>K</mi><mn>2</mn></msub></mrow><mrow><mi>s</mi><mo>(</mo><mi>s</mi><mo>+</mo><mi>a</mi><mo>)</mo></mrow></mfrac></math></span>，由梅森公式化简得：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Φ</mo><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>K</mi><mn>1</mn></msub><mspace width="0.25em"></mspace><msub><mi>K</mi><mn>2</mn></msub></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>a</mi><mi>s</mi><mo>+</mo><msub><mi>K</mi><mn>2</mn></msub></mrow></mfrac><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><msubsup><mo>ω</mo><mi>n</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>K</mi><mn>2</mn></msub><mo>,</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mi>a</mi></math></div>
+    <p><strong>② 终值定理定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mn>1</mn></msub></math></span></strong>：输入为单位阶跃 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>R</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>/</mo><mi>s</mi></math></span>，由终值定理 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>h</mi><mo>(</mo><mo>∞</mo><mo>)</mo><mo>=</mo><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mi>s</mi><mo>→</mo><mspace width="0.25em"></mspace><mn>0</mn></mrow></munder><mi>s</mi><mo>⋅</mo><mo>Φ</mo><mo>(</mo><mi>s</mi><mo>)</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></mfrac><mo>=</mo><mo>Φ</mo><mo>(</mo><mn>0</mn><mo>)</mo></math></span>：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Φ</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>K</mi><mn>1</mn></msub><mspace width="0.25em"></mspace><msub><mi>K</mi><mn>2</mn></msub></mrow><mrow><msub><mi>K</mi><mn>2</mn></msub></mrow></mfrac><mo>=</mo><msub><mi>K</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></math></div>
+    <p><strong>③ 由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 反解 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>，再由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span> 反解 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span></strong>：超调量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mo>.</mo><mn>1</mn><mn>8</mn><mo>−</mo><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>9</mn><mo>%</mo></math></span>，代入公式得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mfrac><mrow><mo>ξ</mo><mo>π</mo></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></msup><mo>=</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>9</mn></math></span>，解得 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>6</mn><mn>0</mn><mn>8</mn></math></span></strong>（用上节锚点秒验：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn><mo>→</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn><mo>→</mo><mspace width="0.25em"></mspace><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>9</mn><mo>%</mo></math></span> 恰好落在中间，无误！）。再代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><msub><mo>ω</mo><mi>n</mi></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>5</mn></math></span>，解得 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>5</mn><mo>.</mo><mn>2</mn><mn>7</mn><mn>8</mn></math></span></strong>。</p>
+    <p><strong>④ 回代定 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mn>2</mn></msub><mo>,</mo><mi>a</mi></math></span></strong>：</p>
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>K</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mi>K</mi><mn>2</mn></msub><mo>=</mo><msubsup><mo>ω</mo><mi>n</mi><mn>2</mn></msubsup><mo>=</mo><mn>5</mn><mo>.</mo><mn>2</mn><mn>7</mn><msup><mn>8</mn><mn>2</mn></msup><mo>=</mo><mn>2</mn><mn>7</mn><mo>.</mo><mn>8</mn><mn>5</mn><mo>,</mo><mspace width="0.25em"></mspace><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mi>a</mi><mo>=</mo><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>2</mn><mo>×</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>6</mn><mn>0</mn><mn>8</mn><mo>×</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>.</mo><mn>2</mn><mn>7</mn><mn>8</mn><mo>=</mo><mn>6</mn><mo>.</mo><mn>4</mn><mn>2</mn></math></div>
+    <div class="blk trap">
+      <span class="lbl">最容易错</span>
+      <p><span class="bad">一眼看到 2.18 就把超调量写成 18%</span>：老师专门提醒，超调量定义是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mi>h</mi><mo>(</mo><msub><mi>t</mi><mi>p</mi></msub><mo>)</mo><mo>−</mo><mi>h</mi><mo>(</mo><mo>∞</mo><mo>)</mo></mrow><mrow><mi>h</mi><mo>(</mo><mo>∞</mo><mo>)</mo></mrow></mfrac></math></span>！本题稳态值是 <strong>2</strong> 不是 1，超出的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn><mn>8</mn></math></span> 必须除以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span>，得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>9</mn><mo>%</mo></math></span>。</p>
+    </div>
+  </div>
+</div>
+
+<h2 id="s3">三、极点在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面移动如何改变 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span></h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1066">17:46</a>“不怕不识货，就怕货比货。”老师先在左半 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面放一个<strong>基准极点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span></strong>，再分别把它<strong>竖直上移（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>1</mn></msub></math></span>）、水平左移（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>2</mn></msub></math></span>）、沿射线向外移（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>3</mn></msub></math></span>）</strong>，对照波形一眼看透极点几何与时域性能的对应关系：</p>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 242" role="img" aria-label="s平面四个极点位置与对应精确单位阶跃响应波形对照：基准点P0在负0.6加j1.5，竖直上移P1振荡加倍超调暴涨而调节时间不变，水平左移P2收敛快一倍且超调骤降，沿射线外移P3超调与P0完全相同但调节时间减半">
+    <defs>
+      <marker id="p19f3k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p19f3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+    </defs>
+
+    <rect x="10" y="10" width="298" height="222" rx="5" class="m-panel-s"/>
+    <text x="159" y="28" class="m-txt" font-size="11.5" text-anchor="middle">上半 s 平面：四极点对比（原点 O 在右下）</text>
+    <line x1="24" y1="208" x2="294" y2="208" class="d-line" marker-end="url(#p19f3k)"/>
+    <line x1="266" y1="220" x2="266" y2="42" class="d-line" marker-end="url(#p19f3k)"/>
+    <text x="276" y="48" class="m-math" font-size="11">jω</text>
+    <text x="276" y="221" class="m-sub" font-size="10.5">0</text>
+
+    <line x1="266" y1="208" x2="54" y2="56" class="m-acc d-dash"/>
+    <line x1="176" y1="208" x2="176" y2="70" class="m-thin d-dash"/>
+    <line x1="86" y1="208" x2="86" y2="70" class="m-thin d-dash"/>
+    <line x1="76" y1="143" x2="266" y2="143" class="m-thin d-dash"/>
+    <line x1="76" y1="78" x2="266" y2="78" class="m-thin d-dash"/>
+
+    <line x1="176" y1="138" x2="176" y2="85" class="d-warn" marker-end="url(#p19f3k)"/>
+    <line x1="170" y1="143" x2="94" y2="143" class="m-good" stroke-width="1.6" marker-end="url(#p19f3k)"/>
+    <line x1="171" y1="139" x2="92" y2="83" class="d-acc" marker-end="url(#p19f3a)"/>
+
+    <circle cx="176" cy="143" r="4.5" class="m-fill"/>
+    <text x="200" y="158" class="m-txt" font-size="11" text-anchor="middle">P₀ 基准</text>
+
+    <circle cx="176" cy="78" r="4.5" class="m-fill-w"/>
+    <text x="208" y="72" class="m-warn" font-size="11" text-anchor="middle">P₁ 上移</text>
+
+    <circle cx="86" cy="143" r="4.5" class="m-fill-g"/>
+    <text x="58" y="158" class="m-good" font-size="11" text-anchor="middle">P₂ 左移</text>
+
+    <circle cx="86" cy="78" r="4.5" class="m-fill-a"/>
+    <text x="56" y="72" class="m-acc" font-size="11" text-anchor="middle">P₃ 射线</text>
+
+    <text x="176" y="222" class="m-sub" font-size="10.5" text-anchor="middle">−σ₀</text>
+    <text x="86" y="222" class="m-sub" font-size="10.5" text-anchor="middle">−2σ₀</text>
+    <text x="282" y="147" class="m-sub" font-size="10.5">ω<tspan font-size="10.5" dy="2.5">d</tspan></text>
+    <text x="282" y="82" class="m-sub" font-size="10.5">2ω<tspan font-size="10.5" dy="2.5">d</tspan></text>
+
+    <rect x="320" y="10" width="150" height="110" rx="5" class="m-panel-s"/>
+    <text x="395" y="26" class="m-txt" font-size="10.5" text-anchor="middle">P₀ 基准（σ%=28.5%）</text>
+    <line x1="336" y1="114" x2="462" y2="114" class="d-line"/>
+    <line x1="336" y1="76.4" x2="462" y2="76.4" class="m-thin d-dash"/>
+    <path d="M336.0,114.0 L339.1,112.8 L342.3,109.5 L345.4,104.8 L348.6,99.1 L351.8,93.0 L354.9,87.0 L358.1,81.4 L361.2,76.4 L364.4,72.4 L367.5,69.3 L370.6,67.2 L373.8,66.0 L376.9,65.7 L380.1,66.2 L383.2,67.1 L386.4,68.5 L389.6,70.2 L392.7,71.9 L395.9,73.6 L399.0,75.2 L402.1,76.6 L405.3,77.7 L408.4,78.5 L411.6,79.1 L414.8,79.4 L417.9,79.5 L421.1,79.3 L424.2,79.0 L427.4,78.6 L430.5,78.2 L433.6,77.7 L436.8,77.2 L439.9,76.7 L443.1,76.3 L446.2,76.0 L449.4,75.8 L452.6,75.6 L455.7,75.6 L458.9,75.6 L462.0,75.6" class="m-line" fill="none" stroke-width="2"/>
+    <text x="395" y="106" class="m-sub" font-size="10.5" text-anchor="middle">对比基准</text>
+
+    <rect x="478" y="10" width="152" height="110" rx="5" class="m-panel-w"/>
+    <text x="554" y="26" class="m-warn" font-size="10.5" text-anchor="middle">P₁ 上移（σ%=53.3% ↑）</text>
+    <line x1="488" y1="114" x2="614" y2="114" class="d-line"/>
+    <line x1="488" y1="76.4" x2="614" y2="76.4" class="m-thin d-dash"/>
+    <path d="M488.0,114.0 L491.1,109.7 L494.3,98.9 L497.4,85.0 L500.6,71.7 L503.8,61.8 L506.9,56.9 L510.1,57.1 L513.2,61.6 L516.4,68.5 L519.5,75.9 L522.6,82.2 L525.8,86.0 L529.0,87.1 L532.1,85.6 L535.2,82.4 L538.4,78.4 L541.5,74.7 L544.7,72.0 L547.9,70.8 L551.0,71.0 L554.1,72.4 L557.3,74.4 L560.5,76.5 L563.6,78.2 L566.8,79.2 L569.9,79.4 L573.0,79.0 L576.2,78.0 L579.4,76.9 L582.5,75.8 L585.6,75.1 L588.8,74.8 L592.0,74.9 L595.1,75.3 L598.2,75.9 L601.4,76.5 L604.5,77.0 L607.7,77.2 L610.9,77.3 L614.0,77.1" class="m-warn" fill="none" stroke-width="2"/>
+    <text x="554" y="106" class="m-warn" font-size="10.5" text-anchor="middle">晃动加倍 · tₛ 不变</text>
+
+    <rect x="320" y="126" width="150" height="106" rx="5" class="m-panel-g"/>
+    <text x="395" y="142" class="m-good" font-size="10.5" text-anchor="middle">P₂ 左移（σ%=8.1% ↓）</text>
+    <line x1="336" y1="218" x2="462" y2="218" class="d-line"/>
+    <line x1="336" y1="180.4" x2="462" y2="180.4" class="m-thin d-dash"/>
+    <path d="M336.0,218.0 L339.1,216.4 L342.3,212.4 L345.4,207.2 L348.6,201.5 L351.8,196.0 L354.9,191.0 L358.1,186.7 L361.2,183.4 L364.4,180.9 L367.5,179.1 L370.6,178.0 L373.8,177.5 L376.9,177.4 L380.1,177.5 L383.2,177.9 L386.4,178.3 L389.6,178.8 L392.7,179.2 L395.9,179.6 L399.0,179.9 L402.1,180.2 L405.3,180.4 L408.4,180.5 L411.6,180.6 L414.8,180.7 L417.9,180.7 L421.1,180.7 L424.2,180.6 L427.4,180.6 L430.5,180.6 L433.6,180.5 L436.8,180.5 L439.9,180.5 L443.1,180.4 L446.2,180.4 L449.4,180.4 L452.6,180.4 L455.7,180.4 L458.9,180.4 L462.0,180.4" class="m-good" fill="none" stroke-width="2"/>
+    <text x="395" y="210" class="m-good" font-size="10.5" text-anchor="middle">超调大降 · tₛ 减半</text>
+
+    <rect x="478" y="126" width="152" height="106" rx="5" class="m-panel-hi"/>
+    <text x="554" y="142" class="m-acc" font-size="10.5" text-anchor="middle">P₃ 射线（σ%=28.5% ＝）</text>
+    <line x1="488" y1="218" x2="614" y2="218" class="d-line"/>
+    <line x1="488" y1="180.4" x2="614" y2="180.4" class="m-thin d-dash"/>
+    <path d="M488.0,218.0 L491.1,213.5 L494.3,203.1 L497.4,191.0 L500.6,180.4 L503.8,173.3 L506.9,170.0 L510.1,170.2 L513.2,172.5 L516.4,175.9 L519.5,179.2 L522.6,181.7 L525.8,183.1 L529.0,183.5 L532.1,183.0 L535.2,182.2 L538.4,181.2 L541.5,180.3 L544.7,179.8 L547.9,179.6 L551.0,179.6 L554.1,179.8 L557.3,180.1 L560.5,180.3 L563.6,180.5 L566.8,180.6 L569.9,180.7 L573.0,180.6 L576.2,180.6 L579.4,180.5 L582.5,180.4 L585.6,180.4 L588.8,180.4 L592.0,180.4 L595.1,180.4 L598.2,180.4 L601.4,180.4 L604.5,180.4 L607.7,180.4 L610.9,180.4 L614.0,180.4" class="m-acc" fill="none" stroke-width="2"/>
+    <text x="554" y="210" class="m-acc" font-size="10.5" text-anchor="middle">超调不变 · tₛ 减半</text>
+  </svg>
+  <figcaption><b>极点挪一下，波形怎么变立刻一目了然。</b><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>3</mn></msub></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 在同一射线上：包络收紧快一倍（压超调）与振荡快一倍（抬超调）恰好抵消，超调一丝不变！</figcaption>
+</figure>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1205">20:05</a>把刚才四组极点背后的物理机制拆开细品，零基础也能彻底记住而不是死背表格：</p>
+<ul class="tight">
+  <li><strong>竖直上移（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub><mo>→</mo><mspace width="0.25em"></mspace><msub><mi>P</mi><mn>1</mn></msub></math></span>，实部不变、虚部翻倍）</strong>：实部 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo></math></span> 没变，指数包络 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mo>σ</mo><mspace width="0.25em"></mspace><mi>t</mi></mrow></msup></math></span> 的收紧速度不变，故 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 基本不变；但虚部 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>d</mi></msub></math></span>（<strong>阻尼振荡频率</strong>）翻倍，原先晃一圈的时间现在要晃两圈，峰值来得更早、冲顶时包络还没来得及收紧，超调量自然暴涨！</li>
+  <li><strong>水平左移（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub><mo>→</mo><mspace width="0.25em"></mspace><msub><mi>P</mi><mn>2</mn></msub></math></span>，虚部不变、实部翻倍）</strong>：振荡一圈的时间相同，但包络线收紧快了一倍，波峰还没爬高就被死死压住，所以<strong>超调大减、调节时间减半</strong>，两项指标双双变好！</li>
+  <li><strong>沿射线外移（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub><mo>→</mo><mspace width="0.25em"></mspace><msub><mi>P</mi><mn>3</mn></msub></math></span>，实部与虚部同乘 2）</strong>：一方面包络收紧快一倍（拉低超调），另一方面振荡快一倍（抬高超调），两股力量恰好完全抵消，所以<strong>超调量一丝不变</strong>，而调节时间干脆减半！</li>
+</ul>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1572">26:12</a>把直角坐标与极坐标四个方向的移动规律浓缩进一张表——老师反复强调：<strong>第 4 章根轨迹全靠这份直觉活着</strong>，以后在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面随便点一个极点，必须张口就能估出它和旁边极点比是变稳了还是变快了：</p>
+
+<div class="tbl-wrap">
+<table class="cmp">
+  <thead><tr><th>极点移动方向</th><th>保持不变</th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 变化</th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 变化</th><th>一句话原因</th></tr></thead>
+  <tbody>
+    <tr><td><strong>水平左移</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mo>σ</mo><mo>|</mo><mo>↑</mo></math></span>）</td><td>虚部 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>d</mi></msub></math></span></td><td><strong>减小 ↓</strong></td><td><strong>缩短 ↓</strong></td><td>包络收紧且 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 变小（一举两得）</td></tr>
+    <tr><td><strong>竖直上移</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>d</mi></msub><mo>↑</mo></math></span>）</td><td>实部 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mo>σ</mo><mo>|</mo></math></span></td><td><strong>增大 ↑</strong></td><td><strong>不变 ＝</strong></td><td>同包络下晃得更频且 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 变大</td></tr>
+    <tr><td><strong>沿射线向外移</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>↑</mo></math></span>）</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span>（即 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>）</td><td><strong>不变 ＝</strong></td><td><strong>缩短 ↓</strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span> 不变保超调，离虚轴更远促收敛</td></tr>
+    <tr><td><strong>沿圆弧上移</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>↑</mo></math></span>）</td><td>模 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span></td><td><strong>增大 ↑</strong></td><td><strong>变长 ↑</strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span> 减小且离虚轴变近（双双恶化）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1760">29:20</a>由此得出<strong>理论最理想的闭环极点落点</strong>：放在 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span> 射线上</strong>，并且在物理条件允许范围内<strong>尽量往远（往左）放</strong>——既保 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>≤</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>%</mo></math></span> 平稳，又让 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 极短！</p>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 2</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1851">30:51</a>要求典型欠阻尼二阶系统满足 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn><mo>%</mo><mo>≤</mo><mo>σ</mo><mo>%</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span> 且 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>≤</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>5</mn></math></span>，在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面画出闭环极点允许分布的区域。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 连转两次不等号换成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span>，用两段圆弧 + 两条射线围出环形扇区</span>
+    <p><strong>① 半径范围</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span> 即极点到原点的距离，故极点夹在半径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span>（实线，含边界）与半径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn></math></span>（虚线，不含边界）的两段同心圆弧之间。</p>
+    <p><strong>② 角度范围（注意不等号连续翻转两次！）</strong>：借助 <a href="../P018-欠阻尼二阶系统动态性能上/index.html">欠阻尼二阶系统动态性能上</a> 的锚点直接换算：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mn>5</mn><mo>%</mo><mo>≤</mo><mo>σ</mo><mo>%</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>⟺</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>5</mn><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mo>ξ</mo><mo>≤</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn><mspace width="0.25em"></mspace><mspace width="1em"></mspace><mo>⟺</mo><mspace width="1em"></mspace><mspace width="0.25em"></mspace><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup><mo>≤</mo><mo>β</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup></math></div>
+    <p>即夹在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span> 实线与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span> 虚线之间（见下图右，半开半闭环形扇区，下半平面关于实轴镜像对称）。</p>
+  </div>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 228" role="img" aria-label="左图为s平面极点四方向移动罗盘汇总，右图为例2满足超调5%到16.3%且自然频率2到5的环形扇区允许区域，实线表示闭边界、虚线表示开边界">
+    <defs>
+      <marker id="p19f4k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+      <marker id="p19f4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+      <marker id="p19f4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/></marker>
+      <marker id="p19f4w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-w"/></marker>
+    </defs>
+
+    <rect x="10" y="10" width="302" height="208" rx="5" class="m-panel-s"/>
+    <text x="161" y="28" class="m-txt" font-size="11.5" text-anchor="middle">极点移动罗盘（理论理想：45° 线越远越好）</text>
+    <line x1="26" y1="196" x2="296" y2="196" class="d-line" marker-end="url(#p19f4k)"/>
+    <line x1="268" y1="210" x2="268" y2="42" class="d-line" marker-end="url(#p19f4k)"/>
+    <text x="278" y="50" class="m-math" font-size="11">jω</text>
+
+    <line x1="268" y1="196" x2="122" y2="50" class="m-good d-dash"/>
+    <text x="116" y="48" class="m-good" font-size="10.5" text-anchor="end">45° 最佳线</text>
+
+    <circle cx="176" cy="126" r="4.5" class="m-fill"/>
+    <line x1="171" y1="126" x2="112" y2="126" class="m-good" stroke-width="1.8" marker-end="url(#p19f4k)"/>
+    <text x="80" y="130" class="m-good" font-size="10.5" text-anchor="middle">σ%↓ tₛ↓</text>
+
+    <line x1="176" y1="121" x2="176" y2="66" class="d-warn" marker-end="url(#p19f4w)"/>
+    <text x="176" y="58" class="m-warn" font-size="10.5" text-anchor="middle">σ%↑ tₛ＝</text>
+
+    <line x1="171" y1="122" x2="128" y2="88" class="d-acc" marker-end="url(#p19f4a)"/>
+    <text x="86" y="84" class="m-acc" font-size="10.5" text-anchor="middle">沿射线 σ%＝ tₛ↓</text>
+
+    <path d="M180,121 A115,115 0 0,1 224,90" class="m-vio" fill="none" stroke-width="1.8" marker-end="url(#p19f4k)"/>
+    <text x="234" y="80" class="m-vio" font-size="10.5" text-anchor="middle">沿弧 σ%↑ tₛ↑</text>
+
+    <rect x="324" y="10" width="306" height="208" rx="5" class="m-panel-s"/>
+    <text x="477" y="28" class="m-txt" font-size="11.5" text-anchor="middle">例 2：满足指标的极点允许区域（上半平面）</text>
+    <line x1="340" y1="196" x2="616" y2="196" class="d-line" marker-end="url(#p19f4k)"/>
+    <line x1="582" y1="210" x2="582" y2="42" class="d-line" marker-end="url(#p19f4k)"/>
+    <text x="592" y="48" class="m-math" font-size="11">jω</text>
+    <text x="592" y="208" class="m-sub" font-size="10.5">0</text>
+
+    <!-- Origin (582, 196); scale 30px per unit -> r2=60, r5=150 -->
+    <!-- r=60: 45deg -> (582-42.4, 196-42.4)=(539.6,153.6); 60deg -> (582-30, 196-52.0)=(552.0,144.0) -->
+    <!-- r=150: 45deg -> (582-106.1, 196-106.1)=(475.9,89.9); 60deg -> (582-75, 196-129.9)=(507.0,66.1) -->
+    <path d="M539.6,153.6 L475.9,89.9 A150,150 0 0,1 507.0,66.1 L552.0,144.0 A60,60 0 0,0 539.6,153.6 Z" class="m-area"/>
+    <path d="M539.6,153.6 L475.9,89.9" class="m-acc" fill="none" stroke-width="2"/>
+    <path d="M552.0,144.0 A60,60 0 0,0 539.6,153.6" class="m-acc" fill="none" stroke-width="2"/>
+    <path d="M475.9,89.9 A150,150 0 0,1 507.0,66.1" class="m-warn d-dash" fill="none" stroke-width="1.8"/>
+    <path d="M552.0,144.0 L507.0,66.1" class="m-warn d-dash" fill="none" stroke-width="1.8"/>
+
+    <line x1="582" y1="196" x2="539.6" y2="153.6" class="m-thin d-dash"/>
+    <line x1="582" y1="196" x2="552.0" y2="144.0" class="m-thin d-dash"/>
+    <path d="M522,196 A60,60 0 0,1 582,136" class="m-thin d-dash" fill="none"/>
+    <path d="M432,196 A150,150 0 0,1 582,46" class="m-thin d-dash" fill="none"/>
+
+    <text x="522" y="210" class="m-acc" font-size="10.5" text-anchor="middle">−2</text>
+    <text x="432" y="210" class="m-warn" font-size="10.5" text-anchor="middle">−5</text>
+    <text x="456" y="88" class="m-acc" font-size="10.5" text-anchor="end">β=45°（实）</text>
+    <text x="518" y="60" class="m-warn" font-size="10.5">β=60°（虚）</text>
+    <text x="410" y="138" class="m-acc" font-size="10.5" text-anchor="middle">实线含边界</text>
+    <text x="410" y="154" class="m-warn" font-size="10.5" text-anchor="middle">虚线不含边界</text>
+  </svg>
+  <figcaption><b>把指标译成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面几何边界是高频考题。</b><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>→</mo><mo>ξ</mo></math></span> 反一次号，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>→</mo><mo>β</mo></math></span> 再反一次号，所以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 同向（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn><mo>%</mo><mo>∼</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span> 直接对应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup><mo>∼</mo><mspace width="0.25em"></mspace><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>）。</figcaption>
+</figure>
+
+<h2 id="s4">四、全景视野：极点铺满整个 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面会怎样？</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=19&amp;t=1989">33:09</a>最后，老师把眼光从第二象限一口气放大到<strong>整个 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面</strong>，把二阶极点与稳定性的本质一次串通：</p>
+<ul class="tight">
+  <li><strong>负实轴</strong>：临界阻尼 / 过阻尼，单调上升无超调，越往左收敛越快。</li>
+  <li><strong>左半复平面</strong>：欠阻尼衰减振荡（稳定），最好落于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span> 线附近并尽量偏左。</li>
+  <li><strong>虚轴上（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mi>j</mi><msub><mo>ω</mo><mi>d</mi></msub></math></span>）</strong>：零阻尼等幅持续振荡（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>∼</mo><mspace width="0.25em"></mspace><mn>2</mn></math></span>），虚部越大振荡越密。</li>
+  <li><strong>原点二重极点</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac></math></span>，相当于两个积分环节串联；单位阶跃经一次积分变斜坡 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span>，再积分一次成<strong>二次抛物线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>t</mi><mn>2</mn></msup></math></span></strong>，一路飙升发散！</li>
+  <li><strong>右半复平面</strong>：极点实部为正，指数包络 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mo form="prefix">+</mo><mo>σ</mo><mspace width="0.25em"></mspace><mi>t</mi></mrow></msup></math></span> 向外张开，变成<strong>增幅发散振荡（系统不稳定）</strong>！</li>
+</ul>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 226" role="img" aria-label="全s平面闭环极点位置与对应单位阶跃响应全景图：负实轴为单调收敛、左半平面为衰减振荡、虚轴为等幅振荡、原点二重极点为抛物线发散、右半平面为增幅发散振荡">
+    <defs>
+      <marker id="p19f5k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+    </defs>
+
+    <rect x="10" y="10" width="620" height="206" rx="5" class="m-panel-s"/>
+    <rect x="10" y="10" width="310" height="206" rx="5" class="m-bg-g" opacity="0.45"/>
+    <rect x="320" y="10" width="310" height="206" rx="5" class="m-bg-w" opacity="0.5"/>
+
+    <line x1="20" y1="138" x2="620" y2="138" class="d-line" marker-end="url(#p19f5k)"/>
+    <line x1="320" y1="210" x2="320" y2="20" class="d-line" marker-end="url(#p19f5k)"/>
+    <text x="618" y="152" class="m-math" font-size="11" text-anchor="end">σ</text>
+    <text x="330" y="30" class="m-math" font-size="11">jω</text>
+
+    <text x="165" y="28" class="m-good" font-size="11.5" text-anchor="middle">左半平面：稳定（收敛）</text>
+    <text x="475" y="28" class="m-warn" font-size="11.5" text-anchor="middle">右半平面：不稳定（发散！）</text>
+
+    <!-- 1. 负实轴 -->
+    <rect x="18" y="132" width="114" height="54" rx="4" class="m-panel"/>
+    <path d="M24.0,176.0 L28.2,174.8 L32.3,172.1 L36.5,168.5 L40.7,164.8 L44.8,161.2 L49.0,157.9 L53.2,154.9 L57.3,152.3 L61.5,150.1 L65.7,148.2 L69.8,146.7 L74.0,145.4 L78.2,144.3 L82.3,143.5 L86.5,142.8 L90.7,142.2 L94.8,141.7 L99.0,141.4 L103.2,141.1 L107.3,140.9 L111.5,140.7 L115.7,140.5 L119.8,140.4 L124.0,140.3" class="m-good" fill="none" stroke-width="1.8"/>
+    <text x="75" y="202" class="m-good" font-size="10.5" text-anchor="middle">负实轴：单调无超调</text>
+
+    <!-- 2. 左半平面欠阻尼 -->
+    <rect x="142" y="64" width="114" height="60" rx="4" class="m-panel"/>
+    <path d="M148.0,116.0 L151.3,113.3 L154.7,106.4 L158.0,97.6 L161.3,89.1 L164.7,82.6 L168.0,78.9 L171.3,78.2 L174.7,80.1 L178.0,83.6 L181.3,87.6 L184.7,91.3 L188.0,94.0 L191.3,95.3 L194.7,95.2 L198.0,94.1 L201.3,92.5 L204.7,90.6 L208.0,89.0 L211.3,88.0 L214.7,87.5 L218.0,87.7 L221.3,88.3 L224.7,89.1 L228.0,89.9 L231.3,90.6 L234.7,91.0 L238.0,91.1 L241.3,91.0 L244.7,90.7 L248.0,90.3" class="m-acc" fill="none" stroke-width="1.8"/>
+    <text x="199" y="57" class="m-acc" font-size="10.5" text-anchor="middle">左半复面：衰减振荡</text>
+
+    <!-- 3. 虚轴 -->
+    <rect x="264" y="46" width="112" height="54" rx="4" class="m-panel"/>
+    <path d="M270.0,92.0 L273.1,89.9 L276.2,84.1 L279.4,75.9 L282.5,67.3 L285.6,60.3 L288.8,56.4 L291.9,56.7 L295.0,60.9 L298.1,68.3 L301.2,76.9 L304.4,84.9 L307.5,90.3 L310.6,92.0 L313.8,89.4 L316.9,83.3 L320.0,75.0 L323.1,66.4 L326.2,59.7 L329.4,56.2 L332.5,56.9 L335.6,61.6 L338.8,69.2 L341.9,77.9 L345.0,85.7 L348.1,90.7 L351.2,91.9 L354.4,88.9 L357.5,82.4 L360.6,74.0 L363.8,65.6 L366.9,59.1 L370.0,56.1" class="m-vio" fill="none" stroke-width="1.7"/>
+    <text x="320" y="114" class="m-vio" font-size="10.5" text-anchor="middle">虚轴：等幅振荡</text>
+
+    <!-- 4. 原点二重极点 -->
+    <rect x="264" y="146" width="112" height="58" rx="4" class="m-panel"/>
+    <path d="M270.0,196.0 L275.0,195.9 L280.0,195.6 L285.0,195.1 L290.0,194.4 L295.0,193.5 L300.0,192.4 L305.0,191.1 L310.0,189.6 L315.0,187.9 L320.0,186.0 L325.0,183.9 L330.0,181.6 L335.0,179.1 L340.0,176.4 L345.0,173.5 L350.0,170.4 L355.0,167.1 L360.0,163.6 L365.0,159.9 L370.0,156.0" class="m-warn" fill="none" stroke-width="1.9"/>
+    <text x="320" y="160" class="m-warn" font-size="10.5" text-anchor="middle">原点二重根 1/s²</text>
+    <text x="320" y="174" class="m-sub" font-size="10.5" text-anchor="middle">抛物线 ½t² 发散</text>
+
+    <!-- 5. 右半平面 -->
+    <rect x="476" y="48" width="140" height="130" rx="4" class="m-panel"/>
+    <line x1="484" y1="116" x2="608" y2="116" class="m-thin d-dash"/>
+    <path d="M484.0,116.0 L487.4,115.6 L490.9,112.8 L494.3,108.0 L497.8,101.7 L501.2,94.8 L504.7,88.4 L508.1,83.6 L511.6,81.3 L515.0,82.3 L518.4,86.6 L521.9,93.9 L525.3,103.4 L528.8,113.5 L532.2,122.8 L535.7,129.6 L539.1,132.5 L542.6,130.7 L546.0,123.8 L549.4,112.7 L552.9,98.6 L556.3,83.7 L559.8,70.2 L563.2,60.7 L566.7,57.0 L570.1,60.4 L573.6,71.1 L577.0,88.0 L580.4,109.0 L583.9,130.9 L587.3,150.3 L590.8,163.7 L594.2,168.2 L597.7,162.2 L601.1,145.6 L604.6,120.0 L608.0,88.8" class="m-warn" fill="none" stroke-width="1.8"/>
+    <text x="546" y="196" class="m-warn" font-size="10.5" text-anchor="middle">右半复面：增幅发散振荡</text>
+  </svg>
+  <figcaption><b>一张图打通“快”与“稳”：闭环极点必须在虚轴严格左侧系统才稳定。</b>上了虚轴就停不下来，进了原点或右半平面直接发散失控。</figcaption>
+</figure>
+
+<div class="why">
+  <span class="lbl">为什么这一张全景图能管到后面 3.5 节和第 4 章？</span>
+  <p>下一讲 <a href="../P020-高阶系统与稳定性分析上/index.html">高阶系统与稳定性分析上</a> 讲<strong>系统稳定性（3.5 节）</strong>的充要条件，说白了就一句话——<strong>全部闭环极点严格位于左半 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面</strong>！你在今天已经用眼睛亲眼看到：极点一过虚轴，实部变正、指数发散，系统就炸了。</p>
+</div>
+
+<div class="blk ext">
+  <span class="lbl">知识拓展 · 为什么实际工程里不能把极点无限往左放？</span>
+  <p>刚才说“理论理想落点在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span> 线上越远越好”，因为越往左 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 越短、响应越快。但现实世界里，把极点推到极远处意味着需要极大的控制能量与执行器功率（相当于要让汽车 0.01 秒从零加速到百公里），元器件立刻饱和烧毁，还会放大高频测量噪声——因此实际工程总是在“够快”与“硬件扛得住”之间取平衡。</p>
+</div>
+
+<div class="blk exam">
+  <span class="lbl">考研补充 · 欠阻尼二阶两大高频大题套路</span>
+  <ul class="tight">
+    <li><strong>正算题（已知参数求指标 / 调参满足指标）</strong>：写闭环首一形 → 读 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>,</mo><mo>ξ</mo><mo>)</mo></math></span> → 套三大公式；若涉及稳态值不等于 1，超调量与峰值时间、调节时间公式<strong>完全不受闭环增益影响</strong>（闭环增益只等比缩放纵坐标）。</li>
+    <li><strong>反求题（已知曲线求参数）</strong>：三步口诀——<strong>稳态值用终值定理 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mn>0</mn><mo>)</mo></math></span> 定外层增益；超调量先除稳态值再反解 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>；峰值时间（或调节时间）最后反解 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span></strong>。</li>
+  </ul>
+</div>
+
+<div class="recall">
+  <span class="lbl">记忆入口 · 一眼回忆</span>
+  <h3>一条链</h3>
+  <div class="chain">
+    <span class="n"><b>最佳阻尼比</b> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn><mspace width="1em"></mspace><mo>(</mo><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup><mo>)</mo></math></span></span><span class="ar">→</span>
+    <span class="n"><b>曲线反求</b> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Φ</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mo>σ</mo><mo>%</mo><mo>,</mo><mspace width="1em"></mspace><msub><mi>t</mi><mi>p</mi></msub></math></span></span><span class="ar">→</span>
+    <span class="n"><b>极点移动</b> 左/上/射线/圆弧</span><span class="ar">→</span>
+    <span class="n"><b>指标画域</b> 环形扇区</span><span class="ar">→</span>
+    <span class="n"><b>全 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面</b> 左稳·虚振·右发散</span>
+  </div>
+  <h3>要背的</h3>
+  <ul class="tight">
+    <li>最佳阻尼比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span>）：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>5</mn><mo>%</mo></math></span>，精确调节时间最短（约 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>/</mo><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>)</mo></math></span>）。</li>
+    <li>极点移动四口诀：<strong>左移双优</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>↓</mo><mo>,</mo><msub><mi>t</mi><mi>s</mi></msub><mo>↓</mo></math></span>）；<strong>上移增荡</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>↑</mo><mo>,</mo><msub><mi>t</mi><mi>s</mi></msub></math></span> 不变）；<strong>沿射线外移提速保稳</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 不变，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>↓</mo></math></span>）；<strong>沿弧上移双劣</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>↑</mo><mo>,</mo><msub><mi>t</mi><mi>s</mi></msub><mo>↑</mo></math></span>）。</li>
+    <li>理想闭环极点：位于<strong>左半平面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span> 射线附近且尽量远离虚轴</strong>。</li>
+    <li>原点二重极点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>/</mo><msup><mi>s</mi><mn>2</mn></msup></math></span> 遇单位阶跃输出二次抛物线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>t</mi><mn>2</mn></msup></math></span>（发散）。</li>
+  </ul>
+  <h3>两个坑</h3>
+  <ul class="tight">
+    <li><strong>稳态值不为 1 时的超调量</strong>：峰顶 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>.</mo><mn>1</mn><mn>8</mn></math></span>、稳态 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span> 时，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mo>(</mo><mn>2</mn><mo>.</mo><mn>1</mn><mn>8</mn><mo>−</mo><mn>2</mn><mo>)</mo><mo>/</mo><mn>2</mn><mo>=</mo><mn>9</mn><mo>%</mo></math></span>，绝不是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>8</mn><mo>%</mo></math></span>！</li>
+    <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>→</mo><mo>ξ</mo><mo>→</mo><mo>β</mo></math></span> 换算区域时漏翻不等号</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 反序，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 又与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span> 反序，画边界时严分实线（含等号）与虚线（不含等号）。</li>
+  </ul>
+</div>
+
+<div class="conn">
+  <div>
+    <div class="k">前置知识</div>
+    <ul>
+      <li><a href="../P018-欠阻尼二阶系统动态性能上/index.html">欠阻尼二阶系统动态性能上</a> 欠阻尼二阶三大核心公式与三大锚点</li>
+      <li><a href="../P017-一阶与过阻尼二阶系统下/index.html">一阶与过阻尼二阶系统下</a> 临界阻尼 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>4</mn><mo>.</mo><mn>7</mn><mn>5</mn><mspace width="0.25em"></mspace><msub><mi>T</mi><mn>1</mn></msub></math></span> 与闭环主导极点</li>
+      <li><a href="../P014-信号流图与系统传递函数上/index.html">信号流图与系统传递函数上</a> 梅森增益公式写闭环传函</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">接下来</div>
+    <ul>
+      <li><a href="../P020-高阶系统与稳定性分析上/index.html">高阶系统与稳定性分析上</a> 高阶系统动态分析与稳定性（劳斯判据）</li>
+      <li>第 4 章根轨迹法（直接用本节极点移动规律选极点）</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">容易混</div>
+    <ul>
+      <li>理论最佳阻尼比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span> vs 实际工程指标（客机要稳、战机要快）</li>
+      <li>精确调节时间（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span> 处约 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>/</mo><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>)</mo></math></span>）vs 考试统一计算式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>5</mn><mo>/</mo><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>)</mo></math></span></li>
+    </ul>
+  </div>
+</div>
 
   <footer class="doc-foot"><span>卢京潮《自动控制原理》· 西北工业大学 · 第 19 讲</span><a href="../P018-欠阻尼二阶系统动态性能上/index.html">← P018</a><a href="../index.html">全部目录</a><a href="../P020-高阶系统与稳定性分析上/index.html">P020 →</a></footer>
   </article>
+  <aside class="toc">
+    <div class="toc-t">本节骨架</div>
+    <a href="#s1">一、最佳阻尼比 ξ=0.707（β=45∘）的由来</a>
+    <a href="#s2">二、逆向题型：从阶跃响应曲线反求系统参数</a>
+    <a href="#s3">三、极点在 s 平面移动如何改变 σ% 与 ts</a>
+    <a href="#s4">四、全景视野：极点铺满整个 s 平面会怎样？</a>
+  </aside>
 </div>
 </body>
 </html>

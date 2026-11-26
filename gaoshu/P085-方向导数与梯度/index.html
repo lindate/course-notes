@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>方向导数与梯度：把「变化率」对准任意一个方向 · 高等数学笔记</title>
-<meta name="description" content="偏导数只在「沿 x」「沿 y」两个方向上说话，而实际问题不会挑方向。把这两个方向放开成任意方向，得到的就是方向导数 ∂f∂l——它是一个数；把它的计算公式 fxcosα+fycosβ 看成两个向量的数量积，另一个向量就是梯度 gradf=(fx,fy)——它是一个向量。全部结论压缩成一句：方向导数 ">
+<title>方向导数与梯度：把「变化率」对准任意方向 · 高等数学笔记</title>
+<meta name="description" content="偏导数只看 x、y 轴；放开到任意方向得方向导数（数），打包成向量得梯度。沿梯度上升最快，最大变化率为 |gradf|。">
 <meta name="color-scheme" content="light dark">
 <style>
 /* ==========================================================================
@@ -695,6 +695,10 @@ figcaption {
 figcaption b { color: var(--ink-2); font-weight: 600; }
 
 /* SVG 内通用配色（图内元素统一用这些变量，保证暗色下可读） */
+figure.fig svg path,
+figure.fig svg line,
+figure.fig svg polyline { stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg text     { font-family: var(--sans); stroke: none; }
 figure.fig svg .m-line   { stroke: var(--ink-2); }
 figure.fig svg .m-thin   { stroke: var(--line-2); }
 figure.fig svg .m-acc    { stroke: var(--accent); }
@@ -706,12 +710,22 @@ figure.fig svg .m-fill-g { fill: var(--good); }
 figure.fig svg .m-fill-w { fill: var(--warn); }
 figure.fig svg .m-vio    { stroke: var(--violet); }
 figure.fig svg .m-fill-v { fill: var(--violet); }
+/* 文字用描边语义类时只上色不描边，防止浏览器把文字画成发粗重影 */
+figure.fig svg text.m-acc  { fill: var(--accent); stroke: none; font-weight: 500; }
+figure.fig svg text.m-good { fill: var(--good); stroke: none; font-weight: 500; }
+figure.fig svg text.m-warn { fill: var(--warn); stroke: none; font-weight: 500; }
+figure.fig svg text.m-vio  { fill: var(--violet); stroke: none; font-weight: 500; }
+figure.fig svg text.m-line { fill: var(--ink-2); stroke: none; }
+figure.fig svg text.m-thin { fill: var(--ink-3); stroke: none; }
 figure.fig svg .m-bg     { fill: var(--paper); }
 figure.fig svg .m-bg-a   { fill: var(--accent-bg); }
 figure.fig svg .m-bg-g   { fill: var(--good-bg); }
+figure.fig svg .m-bg-w   { fill: var(--warn-bg); }
+figure.fig svg .m-bg-v   { fill: var(--violet-bg); }
 /* 虚线框：注意 SVG 的「表示属性」里不能写 var()，必须走 class */
 figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .45; }
 figure.fig svg .m-box-g  { fill: none; stroke: var(--good); stroke-dasharray: 3 3; opacity: .45; }
+figure.fig svg .m-box-w  { fill: none; stroke: var(--warn); stroke-dasharray: 3 3; opacity: .55; }
 /* 区域 / 挖洞：「区域与其边界」这类关系图需要大块底色和挖空 */
 figure.fig svg .m-area   { fill: var(--accent-bg); stroke: none; }
 figure.fig svg .m-hole   { fill: var(--paper); stroke: var(--line-2); }
@@ -720,6 +734,8 @@ figure.fig svg .m-panel-hi { fill: var(--accent-bg); stroke: var(--accent); }
 /* 关系图用的面板：需要同时带 fill 和 stroke，所以单独给类 */
 figure.fig svg .m-panel   { fill: var(--paper); stroke: var(--line-2); }
 figure.fig svg .m-panel-a { fill: var(--accent-bg); stroke: var(--accent-line); stroke-dasharray: 4 3; }
+figure.fig svg .m-panel-g { fill: var(--good-bg); stroke: var(--good); }
+figure.fig svg .m-panel-w { fill: var(--warn-bg); stroke: var(--warn-line); }
 figure.fig svg .m-panel-s { fill: var(--paper-2); stroke: var(--line); }
 figure.fig svg .m-txt    { fill: var(--ink); font-family: var(--sans); }
 figure.fig svg .m-sub    { fill: var(--ink-3); font-family: var(--sans); }
@@ -897,629 +913,435 @@ figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-styl
   <article class="doc numbered">
   <header class="doc-head">
     <div class="crumb"><b>第 9 章  多元函数微分法及其应用</b><span class="sep">·</span>宋浩《高等数学》全程教学 2.0版<span class="sep">·</span>第 85 讲</div>
-    <h1 class="title"><span class="pnum">P085</span>方向导数与梯度：把「变化率」对准任意一个方向</h1>
-    <div class="lede"><span class="lbl">一句话核心</span><p>偏导数只在「沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span>」「沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span>」两个方向上说话，而实际问题不会挑方向。把这两个方向放开成任意方向，得到的就是<strong>方向导数</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac></math></span>——它是一个<strong>数</strong>；把它的计算公式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub><mi mathvariant="normal">cos</mi><mo>α</mo><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mi mathvariant="normal">cos</mi><mo>β</mo></math></span> 看成两个向量的数量积，另一个向量就是<strong>梯度</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>=</mo><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>,</mo><msub><mi>f</mi><mi>y</mi></msub><mo>)</mo></math></span>——它是一个<strong>向量</strong>。全部结论压缩成一句：<mark>方向导数 = 梯度 · 方向单位向量，所以沿梯度方向爬升最快，最大变化率就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span>。</mark></p></div>
+    <h1 class="title"><span class="pnum">P085</span>方向导数与梯度：把「变化率」对准任意方向</h1>
+    <div class="lede"><span class="lbl">一句话核心</span><p>偏导数只看 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span> 轴；放开到任意方向得<strong>方向导数</strong>（数），打包成向量得<strong>梯度</strong>。<mark>沿梯度上升最快，最大变化率为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span>。</mark></p></div>
     <div class="meta"><span>时长 1h49m</span><span class="w" title="考试权重">●●●●●</span><a href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85" target="_blank" rel="noopener">原视频 ↗</a></div>
   </header>
 <div class="vmap">
-  <span class="lbl">视频地图 · 点时间戳可直接跳回原视频的对应位置</span>
+  <span class="lbl">视频地图 · 点时间戳跳回原视频</span>
   <ol>
-    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=0">00:00</a><span class="vv">回忆偏导数：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub></math></span> 既是一个赋值，也是一个<b>平面</b>，切出一条曲线。</span></li>
-    <li><span class="no">02</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=115">01:55</a><span class="vv"><b>动机</b>：偏导数只是两个特定方向的变化率，要把它放开到任意方向。</span></li>
-    <li><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=244">04:04</a><span class="vv">射线的参数方程：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 是<b>距离</b>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>α</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 是方向角，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>≥</mo><mn>0</mn></math></span>。</span></li>
-    <li><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=305">05:05</a><span class="vv"><b>方向导数的定义</b>：函数值改变量除以走过的距离，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>→</mo><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></math></span>。</span></li>
-    <li><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=516">08:36</a><span class="vv">取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>i</mi></math></span> 方向得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub></math></span>，取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi>i</mi></math></span> 方向得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><msub><mi>f</mi><mi>x</mi></msub></math></span>——一正一负。</span></li>
-    <li><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1209">20:09</a><span class="vv">老师自我纠正：「方向导数是偏导数的特例」这句话说得太笼统。</span></li>
-    <li><span class="no">07</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1631">27:11</a><span class="vv">「这根棍」的比喻：45° 的棍，朝上变斜率是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>，朝下变是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span>。</span></li>
-    <li><span class="no">08</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1671">27:51</a><span class="vv"><b>圆锥面</b> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></math></span>：沿任意方向的方向导数都是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>，但偏导数不存在。</span></li>
-    <li><span class="no">09</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2066">34:26</a><span class="vv">方向导数是<b>一个数</b>，不是向量；可正、可负、可零。</span></li>
-    <li><span class="no">10</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2297">38:17</a><span class="vv">平面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi><mo>=</mo><mn>4</mn></math></span> 的例子：用定义硬算，体会符号的来历。</span></li>
-    <li><span class="no">11</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2843">47:23</a><span class="vv"><b>定理</b>：可微则沿任意方向的方向导数都存在，且 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mi mathvariant="normal">cos</mi><mo>α</mo><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mi mathvariant="normal">cos</mi><mo>β</mo></math></span>。</span></li>
-    <li><span class="no">12</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3346">55:46</a><span class="vv"><b>梯度</b>的定义：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>,</mo><msub><mi>f</mi><mi>y</mi></msub><mo>)</mo></math></span>，二维向量，躺在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 面上。</span></li>
-    <li><span class="no">13</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=4090">1:08:10</a><span class="vv"><b>爬山比喻</b>：梯度方向上升最快，反方向下降最快，垂直方向不变。</span></li>
-    <li><span class="no">14</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=4940">1:22:20</a><span class="vv"><b>等值线</b>：梯度垂直于等值线（等高线），并指向值增大的那一侧。</span></li>
+    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=0">00:00</a><span class="vv">偏导几何意义与放开到任意方向。</span></li>
+    <li><span class="no">02</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=244">04:04</a><span class="vv">射线参数式与方向导数定义。</span></li>
+    <li><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=516">08:36</a><span class="vv">偏导与方向导数的正负关系。</span></li>
+    <li><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1671">27:51</a><span class="vv">圆锥面反例：方向导数存在但无偏导。</span></li>
+    <li><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2843">47:23</a><span class="vv">可微时的计算公式与例题。</span></li>
+    <li><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3346">55:46</a><span class="vv">梯度定义、数量积与三条性质。</span></li>
+    <li><span class="no">07</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=4940">1:22:20</a><span class="vv">梯度垂直等值线（面）与最值方向例题。</span></li>
   </ol>
 </div>
 
-<h2 id="s1">起点：偏导数其实只在两个方向上说话</h2>
+<h2 id="s1">一、从偏导数到方向导数的定义</h2>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=0">00:00</a>先把上一章的东西翻出来看一眼。在点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math></span> 处求对 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 的偏导数，前提是<strong>让 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub></math></span> 保持不变</strong>。老师说这句话的时候把它讲透了：「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub></math></span> 你可以看作是一个赋值的过程，但它其实也是个<em>平面</em>——垂直于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span> 轴、过 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>y</mi><mn>0</mn></msub></math></span> 那个点的平面。」</p>
-
-<p>用这个平面去切曲顶 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span>，切出来的是一条曲线；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>x</mi></mrow></mfrac><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></span> 就是这条曲线在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处<strong>切线的斜率</strong>。同理，让 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub></math></span> 保持不变，用一个垂直于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 轴的平面去切，得到另一条曲线，它的切线斜率就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>y</mi></mrow></mfrac><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></span>。</p>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=115">01:55</a>于是有了一句很值得记住的话：<mark>偏导数没有看上去那么「偏」——它只是两个特定方向上的变化率</mark>，这两个方向就是「沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 轴」和「沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span> 轴」。但现实里的问题是不会挑方向的：站在山坡上，朝哪边走都能走，想知道的是「朝<em>这个</em>方向走，高度变化多快」。所以要把「沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 轴、沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span> 轴」放开成「沿任意一个方向」。</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=0">00:00</a>求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>x</mi></mrow></mfrac><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></span> 是令 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub></math></span>（即垂直于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span> 轴的平面）去切曲面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span>，切出一条空间曲线，偏导数就是它在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处的切线斜率；同理 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>y</mi></mrow></mfrac><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></span> 用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub></math></span> 去切。<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=115">01:55</a>这两个偏导数只管坐标轴方向，要衡量沿<strong>任意方向</strong>走时函数值变化多快，就引入方向导数。</p>
 
 <figure class="fig">
-  <svg viewBox="0 0 640 252" role="img" aria-label="两个坐标平面切割曲顶曲面，切出的两条曲线的切线斜率就是两个偏导数">
-    <line x1="120" y1="190" x2="560" y2="190" class="m-line" stroke-width="1.3"></line>
-    <polygon points="572,190 561,186 561,194" class="m-fill"></polygon>
-    <line x1="120" y1="190" x2="120" y2="52" class="m-line" stroke-width="1.3"></line>
-    <polygon points="120,38 116,48 124,48" class="m-fill"></polygon>
-    <line x1="120" y1="190" x2="230" y2="116" class="m-line" stroke-width="1.3"></line>
-    <polygon points="238,110 230.6,118.6 225.8,111.5" class="m-fill"></polygon>
-    <text x="578" y="194" class="m-sub" font-size="12">x</text>
-    <text x="112" y="42" class="m-sub" font-size="12" text-anchor="end">z</text>
-    <text x="244" y="108" class="m-sub" font-size="12">y</text>
-    <text x="112" y="204" class="m-sub" font-size="11.5" text-anchor="end">O</text>
+  <svg viewBox="0 0 640 264" role="img" aria-label="两个坐标平面切割曲顶曲面，切出的两条曲线的切线斜率就是两个偏导数">
+    <!-- 3D 右手坐标系：x 前左、y 右、z 上 -->
+    <line x1="138" y1="188" x2="51" y2="241" class="m-line" stroke-width="1.3"></line>
+    <polygon points="45.8,244.3 51.9,236.1 55.9,242.6" class="m-fill"></polygon>
+    <line x1="138" y1="188" x2="372" y2="188" class="m-line" stroke-width="1.3"></line>
+    <polygon points="382,188 372,184 372,192" class="m-fill"></polygon>
+    <line x1="138" y1="188" x2="138" y2="131" class="m-line" stroke-width="1.3"></line>
+    <text x="36" y="252" class="m-sub" font-size="12">x</text>
+    <text x="388" y="192" class="m-sub" font-size="12">y</text>
+    <text x="128" y="25" class="m-sub" font-size="12" text-anchor="end">z</text>
+    <text x="128" y="183" class="m-sub" font-size="11.5" text-anchor="end">O</text>
 
-    <path d="M 150 168 C 240 202, 400 182, 560 130 C 500 92, 400 74, 300 74 C 220 86, 158 124, 150 168 Z" class="m-bg-a"></path>
-    <path d="M 150 168 C 240 202, 400 182, 560 130" fill="none" class="m-thin" stroke-width="1.2"></path>
-    <path d="M 300 74 C 400 74, 500 92, 560 130" fill="none" class="m-line" stroke-width="1.4"></path>
+    <!-- xOy 面上的点 P₀(x₀, y₀) 及投影、任意方向射线 l -->
+    <line x1="86.2" y1="219.7" x2="234.2" y2="219.7" class="m-thin" stroke-width="1.1" stroke-dasharray="4 3"></line>
+    <line x1="286.0" y1="188.0" x2="234.2" y2="219.7" class="m-thin" stroke-width="1.1" stroke-dasharray="4 3"></line>
+    <line x1="234.2" y1="219.7" x2="234.2" y2="141.6" class="m-thin" stroke-width="1.1" stroke-dasharray="4 3"></line>
+    <line x1="234.2" y1="219.7" x2="255.0" y2="232.3" class="m-warn" stroke-width="1.8"></line>
+    <polygon points="260.2,235.5 251.1,234.1 254.8,228.1" class="m-fill-w"></polygon>
+    <circle cx="234.2" cy="219.7" r="3.2" class="m-fill"></circle>
+    <text x="77" y="216" class="m-sub" font-size="11" text-anchor="end">x₀</text>
+    <text x="286" y="179" class="m-sub" font-size="11" text-anchor="middle">y₀</text>
+    <text x="224" y="236" class="m-sub" font-size="11" text-anchor="end">P₀(x₀, y₀)</text>
+    <text x="266" y="240" class="m-warn" font-size="11.5">l</text>
 
-    <path d="M 175 165 C 245 155, 285 148, 320 140 C 380 128, 460 112, 520 100" fill="none" class="m-acc" stroke-width="2.2"></path>
-    <path d="M 258 108 C 280 120, 302 130, 320 140 C 344 152, 372 168, 390 182" fill="none" class="m-vio" stroke-width="2.2"></path>
-    <line x1="210" y1="158" x2="430" y2="118" class="m-acc" stroke-width="1.5" stroke-dasharray="5 4"></line>
-    <line x1="256" y1="94" x2="388" y2="192" class="m-vio" stroke-width="1.5" stroke-dasharray="5 4"></line>
-    <circle cx="320" cy="140" r="4.2" class="m-fill-a"></circle>
-    <text x="196" y="152" class="m-acc" font-size="12">C₁</text>
-    <text x="266" y="118" class="m-vio" font-size="12">C₂</text>
+    <!-- 曲顶曲面 z = f(x, y)（精确 3D 抛物面投影） -->
+    <path d="M 178.6,69.8 L 187.1,67.4 L 195.6,65.4 L 204.1,63.8 L 212.6,62.6 L 221.1,61.8 L 229.6,61.4 L 238.1,61.4 L 246.6,61.8 L 255.1,62.6 L 263.6,63.8 L 272.1,65.5 L 280.6,67.5 L 289.1,69.9 L 297.6,72.8 L 306.1,76.0 L 314.6,79.7 L 323.1,83.7 L 331.6,88.2 L 340.1,93.1 L 348.6,98.3 L 345.2,99.5 L 341.8,100.8 L 338.3,102.4 L 334.9,104.2 L 331.5,106.3 L 328.1,108.6 L 324.7,111.1 L 321.2,113.9 L 317.8,116.9 L 314.4,120.1 L 311.0,123.6 L 307.6,127.3 L 304.1,131.2 L 300.7,135.4 L 297.3,139.8 L 293.9,144.4 L 290.5,149.3 L 287.0,154.4 L 283.6,159.8 L 280.2,165.3 L 271.7,160.1 L 263.2,155.2 L 254.7,150.7 L 246.2,146.7 L 237.7,143.0 L 229.2,139.8 L 220.7,136.9 L 212.2,134.5 L 203.7,132.5 L 195.2,130.8 L 186.7,129.6 L 178.2,128.8 L 169.7,128.4 L 161.2,128.4 L 152.7,128.7 L 144.2,129.5 L 135.7,130.7 L 127.2,132.4 L 118.7,134.4 L 110.2,136.8 L 113.6,131.2 L 117.0,125.9 L 120.5,120.7 L 123.9,115.9 L 127.3,111.2 L 130.7,106.8 L 134.1,102.7 L 137.6,98.7 L 141.0,95.0 L 144.4,91.6 L 147.8,88.3 L 151.2,85.3 L 154.7,82.6 L 158.1,80.0 L 161.5,77.7 L 164.9,75.7 L 168.3,73.9 L 171.8,72.3 L 175.2,70.9 Z" class="m-bg-a"></path>
+    <!-- z 轴被曲面遮挡段用虚线，上方实线 -->
+    <line x1="138" y1="131" x2="138" y2="98" class="m-thin" stroke-width="1.2" stroke-dasharray="3 3"></line>
+    <line x1="138" y1="98" x2="138" y2="28" class="m-line" stroke-width="1.3"></line>
+    <polygon points="138,18 134,28 142,28" class="m-fill"></polygon>
+    <line x1="234.2" y1="141.6" x2="234.2" y2="90.4" class="m-thin" stroke-width="1.1" stroke-dasharray="3 3"></line>
+    <polyline points="178.6,69.8 187.1,67.4 195.6,65.4 204.1,63.8 212.6,62.6 221.1,61.8 229.6,61.4 238.1,61.4 246.6,61.8 255.1,62.6 263.6,63.8 272.1,65.5 280.6,67.5 289.1,69.9 297.6,72.8 306.1,76.0 314.6,79.7 323.1,83.7 331.6,88.2 340.1,93.1 348.6,98.3 345.2,99.5 341.8,100.8 338.3,102.4 334.9,104.2 331.5,106.3 328.1,108.6 324.7,111.1 321.2,113.9 317.8,116.9 314.4,120.1 311.0,123.6 307.6,127.3 304.1,131.2 300.7,135.4 297.3,139.8 293.9,144.4 290.5,149.3 287.0,154.4 283.6,159.8 280.2,165.3" fill="none" class="m-line" stroke-width="1.2"></polyline>
+    <polyline points="280.2,165.3 271.7,160.1 263.2,155.2 254.7,150.7 246.2,146.7 237.7,143.0 229.2,139.8 220.7,136.9 212.2,134.5 203.7,132.5 195.2,130.8 186.7,129.6 178.2,128.8 169.7,128.4 161.2,128.4 152.7,128.7 144.2,129.5 135.7,130.7 127.2,132.4 118.7,134.4 110.2,136.8 113.6,131.2 117.0,125.9 120.5,120.7 123.9,115.9 127.3,111.2 130.7,106.8 134.1,102.7 137.6,98.7 141.0,95.0 144.4,91.6 147.8,88.3 151.2,85.3 154.7,82.6 158.1,80.0 161.5,77.7 164.9,75.7 168.3,73.9 171.8,72.3 175.2,70.9 178.6,69.8" fill="none" class="m-line" stroke-width="1.4"></polyline>
+    <text x="310" y="64" class="m-sub" font-size="11.5">z = f(x, y)</text>
 
-    <line x1="36" y1="214" x2="64" y2="214" class="m-acc" stroke-width="2.2"></line>
-    <text x="72" y="218" class="m-txt" font-size="11.5">平面 y = y₀ 切出的曲线 C₁，其切线斜率就是 f x</text>
-    <line x1="36" y1="236" x2="64" y2="236" class="m-vio" stroke-width="2.2"></line>
-    <text x="72" y="240" class="m-txt" font-size="11.5">平面 x = x₀ 切出的曲线 C₂，其切线斜率就是 f y</text>
-    <text x="350" y="218" class="m-sub" font-size="11.5">虚线是两条曲线在 P₀ 处的切线</text>
-    <text x="350" y="240" class="m-sub" font-size="11.5">两条切线的斜率互相独立</text>
+    <!-- 截线 C₁（平面 y = y₀）及切线 -->
+    <polyline points="271.6,65.4 268.8,66.3 265.9,67.4 263.1,68.6 260.2,70.0 257.4,71.6 254.5,73.3 251.7,75.2 248.8,77.3 245.9,79.5 243.1,81.9 240.2,84.4 237.4,87.1 234.6,90.0 231.7,93.0 228.8,96.2 226.0,99.6 223.2,103.1 220.3,106.8 217.4,110.7 214.6,114.7 211.8,118.8 208.9,123.2 206.1,127.7 203.2,132.4" fill="none" class="m-acc" stroke-width="2.2"></polyline>
+    <line x1="268.7" y1="54.3" x2="199.6" y2="126.5" class="m-acc" stroke-width="1.5" stroke-dasharray="5 4"></line>
+    <!-- 截线 C₂（平面 x = x₀）及切线 -->
+    <polyline points="141.2,94.8 148.2,92.8 155.3,91.0 162.4,89.5 169.5,88.4 176.6,87.4 183.7,86.8 190.7,86.4 197.8,86.4 204.9,86.6 212.0,87.1 219.1,87.8 226.2,88.9 233.2,90.2 240.3,91.8 247.4,93.7 254.5,95.9 261.6,98.3 268.7,101.1 275.7,104.1 282.8,107.4 289.9,111.0 297.0,114.8 304.1,119.0 311.2,123.4" fill="none" class="m-vio" stroke-width="2.2"></polyline>
+    <line x1="162.2" y1="75.1" x2="306.2" y2="105.7" class="m-vio" stroke-width="1.5" stroke-dasharray="5 4"></line>
+
+    <circle cx="234.2" cy="90.4" r="4" class="m-fill-a"></circle>
+    <text x="223" y="79" class="m-txt" font-size="11.5" text-anchor="end">M₀</text>
+    <text x="193" y="146" class="m-acc" font-size="12">C₁</text>
+    <text x="319" y="129" class="m-vio" font-size="12">C₂</text>
+
+    <!-- 右侧说明面板 -->
+    <rect x="408" y="22" width="218" height="224" rx="8" class="m-panel"></rect>
+    <text x="424" y="46" class="m-txt" font-size="12" font-weight="600">偏导数 vs 方向导数</text>
+    <line x1="424" y1="68" x2="446" y2="68" class="m-acc" stroke-width="2.2"></line>
+    <text x="454" y="72" class="m-acc" font-size="11.5">截线 C₁（平面 y = y₀）</text>
+    <text x="454" y="90" class="m-txt" font-size="11.5">切线斜率 = ∂f/∂x(P₀)</text>
+
+    <line x1="424" y1="114" x2="446" y2="114" class="m-vio" stroke-width="2.2"></line>
+    <text x="454" y="118" class="m-vio" font-size="11.5">截线 C₂（平面 x = x₀）</text>
+    <text x="454" y="136" class="m-txt" font-size="11.5">切线斜率 = ∂f/∂y(P₀)</text>
+
+    <line x1="424" y1="154" x2="610" y2="154" class="m-thin" stroke-width="1"></line>
+    <line x1="424" y1="174" x2="446" y2="174" class="m-warn" stroke-width="2"></line>
+    <text x="454" y="178" class="m-warn" font-size="11.5">放开到任意方向 l</text>
+    <text x="454" y="196" class="m-sub" font-size="11">不再局限于两坐标轴，</text>
+    <text x="454" y="213" class="m-sub" font-size="11">沿任意射线切一刀即得方向导数</text>
+    <text x="424" y="236" class="m-sub" font-size="11">虚线为 C₁、C₂ 在 M₀ 处的切线</text>
   </svg>
-  <figcaption><b>两个偏导数，就是曲面被两张特殊平面切出来的两条曲线的斜率。</b>橙色曲线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>C</mi><mn>1</mn></msub></math></span> 是平面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub></math></span> 切出来的，它的切线（橙色虚线）斜率是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub></math></span>；紫色曲线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>C</mi><mn>2</mn></msub></math></span> 是平面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub></math></span> 切出来的，切线斜率是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub></math></span>。两条曲线在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处交叉，但它们的切线<em>指向两个完全不同的方向</em>。<b>方向导数要做的，就是把这两条特殊曲线换成「沿任意方向切一刀」，看切出来的曲线在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处有多陡。</b></figcaption>
+  <figcaption><b>偏导数只切两坐标方向</b>，方向导数换成沿任意方向切一刀。</figcaption>
 </figure>
 
-<h2 id="s2">方向导数的定义</h2>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=193">03:13</a>在动手之前，老师说了一句要反复提醒自己的话：<strong>「方向导数和梯度这个部分，你一定要随时观察它到底是二维的还是三维的。」</strong>这句话在这里就要用上：<em>定义画在二维平面上</em>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 面里一个点朝某个方向走），<em>被描述的函数却是三维的</em>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 是一张曲面）。</p>
-
-<p>设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math></span> 是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 平面上的一点，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 是从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 出发的一条<strong>射线</strong>（注意：是有方向的，不是直线），它与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 轴、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span> 轴正向的夹角分别是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>α</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span>。这条射线的参数方程是</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=193">03:13</a>学这一节要时刻分清维度：<strong>点、射线方向、梯度和等值线都画在二维 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 面上</strong>，被研究的函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 则是三维曲面。<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=244">04:04</a>从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math></span> 出发、与两坐标轴正向夹角为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>α</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span> 的<strong>射线</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 参数方程为</p>
 
 <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mo stretchy="true">{</mo><mtable><mtr><mtd><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>α</mo></mtd></mtr><mtr><mtd><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>β</mo></mtd></mtr></mtable></mrow><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mi>t</mi><mo>≥</mo><mspace width="0.25em"></mspace><mn>0</mn></math></div>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=244">04:04</a>三个记号必须钉死，否则后面全乱：</p>
-
-<dl class="kv">
-  <dt><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span></dt>
-  <dd>射线上的点到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 的<strong>距离</strong>。因为方向向量取的是单位向量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></span>，走得越远 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 越大——这就是「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>≥</mo><mn>0</mn></math></span>」的来历，也是定义里写 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>→</mo><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></math></span> 而不是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>→</mo><mn>0</mn></math></span> 的原因。</dd>
-  <dt><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>α</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span></dt>
-  <dd>方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的<strong>方向角</strong>，也就是单位向量的两个分量：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的单位向量就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></span>。</dd>
-  <dt><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mi mathvariant="normal">cos</mi><mo>α</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mi mathvariant="normal">cos</mi><mo>β</mo></math></span></dt>
-  <dd>分别是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span> 的改变量。老师用三角形讲得很直观：「斜边乘以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>α</mo></math></span> 不是它的邻边吗？这不是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 值的改变量吗？」</dd>
-</dl>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=305">05:05</a>于是函数沿方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的变化率就是「函数值的改变量 ÷ 走过的距离」，再让距离趋于零：</p>
+<p>其中 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></span> 是方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的单位向量，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>≥</mo><mspace width="0.25em"></mspace><mn>0</mn></math></span> 是射线上点到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 的<strong>距离</strong>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mi mathvariant="normal">cos</mi><mo>α</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mi mathvariant="normal">cos</mi><mo>β</mo></math></span> 分别是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span> 的改变量。</p>
 
 <div class="blk def">
   <span class="lbl">定义 · 方向导数</span>
-  <p>设函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 的某邻域内有定义，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 是给定的方向，若极限</p>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=305">05:05</a>设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 某邻域内有定义，若极限</p>
   <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><msub><mo>|</mo><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></msub><mo>=</mo><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mi>t</mi><mo>→</mo><mspace width="0.25em"></mspace><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mspace width="1em"></mspace><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mi>t</mi></mrow></mfrac></math></div>
-  <p>存在，则称它为函数在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处<strong>沿方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的方向导数</strong>。</p>
-  <p>记号用的是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>∂</mo></math></span> 而不是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>d</mi></math></span>，因为这个量描述的是「把一个坐标方向换成任意方向」之后的导数。</p>
+  <p>存在，则称它为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处沿方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的<strong>方向导数</strong>。</p>
 </div>
 
 <div class="why">
-  <span class="lbl">为什么分母是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span>，而不是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 或 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi></math></span></span>
-  <p>因为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 是「沿着这个方向真正走出的距离」。变化率的标准长相永远是「改变量 ÷ 走过的距离」。</p>
-  <p>如果分母用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>，算出来的就变成「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 每增加一点、函数变多少」，这个量和方向的关系被 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 轴的投影关系搅在一起，既不是方向上的斜率，也失去了「与坐标系无关」的性质。用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 作分母，得到的才是一个纯粹的、只依赖方向的量——<strong>沿着这个方向走，每走一个单位，函数值改变多少。</strong></p>
-  <p>顺便回答一个常见疑问：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 是距离，能不能取负？不能。射线只管一个方向，反方向是另一条射线，有它自己的方向导数（见下一段）。</p>
+  <span class="lbl">为什么分母是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 且写 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>→</mo><mspace width="0.25em"></mspace><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></math></span></span>
+  <p>变化率 = 函数改变量 ÷ 走过的距离，而 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 就是沿方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 真正走出的距离（不是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 或 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi></math></span>）。射线只朝单侧延伸，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 不能取负，反方向属于另一条射线。<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2066">34:26</a>方向导数是<strong>一个数</strong>，不是向量；正表示沿该方向增大，负表示减小，零表示不变。</p>
 </div>
 
 <figure class="fig">
-  <svg viewBox="0 0 640 256" role="img" aria-label="二维平面上从 P₀ 出发的射线、距离 t 以及分解出的 x 与 y 改变量">
-    <line x1="90" y1="210" x2="600" y2="210" class="m-line" stroke-width="1.3"></line>
-    <polygon points="610,210 599,206 599,214" class="m-fill"></polygon>
-    <line x1="90" y1="210" x2="90" y2="46" class="m-line" stroke-width="1.3"></line>
-    <polygon points="90,34 86,44 94,44" class="m-fill"></polygon>
-    <text x="616" y="214" class="m-sub" font-size="12">x</text>
-    <text x="82" y="38" class="m-sub" font-size="12" text-anchor="end">y</text>
-    <text x="78" y="226" class="m-sub" font-size="11.5" text-anchor="end">O</text>
+  <svg viewBox="0 0 640 258" role="img" aria-label="二维平面上从 P₀ 出发的射线、距离 t 以及分解出的 x 与 y 改变量">
+    <!-- 平面直角坐标系 -->
+    <line x1="68" y1="214" x2="388" y2="214" class="m-line" stroke-width="1.3"></line>
+    <polygon points="398,214 388,210 388,218" class="m-fill"></polygon>
+    <line x1="68" y1="214" x2="68" y2="34" class="m-line" stroke-width="1.3"></line>
+    <polygon points="68,24 64,34 72,34" class="m-fill"></polygon>
+    <text x="404" y="218" class="m-sub" font-size="12">x</text>
+    <text x="58" y="32" class="m-sub" font-size="12" text-anchor="end">y</text>
+    <text x="58" y="228" class="m-sub" font-size="11.5" text-anchor="end">O</text>
 
-    <line x1="200" y1="180" x2="444" y2="43" class="m-acc" stroke-width="2.2"></line>
-    <polygon points="452,38 440,40 446,49" class="m-fill-a"></polygon>
-    <line x1="200" y1="180" x2="330.5" y2="106.5" class="m-warn" stroke-width="2.6"></line>
-    <line x1="330.5" y1="106.5" x2="330.5" y2="180" class="m-thin" stroke-width="1.2" stroke-dasharray="5 4"></line>
-    <line x1="330.5" y1="180" x2="200" y2="180" class="m-thin" stroke-width="1.2" stroke-dasharray="5 4"></line>
-    <circle cx="200" cy="180" r="4.2" class="m-fill-a"></circle>
-    <circle cx="330.5" cy="106.5" r="4" class="m-fill-w"></circle>
+    <!-- 坐标投影与方向角辅助线 -->
+    <line x1="136" y1="178" x2="136" y2="112" class="m-thin" stroke-width="1.2" stroke-dasharray="4 3"></line>
+    <line x1="136" y1="178" x2="261.5" y2="178" class="m-thin" stroke-width="1.2" stroke-dasharray="4 3"></line>
+    <line x1="261.5" y1="99.6" x2="261.5" y2="178" class="m-thin" stroke-width="1.2" stroke-dasharray="4 3"></line>
+    <path d="M 253.5,178 L 253.5,170 L 261.5,170" fill="none" class="m-thin" stroke-width="1.1"></path>
 
-    <text x="256" y="132" class="m-warn" font-size="12">t</text>
-    <text x="212" y="172" class="m-sub" font-size="11.5">α</text>
-    <text x="188" y="196" class="m-sub" font-size="11.5" text-anchor="end">P₀(x₀, y₀)</text>
-    <text x="338" y="98" class="m-txt" font-size="11.5">P：沿 l 走 t 这么远</text>
-    <text x="458" y="46" class="m-acc" font-size="12">方向 l</text>
-    <text x="238" y="200" class="m-sub" font-size="11.5">Δx = t cos α</text>
-    <text x="338" y="150" class="m-sub" font-size="11.5">Δy = t cos β</text>
+    <!-- 方向角弧 α 与 β -->
+    <path d="M 168.0,178.0 A 32,32 0 0,0 163.1,161.0" fill="none" class="m-line" stroke-width="1.1"></path>
+    <path d="M 136.0,152.0 A 26,26 0 0,1 158.0,164.2" fill="none" class="m-line" stroke-width="1.1"></path>
+    <text x="174" y="172" class="m-sub" font-size="11.5">α</text>
+    <text x="146" y="144" class="m-sub" font-size="11.5">β</text>
 
-    <text x="400" y="126" class="m-sub" font-size="11.5">t ≥ 0，是两点之间的距离</text>
-    <text x="400" y="148" class="m-sub" font-size="11.5">α、β 是方向 l 的方向角</text>
-    <text x="400" y="170" class="m-txt" font-size="12">(cos α, cos β) 是单位向量</text>
-    <text x="400" y="194" class="m-sub" font-size="11.5">所以分母用 t，不用 Δx</text>
-    <text x="90" y="242" class="m-sub" font-size="11.5">函数值的改变量 ÷ 走过的距离，就是沿这个方向的变化率</text>
+    <!-- 射线 l 与距离 t -->
+    <line x1="261.5" y1="99.6" x2="329.5" y2="57.0" class="m-acc" stroke-width="2.2"></line>
+    <polygon points="336.1,52.9 329.8,61.8 325.4,54.6" class="m-fill-a"></polygon>
+    <line x1="136" y1="178" x2="261.5" y2="99.6" class="m-warn" stroke-width="2.6"></line>
+    <circle cx="136" cy="178" r="4.2" class="m-fill-a"></circle>
+    <circle cx="261.5" cy="99.6" r="4.2" class="m-fill-w"></circle>
+
+    <!-- 清晰无碰撞标注 -->
+    <text x="190" y="131" class="m-warn" font-size="12.5">t</text>
+    <text x="130" y="195" class="m-sub" font-size="11.5" text-anchor="end">P₀(x₀, y₀)</text>
+    <text x="252" y="88" class="m-txt" font-size="11.5" text-anchor="end">P（沿 l 走 t）</text>
+    <text x="344" y="54" class="m-acc" font-size="12">方向 l</text>
+    <text x="199" y="196" class="m-sub" font-size="11.5" text-anchor="middle">Δx = t cos α</text>
+    <text x="270" y="143" class="m-sub" font-size="11.5">Δy = t cos β</text>
+
+    <!-- 右侧说明面板 -->
+    <rect x="418" y="28" width="206" height="186" rx="8" class="m-panel"></rect>
+    <text x="434" y="52" class="m-txt" font-size="12" font-weight="600">射线参数与记号</text>
+    <text x="434" y="76" class="m-warn" font-size="11.5">t ≥ 0：P₀ 到 P 的距离</text>
+    <text x="434" y="99" class="m-sub" font-size="11.5">α、β：射线 l 的方向角</text>
+    <text x="434" y="122" class="m-acc" font-size="11.5">(cos α, cos β) 为单位向量</text>
+    <line x1="434" y1="138" x2="608" y2="138" class="m-thin" stroke-width="1"></line>
+    <text x="434" y="160" class="m-txt" font-size="11.5">x = x₀ + t cos α</text>
+    <text x="434" y="182" class="m-txt" font-size="11.5">y = y₀ + t cos β</text>
+    <text x="434" y="203" class="m-sub" font-size="11">分母用距离 t，不用 Δx</text>
+
+    <text x="320" y="244" class="m-sub" font-size="11.5" text-anchor="middle">变化率 = 函数值的改变量 ÷ 沿射线走过的距离 t（单侧射线故 t → 0⁺）</text>
   </svg>
-  <figcaption><b>定义里每一个符号的几何位置。</b>从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 出发的橙色射线就是方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span>；橙色短箭头标出的长度就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span>。把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>P</mi></math></span> 分别投影到两个坐标方向上，就得到虚线画出的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>=</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>α</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>=</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>β</mo></math></span>——<em>这两个式子里出现的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>α</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>β</mo></math></span>，就是方向单位向量的两个分量</em>，它们之后会在计算公式里原样出现。</figcaption>
+  <figcaption><b>定义符号位置：</b><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 是沿射线走出的距离，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi></math></span> 是坐标投影。</figcaption>
 </figure>
 
-<h2 id="s3">偏导数与方向导数：一正一负的真相</h2>
+<h2 id="s2">二、偏导数与方向导数的关系</h2>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=516">08:36</a>拿两个最熟的方向试一试。取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 轴正方向，也就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>i</mi><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span>，于是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>α</mo><mo>=</mo><mn>1</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>β</mo><mo>=</mo><mn>0</mn></math></span>，射线上的点是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math></span>，代人定义：</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=516">08:36</a>取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mi>x</mi></math></span> 方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>i</mi><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span>，射线上点为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math></span>，代入定义直接得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></span>（<a href="../P076-偏导数/index.html">偏导数</a>）。<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=818">13:38</a>若取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi>x</mi></math></span> 方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi>i</mi><mo>=</mo><mo>(</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span>，点为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mi>t</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math></span>，分母凑出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi>t</mi></math></span> 以对齐偏导定义：</p>
 
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><msub><mo>|</mo><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></msub><mo>=</mo><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mi>t</mi><mo>→</mo><mspace width="0.25em"></mspace><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></div>
+<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><msub><mo>|</mo><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></msub><mo>=</mo><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mi>t</mi><mo>→</mo><mspace width="0.25em"></mspace><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mi>t</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mi>t</mi></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mi>t</mi><mo>→</mo><mspace width="0.25em"></mspace><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mi>t</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mo form="prefix">−</mo><mi>t</mi></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></div>
 
-<p>这正好就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></span> 的定义（<a href="../P076-偏导数/index.html">偏导数</a>），只不过那里写的是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>→</mo><mn>0</mn></math></span>。<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=818">13:38</a>再取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 轴<strong>负</strong>方向，也就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi>i</mi><mo>=</mo><mo>(</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span>，这时 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>α</mo><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>β</mo><mo>=</mo><mn>0</mn></math></span>，射线上的点是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mi>t</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math></span>：</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1010">16:50</a>同理，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mi>y</mi></math></span> 方向得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi>y</mi></math></span> 方向得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></span>。<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1209">20:09</a>好比一根倾斜 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mn>5</mn><mo>°</mo></math></span> 的棍子，整条直线的斜率是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>1</mn></math></span>，但朝上走升高 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>1</mn></math></span>、朝下走降低 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span>。所以「偏导是方向导数的特例」只说对一半：<mark>沿坐标轴正方向是偏导数，反方向是偏导数的相反数</mark>。</p>
 
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><msub><mo>|</mo><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></msub><mo>=</mo><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mi>t</mi><mo>→</mo><mspace width="0.25em"></mspace><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mi>t</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mi>t</mi></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></div>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1671">27:51</a><strong>反例（圆锥面）：</strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></math></span> 是半顶角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mn>5</mn><mo>°</mo></math></span> 的圆锥面。在原点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 处沿任意方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></span>，利用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>&gt;</mo><mn>0</mn></math></span> 有 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>=</mo><mi>t</mi></math></span>，代入定义：</p>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1010">16:50</a>同样的道理：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>j</mi><mo>=</mo><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span> 方向给 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi>j</mi><mo>=</mo><mo>(</mo><mn>0</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span> 方向给 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></span>。</p>
+<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mi>t</mi><mo>→</mo><mspace width="0.25em"></mspace><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></mrow></munder><mfrac><mrow><msqrt><mrow><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>α</mo><mo>+</mo><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>β</mo></mrow></msqrt><mo>−</mo><mn>0</mn></mrow><mrow><mi>t</mi></mrow></mfrac><mo>=</mo><msqrt><mrow><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>α</mo><mo>+</mo><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>β</mo></mrow></msqrt><mo>=</mo><mn>1</mn></math></div>
 
-<p>于是要修正一句听起来很顺、其实不准确的话。<strong>「偏导数是方向导数的特例」这句话只说对了一半。</strong><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1209">20:09</a>老师在这里专门回头纠正自己：「我刚才说方向导数是沿着四面八方都可以变，那么这两个方向是两种比较特殊的形式——注意我这句话说得太笼统了，其实是不对的。沿着这个方向和沿着这个方向是两码事。」准确的表述是：</p>
-
-<div class="blk thm">
-  <span class="lbl">准确的说法</span>
-  <ul class="tight">
-    <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>x</mi></mrow></mfrac><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo></math></span> 等于<strong>沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mi>x</mi></math></span> 方向</strong>的方向导数；</li>
-    <li>它同时是<strong>沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi>x</mi></math></span> 方向</strong>的方向导数的<strong>相反数</strong>。</li>
-  </ul>
-  <p>换句话说：<mark>沿一条直线的两个相反方向走，变化率互为相反数</mark>——因为走的距离相同，函数值的改变量正好差一个符号。</p>
-</div>
-
-<div class="why">
-  <span class="lbl">为什么会一正一负：老师画的那张图与「这根棍」</span>
-  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1286">21:26</a>想象平面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub></math></span> 切出来的那条曲线 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>y</mi><mo>)</mo></math></span>，它在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处的切线明显是朝上斜的，所以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mo>&gt;</mo><mn>0</mn></math></span>。现在分别朝两个方向走：</p>
-  <ul class="tight">
-    <li><strong>朝 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mi>y</mi></math></span> 走</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>&gt;</mo><mn>0</mn></math></span>，函数值变大，改变量为正，除以正的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span>，比值极限为正——就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub></math></span>。</li>
-    <li><strong>朝 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mi>y</mi></math></span> 走</strong>：终点是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>−</mo><mi>t</mi><mo>)</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 依然是正的（它是距离），但函数值变小，改变量为负，除以正的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span>，比值极限为负——就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><msub><mi>f</mi><mi>y</mi></msub></math></span>。</li>
-  </ul>
-  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1631">27:11</a>老师用一根棍把这件事说得再直白不过：「大家看我这根棍。原来讲的斜率是整个棍的斜率，比方说 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn></math></span>，假设就是 45 度。现在按照方向导数得这么看：从这个点朝<em>上</em>变，斜率的确就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>；如果朝<em>下</em>变，斜率是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span>。」</p>
-  <p><strong>同一根棍，方向反了，斜率就变号。</strong>这不是文字游戏——它的实际意义是「方向导数带符号」，而符号有具体的几何含义：<em>正号代表沿着这个方向函数值在增大，负号代表在减小。</em><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2208">36:48</a>这一点在下一段还会用到。</p>
-</div>
-
-<h2 id="s4">一个反直觉的例子：圆锥面在原点处</h2>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1671">27:51</a>课本上有一个非常值得琢磨的例子：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></math></span> 在点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 处，沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>i</mi><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 方向的方向导数。直接用定义算，方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 对应 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>α</mo><mo>=</mo><mn>1</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>β</mo><mo>=</mo><mn>0</mn></math></span>，射线上的点是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi>t</mi><mo>,</mo><mn>0</mn><mo>)</mo></math></span>：</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mi>t</mi><mo>→</mo><mspace width="0.25em"></mspace><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></mrow></munder><mfrac><mrow><msqrt><mrow><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>0</mn></mrow></msqrt><mo>−</mo><mn>0</mn></mrow><mrow><mi>t</mi></mrow></mfrac><mo>=</mo><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mi>t</mi><mo>→</mo><mspace width="0.25em"></mspace><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></mrow></munder><mfrac><mrow><mi>t</mi></mrow><mrow><mi>t</mi></mrow></mfrac><mo>=</mo><mn>1</mn></math></div>
-
-<p>（这里用到了 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>≥</mo><mn>0</mn></math></span>，所以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>=</mo><mi>t</mi></math></span> 而不是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>t</mi><mo>|</mo></math></span>——这正是「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 是距离」这个约定带来的便利。）</p>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1760">29:20</a>画出图来会更清楚：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></math></span> 是一张<strong>圆锥面</strong>，顶点在原点，半顶角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mn>5</mn><mo>°</mo></math></span>。老师说这张面「非常重要，咱经常会用」。沿任何一个方向切下去，切出来的都是两条成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mn>5</mn><mo>°</mo></math></span> 的直线。</p>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1936">32:16</a>既然如此，换个方向试试。取任意方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></span>，射线上的点是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></span>：</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><munder><mo largeop="true" movablelimits="true">lim</mo><mrow><mi>t</mi><mo>→</mo><mspace width="0.25em"></mspace><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></mrow></munder><mfrac><mrow><msqrt><mrow><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>α</mo><mo>+</mo><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>β</mo></mrow></msqrt></mrow><mrow><mi>t</mi></mrow></mfrac><mo>=</mo><msqrt><mrow><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>α</mo><mo>+</mo><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>β</mo></mrow></msqrt><mo>=</mo><mn>1</mn></math></div>
-
-<p>因为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>α</mo><mo>+</mo><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>β</mo><mo>=</mo><mn>1</mn></math></span>（方向单位向量长度为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>）。所以——<strong>沿任意方向的方向导数都是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span></strong>。<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2066">34:26</a>但 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi></math></span> 对 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 的偏导数在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 处<strong>不存在</strong>：令 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi><mo>=</mo><mn>0</mn></math></span> 得到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>=</mo><mo>|</mo><mi>x</mi><mo>|</mo></math></span>，而这个一元函数在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span> 处不可导（<a href="../P018-导数几何含义/index.html">导数几何含义</a>）。</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=1936">32:16</a>它在原点沿一切方向的方向导数都等于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>；但令 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi><mo>=</mo><mn>0</mn></math></span> 得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mo>|</mo><mi>x</mi><mo>|</mo></math></span>，在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span> 处有尖点不可导（<a href="../P018-导数几何含义/index.html">导数几何含义</a>），所以偏导数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>z</mi><mi>x</mi></msub><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> <strong>不存在</strong>。</p>
 
 <div class="blk trap">
-  <span class="lbl">结论：两个概念谁也不能包含谁</span>
-  <p>这个例子说明：<strong>方向导数存在，推不出偏导数存在。</strong>圆锥面在顶点处四面八方都有确定的变化率（都是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>），但沿着 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 轴的两侧变化率不同（左边 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span>、右边 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><mn>1</mn></math></span>），所以「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 的偏导数」这个唯一的值取不出来。</p>
-  <p>反过来也不保险：<strong>两个偏导数都存在，也不能保证沿一切方向的方向导数都存在。</strong><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2843">47:23</a>所以下一段的定理里，条件写的不是「偏导存在」，而是更强的<mark>可微</mark>。</p>
+  <span class="lbl">两概念互不包含</span>
+  <p><strong>方向导数存在推不出偏导存在</strong>（如圆锥面顶点，沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 轴两侧一降一升，取不出唯一斜率）；反过来<strong>两个偏导都存在也不能保证任意方向导数都存在</strong>。所以下面的计算定理条件写的是更强的<mark>可微</mark>。</p>
 </div>
 
 <figure class="fig">
-  <svg viewBox="0 0 640 264" role="img" aria-label="圆锥面 z 等于根号 x 方加 y 方，沿任意方向的截面都是四十五度">
-    <line x1="280" y1="200" x2="280" y2="52" class="m-line" stroke-width="1.3"></line>
-    <polygon points="280,40 276,50 284,50" class="m-fill"></polygon>
-    <text x="272" y="44" class="m-sub" font-size="12" text-anchor="end">z</text>
-    <ellipse cx="280" cy="100" rx="150" ry="46" class="m-line" stroke-width="1.4" fill="none"></ellipse>
-    <line x1="280" y1="200" x2="130" y2="100" class="m-line" stroke-width="1.6"></line>
-    <line x1="280" y1="200" x2="430" y2="100" class="m-line" stroke-width="1.6"></line>
-    <line x1="280" y1="200" x2="410" y2="77" class="m-acc" stroke-width="2.2"></line>
-    <line x1="280" y1="200" x2="241" y2="146" class="m-warn" stroke-width="2.2"></line>
-    <circle cx="280" cy="200" r="4" class="m-fill-a"></circle>
-    <text x="292" y="178" class="m-sub" font-size="11.5">45°</text>
-    <text x="30" y="46" class="m-txt" font-size="11.5">沿任意方向切下去</text>
-    <text x="30" y="68" class="m-txt" font-size="11.5">都是一条 45° 的直线</text>
-    <text x="30" y="90" class="m-txt" font-size="11.5">所以方向导数恒为 1</text>
-    <text x="470" y="60" class="m-txt" font-size="11.5">z = √(x² + y²) 是一张圆锥面</text>
-    <text x="470" y="84" class="m-sub" font-size="11.5">顶点在原点，半顶角 45°</text>
-    <text x="470" y="108" class="m-sub" font-size="11.5">沿 (1, 0) 方向得 1</text>
-    <text x="470" y="132" class="m-sub" font-size="11.5">沿 (0, 1) 方向也得 1</text>
-    <text x="470" y="156" class="m-sub" font-size="11.5">沿 (cos α, cos β) 还是 1</text>
-    <text x="470" y="180" class="m-sub" font-size="11.5">但两个偏导数都不存在</text>
-    <text x="30" y="236" class="m-txt" font-size="11.5">令 y = 0 得 z = |x|，这个一元函数在 0 处不可导</text>
-    <text x="30" y="256" class="m-sub" font-size="11.5">方向导数存在，推不出偏导数存在——这是本节最重要的反例</text>
+  <svg viewBox="0 0 640 274" role="img" aria-label="圆锥面 z 等于根号 x 方加 y 方，沿任意方向的截面都是四十五度">
+    <!-- 左侧：半顶角精确为 45° 的三维圆锥面 z = √(x² + y²) -->
+    <text x="24" y="34" class="m-txt" font-size="12.5" font-weight="600">z = √(x² + y²)</text>
+    <text x="24" y="53" class="m-sub" font-size="11.5">半顶角 45° 的圆锥面</text>
+
+    <!-- 圆锥面浅底着色 -->
+    <path d="M 82.4,110.7 L 182,206 L 281.6,110.7 A 104,30 0 0,1 82.4,110.7 Z" class="m-bg-a"></path>
+    <!-- 3D 右手坐标轴 -->
+    <line x1="182" y1="206" x2="97" y2="253" class="m-line" stroke-width="1.3"></line>
+    <polygon points="93.0,255.9 98.7,248.7 102.1,254.8" class="m-fill"></polygon>
+    <line x1="182" y1="206" x2="334" y2="206" class="m-line" stroke-width="1.3"></line>
+    <polygon points="344,206 334,202 334,210" class="m-fill"></polygon>
+    <line x1="182" y1="206" x2="182" y2="34" class="m-line" stroke-width="1.3"></line>
+    <polygon points="182,24 178,34 186,34" class="m-fill"></polygon>
+    <text x="80" y="261" class="m-sub" font-size="12">x</text>
+    <text x="350" y="210" class="m-sub" font-size="12">y</text>
+    <text x="172" y="32" class="m-sub" font-size="12" text-anchor="end">z</text>
+
+    <!-- 圆锥轮廓与开口椭圆 -->
+    <ellipse cx="182" cy="102" rx="104" ry="30" fill="none" class="m-line" stroke-width="1.4"></ellipse>
+    <line x1="182" y1="206" x2="82.4" y2="110.7" class="m-line" stroke-width="1.6"></line>
+    <line x1="182" y1="206" x2="281.6" y2="110.7" class="m-line" stroke-width="1.6"></line>
+
+    <!-- 任意方向射线 t、竖直增量 Δz = t 与对应母线 -->
+    <line x1="182" y1="206" x2="273.8" y2="116.1" class="m-acc" stroke-width="2.2"></line>
+    <line x1="182" y1="206" x2="244.4" y2="215.6" class="m-warn" stroke-width="2.2"></line>
+    <line x1="244.4" y1="215.6" x2="244.4" y2="144.9" class="m-acc" stroke-width="1.5" stroke-dasharray="4 3"></line>
+    <circle cx="244.4" cy="144.9" r="3.2" class="m-fill-a"></circle>
+    <circle cx="182" cy="206" r="4.2" class="m-fill-w"></circle>
+
+    <!-- 45° 半顶角弧与标注 -->
+    <path d="M 182.0,172.0 A 34,34 0 0,1 206.0,182.0" fill="none" class="m-line" stroke-width="1.1"></path>
+    <text x="195" y="165" class="m-sub" font-size="11.5">45°</text>
+    <text x="214" y="228" class="m-warn" font-size="11.5" text-anchor="middle">t</text>
+    <text x="252" y="185" class="m-acc" font-size="11.5">Δz = t</text>
+    <text x="172" y="202" class="m-sub" font-size="11" text-anchor="end">O</text>
+    <text x="242" y="256" class="m-acc" font-size="11.5" text-anchor="middle">沿任意射线 l：Δz / t 恒等于 1</text>
+
+    <!-- 右侧面板：令 y = 0 截出的 z = |x| 尖点 -->
+    <rect x="376" y="20" width="248" height="236" rx="8" class="m-panel"></rect>
+    <text x="500" y="44" class="m-txt" font-size="12" font-weight="600" text-anchor="middle">令 y = 0 得截面 z = |x|</text>
+
+    <line x1="406" y1="160" x2="594" y2="160" class="m-line" stroke-width="1.2"></line>
+    <polygon points="602,160 593,156.5 593,163.5" class="m-fill"></polygon>
+    <line x1="500" y1="174" x2="500" y2="68" class="m-line" stroke-width="1.2"></line>
+    <polygon points="500,60 496.5,69 503.5,69" class="m-fill"></polygon>
+    <text x="607" y="164" class="m-sub" font-size="11.5">x</text>
+    <text x="492" y="67" class="m-sub" font-size="11.5" text-anchor="end">z</text>
+    <text x="493" y="174" class="m-sub" font-size="10.5" text-anchor="end">O</text>
+
+    <!-- V 形尖点曲线 z = |x|（精确 ±45°） -->
+    <polyline points="424,84 500,160 576,84" fill="none" class="m-warn" stroke-width="2.2"></polyline>
+    <circle cx="500" cy="160" r="4" class="m-fill-w"></circle>
+    <text x="448" y="130" class="m-sub" font-size="11" text-anchor="end">斜率 −1</text>
+    <text x="552" y="130" class="m-sub" font-size="11">斜率 +1</text>
+
+    <line x1="394" y1="186" x2="606" y2="186" class="m-thin" stroke-width="1"></line>
+    <text x="500" y="206" class="m-warn" font-size="11.5" text-anchor="middle">原点有尖点 ⇒ ∂z/∂x 不存在</text>
+    <text x="500" y="226" class="m-txt" font-size="11.5" text-anchor="middle">方向导数存在，推不出偏导存在</text>
+    <text x="500" y="244" class="m-sub" font-size="10.5" text-anchor="middle">（同理令 x = 0 得 z = |y|，∂z/∂y 不存在）</text>
   </svg>
-  <figcaption><b>一张「处处一样陡」的曲面。</b><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></math></span> 的立体形状是一个圆锥，母线与轴线成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mn>5</mn><mo>°</mo></math></span>（图中蓝色那条母线与竖直的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi></math></span> 轴夹的就是这个角）。<em>因为是 45°，沿任何一条母线走，「升高」和「走远」永远相等</em>，所以方向导数恒为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>。而它在顶点处没有偏导数——这提醒我们：<strong>「四面八方都有变化率」并不能保证「某个坐标方向上的变化率唯一确定」。</strong></figcaption>
+  <figcaption><b>圆锥面顶点：</b>沿任意母线变化率都是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>，但原点处偏导数不存在。</figcaption>
 </figure>
 
-<h2 id="s5">方向导数是一个数，不是向量</h2>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2066">34:26</a>讲到一半，老师停下来问了一个看似简单、但极容易答错的问题：<strong>方向导数到底是个啥？是个向量吗？</strong></p>
-
-<p>答案是：<mark>不是向量，是一个数</mark>。它是「指定了方向以后，函数沿那个方向的变化率」。判断标准很好记——<strong>它可以为负</strong>（顺着这个方向函数值在减小），<strong>可以为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span></strong>（函数值不变），也可以为正。<em>向量没有「正负」这一说，只有方向；能取负号的量一定是数。</em></p>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2137">35:37</a>老师给了一个「特别弱智」的例子来验证 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span> 的情形：平面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mn>1</mn></math></span>，在任一点沿任意方向的方向导数都是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>——因为函数值恒等于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>，改变量永远是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>，除以任何正数还是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>。</p>
-
-<p>还有一句话要纠正：不能随口说「方向导数就是切线斜率」。「切线斜率」是偏导数的说法（二维平面上一条曲线的斜率）；方向导数描述的是三维曲面沿某个方向的变化率，只有在特定情形下才与某个斜率恰好相等。老师原话：「<strong>你不能说它是它的切线的斜率，这是不对的。它是函数值的变化率。</strong>」</p>
-
-<h2 id="s6">计算公式：定理与它的来历</h2>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2843">47:23</a>如果每次都回到定义去算极限，那这一节就没法用了。课本给出的定理把这件事一次解决：</p>
+<h2 id="s3">三、可微函数的计算公式</h2>
 
 <div class="blk thm">
   <span class="lbl">定理 · 方向导数的计算公式</span>
-  <p>如果函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 在点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> <strong>可微</strong>，那么它在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处沿任意方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的方向导数都存在，并且</p>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2843">47:23</a>若 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> <strong>可微</strong>，则沿任意方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的方向导数都存在，且</p>
   <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><msub><mo>|</mo><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></msub><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mi mathvariant="normal">cos</mi><mo>β</mo></math></div>
   <p>其中 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></span> 是方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的单位向量。</p>
 </div>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2946">49:06</a>证明只用了可微的定义。可微意味着全增量可以写成（<a href="../P078-全微分/index.html">全微分</a>）</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>z</mi><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>+</mo><mi>o</mi><mo>(</mo><mo>ρ</mo><mo>)</mo><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mo>ρ</mo><mo>=</mo><msqrt><mrow><mo>Δ</mo><mspace width="0.25em"></mspace><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></math></div>
-
-<p>沿着方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 走 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 这么远，则 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>=</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>α</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>=</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>β</mo></math></span>，于是</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>ρ</mo><mo>=</mo><msqrt><mrow><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>α</mo><mo>+</mo><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>β</mo></mrow></msqrt><mo>=</mo><mi>t</mi><msqrt><mrow><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>α</mo><mo>+</mo><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>β</mo></mrow></msqrt><mo>=</mo><mi>t</mi></math></div>
-
-<p>把这两个代进方向导数的定义，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 与分母的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 恰好约掉：</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>Δ</mo><mspace width="0.25em"></mspace><mi>z</mi></mrow><mrow><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>+</mo><mfrac><mrow><mi>o</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mi>t</mi></mrow></mfrac></math></div>
-
-<p>最后一项在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>→</mo><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></math></span> 时趋于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>o</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 是比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 高阶的无穷小）。所以极限存在，而且等于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub><mi mathvariant="normal">cos</mi><mo>α</mo><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mi mathvariant="normal">cos</mi><mo>β</mo></math></span>。证完。</p>
-
 <div class="why">
-  <span class="lbl">为什么条件必须是「可微」</span>
-  <p>证明的每一步都压在同一个式子上：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>z</mi><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>+</mo><mi>o</mi><mo>(</mo><mo>ρ</mo><mo>)</mo></math></span>。<mark>这个式子恰恰就是「可微」的定义</mark>，它比「偏导存在」强得多。</p>
-  <p>它强在哪？「偏导存在」只告诉你两个坐标方向上的信息；而这个式子说的是：<strong>在任意方向上的增量，都能用两个偏导的组合来近似，误差是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>o</mi><mo>(</mo><mo>ρ</mo><mo>)</mo></math></span>。</strong>换句话说，可微保证了曲面在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 附近「足够平」，可以被一张平面（切平面）贴住。有了这张平面，任意方向的变化率当然就由这张平面的倾斜情况完全决定——而平面的倾斜情况，正好由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub></math></span> 两个数描述完。</p>
-  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2946">49:06</a>这也是老师说「可微这个事太牛了」的原因：到目前为止，可微已经给了我们三样东西——<strong>可微必连续、可微必偏导存在，现在再加一条：可微则沿一切方向的方向导数都存在，而且能直接算出来。</strong></p>
+  <span class="lbl">证明思路（用可微定义）</span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2946">49:06</a>可微给出全增量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>z</mi><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>+</mo><mi>o</mi><mo>(</mo><mo>ρ</mo><mo>)</mo></math></span>（<a href="../P078-全微分/index.html">全微分</a>）。沿方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 走距离 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 时，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>=</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>α</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>=</mo><mi>t</mi><mi mathvariant="normal">cos</mi><mo>β</mo></math></span>，故 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ρ</mo><mo>=</mo><msqrt><mrow><mo>Δ</mo><mspace width="0.25em"></mspace><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>=</mo><mi>t</mi></math></span>。代入定义式并两边同除 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span>：</p>
+  <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>Δ</mo><mspace width="0.25em"></mspace><mi>z</mi></mrow><mrow><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mi mathvariant="normal">cos</mi><mo>α</mo><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mi mathvariant="normal">cos</mi><mo>β</mo><mo>+</mo><mfrac><mrow><mi>o</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mi>t</mi></mrow></mfrac></math></div>
+  <p>令 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>→</mo><mspace width="0.25em"></mspace><msup><mn>0</mn><mrow><mo form="prefix">+</mo></mrow></msup></math></span>，因为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>o</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 的高阶无穷小，最后一项趋于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>，即得公式。</p>
 </div>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3346">55:46</a>三维的情形完全平行，只是多一个方向角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>γ</mo></math></span>，多一项 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>z</mi></msub><mi mathvariant="normal">cos</mi><mo>γ</mo></math></span>：</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3346">55:46</a>三元函数完全平行，只需多加一个方向角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>γ</mo></math></span>：</p>
 
 <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mi mathvariant="normal">cos</mi><mo>α</mo><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mi mathvariant="normal">cos</mi><mo>β</mo><mo>+</mo><msub><mi>f</mi><mi>z</mi></msub><mi mathvariant="normal">cos</mi><mo>γ</mo></math></div>
 
-<p>其中 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>γ</mo><mo>)</mo></math></span> 是方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的单位向量，满足 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>α</mo><mo>+</mo><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>β</mo><mo>+</mo><msup><mi mathvariant="normal">cos</mi><mrow><mn>2</mn></mrow></msup><mo>γ</mo><mo>=</mo><mn>1</mn></math></span>。</p>
-
 <div class="ex">
-  <p class="ex-h"><span class="n">例 1</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3269">54:29</a>求函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>x</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>y</mi></mrow></msup></math></span> 在点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>P</mi><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 处沿从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>P</mi></math></span> 到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>Q</mi><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span> 方向的方向导数。</span></p>
+  <p class="ex-h"><span class="n">例 1</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3154">52:34</a>求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>x</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>y</mi></mrow></msup></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>P</mi><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 处沿从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>P</mi></math></span> 到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>Q</mi><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span> 方向的方向导数。</span></p>
   <div class="sol">
-    <span class="lbl">思路：先把方向化成单位向量，再求两个偏导在该点的值，最后套公式</span>
-    <p><strong>第一步，求方向单位向量。</strong>方向向量是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>P</mi><mi>Q</mi></mrow><mo>⃗</mo></mover><mo>=</mo><mi>Q</mi><mo>−</mo><mi>P</mi><mo>=</mo><mo>(</mo><mn>2</mn><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mo>−</mo><mn>1</mn><mo>−</mo><mn>0</mn><mo>)</mo><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span>，它的模是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>，所以单位向量是</p>
+    <span class="lbl">思路：方向先单位化，再求偏导套公式</span>
+    <p><strong>第一步，单位化方向：</strong>方向向量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>P</mi><mi>Q</mi></mrow><mo>⃗</mo></mover><mo>=</mo><mi>Q</mi><mo>−</mo><mi>P</mi><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span>，模为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>，单位化得</p>
     <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mi>l</mi></msub><mo>=</mo><mrow><mo stretchy="true">(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo stretchy="true">)</mo></mrow></math></div>
-    <p><strong>第二步，求偏导。</strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>z</mi><mi>x</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>y</mi></mrow></msup></math></span>；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>z</mi><mi>y</mi></msub><mo>=</mo><mi>x</mi><mo>⋅</mo><mspace width="0.25em"></mspace><mn>2</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>y</mi></mrow></msup><mo>=</mo><mn>2</mn><mi>x</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>y</mi></mrow></msup></math></span>。在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 处：</p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>z</mi><mi>x</mi></msub><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo><mo>=</mo><msup><mi>e</mi><mrow><mn>0</mn></mrow></msup><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mi>z</mi><mi>y</mi></msub><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>⋅</mo><mn>1</mn><mo>⋅</mo><mspace width="0.25em"></mspace><msup><mi>e</mi><mrow><mn>0</mn></mrow></msup><mo>=</mo><mn>2</mn></math></div>
-    <p><strong>第三步，套公式。</strong></p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>z</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mo>⋅</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>+</mo><mn>2</mn><mo>⋅</mo><mrow><mo stretchy="true">(</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo stretchy="true">)</mo></mrow><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></div>
-    <p>答案是负的，说明沿这个方向函数值在<strong>减小</strong>。</p>
+    <p><strong>第二步，求偏导并代点：</strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>z</mi><mi>x</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>y</mi></mrow></msup></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>z</mi><mi>y</mi></msub><mo>=</mo><mn>2</mn><mi>x</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>y</mi></mrow></msup></math></span>；代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>z</mi><mi>x</mi></msub><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>z</mi><mi>y</mi></msub><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>2</mn></math></span>。</p>
+    <p><strong>第三步，套公式：</strong></p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>z</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mo>⋅</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>+</mo><mn>2</mn><mo>⋅</mo><mrow><mo stretchy="true">(</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo stretchy="true">)</mo></mrow><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></div>
+    <p>结果为负，说明沿这个方向函数值在减小。</p>
     <div class="trap">
-      <span class="lbl">这一步最容易错：方向忘记单位化</span>
-      <p><span class="bad">直接把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span> 当方向代进去，得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mo>(</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math></span>。</span>这个数不是方向导数——它是「沿向量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span> 走一个单位长度」时变化率的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span> 倍。</p>
-      <p>判据很简单：公式里要求的是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></span>，<mark>是单位向量</mark>。题目给的方向向量必须先除以自己的模。</p>
-    </div>
-    <p>老师对这类题的评价是：「纯用结论来做，做完了以后你还是不能理解方向导数是什么东西。」所以他更希望你做下一个例子。</p>
-  </div>
-</div>
-
-<div class="ex">
-  <p class="ex-h"><span class="n">例 2</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2297">38:17</a>设平面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi><mo>=</mo><mn>4</mn></math></span>，在点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo></math></span> 处分别求沿两个相反方向的方向导数，用<strong>定义</strong>算。</span></p>
-  <div class="sol">
-    <span class="lbl">思路：故意不用公式，回到定义，看清符号是怎么来的</span>
-    <p>先把平面写成显函数：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mn>4</mn><mo>−</mo><mi>x</mi><mo>−</mo><mi>y</mi></math></span>。再确认点：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mn>2</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi><mo>=</mo><mn>2</mn></math></span> 时 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mn>0</mn></math></span>，所以平面上的点是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span>。</p>
-    <p><strong>方向一：沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mo stretchy="true">(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo stretchy="true">)</mo></mrow></math></span>。</strong>射线上的点是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mo stretchy="true">(</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mi>t</mi></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mn>2</mn><mo>+</mo><mfrac><mrow><mi>t</mi></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo stretchy="true">)</mo></mrow></math></span>，代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi></math></span>：</p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>z</mi><mo>=</mo><mn>4</mn><mo>−</mo><mrow><mo stretchy="true">(</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mi>t</mi></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo stretchy="true">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true">(</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mi>t</mi></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo stretchy="true">)</mo></mrow><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>2</mn><mi>t</mi></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mspace width="1em"></mspace><mi>t</mi></math></div>
-    <p>而起点处的函数值是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></math></span>，所以改变量就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mi>t</mi></math></span>，除以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>。方向导数为负，意味着<strong>朝这个方向走在下降</strong>。</p>
-    <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2532">42:12</a>老师一开始把这个符号算错了，看了图才发现：「我一看图就知道我错了。」因为在这张倾斜的平面上，朝着第一象限方向走过去，高度确实是往下掉的。</p>
-    <p><strong>方向二：沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mo stretchy="true">(</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>,</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo stretchy="true">)</mo></mrow></math></span>。</strong>同样代入，这次的改变量是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mi>t</mi></math></span>，所以方向导数是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>——朝这个方向走在<strong>上升</strong>。</p>
-    <p><strong>要点</strong>：两个相反方向的方向导数分别是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>，恰好互为相反数。这正是前面那条规律的体现，也说明<mark>方向导数的符号就是「上坡 / 下坡」</mark>。</p>
-    <div class="note">
-      <span class="lbl">老师的另一个提醒</span>
-      <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=2811">46:51</a>「你说的 45 度是<em>这个</em>角和<em>这个</em>角，这个角呢它就不是 45 度了。」他指的是别把立体图上看起来是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mn>5</mn><mo>°</mo></math></span> 的角，直接当成二维平面里方向角的数值——<strong>方向角要按方向单位向量的分量去算，不能靠肉眼读图</strong>。这就是本节开头那句「一定要分清二维和三维」的又一次应用。</p>
+      <span class="lbl">最常见错误：忘记单位化</span>
+      <p><span class="bad">直接把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span> 代进公式算成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span>。</span>公式要求的是单位向量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></span>，题目给的方向向量必须先除以自己的模长。</p>
     </div>
   </div>
 </div>
 
-<h2 id="s7">梯度：把公式读成两个向量的数量积</h2>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3346">55:46</a>现在的处境是：方向随便取，方向导数就跟着变。能不能把「所有方向的信息」打包成一个东西？能，而且它就在刚才那个公式里。把公式右边换个写法：</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>f</mi><mi>x</mi></msub><mi mathvariant="normal">cos</mi><mo>α</mo><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mi mathvariant="normal">cos</mi><mo>β</mo><mo>=</mo><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>,</mo><mspace width="1em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>)</mo><mo>⋅</mo><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mspace width="1em"></mspace><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></div>
-
-<p>右边是<strong>两个向量的数量积</strong>：第一个向量只与函数和点有关，第二个向量只与方向有关。给第一个向量一个名字，就是梯度。</p>
+<h2 id="s4">四、梯度与三条性质</h2>
 
 <div class="blk def">
   <span class="lbl">定义 · 梯度</span>
-  <p>设函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math></span> 处可偏导，则称向量</p>
-  <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><msub><mo>|</mo><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></msub><mo>=</mo><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mo>)</mo><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mspace width="1em"></mspace><mi>i</mi><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mspace width="1em"></mspace><mi>j</mi></math></div>
-  <p>为函数在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处的<strong>梯度</strong>。</p>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3346">55:46</a>设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 可偏导，称向量</p>
+  <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><msub><mo>|</mo><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></msub><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mspace width="1em"></mspace><mi>i</mi><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mspace width="1em"></mspace><mi>j</mi><mo>=</mo><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>)</mo><mo>)</mo></math></div>
+  <p>为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处的<strong>梯度</strong>。它是躺在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 面上的<strong>二维向量</strong>（三元函数则是三维向量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>,</mo><msub><mi>f</mi><mi>y</mi></msub><mo>,</mo><msub><mi>f</mi><mi>z</mi></msub><mo>)</mo></math></span>）。</p>
 </div>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3428">57:08</a>定义本身很短，但三件事必须记清：</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3846">1:04:06</a>把计算公式右端看成两个向量的数量积（<a href="../P071-方向角 方向余弦 数量积 向量积/index.html">方向角 方向余弦 数量积 向量积</a>），设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>θ</mo></math></span> 为梯度与单位向量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mi>l</mi></msub></math></span> 的夹角，因 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mi>l</mi></msub><mo>|</mo><mo>=</mo><mn>1</mn></math></span>：</p>
 
-<ol class="tight">
-  <li>梯度是一个<strong>向量</strong>（方向导数是一个<strong>数</strong>）。别把两者混在一起——这是本节最大的一处混淆来源。</li>
-  <li>它是<strong>二维</strong>向量。</li>
-  <li>它躺在<strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 平面</strong>上。虽然 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi></math></span> 描述的是一张三维曲面，但梯度本身是平面上的箭头。</li>
-</ol>
+<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><mo>=</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>⋅</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mi>l</mi></msub><mo>=</mo><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo><mi mathvariant="normal">cos</mi><mo>θ</mo></math></div>
 
-<p>老师说课本在这一段的写法很讲究：它<strong>坚持用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>i</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>j</mi></math></span> 来写梯度，从不写成坐标形式</strong>。原因是「这个坐标形式写向量和那个点很多时候就分不开，但 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>i</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>j</mi></math></span> 这个东西是永远搞不混的」。<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>,</mo><msub><mi>f</mi><mi>y</mi></msub><mo>)</mo></math></span> 看起来太像一个坐标了，而 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub><mspace width="0.25em"></mspace><mi>i</mi><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mspace width="0.25em"></mspace><mi>j</mi></math></span> 一眼就知道是个箭头。</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=4090">1:08:10</a>在定点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处函数与点都定了，梯度及其模 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span> 就固定不变；改变方向只让 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>θ</mo></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math></span> 内变化。直接按「站在山坡上选走法」记住三条性质：</p>
 
 <div class="tbl-wrap">
   <table class="cmp">
     <thead>
-      <tr><th>对象</th><th>是数还是向量</th><th>几维</th><th>在哪个空间里</th></tr>
+      <tr><th>夹角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>θ</mo></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>θ</mo></math></span></th><th>方向导数</th><th>爬山类比</th></tr>
     </thead>
     <tbody>
-      <tr><td>方向导数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac></math></span></td><td><strong>数</strong>（可正可负可零）</td><td>—</td><td>—</td></tr>
-      <tr><td>梯度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi></math></span>（二元函数）</td><td><strong>向量</strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span> 维</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 平面</td></tr>
-      <tr><td>梯度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi></math></span>（三元函数）</td><td><strong>向量</strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn></math></span> 维</td><td>空间</td></tr>
+      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>（与梯度同向）</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span></td><td>最大值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span></td><td><strong>直接上山</strong>，增加最快</td></tr>
+      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>8</mn><mn>0</mn><mo>°</mo></math></span>（与梯度反向）</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span></td><td>最小值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span></td><td><strong>直接下山</strong>，减少最快</td></tr>
+      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>9</mn><mn>0</mn><mo>°</mo></math></span>（与梯度垂直）</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span></td><td><strong>横着走</strong>，高度不变</td></tr>
     </tbody>
   </table>
-</div>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3595">59:55</a>拿两个老例子把梯度落地。第一个是例 2 里的那张平面：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mn>4</mn><mo>−</mo><mi>x</mi><mo>−</mo><mi>y</mi></math></span>，在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo></math></span> 处 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math></span>，所以</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><msub><mo>|</mo><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></msub><mo>=</mo><mo>(</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></div>
-
-<p>这条箭头指向第三象限。回头对照例 2 的结果：沿 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mo stretchy="true">(</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>,</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo stretchy="true">)</mo></mrow></math></span> 走（正是梯度方向）方向导数是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">+</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>；沿相反方向是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>。<mark>沿梯度方向走，函数值增加得最多。</mark></p>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=3663">1:01:03</a>第二个例子是上半球面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><msqrt><mrow><mn>4</mn><mo>−</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></math></span> 在点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>0</mn><mo>,</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>,</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>)</mo></math></span> 处（检查：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>4</mn></math></span> ✓）。求偏导：</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>z</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mo form="prefix">−</mo><mi>x</mi></mrow><mrow><msqrt><mrow><mn>4</mn><mo>−</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mi>z</mi><mi>y</mi></msub><mo>=</mo><mfrac><mrow><mo form="prefix">−</mo><mi>y</mi></mrow><mrow><msqrt><mrow><mn>4</mn><mo>−</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></mrow></mfrac></math></div>
-
-<p>在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>0</mn><mo>,</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>)</mo></math></span> 处：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>z</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mn>0</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>=</mo><mn>0</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>z</mi><mi>y</mi></msub><mo>=</mo><mfrac><mrow><mo form="prefix">−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math></span>。所以</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>z</mi><msub><mo>|</mo><mrow><mo>(</mo><mn>0</mn><mo>,</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>)</mo></mrow></msub><mo>=</mo><mo>(</mo><mn>0</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></div>
-
-<p>这是一条沿着 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span> 轴负方向的箭头。检查一下是否合理：点落在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi><mi>O</mi><mi>z</mi></math></span> 平面上、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span> 为正的一侧，这里是球面从侧面往顶点爬的地方；要想让 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi></math></span> 增大得最快，就应该朝 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span> 减小的方向走（往球的顶端去）。箭头方向与直觉一致。</p>
-
-<div class="why">
-  <span class="lbl">核心恒等式：方向导数 = 梯度 · 方向单位向量</span>
-  <p>把定理的公式和梯度的定义放在一起，就得到一个极其好用的结论：</p>
-  <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><mo>=</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>⋅</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mi>l</mi></msub></math></div>
-  <p>其中 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mi>l</mi></msub><mo>=</mo><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></span> 是方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的单位向量。<strong>一句话：方向导数就是梯度在方向上的投影。</strong></p>
-  <p>再用数量积的公式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><mi>a</mi><mo>⋅</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><mi>b</mi><mo>=</mo><mo>|</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><mi>a</mi><mo>|</mo><mo>|</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><mi>b</mi><mo>|</mo><mi mathvariant="normal">cos</mi><mo>θ</mo></math></span>（<a href="../P071-方向角 方向余弦 数量积 向量积/index.html">方向角 方向余弦 数量积 向量积</a>）：</p>
-  <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><mo>=</mo><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo><mo>⋅</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>⋅</mo><mi mathvariant="normal">cos</mi><mo>θ</mo></math></div>
-  <p>第二个向量的模是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>（它是单位向量），所以省掉了。<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>θ</mo></math></span> 是梯度与方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 的夹角。老师说课本「这个地方处理得比较精细」，正是因为它保留了「一个是梯度、一个是单位向量」这个区别——只有这样才能顺理成章地把模省掉。</p>
-</div>
-
-<h2 id="s8">梯度的三条性质：山上怎么走</h2>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=4090">1:08:10</a>课本接下来的一段让很多人读不下去，老师用一张卡纸（他说是从女儿那儿顺来的厚纸）和一瓶矿泉水做了演示：把卡纸斜过来当山坡，小人站在上面。核心只有三句话：</p>
-
-<div class="tbl-wrap">
-  <table class="cmp">
-    <thead>
-      <tr><th>夹角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>θ</mo></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>θ</mo></math></span></th><th>方向导数的值</th><th>怎么理解（爬山）</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>（方向 = 梯度方向）</td>
-        <td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span></td>
-        <td>最大值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span></td>
-        <td><strong>直接朝上爬</strong>，升得最快</td>
-      </tr>
-      <tr>
-        <td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>8</mn><mn>0</mn><mo>°</mo></math></span>（方向 = 梯度反向）</td>
-        <td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span></td>
-        <td>最小值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span></td>
-        <td><strong>直接朝下走</strong>，降得最快</td>
-      </tr>
-      <tr>
-        <td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>9</mn><mn>0</mn><mo>°</mo></math></span>（与梯度垂直）</td>
-        <td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span></td>
-        <td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span></td>
-        <td><strong>横着走</strong>，不费劲，高度不变</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=4498">1:14:58</a>为什么最大值恰好是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span>？关键在于分清<strong>谁在变、谁不变</strong>：函数是确定的、点是确定的，所以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub></math></span> 算出来就是两个确定的数，<mark>梯度是固定的</mark>，它的模 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span> 也就固定。而方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>l</mi></math></span> 可以随便取，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>θ</mo></math></span> 跟着变，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>θ</mo></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>[</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math></span> 之间摆动。</p>
-
-<p>于是方向导数就是「一个固定的正数」乘上「一个在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span> 到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 之间摆动的数」：</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo form="prefix">−</mo><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo><mspace width="1em"></mspace><mo>≤</mo><mspace width="1em"></mspace><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><mspace width="1em"></mspace><mo>≤</mo><mspace width="1em"></mspace><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></div>
-
-<p>上界在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>θ</mo><mo>=</mo><mn>1</mn></math></span>（方向与梯度同向）时取到，下界在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>θ</mo><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math></span> 时取到。这就是三条性质的由来，一句话就能背下来——<strong>梯度方向是函数值增加最快的方向，它的模就是这个最快的速度。</strong></p>
-
-<div class="said">
-  <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=4681">1:18:01</a>老师对课本表述的吐槽</span>
-  <q>他又反过来说梯度是这样的一个向量：它的方向就是方向导数取最大的那个方向。哎呀妈呀，「方向导数最大」是用梯度定义的，然后又解释梯度是用方向导数定义的——哎呀，什么是儿子？他爹的下一代就叫儿子；那什么是爹？他儿子的上一代就叫爹。两个搅和着定义，你说这玩意儿谁能受得了啊？</q>
-  <p>课本的写法在逻辑上并没有错（它把「最大方向」和「最大值」两件事合在一起说，这样表述更完整），但代价是读起来像循环定义。老师的建议是：<strong>把定义记住，把这三句话当成定义的解释</strong>，不要试图从课本那段话里反推。</p>
 </div>
 
 <figure class="fig">
-  <svg viewBox="0 0 640 256" role="img" aria-label="等高线与梯度：上山最快、下山最快、沿等高线走高度不变">
-    <ellipse cx="250" cy="130" rx="52" ry="36" class="m-thin" stroke-width="1.2" fill="none"></ellipse>
-    <ellipse cx="250" cy="130" rx="88" ry="60" class="m-line" stroke-width="1.6" fill="none"></ellipse>
-    <ellipse cx="250" cy="130" rx="124" ry="84" class="m-thin" stroke-width="1.2" fill="none"></ellipse>
-    <ellipse cx="250" cy="130" rx="160" ry="108" class="m-thin" stroke-width="1.2" fill="none"></ellipse>
+  <svg viewBox="0 0 640 264" role="img" aria-label="等高线与梯度：上山最快、下山最快、沿等高线走高度不变">
+    <!-- 同心椭圆等值线 f(x, y) = C（由内向外递增） -->
+    <ellipse cx="200" cy="132" rx="42" ry="29" class="m-thin" stroke-width="1.2" fill="none"></ellipse>
+    <ellipse cx="200" cy="132" rx="76" ry="52" class="m-line" stroke-width="1.6" fill="none"></ellipse>
+    <ellipse cx="200" cy="132" rx="110" ry="75" class="m-thin" stroke-width="1.2" fill="none"></ellipse>
+    <ellipse cx="200" cy="132" rx="144" ry="98" class="m-thin" stroke-width="1.2" fill="none"></ellipse>
 
-    <line x1="322" y1="96" x2="408" y2="55" class="m-warn" stroke-width="2.4"></line>
-    <polygon points="416,51 403,52 407,62" class="m-fill-w"></polygon>
-    <line x1="322" y1="96" x2="259" y2="126" class="m-good" stroke-width="2.2"></line>
-    <polygon points="251,130 263,128 259,119" class="m-fill-g"></polygon>
-    <line x1="298" y1="46" x2="346" y2="145" class="m-vio" stroke-width="2" stroke-dasharray="6 4"></line>
-    <circle cx="322" cy="96" r="4.2" class="m-fill-a"></circle>
+    <text x="200" y="156" class="m-sub" font-size="10.5" text-anchor="middle">C₁</text>
+    <text x="200" y="179" class="m-txt" font-size="10.5" text-anchor="middle">C₂</text>
+    <text x="200" y="202" class="m-sub" font-size="10.5" text-anchor="middle">C₃</text>
+    <text x="200" y="225" class="m-sub" font-size="10.5" text-anchor="middle">C₄</text>
 
-    <text x="290" y="84" class="m-txt" font-size="11.5" text-anchor="end">P₀</text>
-    <text x="424" y="52" class="m-warn" font-size="11.5">梯度方向：上升最快</text>
-    <text x="56" y="150" class="m-good" font-size="11.5">反方向：下降最快</text>
-    <text x="36" y="222" class="m-vio" font-size="11.5">与梯度垂直：高度不变</text>
-    <text x="450" y="118" class="m-txt" font-size="12">等值线 f(x, y) = C</text>
-    <text x="450" y="142" class="m-sub" font-size="11.5">越往外走，函数值越大</text>
-    <text x="450" y="166" class="m-txt" font-size="11.5">梯度垂直于等值线</text>
-    <text x="450" y="190" class="m-txt" font-size="11.5">并指向值增大的那一侧</text>
-    <text x="450" y="216" class="m-sub" font-size="11.5">这就是「朝上爬最快」的意思</text>
-    <text x="100" y="246" class="m-sub" font-size="11.5">三条路：朝上（最快上升）、朝下（最快下降）、横着（不变）</text>
+    <!-- P₀(259.9, 100.0) 处的精确切线、精确外法向（梯度）与内法向（负梯度） -->
+    <path d="M 265.8,93.2 L 272.6,99.1 L 266.7,105.9" fill="none" class="m-line" stroke-width="1.1"></path>
+    <line x1="213.2" y1="59.1" x2="306.5" y2="140.8" class="m-vio" stroke-width="2" stroke-dasharray="5 4"></line>
+    <line x1="259.9" y1="100.0" x2="308.6" y2="44.3" class="m-warn" stroke-width="2.4"></line>
+    <polygon points="313.9,38.3 310.5,48.6 304.2,43.1" class="m-fill-w"></polygon>
+    <line x1="259.9" y1="100.0" x2="223.0" y2="142.1" class="m-good" stroke-width="2.2"></line>
+    <polygon points="217.7,148.1 221.2,137.8 227.5,143.4" class="m-fill-g"></polygon>
+    <circle cx="259.9" cy="100.0" r="4.2" class="m-fill-a"></circle>
+
+    <!-- 紧邻矢量的无重叠标签 -->
+    <text x="249" y="95" class="m-txt" font-size="11.5" text-anchor="end">P₀</text>
+    <text x="320" y="37" class="m-warn" font-size="12">grad f</text>
+    <text x="210" y="140" class="m-good" font-size="11.5" text-anchor="end">−grad f</text>
+    <text x="313" y="146" class="m-vio" font-size="11.5">切线</text>
+    <text x="200" y="250" class="m-sub" font-size="11.5" text-anchor="middle">等值线 f(x, y) = C（由内向外 C₁ &lt; C₂ &lt; C₃ &lt; C₄）</text>
+
+    <!-- 右侧三条性质面板 -->
+    <rect x="396" y="28" width="228" height="206" rx="8" class="m-panel"></rect>
+    <text x="412" y="52" class="m-txt" font-size="12" font-weight="600">站在 P₀ 处的三条走法</text>
+
+    <line x1="412" y1="76" x2="432" y2="76" class="m-warn" stroke-width="2.4"></line>
+    <text x="440" y="80" class="m-warn" font-size="11.5">沿 grad f（θ = 0）</text>
+    <text x="440" y="97" class="m-sub" font-size="11">上山最快，变化率 +|grad f|</text>
+
+    <line x1="412" y1="121" x2="432" y2="121" class="m-good" stroke-width="2.2"></line>
+    <text x="440" y="125" class="m-good" font-size="11.5">沿 −grad f（θ = π）</text>
+    <text x="440" y="142" class="m-sub" font-size="11">下山最快，变化率 −|grad f|</text>
+
+    <line x1="412" y1="166" x2="432" y2="166" class="m-vio" stroke-width="2" stroke-dasharray="4 3"></line>
+    <text x="440" y="170" class="m-vio" font-size="11.5">垂直 grad f（θ = π/2）</text>
+    <text x="440" y="187" class="m-sub" font-size="11">沿等值线横走，变化率 = 0</text>
+
+    <line x1="412" y1="202" x2="608" y2="202" class="m-thin" stroke-width="1"></line>
+    <text x="412" y="222" class="m-txt" font-size="11.5">梯度 ⊥ 等值线，指向值大一侧</text>
   </svg>
-  <figcaption><b>等高线 + 梯度，本节最该记住的一张图。</b>四个同心椭圆是等值线（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi></math></span> 取不同常数的那些线，越往外函数值越大），<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 落在中间那条上。橙色箭头是梯度：它与等值线<strong>垂直</strong>，指向值增大的一侧；绿色箭头是它的反向，指向值减小最快的一侧；紫色虚线<em>沿着等值线</em>，方向与梯度垂直，函数值一点都不变。<b>「爬山」的三种走法在这张图上一目了然。</b></figcaption>
+  <figcaption><b>等高线与梯度：</b>橙箭头垂直等值线指向高处，紫虚线沿切线不变。</figcaption>
 </figure>
 
-<h2 id="s9">梯度为什么垂直于等值线</h2>
+<h2 id="s5">五、梯度垂直等值线（面）与例题</h2>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=4940">1:22:20</a>先说等值线是什么。给定二元函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></span>，把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi></math></span> 固定成一个常数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>C</mi></math></span>，方程 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>C</mi></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 平面上画出一条曲线，就叫<strong>等值线</strong>。老师的描述是：「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi></math></span> 等于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>C</mi></math></span>，其实是个平面，你这样平着切一刀，切出这么个东西来。」<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=4993">1:23:13</a>「跟我们同学看的那个天气预报的什么气压图类似的」——气压图上那些闭合曲线，就是气压这个函数的等值线。</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=4940">1:22:20</a>方程 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>C</mi></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 面上画出的曲线叫<strong>等值线</strong>（类似地图等高线）。<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=5054">1:24:14</a>把它看成隐函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi><mo>=</mo><mi>y</mi><mo>(</mo><mi>x</mi><mo>)</mo></math></span>，由隐函数求导（<a href="../P081-隐函数求导/index.html">隐函数求导</a>）得切线斜率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><msub><mi>f</mi><mi>x</mi></msub></mrow><mrow><msub><mi>f</mi><mi>y</mi></msub></mrow></mfrac></math></span>；法线与切线垂直（斜率乘积为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span>），故法线斜率为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><msub><mi>f</mi><mi>y</mi></msub></mrow><mrow><msub><mi>f</mi><mi>x</mi></msub></mrow></mfrac></math></span>，对应法向量正是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>,</mo><msub><mi>f</mi><mi>y</mi></msub><mo>)</mo><mo>=</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi></math></span>。因此<mark>梯度垂直于过该点的等值线，且指向函数值增大一侧</mark>。</p>
 
-<p>要提醒一句：<strong>等值线是平面上的线</strong>，不是空间里的线。图上画的是二维平面图。</p>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=5054">1:24:14</a>现在在等值线上取一点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math></span>，问它在这点的法向量是什么。课本直接给出了结果，<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=5145">1:25:45</a>老师说自己「过不去这个坎儿」，于是重新推了一遍。他的做法是把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>C</mi></math></span> 当成一个隐函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi><mo>=</mo><mi>y</mi><mo>(</mo><mi>x</mi><mo>)</mo></math></span>，用 <a href="../P081-隐函数求导/index.html">隐函数求导</a> 的隐函数求导公式：</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><msub><mi>f</mi><mi>x</mi></msub></mrow><mrow><msub><mi>f</mi><mi>y</mi></msub></mrow></mfrac></math></div>
-
-<p>老师顺带复习了隐函数求导的两个注意点：「一个就是要加一个负号；这里是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span>、这里是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>y</mi></math></span>」——也就是说分子放 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub></math></span>、分母放 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub></math></span>，前面配一个负号。这个数就是等值线在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub></math></span> 处的<strong>切线斜率</strong>。</p>
-
-<p>切线与法线垂直，两条直线的斜率乘积为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn></math></span>，所以法线斜率是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>d</mi><mi>y</mi><mo>/</mo><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>f</mi><mi>y</mi></msub></mrow><mrow><msub><mi>f</mi><mi>x</mi></msub></mrow></mfrac></math></span>。写成向量形式，法线方向可以取</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>,</mo><mspace width="1em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>)</mo></math></div>
-
-<p>而这就是<strong>梯度</strong>。把它单位化：</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>,</mo><msub><mi>f</mi><mi>y</mi></msub><mo>)</mo></mrow><mrow><msqrt><mrow><msubsup><mi>f</mi><mi>x</mi><mrow><mn>2</mn></mrow></msubsup><mo>+</mo><msubsup><mi>f</mi><mi>y</mi><mrow><mn>2</mn></mrow></msubsup></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi></mrow><mrow><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></mrow></mfrac></math></div>
-
-<p>课本写出这个式子之后，又做了一步：把分母乘到左边，于是得到「梯度 = 它的模 × 单位法向量」。老师说这其实是在说同一件事——<strong>梯度的方向就是等值线的法线方向</strong>。</p>
-
-<div class="blk thm">
-  <span class="lbl">结论</span>
-  <p>梯度与过该点的等值线<strong>垂直</strong>，并且指向<strong>函数值增大</strong>的那一侧。</p>
-  <p>把本节所有说法串起来：<mark>梯度 ＝ 等值线的法向量 ＝ 上升最快的方向，它的模 ＝ 上升最快的速度。</mark></p>
-</div>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=5499">1:31:39</a>三元函数的情形完全一样，只是等值线换成了<strong>等值面</strong>：方程 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>C</mi></math></span> 在空间里是一张曲面。比如 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></math></span> 是一个球面。这时</p>
-
-<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>=</mo><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>,</mo><mspace width="1em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>,</mo><mspace width="1em"></mspace><msub><mi>f</mi><mi>z</mi></msub><mo>)</mo></math></div>
-
-<p>是一个三维向量，它的方向正是等值面在该点的<strong>法向量方向</strong>。这条结论值得停下来看一眼：它正好就是 <a href="../P084-曲面的切平面和法线/index.html">曲面的切平面和法线</a> 里那条「曲面的法向量是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>F</mi><mi>x</mi></msub><mo>,</mo><msub><mi>F</mi><mi>y</mi></msub><mo>,</mo><msub><mi>F</mi><mi>z</mi></msub><mo>)</mo></math></span>」的另一个说法。上一节我们用「曲线在曲面上 → <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>F</mi><mo>≡</mo><mn>0</mn></math></span> → 对 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi></math></span> 求导」证了它；这一节我们从方向导数的角度又得到了它。<strong>两条完全不同的路通向同一个结论，说明它确实是本质的。</strong></p>
-
-<h2 id="s10">例题</h2>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=5499">1:31:39</a>三元函数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>C</mi></math></span> 是空间<strong>等值面</strong>，梯度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>,</mo><msub><mi>f</mi><mi>y</mi></msub><mo>,</mo><msub><mi>f</mi><mi>z</mi></msub><mo>)</mo></math></span> 正是等值面的法向量（与 <a href="../P084-曲面的切平面和法线/index.html">曲面的切平面和法线</a> 曲面法向量是同一结论）。</p>
 
 <div class="ex">
-  <p class="ex-h"><span class="n">例 3</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=5755">1:35:55</a>设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></math></span>，在点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span> 处求：函数值增加最快的方向、减少最快的方向、以及变化率为零的方向。</span></p>
+  <p class="ex-h"><span class="n">例 2</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=5755">1:35:55</a>设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></math></span>，求在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span> 处函数值增加最快、减少最快和变化率为零的方向。</span></p>
   <div class="sol">
-    <span class="lbl">思路：三种问法分别对应「梯度方向」「梯度反向」「与梯度垂直」，先算梯度</span>
-    <p><strong>第一步，求偏导与梯度。</strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mi>x</mi></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mi>y</mi></math></span>；在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span> 处</p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><msub><mo>|</mo><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></mrow></msub><mo>=</mo><mi>i</mi><mo>+</mo><mi>j</mi><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo><mo>=</mo><msqrt><mrow><msup><mn>1</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mn>1</mn><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math></div>
-    <p><strong>第二步，增加最快的方向。</strong>方向与梯度相同，单位化：</p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mi>i</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mi>j</mi></math></div>
-    <p>此时方向导数取最大值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>。</p>
-    <p><strong>第三步，减少最快的方向。</strong>取反方向：</p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mn>2</mn></msub><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mi>i</mi><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mi>j</mi></math></div>
-    <p>此时方向导数取最小值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>。</p>
-    <p><strong>第四步，变化率为零的方向。</strong>要方向导数为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>，就要 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mo>θ</mo><mo>=</mo><mn>0</mn></math></span>，即方向与梯度垂直。与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span> 垂直的向量可以取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span>，单位化得</p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mn>3</mn></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mi>i</mi><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mi>j</mi><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mrow><mrow><mtext>或</mtext></mrow></mrow><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mo>−</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mn>3</mn></msub></math></div>
-    <p>验证：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>⋅</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn><mo>⋅</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>+</mo><mn>1</mn><mo>⋅</mo><mrow><mo stretchy="true">(</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn></math></span> ✓。</p>
+    <span class="lbl">思路：先算梯度与模，再按三条性质逐一作答</span>
+    <p><strong>第一步：</strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mi>x</mi></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mi>y</mi></math></span>，故 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><msub><mo>|</mo><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></mrow></msub><mo>=</mo><mi>i</mi><mo>+</mo><mi>j</mi><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span>，模为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><msup><mn>1</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mn>1</mn><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>。</p>
+    <p><strong>第二步：</strong>增加最快沿梯度同向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>(</mo><mi>i</mi><mo>+</mo><mi>j</mi><mo>)</mo></math></span>，最大变化率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>；减少最快沿反向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mn>1</mn></msub></math></span>，最小变化率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>。</p>
+    <p><strong>第三步：</strong>变化率为零即与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span> 垂直，数量积为零可取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo>)</mo></math></span> 或 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span>，单位化得</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mn>3</mn></msub><mo>=</mo><mo form="prefix">±</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>(</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo>)</mo></math></div>
     <div class="trap">
-      <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=6020">1:40:20</a>两个必须当心的坑</span>
-      <p><span class="bad">坑一：「变化最快的方向」只写梯度方向。</span>考试里说「变化最快」时，<strong>增加最快与减少最快都算「变化最快」</strong>——两者的变化率的绝对值都是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span>。只写一个就漏了一半答案。</p>
-      <p><span class="bad">坑二：「变化率为零的方向」只写一个。</span>与一个方向垂直的方向在平面上有<strong>两个</strong>（互为反向），所以答案应当写成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>(</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo>)</mo></math></span> 这样的形式。</p>
+      <span class="lbl">两个必防漏解</span>
+      <p><span class="bad">① 问「变化最快」只答梯度方向</span>——增加最快和减少最快变化率绝对值一样，两个都要答；<span class="bad">② 问「变化率为零」只写一个</span>——平面上垂直方向有正反两个，别漏 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo></math></span>。</p>
     </div>
   </div>
 </div>
 
 <div class="ex">
-  <p class="ex-h"><span class="n">例 4</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=6071">1:41:11</a>设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mi>x</mi><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>z</mi></math></span>（三元函数），求在点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 处函数值变化最快的方向与变化率。</span></p>
+  <p class="ex-h"><span class="n">例 3</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=6071">1:41:11</a>设 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mi>x</mi><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>z</mi></math></span>，求在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span> 处变化最快的方向与变化率。</span></p>
   <div class="sol">
-    <span class="lbl">思路：三元函数的梯度是三维向量，其余步骤与二元完全一样</span>
-    <p><strong>第一步，求三个偏导。</strong></p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><mi>x</mi><mi>y</mi><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mi>f</mi><mi>z</mi></msub><mo>=</mo><mn>1</mn></math></div>
-    <p><strong>第二步，代人 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span>。</strong></p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><msub><mo>|</mo><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></mrow></msub><mo>=</mo><mo>(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mo>−</mo><mn>2</mn><mo>,</mo><mspace width="1em"></mspace><mn>1</mn><mo>)</mo><mo>=</mo><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></div>
-    <p><strong>第三步，求模。</strong></p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo><mo>=</mo><msqrt><mrow><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mo>(</mo><mo form="prefix">−</mo><mn>2</mn><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mn>1</mn><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>4</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>1</mn></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>9</mn></mrow></msqrt><mo>=</mo><mn>3</mn></math></div>
-    <p><strong>第四步，回答两个方向。</strong></p>
-    <ul class="tight">
-      <li><strong>增加最快</strong>：沿方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span>（若要写单位向量就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span>），变化率为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn></math></span>。</li>
-      <li><strong>减少最快</strong>：沿方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span>，变化率为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>3</mn></math></span>。</li>
-    </ul>
-    <p><strong>要点</strong>：这道题唯一的「新东西」是维度——从二元升到三元，梯度多一个分量，但「求偏导 → 拼成向量 → 取模」这个流程一个字都不用改。<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=6020">1:40:20</a>老师提醒的坑在这里同样成立：题目问「变化最快」，必须把两个方向都给出来。</p>
+    <span class="lbl">思路：三元梯度为三维向量，步骤与二元相同</span>
+    <p>求偏导得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><mi>x</mi><mi>y</mi></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>z</mi></msub><mo>=</mo><mn>1</mn></math></span>，代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></span>：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><msub><mo>|</mo><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></mrow></msub><mo>=</mo><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo><mo>=</mo><msqrt><mrow><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mo>(</mo><mo form="prefix">−</mo><mn>2</mn><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mn>1</mn><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>=</mo><mn>3</mn></math></div>
+    <p>沿梯度方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span>（单位化 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span>）增加最快，变化率为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn></math></span>；沿反方向 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>(</mo><mn>2</mn><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span> 减少最快，变化率为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>3</mn></math></span>。</p>
   </div>
-</div>
-
-<div class="ex">
-  <p class="ex-h"><span class="n">例 5</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=6269">1:44:29</a>求曲面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>z</mi><mo>=</mo><mn>9</mn></math></span> 在点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>)</mo></math></span> 处的切平面与法线。</span></p>
-  <div class="sol">
-    <span class="lbl">思路：老师说这道题属于上一节的内容，但用梯度做更快——因为等值面的法向量就是梯度</span>
-    <p><strong>第一步，写成等值面的形式。</strong>取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>F</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>z</mi></math></span>，题目给的曲面就是等值面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>F</mi><mo>=</mo><mn>9</mn></math></span>。检验点：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>9</mn></math></span> ✓。</p>
-    <p><strong>第二步，求梯度。</strong></p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>F</mi><mo>=</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><mn>2</mn><mi>y</mi><mo>,</mo><mspace width="1em"></mspace><mn>1</mn><mo>)</mo><msub><mo>|</mo><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>)</mo></mrow></msub><mo>=</mo><mo>(</mo><mn>2</mn><mo>,</mo><mspace width="1em"></mspace><mn>4</mn><mo>,</mo><mspace width="1em"></mspace><mn>1</mn><mo>)</mo></math></div>
-    <p>它就是这张等值面在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>)</mo></math></span> 处的法向量——与 <a href="../P084-曲面的切平面和法线/index.html">曲面的切平面和法线</a> 里 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msub><mi>F</mi><mi>x</mi></msub><mo>,</mo><msub><mi>F</mi><mi>y</mi></msub><mo>,</mo><msub><mi>F</mi><mi>z</mi></msub><mo>)</mo></math></span> 的说法完全一致。</p>
-    <p><strong>第三步，写切平面（点法式）。</strong></p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mn>2</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>+</mo><mn>4</mn><mo>(</mo><mi>y</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>+</mo><mn>1</mn><mo>⋅</mo><mo>(</mo><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>0</mn><mspace width="1em"></mspace><mo>⟹</mo><mspace width="1em"></mspace><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn><mi>y</mi><mo>+</mo><mi>z</mi><mo>=</mo><mn>1</mn><mn>4</mn></math></div>
-    <p><strong>第四步，写法线。</strong>方向向量取同一个 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></span>，写成参数方程最省事：</p>
-    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>)</mo><mo>+</mo><mi>t</mi><mspace width="1em"></mspace><mo>(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mi>t</mi><mo>∈</mo><mrow><mrow><mi>R</mi></mrow></mrow></math></div>
-    <p>也可以写成点向式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>y</mi><mo>−</mo><mn>2</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>z</mi><mo>−</mo><mn>4</mn></mrow><mrow><mn>1</mn></mrow></mfrac></math></span>。老师说：「有些同学直接写这个直线的参数方程，有些同学好像写不出来，那你直接用点向式呗——因为这个法线是个直线，它的方向向量不就取这个法向量吗？」两种写法都对。</p>
-    <p><strong>要点</strong>：这道题把 <a href="../P084-曲面的切平面和法线/index.html">曲面的切平面和法线</a> 与本节接上了。<mark>曲面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>F</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>C</mi></math></span> 的法向量，就是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>F</mi></math></span>。</mark>上一节是从「曲线在曲面上」推出来的，这一节是从「方向导数最大」推出来的——同一个结论，两套说法。</p>
-  </div>
-</div>
-
-<h2 id="s11">易错清单</h2>
-
-<div class="blk trap">
-  <span class="lbl">一 · 方向忘记单位化</span>
-  <p>公式里要的是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">cos</mi><mo>α</mo><mo>,</mo><mi mathvariant="normal">cos</mi><mo>β</mo><mo>)</mo></math></span>，它<strong>一定是单位向量</strong>。题目给的方向向量（如 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>P</mi><mi>Q</mi></mrow><mo>⃗</mo></mover></math></span>）必须先除以自己的模。忘了这一步，答案会整体差一个「方向向量的长度」倍。</p>
-</div>
-
-<div class="blk trap">
-  <span class="lbl">二 · 把方向导数当成向量</span>
-  <p>方向导数是<strong>数</strong>，可正可负可零；梯度才是<strong>向量</strong>。看到「求方向导数」就在心里默念一遍「一个数」，看到「求梯度」就默念「一个箭头」。</p>
-</div>
-
-<div class="blk trap">
-  <span class="lbl">三 · 以为偏导数存在就万事大吉</span>
-  <p>计算公式成立的前提是<strong>可微</strong>，不是「偏导存在」。圆锥面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></math></span> 在原点就是反例：偏导数不存在，但沿任意方向的方向导数都是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>。</p>
-</div>
-
-<div class="blk trap">
-  <span class="lbl">四 · 「变化最快」只写一个方向</span>
-  <p>「变化最快」包含增加最快与减少最快<strong>两个</strong>方向；「变化率为零」也包含<strong>两个</strong>方向（与梯度垂直的两个相反方向）。这两处都是最常见的漏答案点。</p>
-</div>
-
-<div class="blk trap">
-  <span class="lbl">五 · 二维与三维混用</span>
-  <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=85&amp;t=193">03:13</a>这是老师反复强调的一处。方向导数的<strong>定义图画在平面上</strong>，但 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi></math></span> 是三维的；梯度的箭头<strong>画在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 平面上</strong>，但它并不是曲面上某条切线的方向。做图、读图、写答案时都要先问自己一句：我现在说的是平面上的事，还是空间里的事？</p>
 </div>
 
 <div class="recall">
   <span class="lbl">记忆入口 · 一眼回忆</span>
-
-  <h3>一条链</h3>
   <div class="chain">
-    <span class="n"><b>偏导数</b> 只是两个方向</span><span class="ar">→</span>
-    <span class="n"><b>方向导数</b> 放开到任意方向（是个数）</span><span class="ar">→</span>
-    <span class="n"><b>梯度</b> 打包所有方向（是向量）</span>
+    <span class="n"><b>偏导数</b> 两坐标轴</span><span class="ar">→</span>
+    <span class="n"><b>方向导数</b> 任意方向（数）</span><span class="ar">→</span>
+    <span class="n"><b>梯度</b> 偏导向量</span>
   </div>
-
-  <h3>核心公式</h3>
-  <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mi mathvariant="normal">cos</mi><mo>α</mo><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mi mathvariant="normal">cos</mi><mo>β</mo></math></div>
   <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><mo>=</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>⋅</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><msub><mi>e</mi><mi>l</mi></msub><mo>=</mo><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo><mi mathvariant="normal">cos</mi><mo>θ</mo></math></div>
-  <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo largeop="true" movablelimits="true">max</mo><mfrac><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>f</mi></mrow><mrow><mo>∂</mo><mspace width="0.25em"></mspace><mi>l</mi></mrow></mfrac><mo>=</mo><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo><mspace width="1em"></mspace><mo>(</mo><mtext>沿梯度方向</mtext><mo>)</mo></math></div>
-
-  <h3>要背的</h3>
   <ul class="tight">
-    <li>方向导数是<strong>数</strong>，梯度是<strong>向量</strong>（二元函数时是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mi>O</mi><mi>y</mi></math></span> 面上的二维向量）。</li>
-    <li>公式只要求方向取<mark>单位向量</mark>；三维时再加一项 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>z</mi></msub><mi mathvariant="normal">cos</mi><mo>γ</mo></math></span>。</li>
-    <li>梯度的三条性质：<strong>同向最快上升（变化率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>=</mo><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span>）、反向最快下降（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span>）、垂直不变（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>）</strong>。</li>
-    <li>梯度<strong>垂直于等值线（等值面）</strong>，指向函数值增大的方向。三元函数的梯度就是等值面 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>F</mi><mo>=</mo><mi>C</mi></math></span> 的法向量。</li>
-    <li>计算公式的前提是<strong>可微</strong>，不是「偏导存在」。</li>
-  </ul>
-
-  <h3>三个坑</h3>
-  <ul class="tight">
-    <li>方向没单位化。</li>
-    <li>「变化最快」漏掉减少最快的方向；「变化率为零」漏掉一个方向。</li>
-    <li>把二维的梯度箭头和三维曲面的切线方向混为一谈。</li>
+    <li>公式前提是<strong>可微</strong>；方向向量必先<strong>单位化</strong>；三元加 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>f</mi><mi>z</mi></msub><mi mathvariant="normal">cos</mi><mo>γ</mo></math></span>。</li>
+    <li>梯度同向升最快（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span>）、反向降最快（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mo>|</mo><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi><mo>|</mo></math></span>）、垂直不变（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span>），且垂直等值线/面指向值大侧。</li>
+    <li>防漏解：「变化最快」与「变化率为零」各有<strong>两个</strong>方向。</li>
   </ul>
 </div>
 
 <div class="conn">
   <div>
-    <div class="k">前置知识</div>
+    <div class="k">前置</div>
     <ul>
-      <li><a href="../P076-偏导数/index.html">偏导数</a> 偏导数（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 可正可负，与方向导数的一正一负对照）</li>
-      <li><a href="../P078-全微分/index.html">全微分</a> 全微分（定理证明中 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>o</mi><mo>(</mo><mo>ρ</mo><mo>)</mo></math></span> 那一项的来源）</li>
-      <li><a href="../P071-方向角 方向余弦 数量积 向量积/index.html">方向角 方向余弦 数量积 向量积</a> 数量积（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><mi>a</mi><mo>⋅</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><mi>b</mi><mo>=</mo><mo>|</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><mi>a</mi><mo>|</mo><mo>|</mo><mover accent="true"><mspace width="0.25em"></mspace><mo>⃗</mo></mover><mi>b</mi><mo>|</mo><mi mathvariant="normal">cos</mi><mo>θ</mo></math></span>）</li>
-      <li><a href="../P081-隐函数求导/index.html">隐函数求导</a> 隐函数求导（推等值线法向量时用）</li>
+      <li><a href="../P076-偏导数/index.html">偏导数</a> 偏导数 · <a href="../P078-全微分/index.html">全微分</a> 全微分</li>
+      <li><a href="../P071-方向角 方向余弦 数量积 向量积/index.html">方向角 方向余弦 数量积 向量积</a> 数量积 · <a href="../P081-隐函数求导/index.html">隐函数求导</a> 隐函数求导</li>
     </ul>
   </div>
   <div>
-    <div class="k">接下来</div>
+    <div class="k">后续</div>
     <ul>
-      <li><a href="../P084-曲面的切平面和法线/index.html">曲面的切平面和法线</a> 曲面的切平面与法线（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>F</mi></math></span> 就是法向量，两节在此会合）</li>
-      <li><a href="../P086-多元函数的极值/index.html">多元函数的极值</a> 多元函数的极值（梯度为零是极值的必要条件）</li>
+      <li><a href="../P084-曲面的切平面和法线/index.html">曲面的切平面和法线</a> 曲面切平面与法线</li>
+      <li><a href="../P086-多元函数的极值/index.html">多元函数的极值</a> 多元函数的极值</li>
     </ul>
   </div>
   <div>
-    <div class="k">容易混</div>
+    <div class="k">易混</div>
     <ul>
-      <li>方向导数（数） vs 梯度（向量）</li>
-      <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi></mrow></mrow><mspace width="1em"></mspace><mi>f</mi></math></span> 在平面内的箭头 vs 曲面上的切向量</li>
-      <li>「偏导存在」 vs 「可微」：计算公式只要后者</li>
-      <li>等值线（二元，平面上的线） vs 等值面（三元，空间中的面）</li>
+      <li>方向导数（数）vs 梯度（向量）</li>
+      <li>偏导存在 vs 可微（公式要后者）</li>
+      <li>等值线（二元）vs 等值面（三元）</li>
     </ul>
   </div>
 </div>
@@ -1528,17 +1350,11 @@ figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-styl
   </article>
   <aside class="toc">
     <div class="toc-t">本节骨架</div>
-    <a href="#s1">起点：偏导数其实只在两个方向上说话</a>
-    <a href="#s2">方向导数的定义</a>
-    <a href="#s3">偏导数与方向导数：一正一负的真相</a>
-    <a href="#s4">一个反直觉的例子：圆锥面在原点处</a>
-    <a href="#s5">方向导数是一个数，不是向量</a>
-    <a href="#s6">计算公式：定理与它的来历</a>
-    <a href="#s7">梯度：把公式读成两个向量的数量积</a>
-    <a href="#s8">梯度的三条性质：山上怎么走</a>
-    <a href="#s9">梯度为什么垂直于等值线</a>
-    <a href="#s10">例题</a>
-    <a href="#s11">易错清单</a>
+    <a href="#s1">一、从偏导数到方向导数的定义</a>
+    <a href="#s2">二、偏导数与方向导数的关系</a>
+    <a href="#s3">三、可微函数的计算公式</a>
+    <a href="#s4">四、梯度与三条性质</a>
+    <a href="#s5">五、梯度垂直等值线（面）与例题</a>
   </aside>
 </div>
 </body>

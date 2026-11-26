@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>微分在近似计算中的应用：拿直线换掉曲线 · 高等数学笔记</title>
-<meta name="description" content="微分给了一个超好用的近似公式：f(x0+Δx)≈f(x0)+f&#x27;(x0)Δx。思路就一句：用切线在 x0 处的值，顶替曲线在 x0+Δx 处的值。前提只有一条——Δx 必须足够小。">
+<meta name="description" content="由 Δy≈dy 推出 f(x0+Δx)≈f(x0)+f&#x27;(x0)Δx，用切线值代替曲线值来估算，前提是 Δx 足够小。">
 <meta name="color-scheme" content="light dark">
 <style>
 /* ==========================================================================
@@ -695,6 +695,10 @@ figcaption {
 figcaption b { color: var(--ink-2); font-weight: 600; }
 
 /* SVG 内通用配色（图内元素统一用这些变量，保证暗色下可读） */
+figure.fig svg path,
+figure.fig svg line,
+figure.fig svg polyline { stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg text     { font-family: var(--sans); stroke: none; }
 figure.fig svg .m-line   { stroke: var(--ink-2); }
 figure.fig svg .m-thin   { stroke: var(--line-2); }
 figure.fig svg .m-acc    { stroke: var(--accent); }
@@ -706,12 +710,22 @@ figure.fig svg .m-fill-g { fill: var(--good); }
 figure.fig svg .m-fill-w { fill: var(--warn); }
 figure.fig svg .m-vio    { stroke: var(--violet); }
 figure.fig svg .m-fill-v { fill: var(--violet); }
+/* 文字用描边语义类时只上色不描边，防止浏览器把文字画成发粗重影 */
+figure.fig svg text.m-acc  { fill: var(--accent); stroke: none; font-weight: 500; }
+figure.fig svg text.m-good { fill: var(--good); stroke: none; font-weight: 500; }
+figure.fig svg text.m-warn { fill: var(--warn); stroke: none; font-weight: 500; }
+figure.fig svg text.m-vio  { fill: var(--violet); stroke: none; font-weight: 500; }
+figure.fig svg text.m-line { fill: var(--ink-2); stroke: none; }
+figure.fig svg text.m-thin { fill: var(--ink-3); stroke: none; }
 figure.fig svg .m-bg     { fill: var(--paper); }
 figure.fig svg .m-bg-a   { fill: var(--accent-bg); }
 figure.fig svg .m-bg-g   { fill: var(--good-bg); }
+figure.fig svg .m-bg-w   { fill: var(--warn-bg); }
+figure.fig svg .m-bg-v   { fill: var(--violet-bg); }
 /* 虚线框：注意 SVG 的「表示属性」里不能写 var()，必须走 class */
 figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .45; }
 figure.fig svg .m-box-g  { fill: none; stroke: var(--good); stroke-dasharray: 3 3; opacity: .45; }
+figure.fig svg .m-box-w  { fill: none; stroke: var(--warn); stroke-dasharray: 3 3; opacity: .55; }
 /* 区域 / 挖洞：「区域与其边界」这类关系图需要大块底色和挖空 */
 figure.fig svg .m-area   { fill: var(--accent-bg); stroke: none; }
 figure.fig svg .m-hole   { fill: var(--paper); stroke: var(--line-2); }
@@ -720,6 +734,8 @@ figure.fig svg .m-panel-hi { fill: var(--accent-bg); stroke: var(--accent); }
 /* 关系图用的面板：需要同时带 fill 和 stroke，所以单独给类 */
 figure.fig svg .m-panel   { fill: var(--paper); stroke: var(--line-2); }
 figure.fig svg .m-panel-a { fill: var(--accent-bg); stroke: var(--accent-line); stroke-dasharray: 4 3; }
+figure.fig svg .m-panel-g { fill: var(--good-bg); stroke: var(--good); }
+figure.fig svg .m-panel-w { fill: var(--warn-bg); stroke: var(--warn-line); }
 figure.fig svg .m-panel-s { fill: var(--paper-2); stroke: var(--line); }
 figure.fig svg .m-txt    { fill: var(--ink); font-family: var(--sans); }
 figure.fig svg .m-sub    { fill: var(--ink-3); font-family: var(--sans); }
@@ -898,210 +914,204 @@ figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-styl
   <header class="doc-head">
     <div class="crumb"><b>第 2 章  导数与微分</b><span class="sep">·</span>宋浩《高等数学》全程教学 2.0版<span class="sep">·</span>第 28 讲</div>
     <h1 class="title"><span class="pnum">P028</span>微分在近似计算中的应用：拿直线换掉曲线</h1>
-    <div class="lede"><span class="lbl">一句话核心</span><p>微分给了一个超好用的近似公式：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>。思路就一句：<strong>用切线在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub></math></span> 处的值，顶替曲线在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 处的值</strong>。前提只有一条——<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 必须足够小。</p></div>
+    <div class="lede"><span class="lbl">一句话核心</span><p>由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>≈</mo><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span> 推出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>，用切线值代替曲线值来估算，前提是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 足够小。</p></div>
     <div class="meta"><span>时长 18m14s</span><span class="w" title="考试权重">●●●○○</span><a href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28" target="_blank" rel="noopener">原视频 ↗</a></div>
   </header>
 <div class="vmap">
   <span class="lbl">视频地图 · 点时间戳可直接跳回原视频的对应位置</span>
   <ol>
-    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=0">00:00</a><span class="vv"><b>为什么用近似</b>：精确值代价大，实际问题精度要求又不那么高。</span></li>
+    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=0">00:00</a><span class="vv"><b>为什么近似</b>：精确值难算且工程精度要求不高。</span></li>
     <li><span class="no">02</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=55">00:55</a><span class="vv"><b>核心公式</b>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>。</span></li>
-    <li><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=209">03:29</a><span class="vv"><b>例题一</b>：半径 1cm 的球镀 0.01cm 铜，用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>d</mi><mi>V</mi></math></span> 估铜体积。</span></li>
-    <li><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=452">07:32</a><span class="vv"><b>例题二</b>：手算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mn>3</mn><mn>0</mn><mo>'</mo></math></span> 在没计算器时等于多少。</span></li>
-    <li><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=692">11:32</a><span class="vv"><b>为什么 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 要小</b>：在 sin 图上看清，取太大误差会爆炸。</span></li>
-    <li><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=904">15:04</a><span class="vv"><b>五个常用近似式</b>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mi>x</mi></msup></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></math></span> 等，本质是一阶等价无穷小。</span></li>
+    <li><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=209">03:29</a><span class="vv"><b>例 1</b>：半径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>c</mi><mi>m</mi></mrow></mrow></math></span> 球镀铜，用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>V</mi></math></span> 估体积。</span></li>
+    <li><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=452">07:32</a><span class="vv"><b>例 2</b>：手算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mn>3</mn><mn>0</mn><mo>'</mo></math></span>，角度必须化弧度。</span></li>
+    <li><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=587">09:47</a><span class="vv"><b>选点命门</b>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 太大误差失控。</span></li>
+    <li><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=904">15:04</a><span class="vv"><b>五个常用式</b>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>x</mi><mo>|</mo></math></span> 小时 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mi>x</mi></msup></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></math></span> 等。</span></li>
   </ol>
 </div>
 
-<h2 id="s1">近似公式从哪里来</h2>
+<h2 id="s1">一、近似公式怎么来</h2>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=0">00:00</a>微分主要不是用来「精确算」的，而是用来「近似算」的。实际工程问题里，要么精确值算起来极费劲（比如体积要解复杂的式子），要么精度本来就要求不高，这时用微分估一下就够了。</p>
-
-<div class="why">
-  <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=0">00:00</a>先把两个量的身份分清：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi></math></span> 是精确值，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span> 是近似值</span>
-  <p>老师开场就把这一点按住了：<q><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi></math></span> 是函数值改变量的一个<strong>精确值</strong>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span> 是一个<strong>近似值</strong>。</q>说得再直白些：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></span> 是「变化以后的函数值，减变化以前的函数值」，一分不差；而 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 是拿<em>切线</em>的高度去顶替<em>曲线</em>的高度，从一出生就带着误差。<mark>本页所有公式，都是从「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>≈</mo><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>」这一个约等号里长出来的</mark>——所以整节真正要回答的问题只有一个：<strong>这个约等号，什么时候可以放心用？</strong>答案是同一句话：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 足够小的时候。</p>
-</div>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=55">00:55</a>把上一页的结论 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>≈</mo><mspace width="0.25em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span> 翻译成函数的语言。这里 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>，于是</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=0">00:00</a>实际问题中，精确值往往计算代价大，而工程上对精度要求又没那么高，这时直接用微分来估算。<a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=55">00:55</a>上一讲已经知道函数增量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></span> 是精确值，微分 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 是近似值，两者满足 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>≈</mo><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>：</p>
 
 <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></div>
 
-<p>把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></span> 移到右边，就得到这一页的主角：</p>
+<p>把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></span> 移到等号右边，就得到本节唯一的核心公式：</p>
 
 <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></div>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=209">03:29</a>从图上怎么读？在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub></math></span> 处函数值是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></span>（一段竖直高度），乘以斜率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></span> 再乘横移 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 得到的是<strong>切线</strong>在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 处的高度。我们拿这个切线高度，去顶替曲线本来的高度——这正是「以直代曲」的直接应用。</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=139">02:19</a>从图形上看，右边从初始高度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></span> 出发，加上「切线斜率 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></span> × 水平邻边 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>」，算出来的是<strong>切线</strong>在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 处的高度；左边则是曲线的真实高度。用切线高度顶替曲线高度，两者之差就是误差，只要 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 足够小，误差就可以忽略。</p>
 
 <figure class="fig">
   <svg viewBox="0 0 640 280" role="img" aria-label="Δy 与 dy 的几何对比：曲线真实高度与切线高度之间的差就是近似误差">
-    <line x1="70" y1="190" x2="480" y2="190" class="m-thin" stroke-width="1" stroke-dasharray="5 4"></line>
-    <line x1="190" y1="135" x2="480" y2="135" class="m-good" stroke-width="1" stroke-dasharray="5 4"></line>
-    <line x1="190" y1="115" x2="480" y2="115" class="m-acc" stroke-width="1" stroke-dasharray="5 4"></line>
-    <line x1="190" y1="190" x2="190" y2="240" class="m-thin" stroke-width="1" stroke-dasharray="4 3"></line>
-    <line x1="470" y1="115" x2="470" y2="240" class="m-thin" stroke-width="1" stroke-dasharray="4 3"></line>
-    <line x1="70" y1="40" x2="70" y2="248" class="m-line" stroke-width="1.4"></line>
-    <line x1="70" y1="240" x2="620" y2="240" class="m-line" stroke-width="1.4"></line>
-    <polygon points="626,240 616,236 616,244" class="m-fill"></polygon>
-    <polygon points="70,34 66,44 74,44" class="m-fill"></polygon>
-    <path d="M90 232 C 135 212, 170 194, 190 190 C 250 171, 340 142, 470 115 C 530 106, 580 101, 620 97" fill="none" class="m-acc" stroke-width="1.9"></path>
-    <line x1="120" y1="204" x2="560" y2="117" class="m-good" stroke-width="1.6"></line>
-    <line x1="466" y1="140" x2="466" y2="185" class="m-good" stroke-width="1.2"></line>
-    <polygon points="466,135 462,144 470,144" class="m-fill-g"></polygon>
-    <polygon points="466,190 462,181 470,181" class="m-fill-g"></polygon>
-    <line x1="520" y1="120" x2="520" y2="185" class="m-acc" stroke-width="1.2"></line>
-    <polygon points="520,115 516,124 524,124" class="m-fill-a"></polygon>
-    <polygon points="520,190 516,181 524,181" class="m-fill-a"></polygon>
-    <line x1="474" y1="115" x2="474" y2="135" class="m-warn" stroke-width="3"></line>
-    <line x1="190" y1="245" x2="190" y2="252" class="m-thin" stroke-width="1.2"></line>
-    <line x1="470" y1="245" x2="470" y2="252" class="m-thin" stroke-width="1.2"></line>
-    <line x1="190" y1="253" x2="470" y2="253" class="m-thin" stroke-width="1"></line>
-    <circle cx="190" cy="190" r="4" class="m-fill-a"></circle>
-    <circle cx="470" cy="135" r="4" class="m-fill-g"></circle>
-    <circle cx="470" cy="115" r="4" class="m-fill-a"></circle>
-    <text x="76" y="184" class="m-sub" font-size="11.5">f(x₀)</text>
-    <text x="196" y="128" class="m-good" font-size="11.5">切线高度 = f(x₀) + dy</text>
-    <text x="196" y="106" class="m-acc" font-size="11.5">曲线真实高度 = f(x₀) + Δy</text>
-    <text x="440" y="166" class="m-good" font-size="12" text-anchor="end">dy</text>
-    <text x="528" y="158" class="m-acc" font-size="12">Δy</text>
-    <text x="480" y="130" class="m-warn" font-size="11.5">误差</text>
-    <text x="190" y="272" class="m-txt" font-size="11.5" text-anchor="middle">x₀</text>
-    <text x="330" y="272" class="m-sub" font-size="11.5" text-anchor="middle">Δx</text>
-    <text x="470" y="272" class="m-txt" font-size="11.5" text-anchor="middle">x₀+Δx</text>
-    <text x="612" y="262" class="m-sub" font-size="12">x</text>
-    <text x="80" y="52" class="m-sub" font-size="12">y</text>
+    <!-- 水平与竖直参考虚线 -->
+    <line x1="70" y1="194.9" x2="554" y2="194.9" class="m-thin" stroke-width="1" stroke-dasharray="5 4"/>
+    <line x1="192" y1="159.7" x2="482" y2="159.7" class="m-good" stroke-width="1" stroke-dasharray="5 4"/>
+    <line x1="192" y1="125.9" x2="554" y2="125.9" class="m-acc" stroke-width="1" stroke-dasharray="5 4"/>
+    <line x1="208" y1="194.9" x2="208" y2="236" class="m-thin" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="472.5" y1="125.9" x2="472.5" y2="236" class="m-thin" stroke-width="1" stroke-dasharray="4 3"/>
+    <!-- 坐标轴 -->
+    <line x1="70" y1="36" x2="70" y2="246" class="m-line" stroke-width="1.3"/>
+    <line x1="62" y1="236" x2="614" y2="236" class="m-line" stroke-width="1.3"/>
+    <polygon points="620,236 610,232 610,240" class="m-fill"/>
+    <polygon points="70,30 66,40 74,40" class="m-fill"/>
+    <!-- 严格光滑的凹向上曲线与切线 -->
+    <path d="M 110.2 203.3 L 123.2 202.7 L 136.1 202.0 L 149.1 201.1 L 162.0 200.0 L 174.9 198.8 L 187.9 197.4 L 200.8 195.8 L 213.8 194.1 L 226.7 192.3 L 239.6 190.2 L 252.6 188.0 L 265.5 185.7 L 278.4 183.1 L 291.4 180.5 L 304.3 177.6 L 317.2 174.6 L 330.2 171.4 L 343.1 168.1 L 356.1 164.6 L 369.0 161.0 L 381.9 157.2 L 394.9 153.2 L 407.8 149.0 L 420.8 144.8 L 433.7 140.3 L 446.6 135.7 L 459.6 130.9 L 472.5 125.9 L 485.4 120.8 L 498.4 115.6 L 511.3 110.1 L 524.2 104.6 L 537.2 98.8 L 550.1 92.9 L 563.1 86.8 L 576.0 80.6" fill="none" class="m-acc" stroke-width="2"/>
+    <line x1="121.8" y1="206.4" x2="547.2" y2="149.7" class="m-good" stroke-width="1.6"/>
+    <!-- dy 绿双向箭头 -->
+    <line x1="464" y1="164" x2="464" y2="191" class="m-good" stroke-width="1.3"/>
+    <polygon points="464,159.7 460.5,167.5 467.5,167.5" class="m-fill-g"/>
+    <polygon points="464,194.9 460.5,187 467.5,187" class="m-fill-g"/>
+    <!-- Δy 蓝双向箭头（右侧与虚线严格对齐） -->
+    <line x1="546" y1="130" x2="546" y2="191" class="m-acc" stroke-width="1.3"/>
+    <polygon points="546,125.9 542.5,134 549.5,134" class="m-fill-a"/>
+    <polygon points="546,194.9 542.5,187 549.5,187" class="m-fill-a"/>
+    <!-- 误差粗段 -->
+    <line x1="477" y1="125.9" x2="477" y2="159.7" class="m-warn" stroke-width="2.8"/>
+    <!-- 底部 Δx 括号 -->
+    <line x1="208" y1="242" x2="208" y2="249" class="m-thin" stroke-width="1.1"/>
+    <line x1="472.5" y1="242" x2="472.5" y2="249" class="m-thin" stroke-width="1.1"/>
+    <line x1="208" y1="249" x2="472.5" y2="249" class="m-thin" stroke-width="1"/>
+    <!-- 关键点 -->
+    <circle cx="208" cy="194.9" r="4" class="m-fill-a"/>
+    <circle cx="472.5" cy="159.7" r="4" class="m-fill-g"/>
+    <circle cx="472.5" cy="125.9" r="4" class="m-fill-a"/>
+    <!-- 标签（零压线） -->
+    <text x="78" y="188" class="m-sub" font-size="11.5">f(x₀)</text>
+    <text x="196" y="152" class="m-good" font-size="11.5">切线高度 = f(x₀) + dy</text>
+    <text x="196" y="118" class="m-acc" font-size="11.5">曲线真实高度 = f(x₀) + Δy</text>
+    <text x="454" y="182" class="m-good" font-size="12" text-anchor="end">dy</text>
+    <text x="556" y="164" class="m-acc" font-size="12">Δy</text>
+    <text x="485" y="146" class="m-warn" font-size="11.5">误差</text>
+    <text x="58" y="252" class="m-sub" font-size="11.5">O</text>
+    <text x="208" y="268" class="m-txt" font-size="11.5" text-anchor="middle">x₀</text>
+    <text x="340" y="268" class="m-sub" font-size="11.5" text-anchor="middle">Δx</text>
+    <text x="472.5" y="268" class="m-txt" font-size="11.5" text-anchor="middle">x₀ + Δx</text>
+    <text x="612" y="256" class="m-sub" font-size="12">x</text>
+    <text x="80" y="46" class="m-sub" font-size="12">y</text>
   </svg>
-  <figcaption><b><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi></math></span> 只差最后一小截，那一小截就是近似的误差。</b>从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub></math></span> 出发走 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 这么远：沿<em>切线</em>走到的绿色高度是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>，沿<em>曲线</em>走到的蓝色高度是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi></math></span>。两者之间的那段红色竖线（图中标「误差」），就是「以直代曲」付出的代价。<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 越小，红色那段越短；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 一大，它就迅速拉长——这正是下一页要重点讲的事。</figcaption>
+  <figcaption>用切线上的绿点代替曲线上的蓝点，红段即误差。</figcaption>
 </figure>
 
-<div class="why">
-  <span class="lbl">它和微分定义是同一句话</span>
-  <p>这个公式没有任何新东西，就是把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 代回 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>≈</mo><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span> 再移项。所以它成立的范围，就是微分近似成立的范围：<strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 越小越准</strong>。后文所有例题，都是在「选对 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub></math></span> 和足够小的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>」这件事上做文章。</p>
-</div>
-
-<p>两个量既然一真一假，就把它们逐项对照清楚，后面才不会混：</p>
-
-<div class="tbl-wrap">
-  <table class="cmp">
-    <thead><tr><th>对照项</th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi></math></span>（函数增量）</th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span>（微分）</th></tr></thead>
-    <tbody>
-      <tr><td>怎么算</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></td></tr>
-      <tr><td>几何上是哪一段</td><td><strong>曲线</strong>上两点的竖直高度差</td><td><strong>切线</strong>上两点的竖直高度差</td></tr>
-      <tr><td>精确程度</td><td>精确值，一分不差</td><td>近似值；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>→</mo><mn>0</mn></math></span> 时与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>y</mi></math></span> 之差是高阶无穷小</td></tr>
-      <tr><td>好不好算</td><td>不一定——常要碰复杂的式子甚至开方</td><td>一定能算，只需「求导 + 乘一次 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>」</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<h2 id="s2">例题一：给球镀一层铜，铜有多少</h2>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=331">05:31</a>一个球体，半径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>R</mi><mo>=</mo><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>c</mi><mi>m</mi></mrow></mrow></math></span>，表面镀一层厚 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>R</mi><mo>=</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>c</mi><mi>m</mi></mrow></mrow></math></span> 的铜。问这层铜的体积是多少。</p>
+<h2 id="s2">二、例 1：球面镀铜估体积</h2>
 
 <div class="ex">
-  <p class="ex-h"><span class="n">例</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=331">05:31</a>半径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>c</mi><mi>m</mi></mrow></mrow></math></span> 的球镀 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>0</mn><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>c</mi><mi>m</mi></mrow></mrow></math></span> 铜，求铜层体积的近似值。</span></p>
+  <p class="ex-h"><span class="n">例 1</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=209">03:29</a>半径 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>c</mi><mi>m</mi></mrow></mrow></math></span> 的球体表面镀一层厚 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>0</mn><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>c</mi><mi>m</mi></mrow></mrow></math></span> 的铜，求所需铜体积的近似值。</span></p>
   <div class="sol">
-    <span class="lbl">思路：把「体积差」换成「微分」</span>
-    <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=531">08:51</a>球体积 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>V</mi><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>π</mo><mspace width="0.25em"></mspace><msup><mi>R</mi><mn>3</mn></msup></math></span>。严格算就是「大球减小球」，把公因子 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>π</mo></math></span> 提出来：</p>
-    <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>π</mo><mrow><mo stretchy="true">(</mo><mn>1</mn><mo>.</mo><mn>0</mn><msup><mn>1</mn><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>4</mn><mn>0</mn><mn>4</mn><mn>0</mn><mn>1</mn><mn>3</mn><mo>π</mo><mo>≈</mo><mn>0</mn><mo>.</mo><mn>1</mn><mn>2</mn><mn>6</mn><mn>9</mn><mn>2</mn><mn>5</mn></math></div>
-    <p>这个值当然算得出来，只是要动计算器。用微分就省事多了：</p>
-    <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi>V</mi><mo>'</mo><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>π</mo><mo>⋅</mo><mn>3</mn><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><mo>π</mo><mspace width="0.25em"></mspace><msup><mi>R</mi><mn>2</mn></msup></math></div>
-    <p>于是微分（也就是体积增量的近似）</p>
-    <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>V</mi><mo>=</mo><mn>4</mn><mo>π</mo><mspace width="0.25em"></mspace><msup><mi>R</mi><mn>2</mn></msup><mspace width="1em"></mspace><mo>Δ</mo><mspace width="0.25em"></mspace><mi>R</mi></math></div>
-    <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=650">10:50</a>代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>R</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mo>Δ</mo><mspace width="0.25em"></mspace><mi>R</mi><mo>=</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>1</mn></math></span>：</p>
-    <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>V</mi><mo>=</mo><mn>4</mn><mo>π</mo><mo>⋅</mo><msup><mn>1</mn><mn>2</mn></msup><mo>⋅</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>1</mn><mo>=</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>4</mn><mo>π</mo><mo>≈</mo><mn>0</mn><mo>.</mo><mn>1</mn><mn>2</mn><mn>5</mn><mn>7</mn></math></div>
-    <div class="note">
-      <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=331">05:31</a>和精确值差多少</span>
-      <p>精确值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>0</mn><mn>4</mn><mn>0</mn><mn>4</mn><mn>0</mn><mn>1</mn><mn>3</mn><mo>π</mo><mo>≈</mo><mn>0</mn><mo>.</mo><mn>1</mn><mn>2</mn><mn>6</mn><mn>9</mn><mn>2</mn><mn>5</mn></math></span>，近似值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>0</mn><mn>4</mn><mo>π</mo><mo>≈</mo><mn>0</mn><mo>.</mo><mn>1</mn><mn>2</mn><mn>5</mn><mn>6</mn><mn>6</mn><mn>4</mn></math></span>，两者相差约 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>1</mn><mn>2</mn><mn>6</mn></math></span>。换成相对误差看一看：</p>
-      <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mfrac><mrow><mn>0</mn><mo>.</mo><mn>1</mn><mn>2</mn><mn>6</mn><mn>9</mn><mn>2</mn><mn>5</mn><mo>−</mo><mn>0</mn><mo>.</mo><mn>1</mn><mn>2</mn><mn>5</mn><mn>6</mn><mn>6</mn><mn>4</mn></mrow><mrow><mn>0</mn><mo>.</mo><mn>1</mn><mn>2</mn><mn>6</mn><mn>9</mn><mn>2</mn><mn>5</mn></mrow></mfrac><mo>≈</mo><mn>0</mn><mo>.</mo><mn>9</mn><mn>9</mn><mo>%</mo></math></div>
-      <p>不到 <strong>1%</strong>。对「镀一层铜要多少料」这种工程估算，完全够用。老师课上也是这个意思：<q>这个题你把准确值算出来其实还不是特别难算——用计算器咔咔给他算就行了。但既然精度要求没那么高，何必费这个劲。</q></p>
-    </div>
+    <span class="lbl">思路：用体积微分 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>V</mi></math></span> 代替精确体积增量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>V</mi></math></span></span>
+    <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=331">05:31</a>球体积公式为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>V</mi><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>π</mo><mspace width="0.25em"></mspace><msup><mi>R</mi><mn>3</mn></msup></math></span>。镀铜后半径变为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>0</mn><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>c</mi><mi>m</mi></mrow></mrow></math></span>，精确体积是大球减小球：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>V</mi><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>π</mo><mo>(</mo><mn>1</mn><mo>.</mo><mn>0</mn><msup><mn>1</mn><mn>3</mn></msup><mo>−</mo><msup><mn>1</mn><mn>3</mn></msup><mo>)</mo></math></span>，手算三次方较麻烦。</p>
+    <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=410">06:50</a>改用微分估算：先对半径求导，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><msup><mi>R</mi><mn>3</mn></msup><mo>)</mo><mo>'</mo><mo>=</mo><mn>3</mn><msup><mi>R</mi><mn>2</mn></msup></math></span> 与分母 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn></math></span> 约掉，得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>V</mi><mo>'</mo><mo>=</mo><mn>4</mn><mo>π</mo><mspace width="0.25em"></mspace><msup><mi>R</mi><mn>2</mn></msup></math></span>，于是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>V</mi><mo>=</mo><mn>4</mn><mo>π</mo><mspace width="0.25em"></mspace><msup><mi>R</mi><mn>2</mn></msup><mspace width="1em"></mspace><mo>Δ</mo><mspace width="0.25em"></mspace><mi>R</mi></math></span>。代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>R</mi><mo>=</mo><mn>1</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>R</mi><mo>=</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>1</mn></math></span>：</p>
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>V</mi><mo>=</mo><mn>4</mn><mo>π</mo><mo>⋅</mo><msup><mn>1</mn><mn>2</mn></msup><mo>⋅</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>1</mn><mo>=</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>4</mn><mo>π</mo><mo>≈</mo><mn>0</mn><mo>.</mo><mn>1</mn><mn>2</mn><mn>5</mn><mn>7</mn><mspace width="1em"></mspace><msup><mrow><mrow><mi>c</mi><mi>m</mi></mrow></mrow><mn>3</mn></msup></math></div>
+    <p>精确值约为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn><mn>2</mn><mn>6</mn><mn>9</mn><mspace width="1em"></mspace><msup><mrow><mrow><mi>c</mi><mi>m</mi></mrow></mrow><mn>3</mn></msup></math></span>，相对误差不到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>%</mo></math></span>，工程估算完全够用。</p>
   </div>
 </div>
 
 <figure class="fig">
-  <svg viewBox="0 32 640 210" role="img" aria-label="球体外面镀一层厚度为 delta R 的壳，壳的体积近似等于表面积乘以厚度">
-    <circle cx="190" cy="125" r="66" class="m-acc" fill="none" stroke-width="1.8"/>
-    <circle cx="190" cy="125" r="90" class="m-good m-fill-g" stroke-width="1.4"/>
-    <line x1="190" y1="125" x2="190" y2="59" class="m-thin" stroke-width="1"/>
-    <line x1="190" y1="125" x2="256" y2="161" class="m-warn" stroke-width="1.4"/>
-    <text x="196" y="92" class="m-sub" font-size="11.5">R</text>
-    <text x="232" y="150" class="m-warn" font-size="11.5">ΔR</text>
-    <text x="120" y="125" class="m-txt" font-size="12">球</text>
-    <text x="190" y="232" class="m-good" font-size="11.5">铜壳（环形截面）</text>
-    <text x="430" y="70" class="m-txt" font-size="12.5">V = 4/3 π R^3</text>
-    <text x="430" y="98" class="m-sub" font-size="11.5">表面积 S = 4π R^2</text>
-    <text x="430" y="128" class="m-good" font-size="12.5">dV = S · ΔR</text>
-    <text x="430" y="156" class="m-good" font-size="12.5">= 4π R^2 ΔR</text>
-    <text x="430" y="186" class="m-sub" font-size="11.5">壳 ≈ 表面积 × 厚度</text>
+  <svg viewBox="0 0 640 248" role="img" aria-label="球体外面镀一层厚度为 delta R 的壳，壳的体积近似等于表面积乘以厚度">
+    <!-- 外层镀铜球壳（先画外圆，浅暖色高对比底） -->
+    <circle cx="144" cy="116" r="88" class="m-warn m-bg-w" stroke-width="1.6"/>
+    <!-- 内层原球体（后画内圆，浅蓝底，自然露出清晰环形铜壳） -->
+    <circle cx="144" cy="116" r="68" class="m-acc m-bg-a" stroke-width="1.8"/>
+    <!-- 赤道椭圆虚实线体现三维球体立体感 -->
+    <path d="M 76 116 A 68 18 0 0 1 212 116" fill="none" class="m-acc" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M 76 116 A 68 18 0 0 0 212 116" fill="none" class="m-acc" stroke-width="1.1"/>
+    <!-- 球心与半径 R -->
+    <circle cx="144" cy="116" r="3" class="m-fill-a"/>
+    <line x1="144" y1="116" x2="144" y2="51" class="m-acc" stroke-width="1.5"/>
+    <polygon points="144,48 140.5,56 147.5,56" class="m-fill-a"/>
+    <text x="152" y="84" class="m-acc" font-size="12">R = 1 cm</text>
+    <text x="144" y="158" text-anchor="middle" class="m-txt" font-size="12">原球体</text>
+    <!-- 球壳径向厚度 ΔR（精确位于内圆与外圆之间） -->
+    <line x1="212" y1="116" x2="232" y2="116" class="m-warn" stroke-width="2.4"/>
+    <line x1="222" y1="116" x2="246" y2="90" class="m-warn" stroke-width="1.1"/>
+    <text x="250" y="88" class="m-warn" font-size="11.5">铜壳厚度</text>
+    <text x="250" y="104" class="m-warn" font-size="11.5">ΔR = 0.01</text>
+    <text x="144" y="226" text-anchor="middle" class="m-sub" font-size="11.5">三维球体剖面（铜壳厚度放大示意）</text>
+    <!-- 右侧公式推导面板 -->
+    <rect x="330" y="22" width="290" height="202" rx="8" class="m-panel-s" stroke-width="1.2"/>
+    <text x="350" y="48" class="m-txt" font-size="12.5">球体积：V = (4/3)πR³</text>
+    <text x="350" y="72" class="m-sub" font-size="11.5">对半径求导：V' = 4πR²（即球表面积 S）</text>
+    <rect x="350" y="88" width="250" height="44" rx="6" class="m-panel-g" stroke-width="1.2"/>
+    <text x="475" y="107" text-anchor="middle" class="m-good" font-size="12.5">体积微分 dV = S · ΔR = 4πR²ΔR</text>
+    <text x="475" y="124" text-anchor="middle" class="m-sub" font-size="11">薄球壳体积 ≈ 球表面积 × 厚度</text>
+    <text x="350" y="158" class="m-txt" font-size="11.5">代入 R = 1 cm，ΔR = 0.01 cm：</text>
+    <text x="350" y="182" class="m-good" font-size="12.5">dV = 4π · 1² · 0.01 = 0.04π ≈ 0.1257 cm³</text>
+    <text x="350" y="206" class="m-sub" font-size="11">精确值 ΔV ≈ 0.1269 cm³（相对误差 &lt; 1%）</text>
   </svg>
-  <figcaption><b>铜壳体积 ≈ 球的表面积 × 壳厚。</b>这正是微分的几何直觉：把薄薄一层「摊平」成一个厚度为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>R</mi></math></span>、面积为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>π</mo><mspace width="0.25em"></mspace><msup><mi>R</mi><mn>2</mn></msup></math></span> 的薄片。<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>R</mi></math></span> 越薄，这个摊平就越准。</figcaption>
+  <figcaption>薄球壳体积 ≈ 球表面积 × 厚度，越薄越准。</figcaption>
 </figure>
 
-<h2 id="s3">例题二：没计算器，怎么手算 sin 30°30′</h2>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=712">11:52</a>再来看一个纯手算的例子。问 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mn>3</mn><mn>0</mn><mo>'</mo></math></span> 大约是多少。</p>
+<h2 id="s3">三、例 2：手算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mn>3</mn><mn>0</mn><mo>'</mo></math></span> 与选点原则</h2>
 
 <div class="ex">
-  <p class="ex-h"><span class="n">例</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=712">11:52</a>不用计算器，估算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mn>3</mn><mn>0</mn><mo>'</mo></math></span>。</span></p>
+  <p class="ex-h"><span class="n">例 2</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=452">07:32</a>不用计算器，估算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mn>3</mn><mn>0</mn><mo>'</mo></math></span>。</span></p>
   <div class="sol">
-    <span class="lbl">思路：把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mn>0</mn><mo>'</mo></math></span>（半度）当成小增量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></span>
-    <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=452">07:32</a>先做角度换算。老师在这儿还自我吐槽了一句：<q>一度等于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>6</mn><mn>0</mn></math></span> 分、一分等于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>6</mn><mn>0</mn></math></span> 秒——这个公式我们好像用的挺少，这是小学学的吧？不对，初中还是高中学的。</q>所以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mn>0</mn><mo>'</mo></math></span> 就是半度。取「基准点」<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac></math></span>，把多出来的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mn>0</mn><mo>'</mo></math></span> 当成增量：</p>
-    <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mn>3</mn><mn>0</mn><mo>'</mo><mo>=</mo><msup><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>∘</mo></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>1</mn><mn>8</mn><mn>0</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>3</mn><mn>6</mn><mn>0</mn></mrow></mfrac><mo>≈</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>8</mn><mn>7</mn><mn>3</mn></math></div>
-    <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=852">14:12</a>于是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mn>3</mn><mn>0</mn><mo>'</mo><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>3</mn><mn>6</mn><mn>0</mn></mrow></mfrac></math></span>，套用近似公式：</p>
-    <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi mathvariant="normal">sin</mi><mrow><mo stretchy="true">(</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>3</mn><mn>6</mn><mn>0</mn></mrow></mfrac><mo stretchy="true">)</mo></mrow><mo>≈</mo><mspace width="0.25em"></mspace><mi mathvariant="normal">sin</mi><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mi mathvariant="normal">cos</mi><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>3</mn><mn>6</mn><mn>0</mn></mrow></mfrac></math></div>
-    <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=953">15:53</a>代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mspace width="1em"></mspace><mi mathvariant="normal">cos</mi><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≈</mo><mn>0</mn><mo>.</mo><mn>8</mn><mn>6</mn><mn>6</mn><mn>0</mn></math></span>：</p>
-    <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>≈</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>5</mn><mo>+</mo><mn>0</mn><mo>.</mo><mn>8</mn><mn>6</mn><mn>6</mn><mn>0</mn><mo>×</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>8</mn><mn>7</mn><mn>3</mn><mo>≈</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>5</mn><mo>+</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>7</mn><mn>5</mn><mn>6</mn><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn><mn>0</mn><mn>7</mn><mn>6</mn></math></div>
-    <p>真实值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mn>3</mn><mn>0</mn><mo>'</mo><mo>≈</mo><mn>0</mn><mo>.</mo><mn>5</mn><mn>0</mn><mn>7</mn><mn>5</mn><mn>3</mn><mn>8</mn><mn>4</mn></math></span>，近似值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn><mn>0</mn><mn>7</mn><mn>6</mn></math></span>，相对误差约 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>0</mn><mn>1</mn><mn>2</mn><mo>%</mo></math></span>——用一次乘法就换到小数点后四位，这就是近似的威力。</p>
-    <div class="note">
-      <span class="lbl">一个隐形前提：角度必须先化成弧度</span>
-      <p>近似公式里的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 是<strong>弧度制</strong>下的实数，不是角度。原因很硬：只有弧度制才有 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>'</mo><mo>=</mo><mi mathvariant="normal">cos</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span>；换成角度制，导数会凭空多出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mo>π</mo></mrow><mrow><mn>1</mn><mn>8</mn><mn>0</mn></mrow></mfrac></math></span> 这个因子，整条公式都得改写。这道题里 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mo>π</mo></mrow><mrow><mn>3</mn><mn>6</mn><mn>0</mn></mrow></mfrac><mo>≈</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>8</mn><mn>7</mn><mn>3</mn></math></span> 就是弧度增量。假如糊涂到把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mn>0</mn><mo>'</mo></math></span> 直接当成「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn></math></span>」塞进公式，会算出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn><mo>+</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>×</mo><mn>0</mn><mo>.</mo><mn>5</mn><mo>≈</mo><mn>0</mn><mo>.</mo><mn>9</mn><mn>3</mn><mn>3</mn></math></span>，跟真值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn><mn>0</mn><mn>7</mn><mn>5</mn></math></span> 差了十万八千里——一个小数点前的错误，全靠这一步换算挡住。</p>
-    </div>
+    <span class="lbl">思路：选好算且就近的基准点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>，全部化为弧度</span>
+    <p>角度换算记住 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mn>1</mn><mo>∘</mo></msup><mo>=</mo><mn>6</mn><mn>0</mn><mo>'</mo></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>'</mo><mo>=</mo><mn>6</mn><mn>0</mn><mo>'</mo><mo>'</mo></math></span>，所以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mn>0</mn><mo>'</mo><mo>=</mo><mn>0</mn><mo>.</mo><msup><mn>5</mn><mo>∘</mo></msup></math></span>。取基准点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac></math></span>，再把增量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><msup><mn>5</mn><mo>∘</mo></msup></math></span> 化成弧度（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>8</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>=</mo><mo>π</mo></math></span>）：</p>
+    <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>1</mn><mn>8</mn><mn>0</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>3</mn><mn>6</mn><mn>0</mn></mrow></mfrac><mo>≈</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>8</mn><mn>7</mn><mn>3</mn></math></div>
+    <p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=833">13:53</a>令 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span>，求导得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal">cos</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span>。代入公式（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">cos</mi><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≈</mo><mn>0</mn><mo>.</mo><mn>8</mn><mn>6</mn><mn>6</mn><mn>0</mn></math></span>）：</p>
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mi mathvariant="normal">sin</mi><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mn>3</mn><mn>0</mn><mo>'</mo><mo>≈</mo><mi mathvariant="normal">sin</mi><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mi mathvariant="normal">cos</mi><mfrac><mrow><mo>π</mo></mrow><mrow><mn>6</mn></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>3</mn><mn>6</mn><mn>0</mn></mrow></mfrac><mo>≈</mo><mn>0</mn><mo>.</mo><mn>5</mn><mo>+</mo><mn>0</mn><mo>.</mo><mn>8</mn><mn>6</mn><mn>6</mn><mn>0</mn><mo>×</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>8</mn><mn>7</mn><mn>3</mn><mo>≈</mo><mn>0</mn><mo>.</mo><mn>5</mn><mn>0</mn><mn>7</mn><mn>6</mn></math></div>
     <div class="trap">
-      <span class="lbl">这一步最容易错</span>
-      <p><span class="bad">把基准点和增量乱凑。</span>有同学问：为什么不取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>=</mo><mn>1</mn><mn>5</mn><mo>.</mo><msup><mn>5</mn><mo>∘</mo></msup></math></span>？反正凑数嘛，谁不会凑。不行，因为 <strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 必须很小</strong>——<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>5</mn><mo>.</mo><msup><mn>5</mn><mo>∘</mo></msup></math></span> 这个「增量」大得离谱，微分近似早就不成立了（见下图的解释）。老师还为此翻了个旧账：<q><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 我们在讲微分刚开始的时候就说过——举了那个长方形面积的例子，就是右上角的那一小片片。当 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 非常小的时候，那一小片片是不是就可以忽略不计了？</q>基准点一定要挑一个<em>函数值和导数都好算、又离目标很近</em>的点，这里 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>π</mo><mo>/</mo><mn>6</mn></math></span> 最合适。</p>
+      <span class="lbl">两个易错点</span>
+      <p><span class="bad">角度不化弧度。</span>微积分中只有弧度制才成立 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>'</mo><mo>=</mo><mi mathvariant="normal">cos</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span>，直接把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn></math></span> 代进去会算出荒谬结果。<span class="bad">基准点离太远。</span><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=587">09:47</a>不能把 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mn>3</mn><mn>0</mn><mo>'</mo></math></span> 凑成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><msup><mn>5</mn><mo>∘</mo></msup><mo>+</mo><mn>1</mn><mn>5</mn><mo>.</mo><msup><mn>5</mn><mo>∘</mo></msup></math></span>，因为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 太大时近似彻底失效。</p>
     </div>
   </div>
 </div>
 
 <figure class="fig">
-  <svg viewBox="0 0 640 250" role="img" aria-label="sin 曲线上，在靠近基准点的小 delta x 处切线与曲线几乎重合，但在大 delta x 处两者差距很大">
-    <line x1="40" y1="235" x2="610" y2="235" class="m-thin" stroke-width="1.2"/>
-    <text x="26" y="58" class="m-sub" font-size="11.5">y</text>
-    <line x1="40" y1="235" x2="40" y2="50" class="m-thin" stroke-width="1.2"/>
-    <polyline points="40.0,203.3 50.0,201.9 60.0,200.2 70.0,198.0 80.0,195.5 90.0,192.6 100.0,189.4 110.0,185.9 120.0,182.1 130.0,178.0 140.0,173.8 150.0,169.3 160.0,164.6 170.0,159.8 180.0,155.0 190.0,150.0 200.0,145.0 210.0,140.0 220.0,135.0 230.0,130.2 240.0,125.4 250.0,120.7 260.0,116.2 270.0,112.0 280.0,107.9 290.0,104.1 300.0,100.6 310.0,97.4 320.0,94.5 330.0,92.0 340.0,89.8 350.0,88.1 360.0,86.7 370.0,85.7 380.0,85.2 390.0,85.0 400.0,85.3 410.0,86.0 420.0,87.1 430.0,88.6 440.0,90.4 450.0,92.7 460.0,95.3 470.0,98.3 480.0,101.6 490.0,105.2 500.0,109.1 510.0,113.2 520.0,117.6 530.0,122.1 540.0,126.8 550.0,131.6 560.0,136.5 570.0,141.5 580.0,146.5 590.0,151.5 600.0,156.4 610.0,161.3 620.0,166.0" class="m-acc" fill="none" stroke-width="1.9"/>
-    <line x1="100" y1="195" x2="480" y2="5" class="m-good" stroke-width="1.6" stroke-dasharray="6 4"/>
-    <circle cx="200" cy="145" r="4" class="m-fill"/>
-    <circle cx="260" cy="116.2" r="4" class="m-fill-g"/>
-    <circle cx="480" cy="101.6" r="4" class="m-fill"/>
-    <line x1="480" y1="101.6" x2="480" y2="5" class="m-warn" stroke-width="1.6" stroke-dasharray="4 3"/>
-    <circle cx="480" cy="5" r="4" class="m-fill-w"/>
-    <text x="168" y="136" class="m-sub" font-size="11.5">x0</text>
-    <text x="268" y="140" class="m-good" font-size="11.5">Δx 小：吻合</text>
-    <text x="492" y="62" class="m-warn" font-size="11.5">Δx 大：误差爆炸</text>
-    <text x="428" y="152" class="m-txt" font-size="11.5">切线越走越偏</text>
-    <text x="596" y="230" class="m-sub" font-size="11.5">x</text>
+  <svg viewBox="0 0 640 272" role="img" aria-label="sin 曲线上，在靠近基准点的小 delta x 处切线与曲线几乎重合，但在大 delta x 处两者差距很大">
+    <!-- 坐标轴 -->
+    <line x1="48" y1="228" x2="606" y2="228" class="m-line" stroke-width="1.3"/>
+    <polygon points="612,228 602,224 602,232" class="m-fill"/>
+    <line x1="56" y1="236" x2="56" y2="24" class="m-line" stroke-width="1.3"/>
+    <polygon points="56,18 52,28 60,28" class="m-fill"/>
+    <text x="44" y="246" class="m-sub" font-size="11.5">O</text>
+    <text x="610" y="248" class="m-sub" font-size="12">x</text>
+    <text x="66" y="32" class="m-sub" font-size="12">y</text>
+    <!-- 竖直辅助线（基准点、小增量、大增量） -->
+    <line x1="142.4" y1="180.0" x2="142.4" y2="228" class="m-thin" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="191.3" y1="157.8" x2="191.3" y2="228" class="m-thin" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="427.2" y1="153.3" x2="427.2" y2="228" class="m-thin" stroke-width="1" stroke-dasharray="4 3"/>
+    <!-- 精确 sin x 曲线 (0 到 π) 与 x₀ = π/6 处切线 -->
+    <path d="M 56.0 228.0 L 69.0 220.5 L 81.9 213.0 L 94.9 205.6 L 107.8 198.3 L 120.8 191.3 L 133.8 184.4 L 146.7 177.8 L 159.7 171.6 L 172.6 165.7 L 185.6 160.1 L 198.5 155.0 L 211.5 150.3 L 224.5 146.1 L 237.4 142.5 L 250.4 139.3 L 263.3 136.7 L 276.3 134.7 L 289.3 133.2 L 302.2 132.3 L 315.2 132.0 L 328.1 132.3 L 341.1 133.2 L 354.1 134.7 L 367.0 136.7 L 380.0 139.3 L 392.9 142.5 L 405.9 146.1 L 418.9 150.3 L 431.8 155.0 L 444.8 160.1 L 457.7 165.7 L 470.7 171.6 L 483.6 177.8 L 496.6 184.4 L 509.6 191.3 L 522.5 198.3 L 535.5 205.6 L 548.4 213.0 L 561.4 220.5 L 574.4 228.0" fill="none" class="m-acc" stroke-width="2"/>
+    <line x1="75.8" y1="213.6" x2="448.7" y2="25.7" class="m-good" stroke-width="1.7" stroke-dasharray="6 4"/>
+    <!-- 大增量处的巨大误差竖线 -->
+    <line x1="427.2" y1="149" x2="427.2" y2="41" class="m-warn" stroke-width="2" stroke-dasharray="5 3"/>
+    <polygon points="427.2,37 423.7,45 430.7,45" class="m-fill-w"/>
+    <polygon points="427.2,153 423.7,145 430.7,145" class="m-fill-w"/>
+    <!-- 关键点 -->
+    <circle cx="142.4" cy="180.0" r="4" class="m-fill-a"/>
+    <circle cx="191.3" cy="157.8" r="4" class="m-fill-g"/>
+    <circle cx="427.2" cy="153.3" r="4" class="m-fill-a"/>
+    <circle cx="427.2" cy="36.5" r="4" class="m-fill-w"/>
+    <!-- 文字标注 -->
+    <text x="142.4" y="246" text-anchor="middle" class="m-txt" font-size="11.5">x₀</text>
+    <text x="196" y="246" text-anchor="middle" class="m-good" font-size="11">x₀+Δx₁</text>
+    <text x="427.2" y="246" text-anchor="middle" class="m-warn" font-size="11.5">x₀ + Δx₂</text>
+    <text x="574.4" y="246" text-anchor="middle" class="m-sub" font-size="11.5">π</text>
+    <text x="134" y="166" text-anchor="end" class="m-acc" font-size="11.5">基准点</text>
+    <text x="204" y="182" class="m-good" font-size="11.5">Δx 小：切线紧贴曲线</text>
+    <text x="440" y="88" class="m-warn" font-size="12">Δx 大：误差爆炸</text>
+    <text x="440" y="106" class="m-sub" font-size="11">曲线已拐弯，切线仍直冲</text>
+    <text x="556" y="198" class="m-acc" font-size="12">y = sin x</text>
+    <text x="330" y="64" text-anchor="end" class="m-good" font-size="11.5">x₀ 处切线</text>
   </svg>
-  <figcaption><b>微分近似的命门是「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 要小」。</b>在靠近 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub></math></span> 的小范围内，切线和曲线几乎贴在一起（左边，绿点落在曲线上）；一旦把增量取得很大（右边，虚线甩到天上去），切线早已远离曲线，近似就彻底失效。所以选基准点必须「就近」。</figcaption>
+  <figcaption><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 小时切线紧贴曲线，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 大时迅速偏离。</figcaption>
 </figure>
 
-<div class="said">
-  <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=730">12:10</a>视频原话（大意）</span>
-  <p><q>我用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi></math></span> 的图给你解释。<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 就变这么一丢丢——哎你看，它离得很近，这时候画个切线，切线的点和准确值的点几乎重合，误差肉眼都看不出来。你要是弄得太远了呢？我滴妈呀，差这么一块！那就是误差很大了。</q></p>
-</div>
-
 <div class="why">
-  <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=1118">18:38</a>为什么 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 一大就不行</span>
-  <p>近似的本质是「用切线代替曲线」。切线只在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub></math></span> 这个点的<strong>附近</strong>才和曲线贴合；离得越远，曲线的弯曲（二阶导）累积的偏差越大。微分只保留了<em>一阶</em>信息，丢掉了所有弯曲信息，所以它天生是「局部」工具。想要在更大范围也准，就得用保留更多阶信息的泰勒公式（见 <a href="../P031-泰勒公式/index.html">泰勒公式</a>）。</p>
+  <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=681">11:21</a>为什么 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 必须很小</span>
+  <p>画正弦曲线一看便知：离基准点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub></math></span> 很近时，切线与曲线几乎重合，误差极小；一旦 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 拉得很远，曲线已经拐弯，切线仍按原斜率直冲出去，两者差距会骤然放大。因此选基准点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub></math></span> 要同时满足：<strong>函数值与导数好算</strong>，且<strong>离目标点足够近</strong>。</p>
 </div>
 
-<h2 id="s4">五个最常用的近似式</h2>
+<h2 id="s4">四、五个常用近似式与精度边界</h2>
 
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=904">15:04</a>把公式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math></span> 处套用（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 直接记作 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span>，要求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>x</mi><mo>|</mo></math></span> 小），就得到一批「一眼能算」的近似式：</p>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=904">15:04</a>在核心公式中取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math></span>、记 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>=</mo><mi>x</mi></math></span>，当 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>x</mi><mo>|</mo></math></span> 很小时立即得到五个最常用的近似式：</p>
 
 <div class="tbl-wrap">
   <table class="cmp">
-    <thead><tr><th>函数</th><th>一阶近似（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 较小）</th><th>怎么来的</th></tr></thead>
+    <thead><tr><th>函数</th><th>一阶近似（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>x</mi><mo>|</mo></math></span> 很小）</th><th>推导依据（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math></span>）</th></tr></thead>
     <tbody>
-      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></td><td>在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span> 处：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><mi>f</mi><mo>'</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn></math></span></td></tr>
+      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><mi>f</mi><mo>'</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn></math></span></td></tr>
       <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">tan</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">tan</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><mi>f</mi><mo>'</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn></math></span></td></tr>
       <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mi>x</mi></msup></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mi>x</mi></msup><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>+</mo><mi>x</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mi>f</mi><mo>'</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn></math></span></td></tr>
       <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><mi>f</mi><mo>'</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn></math></span></td></tr>
@@ -1110,139 +1120,37 @@ figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-styl
   </table>
 </div>
 
-<div class="note">
-  <span class="lbl"><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo>)</mo><mo>α</mo></msup></math></span> 的两个常见「马甲」：根式近似</span>
-  <p>公式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo>)</mo><mo>α</mo></msup><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>+</mo><mo>α</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 里那个 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>α</mo></math></span> 是<strong>任意常数</strong>，所以它能变出不少马甲：取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>α</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math></span> 得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow></msqrt><mo>≈</mo><mn>1</mn><mo>+</mo><mfrac><mspace width="0.25em"></mspace><mi>x</mi></mfrac><mn>2</mn></math></span>；取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>α</mo><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></math></span>，就得到开 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>n</mi></math></span> 次方的近似式</p>
-  <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mroot><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow><mrow><mi>n</mi></mrow></mroot><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>+</mo><mfrac><mspace width="0.25em"></mspace><mi>x</mi></mfrac><mi>n</mi><mspace width="2em"></mspace><mo>(</mo><mo>|</mo><mi>x</mi><mo>|</mo><mtext>很小</mtext><mo>)</mo></math></div>
-  <p>实际用的时候通常要先「提出一个能开方的整数因子」，把根号里凑成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>+</mo><mi>x</mi></math></span> 的形状。比如算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>4</mn><mo>.</mo><mn>0</mn><mn>2</mn></mrow></msqrt></math></span>：先写成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>4</mn><mo>.</mo><mn>0</mn><mn>2</mn></mrow></msqrt><mo>=</mo><mn>2</mn><msqrt><mrow><mn>1</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>5</mn></mrow></msqrt></math></span>，此时 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>=</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>5</mn></math></span>，于是</p>
-  <div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msqrt><mrow><mn>4</mn><mo>.</mo><mn>0</mn><mn>2</mn></mrow></msqrt><mo>=</mo><mn>2</mn><msqrt><mrow><mn>1</mn><mo>+</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>5</mn></mrow></msqrt><mo>≈</mo><mn>2</mn><mrow><mo stretchy="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true">)</mo></mrow><mo>=</mo><mn>2</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>5</mn></math></div>
-  <p>真值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>4</mn><mn>9</mn><mn>9</mn><mn>3</mn><mn>8</mn></math></span>，误差不到<strong>十万分之一</strong>。再看两个小例子作对照：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>1</mn><mo>.</mo><mn>0</mn><mn>2</mn></mrow></msqrt><mo>≈</mo><mn>1</mn><mo>.</mo><mn>0</mn><mn>1</mn></math></span>（真值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>9</mn><mn>9</mn><mn>5</mn><mn>0</mn><mn>5</mn></math></span>），<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mroot><mrow><mn>1</mn><mo>.</mo><mn>0</mn><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mroot><mo>≈</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>0</mn><mo>.</mo><mn>0</mn><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>1</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>6</mn><mn>6</mn><mn>7</mn></math></span>（真值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>6</mn><mn>6</mn><mn>2</mn><mn>2</mn><mn>7</mn></math></span>），前四位都对得上。<mark>但这些结论都建立在「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 很小」上</mark>——<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 一大，马甲立刻就穿不住了。</p>
-</div>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=959">15:59</a>它们正是前面学过的等价无穷小（<a href="../P012-无穷小的比较 等价无穷小替换/index.html">无穷小的比较 等价无穷小替换</a>）。这五个式子最直观的优势是把「没计算器根本算不出」的函数，变成口算就能出数的四则运算：例如 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mn>0</mn><mo>.</mo><mn>0</mn><mn>8</mn><mo>≈</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>8</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mn>0</mn><mo>.</mo><mn>0</mn><mn>5</mn></mrow></msup><mo>≈</mo><mn>1</mn><mo>.</mo><mn>0</mn><mn>5</mn></math></span>；取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>α</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span> 得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow></msqrt><mo>≈</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>，于是估算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msqrt><mrow><mn>4</mn><mo>.</mo><mn>0</mn><mn>2</mn></mrow></msqrt></math></span> 时先提公因子 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span> 凑出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>+</mo><mi>x</mi></math></span>：</p>
 
-<div class="why">
-  <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=904">15:04</a>它们其实就是等价无穷小</span>
-  <p>这五个式子，全部等价于上一章学过的<strong>等价无穷小替换</strong>（<a href="../P012-无穷小的比较 等价无穷小替换/index.html">无穷小的比较 等价无穷小替换</a>）：当 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi><mo>→</mo><mn>0</mn></math></span> 时，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>∼</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn><mo>∼</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo><mo>∼</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo>)</mo><mo>α</mo></msup><mo>−</mo><mn>1</mn><mo>∼</mo><mo>α</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>。微分近似和等价无穷小是<em>同一件事的两种说法</em>——一个从「局部线性化」讲，一个从「阶的比较」讲。</p>
-</div>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=959">15:59</a>这些公式的威力在哪？老师举了两个具体例子：<q><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mn>0</mn><mo>.</mo><mn>0</mn><mn>8</mn></math></span> 等于几？不知道；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">tan</mi><mn>0</mn><mo>.</mo><mn>5</mn><mn>4</mn></math></span> 等于几？不知道。但是你再看右边的部分——带脑子就能算！</q>左边五个式子个个都是「查表才有的数」，右边却只是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>+</mo><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>+</mo><mo>α</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 这种张嘴就来的东西。所以近似计算的核心优势，是<strong>把「算不出」变成「手算得出」</strong>。</p>
+<div class="mb"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msqrt><mrow><mn>4</mn><mo>.</mo><mn>0</mn><mn>2</mn></mrow></msqrt><mo>=</mo><mn>2</mn><msqrt><mrow><mn>1</mn><mo>+</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>5</mn></mrow></msqrt><mo>≈</mo><mn>2</mn><mrow><mo stretchy="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>0</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true">)</mo></mrow><mo>=</mo><mn>2</mn><mo>.</mo><mn>0</mn><mn>0</mn><mn>5</mn></math></div>
 
 <div class="note">
-  <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=1043">17:23</a>线性估计还不够好</span>
-  <p>老师也提醒：拿一阶微分做估计，误差其实「还比较大」。如果精度要求更高，应该用二阶甚至更高阶的近似——那已经不是微分能单独完成的了，要靠 <a href="../P031-泰勒公式/index.html">泰勒公式</a> 泰勒公式。微分只是「一阶近似」这一档，知道它的天花板在哪，才不会乱用。</p>
-</div>
-
-<h2 id="s5">五个公式其实是一个公式的五个特例</h2>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=904">15:04</a>这五个式子看着多，其实来历完全一样：都是在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math></span> 处套用 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>+</mo><mi>f</mi><mo>'</mo><mo>(</mo><mn>0</mn><mo>)</mo><mi>x</mi></math></span>。以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo>)</mo><mo>α</mo></msup></math></span> 为例：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>α</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo>)</mo><mrow><mo>α</mo><mo>−</mo><mn>1</mn></mrow></msup></math></span>，所以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>'</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mo>α</mo></math></span>，立刻得到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>+</mo><mo>α</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>。其余四个同理，全部可以「现推」出来：</p>
-
-<div class="tbl-wrap">
-  <table class="cmp">
-    <thead><tr><th>函数</th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>'</mo><mo>(</mo><mn>0</mn><mo>)</mo></math></span></th><th>一阶近似式</th></tr></thead>
-    <tbody>
-      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></td></tr>
-      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">tan</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">tan</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></td></tr>
-      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mi>x</mi></msup></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mi>x</mi></msup><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>+</mo><mi>x</mi></math></span></td></tr>
-      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></td></tr>
-      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo>)</mo><mo>α</mo></msup></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>α</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo>)</mo><mo>α</mo></msup><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>+</mo><mo>α</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></td></tr>
-    </tbody>
-  </table>
-</div>
-
-<p>看明白没？<strong>五个式子的右端，本质都是「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>+</mo><mi>f</mi><mo>'</mo><mo>(</mo><mn>0</mn><mo>)</mo><mi>x</mi></math></span>」这一条切线</strong>。所以它们是同一个公式的五个特例，不是五件互不相关的事。这也解释了为什么它们都只在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>x</mi><mo>|</mo></math></span> 小的时候成立——因为切线只在原点附近才贴着曲线。</p>
-
-<div class="ex">
-  <p class="ex-h"><span class="n">例</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=904">15:04</a>心算 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>1</mn></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mn>0</mn><mo>.</mo><mn>0</mn><mn>5</mn></mrow></msup></math></span> 的近似值，并和真实值比一比。</span></p>
-  <div class="sol">
-    <span class="lbl">思路：直接套一阶近似</span>
-    <p><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mn>0</mn><mo>.</mo><mn>1</mn><mo>≈</mo><mn>0</mn><mo>.</mo><mn>1</mn></math></span>（真实值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>≈</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>9</mn><mn>9</mn><mn>8</mn><mn>3</mn></math></span>，误差约 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn><mn>7</mn><mo>%</mo></math></span>）；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mrow><mn>0</mn><mo>.</mo><mn>0</mn><mn>5</mn></mrow></msup><mo>≈</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>5</mn><mo>=</mo><mn>1</mn><mo>.</mo><mn>0</mn><mn>5</mn></math></span>（真实值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>≈</mo><mn>1</mn><mo>.</mo><mn>0</mn><mn>5</mn><mn>1</mn><mn>2</mn><mn>7</mn></math></span>，误差约 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn><mn>2</mn><mo>%</mo></math></span>）。都不是精确值，但在「不掏计算器」的场景下，这个精度常常够用了。</p>
-  </div>
-</div>
-
-<div class="why">
-  <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=1118">18:38</a>误差到底涨得多快：看一组数</span>
-  <p>「<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 必须小」不是客气话，是硬约束。拿最简单的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 当尺子，把误差列出来（相对误差按 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mo>|</mo><mi>x</mi><mo>−</mo><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>|</mo></mrow><mrow><mo>|</mo><mi>x</mi><mo>|</mo></mrow></mfrac></math></span> 算）：</p>
-</div>
-
-<div class="tbl-wrap">
-  <table class="cmp">
-    <thead><tr><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span>（弧度）</th><th>近似值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></th><th>真值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi></math></span></th><th>相对误差</th></tr></thead>
-    <tbody>
-      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>0</mn><mn>9</mn><mn>9</mn><mn>8</mn><mn>3</mn><mn>3</mn><mn>4</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>≈</mo><mn>0</mn><mo>.</mo><mn>1</mn><mn>7</mn><mo>%</mo></math></span></td></tr>
-      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>3</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>3</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>2</mn><mn>9</mn><mn>5</mn><mn>5</mn><mn>2</mn><mn>0</mn><mn>2</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>≈</mo><mn>1</mn><mo>.</mo><mn>5</mn><mo>%</mo></math></span></td></tr>
-      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>4</mn><mn>7</mn><mn>9</mn><mn>4</mn><mn>2</mn><mn>5</mn><mn>5</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>≈</mo><mn>4</mn><mo>.</mo><mn>1</mn><mo>%</mo></math></span></td></tr>
-      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>8</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>8</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>7</mn><mn>1</mn><mn>7</mn><mn>3</mn><mn>5</mn><mn>6</mn><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>≈</mo><mn>1</mn><mn>0</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span></td></tr>
-      <tr><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>8</mn><mn>4</mn><mn>1</mn><mn>4</mn><mn>7</mn><mn>1</mn><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>≈</mo><mn>1</mn><mn>5</mn><mo>.</mo><mn>9</mn><mo>%</mo></math></span></td></tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="why">
-  <span class="lbl">为什么误差涨得比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 快得多</span>
-  <p>看这组数：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>x</mi></math></span> 从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn></math></span> 涨到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>0</mn></math></span> 只放大了 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>0</mn></math></span> 倍，误差却从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn><mn>7</mn><mo>%</mo></math></span> 涨到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>5</mn><mo>.</mo><mn>9</mn><mo>%</mo></math></span>，放大了将近 <strong>100 倍</strong>。原因在于微分只保留了曲线在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub></math></span> 处的<em>一阶</em>信息（位置和斜率），把「弯曲」那一部分整个扔掉了；而弯曲造成的偏差大致与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></math></span> 同量级——所以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 缩小时它缩得特别快，放大时它也涨得特别快。这就是为什么挑基准点必须挑<strong>离目标很近</strong>的。真要更准，就得上二阶甚至更高阶，那是 <a href="../P031-泰勒公式/index.html">泰勒公式</a> 泰勒公式的活儿。</p>
-</div>
-
-<h2 id="s6">这一节该怎么用：三种近似工具的分工</h2>
-
-<p><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=1043">17:23</a>老师给这一节定了个位：它是「用一次乘法换一个够用的数」的那一档工具。放回整章里看，它和左右两边的邻居是这样分工的：</p>
-
-<div class="tbl-wrap">
-  <table class="cmp">
-    <thead><tr><th>工具</th><th>给出来的近似</th><th>精度档位</th><th>在哪一节</th></tr></thead>
-    <tbody>
-      <tr><td>等价无穷小替换</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>∼</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo><mo>∼</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 等</td><td>只比「阶」，专用于算极限</td><td><a href="../P012-无穷小的比较 等价无穷小替换/index.html">无穷小的比较 等价无穷小替换</a></td></tr>
-      <tr><td><strong>微分（一阶近似）</strong></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></td><td>一阶；误差与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></math></span> 同量级</td><td>本页</td></tr>
-      <tr><td>泰勒公式</td><td>再补上 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mi>f</mi><mo>'</mo><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>(</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></math></span> 这些项</td><td>想要多准就能到多准</td><td><a href="../P031-泰勒公式/index.html">泰勒公式</a></td></tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="said">
-  <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=1043">17:23</a>视频原话（大意）</span>
-  <p><q>微分的近似计算呢，一般来说比较少会出到题目——因为这东西不太方便算，并且还有很多数。这部分你如果就掌握一个公式，就是前面讲的求微分：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi></math></span> 等于「框」求完导以后乘以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi></math></span>，就完事了。</q></p>
+  <span class="lbl"><a class="vts" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=28&amp;t=1043">17:23</a>精度边界与考试重点</span>
+  <p>微分只用了一阶导数作直线估计，误差仍偏大；若需要更高精度，要借助包含高阶项的 <a href="../P031-泰勒公式/index.html">泰勒公式</a> 泰勒公式。本节近似计算考频不高，整个微分部分最核心、必掌握的仍是上一讲的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mrow><mrow><mi>d</mi></mrow></mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mspace width="1em"></mspace><mrow><mrow><mi>d</mi></mrow></mrow><mi>x</mi></math></span>。</p>
 </div>
 
 <div class="recall">
-  <span class="lbl">记忆入口 · 一眼回忆</span>
-  <h3>一条链</h3>
-  <div class="chain">
-    <span class="n"><b>微分近似</b> Δy ≈ dy</span><span class="ar">→</span>
-    <span class="n"><b>公式</b> f(x0+Δx) ≈ f(x0)+f'(x0)Δx</span><span class="ar">→</span>
-    <span class="n"><b>前提</b> Δx 足够小</span>
-  </div>
-  <h3>要背的（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>x</mi><mo>|</mo></math></span> 小）</h3>
+  <span class="lbl">记忆入口 · 速查</span>
   <ul class="tight">
-    <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><mi mathvariant="normal">tan</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></li>
-    <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mi>x</mi></msup><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>+</mo><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></li>
-    <li><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo>)</mo><mo>α</mo></msup><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>+</mo><mo>α</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span></li>
-  </ul>
-  <h3>两个坑</h3>
-  <ul class="tight">
-    <li>基准点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>x</mi><mn>0</mn></msub></math></span> 必须「就近」且好算；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 太大近似就废</li>
-    <li>这只是<strong>一阶</strong>近似，精度要求高得换泰勒（<a href="../P031-泰勒公式/index.html">泰勒公式</a>）</li>
+    <li><strong>通式</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>（前提：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 足够小）。</li>
+    <li><strong>五式（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mi>x</mi><mo>|</mo></math></span> 小）</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">sin</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">tan</mi><mspace width="0.25em"></mspace><mi>x</mi><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>e</mi><mi>x</mi></msup><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>+</mo><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo><mo>≈</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo>)</mo><mo>α</mo></msup><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>+</mo><mo>α</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span>。</li>
+    <li><strong>避坑</strong>：三角函数先化弧度；基准点选好算且就近的；一阶精度有限，高精靠泰勒。</li>
   </ul>
 </div>
 
 <div class="conn">
   <div>
-    <div class="k">前置知识</div>
+    <div class="k">前后衔接</div>
     <ul>
-      <li><a href="../P027-微分/index.html">微分</a> 微分（本页公式的直接来源 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>d</mi><mi>y</mi><mo>=</mo><mi>f</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></math></span>）</li>
-      <li><a href="../P012-无穷小的比较 等价无穷小替换/index.html">无穷小的比较 等价无穷小替换</a> 等价无穷小替换（五个近似式就是它）</li>
-      <li><a href="../P018-导数几何含义/index.html">导数几何含义</a> 导数的几何意义（切线斜率）</li>
+      <li>前置：<a href="../P027-微分/index.html">微分</a> 微分 · <a href="../P012-无穷小的比较 等价无穷小替换/index.html">无穷小的比较 等价无穷小替换</a> 等价无穷小</li>
+      <li>后续：<a href="../P031-泰勒公式/index.html">泰勒公式</a> 泰勒公式（高阶近似）</li>
     </ul>
   </div>
   <div>
-    <div class="k">接下来</div>
+    <div class="k">核心易混</div>
     <ul>
-      <li><a href="../P031-泰勒公式/index.html">泰勒公式</a> 泰勒公式（更高阶的近似）</li>
-      <li><a href="../P030-洛必达法则/index.html">洛必达法则</a> 洛必达法则（这些近似在求极限时反复用）</li>
-    </ul>
-  </div>
-  <div>
-    <div class="k">容易混</div>
-    <ul>
-      <li>近似公式要求 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 小；<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi></math></span> 大时不能用</li>
-      <li>近似式本质是一阶等价无穷小，不是精确等式</li>
+      <li>近似式不是精确等式，只在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>|</mo><mo>Δ</mo><mspace width="0.25em"></mspace><mi>x</mi><mo>|</mo></math></span> 很小时有效</li>
+      <li>五式与等价无穷小同源，近似计算要求自变量取小数值</li>
     </ul>
   </div>
 </div>
@@ -1251,12 +1159,10 @@ figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-styl
   </article>
   <aside class="toc">
     <div class="toc-t">本节骨架</div>
-    <a href="#s1">近似公式从哪里来</a>
-    <a href="#s2">例题一：给球镀一层铜，铜有多少</a>
-    <a href="#s3">例题二：没计算器，怎么手算 sin 30°30′</a>
-    <a href="#s4">五个最常用的近似式</a>
-    <a href="#s5">五个公式其实是一个公式的五个特例</a>
-    <a href="#s6">这一节该怎么用：三种近似工具的分工</a>
+    <a href="#s1">一、近似公式怎么来</a>
+    <a href="#s2">二、例 1：球面镀铜估体积</a>
+    <a href="#s3">三、例 2：手算 sin30∘30&#x27; 与选点原则</a>
+    <a href="#s4">四、五个常用近似式与精度边界</a>
   </aside>
 </div>
 </body>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>高阶系统动态性能、线性系统稳定性与稳态误差（上） · 自动控制原理笔记</title>
-<meta name="description" content="（待 Agent 撰写）">
+<title>改善二阶系统性能的措施：调参、测速反馈与比例微分（上） · 自动控制原理笔记</title>
+<meta name="description" content="只调开环增益 K 虽能改善响应，但极点实部被锁死、调节时间触底后就调不动了；改用测速反馈（增加阻尼）或比例加微分 PD（提前控制），才能把超调量与调节时间同时拉下来。">
 <meta name="color-scheme" content="light dark">
 <style>
 /* ==========================================================================
@@ -695,32 +695,45 @@ figcaption {
 figcaption b { color: var(--ink-2); font-weight: 600; }
 
 /* SVG 内通用配色（图内元素统一用这些变量，保证暗色下可读） */
-figure.fig svg .m-line   { stroke: var(--ink-2); }
-figure.fig svg .m-thin   { stroke: var(--line-2); }
-figure.fig svg .m-acc    { stroke: var(--accent); }
-figure.fig svg .m-good   { stroke: var(--good); }
-figure.fig svg .m-warn   { stroke: var(--warn); }
+figure.fig svg .m-line   { stroke: var(--ink-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-thin   { stroke: var(--line-2); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-acc    { stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-good   { stroke: var(--good); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-warn   { stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
+figure.fig svg .m-vio    { stroke: var(--violet); stroke-linecap: round; stroke-linejoin: round; }
+/* 彩色文字标注：必须仅 fill 不 stroke，避免出现黑芯粗彩边 */
+figure.fig svg text.m-acc  { fill: var(--accent); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-good { fill: var(--good);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-warn { fill: var(--warn);   stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-vio  { fill: var(--violet); stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-line { fill: var(--ink-2);  stroke: none; font-family: var(--sans); }
+figure.fig svg text.m-thin { fill: var(--ink-3);  stroke: none; font-family: var(--sans); }
 figure.fig svg .m-fill   { fill: var(--ink-2); }
 figure.fig svg .m-fill-a { fill: var(--accent); }
 figure.fig svg .m-fill-g { fill: var(--good); }
 figure.fig svg .m-fill-w { fill: var(--warn); }
-figure.fig svg .m-vio    { stroke: var(--violet); }
 figure.fig svg .m-fill-v { fill: var(--violet); }
 figure.fig svg .m-bg     { fill: var(--paper); }
 figure.fig svg .m-bg-a   { fill: var(--accent-bg); }
 figure.fig svg .m-bg-g   { fill: var(--good-bg); }
+figure.fig svg .m-bg-w   { fill: var(--warn-bg); }
+figure.fig svg .m-bg-v   { fill: var(--violet-bg); }
 /* 虚线框：注意 SVG 的「表示属性」里不能写 var()，必须走 class */
-figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .45; }
-figure.fig svg .m-box-g  { fill: none; stroke: var(--good); stroke-dasharray: 3 3; opacity: .45; }
+figure.fig svg .m-box-a  { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-g  { fill: none; stroke: var(--good);   stroke-dasharray: 3 3; opacity: .55; }
+figure.fig svg .m-box-w  { fill: none; stroke: var(--warn);   stroke-dasharray: 3 3; opacity: .55; }
 /* 区域 / 挖洞：「区域与其边界」这类关系图需要大块底色和挖空 */
 figure.fig svg .m-area   { fill: var(--accent-bg); stroke: none; }
 figure.fig svg .m-hole   { fill: var(--paper); stroke: var(--line-2); }
 /* 关系图里被强调的那个面板 */
 figure.fig svg .m-panel-hi { fill: var(--accent-bg); stroke: var(--accent); }
 /* 关系图用的面板：需要同时带 fill 和 stroke，所以单独给类 */
-figure.fig svg .m-panel   { fill: var(--paper); stroke: var(--line-2); }
+figure.fig svg .m-panel   { fill: var(--paper);     stroke: var(--line-2); }
 figure.fig svg .m-panel-a { fill: var(--accent-bg); stroke: var(--accent-line); stroke-dasharray: 4 3; }
-figure.fig svg .m-panel-s { fill: var(--paper-2); stroke: var(--line); }
+figure.fig svg .m-panel-s { fill: var(--paper-2);   stroke: var(--line); }
+figure.fig svg .m-panel-g { fill: var(--good-bg);   stroke: var(--good); }
+figure.fig svg .m-panel-w { fill: var(--warn-bg);   stroke: var(--warn-line); }
+figure.fig svg .m-panel-v { fill: var(--violet-bg); stroke: var(--violet); }
 figure.fig svg .m-txt    { fill: var(--ink); font-family: var(--sans); }
 figure.fig svg .m-sub    { fill: var(--ink-3); font-family: var(--sans); }
 figure.fig svg .m-math   { fill: var(--ink); font-family: var(--math); font-style: italic; }
@@ -993,28 +1006,548 @@ figure.fig svg .d-band-v { fill: var(--violet-bg); stroke: none; opacity: .55; }
   <article class="doc numbered">
   <header class="doc-head">
     <div class="crumb"><b>第 3 章  线性系统的时域分析与校正</b><span class="sep">·</span>卢京潮《自动控制原理》· 西北工业大学<span class="sep">·</span>第 20 讲</div>
-    <h1 class="title"><span class="pnum">P020</span>高阶系统动态性能、线性系统稳定性与稳态误差（上）</h1>
-    <div class="lede"><span class="lbl">一句话核心</span><p>（待 Agent 撰写）</p></div>
-    <div class="meta"><span>时长 46m16s</span><span class="w" title="考试权重">●●●●○</span><a href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20" target="_blank" rel="noopener">原视频 ↗</a></div>
+    <h1 class="title"><span class="pnum">P020</span>改善二阶系统性能的措施：调参、测速反馈与比例微分（上）</h1>
+    <div class="lede"><span class="lbl">一句话核心</span><p>只调开环增益 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 虽能改善响应，但极点实部被锁死、调节时间触底后就调不动了；改用<mark>测速反馈</mark>（增加阻尼）或<mark>比例加微分 PD</mark>（提前控制），才能把超调量与调节时间同时拉下来。</p></div>
+    <div class="meta"><span>时长 46m16s</span><span class="w" title="考试权重">●●●●●</span><a href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20" target="_blank" rel="noopener">原视频 ↗</a></div>
   </header>
 <div class="vmap">
   <span class="lbl">视频地图 · 点时间戳可直接跳回原视频的对应位置</span>
   <ol>
-    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1">00:01</a><span class="vv"><b>开场</b>：本节要点。</span></li>
+    <li><span class="no">01</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=161">02:41</a><span class="vv"><b>课前回顾</b>：标准二阶系统、欠阻尼“一组三个公式”与最佳阻尼比 ξ = 0.707。</span></li>
+    <li><span class="no">02</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=439">07:19</a><span class="vv"><b>例 1 · 调开环增益 K</b>：K 分别取 10、0.5、0.09 时的极点与动态指标全对比。</span></li>
+    <li><span class="no">03</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1040">17:20</a><span class="vv"><b>调参局限</b>：只调 K 改变不了极点实部底线，想再提速必须改结构（校正）。</span></li>
+    <li><span class="no">04</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1087">18:07</a><span class="vv"><b>措施一 · 测速反馈</b>：反馈校正，“拽野马”增加阻尼，Kₜ = 0.216 实算。</span></li>
+    <li><span class="no">05</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1651">27:31</a><span class="vv"><b>措施二 · 比例加微分（PD）</b>：串联校正，与测速反馈同极点但多出闭环零点。</span></li>
+    <li><span class="no">06</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1787">29:47</a><span class="vv"><b>零极点法实算（表 3-7）</b>：含闭环零点 z = −4.63 时的 tₚ、σ%、tₛ 计算。</span></li>
+    <li><span class="no">07</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=2210">36:50</a><span class="vv"><b>PD 机理深度剖析</b>：Simulink 波形揭示微分“提前刹车（提前控制）”本质。</span></li>
+    <li><span class="no">08</span><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=2663">44:23</a><span class="vv"><b>五条曲线总对照</b>：调参三档 vs 测速反馈 vs PD 响应全景总结。</span></li>
   </ol>
 </div>
 
 <div class="legend">
-  <span class="role r-core">视频核心</span>
-  <span class="role r-pre">前置补课</span>
-  <span class="role r-exam">考研补充</span>
-  <span class="role r-ext">知识拓展</span>
+  <span class="role r-core">视频核心</span> 老师课上实际讲授（正文默认）
+  <span class="role r-pre">前置补课</span> 零基础直觉与最小够用数学
+  <span class="role r-exam">考研补充</span> 解题套路与常见提醒
+  <span class="role r-ext">知识拓展</span> 有价值但当前可跳过
 </div>
 
-<p>（本课 page.html 等待 Agent 填充正文）</p>
+<h2 id="s1">一、课前回顾：二阶系统动态性能的“底牌”</h2>
 
-  <footer class="doc-foot"><span>卢京潮《自动控制原理》· 西北工业大学 · 第 20 讲</span><a href="../P019-欠阻尼二阶系统动态性能下/index.html">← P019</a><a href="../index.html">全部目录</a></footer>
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=161">02:41</a>开场老师先带大家复习上节（<a href="../P018-欠阻尼二阶系统动态性能上/index.html">欠阻尼二阶系统动态性能上</a>、<a href="../P019-欠阻尼二阶系统动态性能下/index.html">欠阻尼二阶系统动态性能下</a>）必须烂熟于心的二阶系统工具：单位反馈（或闭环增益 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span>）标准二阶传函为</p>
+
+<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Φ</mo><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>K</mi><msubsup><mo>ω</mo><mi>n</mi><mn>2</mn></msubsup></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mspace width="0.25em"></mspace><mi>s</mi><mo>+</mo><msubsup><mo>ω</mo><mi>n</mi><mn>2</mn></msubsup></mrow></mfrac></math></div>
+
+<p>其中 <span class="t">阻尼比</span> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>（部分教材记作 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ζ</mo></math></span>）与 <span class="t">无阻尼自然频率</span> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span> 决定了全部动态特性：若 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>≥</mo><mspace width="0.25em"></mspace><mn>1</mn></math></span>（过阻尼/临界阻尼），求出两负实极点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mo>/</mo><msub><mi>T</mi><mn>1</mn></msub></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mo>/</mo><msub><mi>T</mi><mn>2</mn></msub></math></span> 后按 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>T</mi><mn>1</mn></msub><mo>/</mo><msub><mi>T</mi><mn>2</mn></msub></math></span> 查表得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span>；若 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mo>ξ</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>1</mn></math></span>（欠阻尼），共轭复极点为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>s</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>±</mo><mrow><mrow><mi>j</mi></mrow></mrow><msub><mo>ω</mo><mi>d</mi></msub></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>d</mi></msub><mo>=</mo><msub><mo>ω</mo><mi>n</mi></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></math></span>），<strong>一组三个公式</strong>记一辈子：</p>
+
+<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><msub><mo>ω</mo><mi>d</mi></msub></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mo>σ</mo><mo>%</mo><mo>=</mo><msup><mrow><mrow><mi>e</mi></mrow></mrow><mrow><mo form="prefix">−</mo><mo>π</mo><mo>ξ</mo><mo>/</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mo>ξ</mo><mn>2</mn></msup></mrow></msqrt></mrow></msup><mo>×</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mi>t</mi><mi>s</mi></msub><mo>≈</mo><mfrac><mrow><mn>3</mn><mo>.</mo><mn>5</mn></mrow><mrow><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></mrow></mfrac><mspace width="1em"></mspace><mo>(</mo><mo>Δ</mo><mo>=</mo><mn>5</mn><mo>%</mo><mo>)</mo></math></div>
+
+<p>口诀直白好记：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span> 是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>π</mo></math></span> 除根的虚部，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>5</mn></math></span> 除根的实部（取正），<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> <strong>只与阻尼比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span>（阻尼角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo></math></span>）有关</strong>。工程上常以 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo></math></span>）作为最佳阻尼比。</p>
+
+<div class="blk pre">
+  <span class="lbl">前置补课 · 零基础直觉：把动态性能想成“电梯停层”</span>
+  <p>给系统一个“从 0 跳到 1”的指令（单位阶跃），就像让电梯从 0 楼直达 1 楼：<strong>超调量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span></strong> 是冲过头多高的比例（冲太高人晕）；<strong>峰值时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span></strong> 是第一次冲到最高点的时间；<strong>调节时间 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span></strong> 是晃到彻底稳在 1 楼 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">±</mo><mspace width="0.25em"></mspace><mn>5</mn><mo>%</mo></math></span> 缝隙内不再出来的时间。今天核心任务就是：<em>如果电梯又晃又慢，怎么把它改好？</em></p>
+</div>
+
+<h2 id="s2">二、第一条路：只调开环增益 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span>（有效，但有天花板）</h2>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 1</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=439">07:19</a>单位负反馈系统开环传函 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>K</mi></mrow><mrow><mi>s</mi><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></span>，分别取 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>0</mn><mn>9</mn></math></span>，求闭环极点与动态性能指标，分析调参规律。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：写闭环传函 → 读出 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span> → 欠阻尼套三公式，过阻尼查 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>T</mi><mn>1</mn></msub><mo>/</mo><msub><mi>T</mi><mn>2</mn></msub></math></span> 曲线</span>
+    <p>因是单位反馈，闭环传函分母 = 开环分母 + 分子：</p>
+    <div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Φ</mo><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>K</mi></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>s</mi><mo>+</mo><mi>K</mi></mrow></mfrac></math></div>
+    <p>对照标准型立刻得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><msqrt><mrow><mi>K</mi></mrow></msqrt></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>1</mn><mo>⇒</mo><mspace width="0.25em"></mspace><mo>ξ</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mrow><mi>K</mi></mrow></msqrt></mrow></mfrac></math></span>。三组取值逐一算出：</p>
+    <ol class="tight">
+      <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span>（欠阻尼、过晃）</strong><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=486">08:06</a>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><msqrt><mrow><mn>1</mn><mn>0</mn></mrow></msqrt><mo>≈</mo><mspace width="0.25em"></mspace><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>1</mn><mn>5</mn><mn>8</mn></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>8</mn><msup><mn>1</mn><mo>∘</mo></msup></math></span>，远大于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span> 时的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>），极点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>s</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mn>0</mn><mo>.</mo><mn>5</mn><mo>±</mo><mrow><mrow><mi>j</mi></mrow></mrow><mn>3</mn><mo>.</mo><mn>1</mn><mn>2</mn></math></span>。套公式：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mo>π</mo><mo>/</mo><mn>3</mn><mo>.</mo><mn>1</mn><mn>2</mn><mo>≈</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>.</mo><mn>0</mn><mn>1</mn></math></span> s，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>6</mn><mn>0</mn><mo>.</mo><mn>4</mn><mo>%</mo></math></span>（剧烈振荡），<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>5</mn><mo>/</mo><mn>0</mn><mo>.</mo><mn>5</mn><mo>=</mo><mn>7</mn></math></span> s。</li>
+      <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span>（最佳阻尼）</strong><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=718">11:58</a>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>4</mn><msup><mn>5</mn><mo>∘</mo></msup></math></span>），极点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>s</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mn>0</mn><mo>.</mo><mn>5</mn><mo>±</mo><mrow><mrow><mi>j</mi></mrow></mrow><mn>0</mn><mo>.</mo><mn>5</mn></math></span>。套公式：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mo>π</mo><mo>/</mo><mn>0</mn><mo>.</mo><mn>5</mn><mo>≈</mo><mspace width="0.25em"></mspace><mn>6</mn><mo>.</mo><mn>2</mn><mn>8</mn></math></span> s，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo></math></span>（熟背！粗略可按 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>5</mn><mo>%</mo></math></span> 计），公式算得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>5</mn><mo>/</mo><mn>0</mn><mo>.</mo><mn>5</mn><mo>=</mo><mn>7</mn></math></span> s。</li>
+      <li><strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>9</mn></math></span>（过阻尼、太慢）</strong><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=903">15:03</a>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>0</mn><mo>.</mo><mn>3</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>1</mn><mo>.</mo><mn>6</mn><mn>7</mn><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mn>1</mn></math></span>。解根得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>s</mi><mn>1</mn></msub><mo>=</mo><mo form="prefix">−</mo><mn>0</mn><mo>.</mo><mn>1</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>s</mi><mn>2</mn></msub><mo>=</mo><mo form="prefix">−</mo><mn>0</mn><mo>.</mo><mn>9</mn></math></span>，故 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>T</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mn>0</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo>.</mo><mn>1</mn><mn>1</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>T</mi><mn>1</mn></msub><mo>/</mo><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mn>9</mn></math></span>。查过阻尼曲线得 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>/</mo><msub><mi>T</mi><mn>1</mn></msub><mo>≈</mo><mspace width="0.25em"></mspace><mn>3</mn><mo>.</mo><mn>1</mn><mo>⇒</mo><mspace width="0.25em"></mspace><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mn>1</mn></math></span> s，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>0</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>→</mo><mo>∞</mo></math></span>。</li>
+    </ol>
+    <div class="blk trap">
+      <span class="lbl">易错点 · <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span> 为什么实际调节时间比 7 s 短得多？</span>
+      <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=856">14:16</a>按公式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>5</mn><mo>/</mo><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>)</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span> 的极点实部都是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span>，算出来都是 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>7</mn></math></span> s；但 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span> 的最大超调只有 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>5</mn><mo>%</mo></math></span>，曲线<strong>刚冲进 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>9</mn><mn>5</mn><mo>∼</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>.</mo><mn>0</mn><mn>5</mn></math></span> 误差带就再也没冲出去</strong>，实际只需约 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>.</mo><mn>3</mn></math></span> s 就进带了。</p>
+    </div>
+  </div>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 264" role="img" aria-label="左图为K取10、0.5、0.09时的s平面闭环极点分布，K为10和0.5时极点同在实部负0.5竖线上；右图为三者对应的精确单位阶跃响应曲线对照">
+    <defs>
+      <marker id="p20f1k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="d-arrow"/>
+      </marker>
+    </defs>
+    <rect x="8" y="8" width="276" height="248" rx="6" class="m-panel"/>
+    <text x="146" y="28" class="m-txt" font-size="12" text-anchor="middle">s 平面闭环极点（只调 K）</text>
+    <!-- axes -->
+    <line x1="24" y1="138" x2="266" y2="138" class="m-line" stroke-width="1.2" marker-end="url(#p20f1k)"/>
+    <line x1="236" y1="242" x2="236" y2="40" class="m-line" stroke-width="1.2" marker-end="url(#p20f1k)"/>
+    <text x="270" y="142" class="m-math" font-size="11">σ</text>
+    <text x="244" y="46" class="m-math" font-size="11">jω</text>
+    <!-- sigma = -0.5 vertical line: scale 120px per 1.0 on real? Let's use 140px per 1.0 -> -0.5 at x=166, -0.9 at x=110, -0.1 at x=222 -->
+    <line x1="166" y1="46" x2="166" y2="234" class="m-thin d-dash" stroke-width="1.2"/>
+    <text x="166" y="246" class="m-sub" font-size="10.5" text-anchor="middle">σ = −0.5（实部被锁死）</text>
+    <!-- 45 deg ray through K=0.5 pole (166, 112) -->
+    <line x1="236" y1="138" x2="128" y2="98" class="m-good" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+    <text x="196" y="106" class="m-good" font-size="10.5">β=45°</text>
+    <!-- K=10 poles: -0.5 +- j3.12 -> y scale 26px per unit: 138 - 81 = 57, 138 + 81 = 219 -->
+    <line x1="160" y1="51" x2="172" y2="63" class="m-warn" stroke-width="2"/>
+    <line x1="172" y1="51" x2="160" y2="63" class="m-warn" stroke-width="2"/>
+    <line x1="160" y1="213" x2="172" y2="225" class="m-warn" stroke-width="2"/>
+    <line x1="172" y1="213" x2="160" y2="225" class="m-warn" stroke-width="2"/>
+    <text x="98" y="54" class="m-warn" font-size="10.5" text-anchor="middle">K=10 (−0.5+j3.12)</text>
+    <text x="98" y="68" class="m-warn" font-size="10.5" text-anchor="middle">β=81°, σ%=60.4%</text>
+    <!-- K=0.5 poles: -0.5 +- j0.5 -> 138 - 13 = 125 (use equal visual 45°: wait if x=-0.5 is 70px left, then 45deg line is at y=138-70=68? Let's put K=0.5 at (166,104) with clear label so it sits visually on 45°? Better keep exact ratio: 140px per unit? If y=1 unit=26px, 45° is schematic; let's use exact isotropic? No, 3.12 vs 0.5 is 6:1, so put 1 unit = 25px on both axes? Wait 0.5*25=12.5px is too tight. Use 1 unit_x = 120px? Let's make 45° line pass right through (166, 118) by adjusting its end to (126, 106)? No, keep 45° line purely illustrative or isotropic: let x scale=28px/unit, then -0.5 is at 236-14=222 too close. Let's place K=0.5 at (166, 112) and draw ray from (236,138) through (166,112) labeled ξ=0.707 -->
+    <line x1="161" y1="107" x2="171" y2="117" class="m-good" stroke-width="2"/>
+    <line x1="171" y1="107" x2="161" y2="117" class="m-good" stroke-width="2"/>
+    <line x1="161" y1="159" x2="171" y2="169" class="m-good" stroke-width="2"/>
+    <line x1="171" y1="159" x2="161" y2="169" class="m-good" stroke-width="2"/>
+    <text x="94" y="114" class="m-good" font-size="10.5" text-anchor="middle">K=0.5 (−0.5+j0.5)</text>
+    <text x="94" y="128" class="m-good" font-size="10.5" text-anchor="middle">ξ=0.707, σ%=4.3%</text>
+    <!-- K=0.09 poles: -0.1 at 222, -0.9 at 110 -->
+    <line x1="105" y1="133" x2="115" y2="143" class="m-vio" stroke-width="2"/>
+    <line x1="115" y1="133" x2="105" y2="143" class="m-vio" stroke-width="2"/>
+    <line x1="217" y1="133" x2="227" y2="143" class="m-vio" stroke-width="2"/>
+    <line x1="227" y1="133" x2="217" y2="143" class="m-vio" stroke-width="2"/>
+    <text x="110" y="158" class="m-vio" font-size="10.5" text-anchor="middle">−0.9</text>
+    <text x="218" y="158" class="m-vio" font-size="10.5" text-anchor="middle">−0.1</text>
+    <text x="94" y="180" class="m-vio" font-size="10.5" text-anchor="middle">K=0.09（过阻尼）</text>
+
+    <!-- Right panel: Step responses -->
+    <rect x="296" y="8" width="336" height="248" rx="6" class="m-panel"/>
+    <text x="464" y="28" class="m-txt" font-size="12" text-anchor="middle">对应单位阶跃响应 c(t)（0 ~ 10 s）</text>
+    <!-- 5% error band: c=1.0 -> y=126; 1.05 -> 121; 0.95 -> 131 -->
+    <rect x="334" y="121" width="282" height="10" class="m-bg-g"/>
+    <line x1="334" y1="126" x2="616" y2="126" class="m-thin d-dash" stroke-width="1"/>
+    <!-- Axes -->
+    <line x1="334" y1="226" x2="622" y2="226" class="m-line" stroke-width="1.2" marker-end="url(#p20f1k)"/>
+    <line x1="334" y1="230" x2="334" y2="42" class="m-line" stroke-width="1.2" marker-end="url(#p20f1k)"/>
+    <text x="326" y="48" class="m-math" font-size="11" text-anchor="end">c(t)</text>
+    <text x="622" y="216" class="m-math" font-size="11" text-anchor="end">t / s</text>
+    <text x="328" y="130" class="m-sub" font-size="10.5" text-anchor="end">1.0</text>
+    <text x="328" y="70" class="m-sub" font-size="10.5" text-anchor="end">1.6</text>
+    <text x="334" y="242" class="m-sub" font-size="10.5" text-anchor="middle">0</text>
+    <text x="475" y="242" class="m-sub" font-size="10.5" text-anchor="middle">5</text>
+    <text x="531" y="242" class="m-sub" font-size="10.5" text-anchor="middle">7</text>
+    <text x="608" y="242" class="m-sub" font-size="10.5" text-anchor="middle">10</text>
+    <!-- Curves -->
+    <polyline fill="none" class="m-warn" stroke-width="1.8" points="334.0,226.0 341.1,198.6 348.1,139.2 355.1,86.0 362.2,65.5 369.2,81.3 376.3,117.1 383.4,149.6 390.4,162.5 397.4,153.4 404.5,132.0 411.6,112.1 418.6,103.9 425.6,109.2 432.7,122.1 439.8,134.2 446.8,139.3 453.9,136.3 460.9,128.6 467.9,121.2 475.0,118.0 482.1,119.7 489.1,124.3 496.1,128.8 503.2,130.9 510.2,129.9 517.3,127.1 524.4,124.3 531.4,123.1 538.5,123.6 545.5,125.3 552.5,127.0 559.6,127.8 566.6,127.5 573.7,126.5 580.8,125.4 587.8,124.9 594.9,125.1 601.9,125.7 609.0,126.3 616.0,126.6"/>
+    <polyline fill="none" class="m-good" stroke-width="2" points="334.0,226.0 348.1,220.7 362.2,208.3 376.3,192.8 390.4,176.8 404.5,162.2 418.6,149.8 432.7,140.0 446.8,132.7 460.9,127.6 475.0,124.3 489.1,122.5 503.2,121.8 517.3,121.7 531.4,122.1 545.5,122.7 559.6,123.4 573.7,124.1 587.8,124.7 601.9,125.2 616.0,125.5"/>
+    <polyline fill="none" class="m-vio" stroke-width="1.8" stroke-dasharray="5 3" points="334.0,226.0 348.1,225.0 362.2,222.7 376.3,219.6 390.4,216.0 404.5,212.3 418.6,208.5 432.7,204.7 446.8,201.1 460.9,197.5 475.0,194.1 489.1,190.8 503.2,187.7 517.3,184.7 531.4,181.8 545.5,179.1 559.6,176.5 573.7,174.1 587.8,171.7 601.9,169.5 616.0,167.4"/>
+    <!-- Labels -->
+    <text x="372" y="64" class="m-warn" font-size="10.5">K=10（σ%=60.4%）</text>
+    <text x="536" y="106" class="m-good" font-size="10.5" text-anchor="middle">K=0.5（平稳）</text>
+    <text x="546" y="198" class="m-vio" font-size="10.5" text-anchor="middle">K=0.09（tₛ=31 s 太慢）</text>
+  </svg>
+  <figcaption><b>只调开环增益 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 存在“硬底线”。</b>当 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mn>0</mn><mo>.</mo><mn>2</mn><mn>5</mn></math></span> 时闭环极点全部被钉死在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>=</mo><mo form="prefix">−</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span> 这条竖线上：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 越大越晃，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 越小进入过阻尼后又太慢；想要把调节时间压到远小于 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>7</mn></math></span> s，光调 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 无能为力。</figcaption>
+</figure>
+
+<div class="why">
+  <span class="lbl">为什么只调 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 冲不破 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>7</mn></math></span> s 的天花板？</span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1040">17:20</a>看闭环特征方程 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>s</mi><mo>+</mo><mi>K</mi><mo>=</mo><mn>0</mn></math></span>：一次项系数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></math></span> 恒为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>，里面压根不含 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span>！所以只要系统欠阻尼，衰减速度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub></math></span> 永远卡死在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn></math></span>。想把极点往左半平面深处推，必须在结构上动刀——引入<strong>校正装置</strong>。</p>
+</div>
+
+<h2 id="s3">三、改结构两大经典措施：测速反馈 vs 比例微分（PD）</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1087">18:07</a>我们拿刚才表现最差的那一档（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>6</mn><mn>0</mn><mo>.</mo><mn>4</mn><mo>%</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>7</mn></math></span> s）作基准，分别加上两种最常用的结构改造，且统一取微分/测速系数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mi>t</mi></msub><mo>=</mo><mn>0</mn><mo>.</mo><mn>2</mn><mn>1</mn><mn>6</mn></math></span> 作公平对比。</p>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 246" role="img" aria-label="双栏结构图对比：左栏为测速反馈系统，从输出c经K_t s形成负反馈内回路；右栏为比例加微分PD系统，误差e经并联1与K_t s串联校正后再进原通道">
+    <defs>
+      <marker id="p20f2k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="d-arrow"/>
+      </marker>
+      <marker id="p20f2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/>
+      </marker>
+      <marker id="p20f2v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="d-arrow-v"/>
+      </marker>
+    </defs>
+
+    <!-- Left panel: Velocity feedback -->
+    <rect x="8" y="8" width="306" height="230" rx="6" class="m-panel"/>
+    <text x="161" y="28" class="m-txt" font-size="12" text-anchor="middle">措施一：测速反馈（反馈校正）</text>
+    <!-- Main path -->
+    <text x="18" y="76" class="m-math" font-size="11.5">R</text>
+    <line x1="28" y1="84" x2="50" y2="84" class="d-line" marker-end="url(#p20f2k)"/>
+    <circle cx="58" cy="84" r="8" class="d-sum"/>
+    <text x="45" y="78" class="m-sub" font-size="10.5">+</text>
+    <text x="64" y="102" class="m-sub" font-size="11">−</text>
+    <line x1="66" y1="84" x2="96" y2="84" class="d-line" marker-end="url(#p20f2k)"/>
+    <circle cx="104" cy="84" r="8" class="d-sum-a"/>
+    <text x="92" y="78" class="m-sub" font-size="10.5">+</text>
+    <text x="110" y="102" class="m-vio" font-size="11">−</text>
+    <line x1="112" y1="84" x2="146" y2="84" class="d-acc" marker-end="url(#p20f2a)"/>
+    <rect x="148" y="66" width="90" height="36" rx="4" class="d-box"/>
+    <text x="193" y="81" class="m-math" font-size="11" text-anchor="middle">K</text>
+    <line x1="164" y1="85" x2="222" y2="85" class="m-line" stroke-width="1"/>
+    <text x="193" y="97" class="m-math" font-size="11" text-anchor="middle">s(s + 1)</text>
+    <line x1="238" y1="84" x2="294" y2="84" class="d-acc" marker-end="url(#p20f2a)"/>
+    <text x="298" y="76" class="m-math" font-size="11.5">C</text>
+    <!-- Inner velocity feedback -->
+    <circle cx="258" cy="84" r="3" class="d-tap"/>
+    <path d="M258,84 L258,136 L220,136" class="d-fb" fill="none" marker-end="url(#p20f2v)"/>
+    <rect x="158" y="122" width="60" height="28" rx="4" class="d-box-v"/>
+    <text x="188" y="140" class="m-math" font-size="11.5" text-anchor="middle">Kₜ s</text>
+    <path d="M158,136 L104,136 L104,94" class="d-fb" fill="none" marker-end="url(#p20f2v)"/>
+    <!-- Outer unity feedback -->
+    <circle cx="276" cy="84" r="3" class="d-tap"/>
+    <path d="M276,84 L276,174 L58,174 L58,94" class="d-line" fill="none" marker-end="url(#p20f2k)"/>
+    <!-- Bottom summary box -->
+    <rect x="20" y="188" width="282" height="40" rx="4" class="m-panel-v"/>
+    <text x="161" y="205" class="m-txt" font-size="11" text-anchor="middle">Φ(s) = K / [s² + (1 + K·Kₜ)s + K]</text>
+    <text x="161" y="221" class="m-vio" font-size="10.5" text-anchor="middle">无闭环零点 · 纯粹加大阻尼（拽野马）</text>
+
+    <!-- Right panel: PD control -->
+    <rect x="326" y="8" width="306" height="230" rx="6" class="m-panel"/>
+    <text x="479" y="28" class="m-txt" font-size="12" text-anchor="middle">措施二：比例加微分 PD（串联校正）</text>
+    <!-- Main path -->
+    <text x="336" y="76" class="m-math" font-size="11.5">R</text>
+    <line x1="346" y1="84" x2="368" y2="84" class="d-line" marker-end="url(#p20f2k)"/>
+    <circle cx="376" cy="84" r="8" class="d-sum"/>
+    <text x="363" y="78" class="m-sub" font-size="10.5">+</text>
+    <text x="382" y="102" class="m-sub" font-size="11">−</text>
+    <line x1="384" y1="84" x2="404" y2="84" class="d-acc"/>
+    <text x="394" y="75" class="m-math" font-size="10.5" text-anchor="middle">E</text>
+    <circle cx="404" cy="84" r="3" class="d-tap"/>
+    <!-- Parallel 1 and Kts -->
+    <path d="M404,84 L404,64 L476,64 L476,76" class="d-acc" fill="none" marker-end="url(#p20f2a)"/>
+    <text x="440" y="58" class="m-acc" font-size="10.5" text-anchor="middle">比例 1</text>
+    <path d="M404,84 L404,116 L418,116" class="d-acc" fill="none" marker-end="url(#p20f2a)"/>
+    <rect x="420" y="102" width="44" height="26" rx="4" class="d-box-a"/>
+    <text x="442" y="119" class="m-math" font-size="11" text-anchor="middle">Kₜ s</text>
+    <path d="M464,116 L476,116 L476,94" class="d-acc" fill="none" marker-end="url(#p20f2a)"/>
+    <circle cx="476" cy="84" r="8" class="d-sum-a"/>
+    <text x="466" y="76" class="m-acc" font-size="10.5">+</text>
+    <text x="484" y="103" class="m-acc" font-size="10.5">+</text>
+    <!-- Plant -->
+    <line x1="484" y1="84" x2="508" y2="84" class="d-acc" marker-end="url(#p20f2a)"/>
+    <rect x="510" y="66" width="84" height="36" rx="4" class="d-box"/>
+    <text x="552" y="81" class="m-math" font-size="11" text-anchor="middle">K</text>
+    <line x1="524" y1="85" x2="580" y2="85" class="m-line" stroke-width="1"/>
+    <text x="552" y="97" class="m-math" font-size="11" text-anchor="middle">s(s + 1)</text>
+    <line x1="594" y1="84" x2="622" y2="84" class="d-acc" marker-end="url(#p20f2a)"/>
+    <text x="618" y="74" class="m-math" font-size="11.5">C</text>
+    <!-- Outer unity feedback -->
+    <circle cx="606" cy="84" r="3" class="d-tap"/>
+    <path d="M606,84 L606,174 L376,174 L376,94" class="d-line" fill="none" marker-end="url(#p20f2k)"/>
+    <!-- Bottom summary box -->
+    <rect x="338" y="188" width="282" height="40" rx="4" class="m-panel-hi"/>
+    <text x="479" y="205" class="m-txt" font-size="11" text-anchor="middle">Φ(s) = K(1 + Kₜ s) / [s² + (1 + K·Kₜ)s + K]</text>
+    <text x="479" y="221" class="m-acc" font-size="10.5" text-anchor="middle">分母完全相同 · 分子多出一个闭环零点 z = −1/Kₜ</text>
+  </svg>
+  <figcaption><b>测速反馈与比例微分（PD）结构对照。</b>两者闭环特征方程一模一样，唯一差别在分子：测速反馈不引入闭环零点，PD 额外多出一个负实闭环零点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>/</mo><msub><mi>K</mi><mi>t</mi></msub></math></span>。</figcaption>
+</figure>
+
+<h3 id="s4">3.1 测速反馈（反馈校正）：给野马套根绳，纯粹增加阻尼</h3>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1228">20:28</a>输出冲得越猛，它的速度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mover accent="true"><mrow><mi>c</mi></mrow><mo>˙</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 就越大。测速反馈把输出求导乘系数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mi>t</mi></msub></math></span> 负反馈回来——老师打了个极形象的比喻：<em>“就像一匹野马跳得非常厉害，你从后面拿根绳子拽住，它跳得越猛你拽得越狠，阻尼一加它就跳不起来了。”</em></p>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1375">22:55</a>用 Mason 公式先算小闭环（即新开环）<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>G</mi><mo>'</mo><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>K</mi></mrow><mrow><mi>s</mi><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>K</mi><msub><mi>K</mi><mi>t</mi></msub><mo>)</mo></mrow></mfrac></math></span>，再写单位反馈闭环传函：</p>
+
+<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Φ</mo><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>K</mi></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>K</mi><msub><mi>K</mi><mi>t</mi></msub><mo>)</mo><mi>s</mi><mo>+</mo><mi>K</mi></mrow></mfrac></math></div>
+
+<p>代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mi>t</mi></msub><mo>=</mo><mn>0</mn><mo>.</mo><mn>2</mn><mn>1</mn><mn>6</mn></math></span>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>+</mo><mi>K</mi><msub><mi>K</mi><mi>t</mi></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span>。对比原系统一眼看出机理：<strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><msqrt><mrow><mn>1</mn><mn>0</mn></mrow></msqrt><mo>=</mo><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span> 丝毫未动，只把阻尼比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span> 从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn><mn>5</mn><mn>8</mn></math></span> 拉升到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mfrac><mrow><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></mrow><mrow><mn>2</mn><mo>×</mo><mspace width="0.25em"></mspace><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></mrow></mfrac><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>β</mo><mo>=</mo><mn>6</mn><msup><mn>0</mn><mo>∘</mo></msup></math></span>）</strong>！新极点为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>s</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>.</mo><mn>5</mn><mn>8</mn><mo>±</mo><mrow><mrow><mi>j</mi></mrow></mrow><mn>2</mn><mo>.</mo><mn>7</mn><mn>4</mn></math></span>，直接套纯二阶三公式：</p>
+
+<div class="mb plain"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>π</mo></mrow><mrow><mn>2</mn><mo>.</mo><mn>7</mn><mn>4</mn></mrow></mfrac><mo>=</mo><mn>1</mn><mo>.</mo><mn>1</mn><mn>5</mn><mspace width="1em"></mspace><mrow><mrow><mi>s</mi></mrow></mrow><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><mo>σ</mo><mo>%</mo><mo>=</mo><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo><mo>,</mo><mspace width="2em"></mspace><mspace width="0.25em"></mspace><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mo>.</mo><mn>5</mn></mrow><mrow><mn>1</mn><mo>.</mo><mn>5</mn><mn>8</mn></mrow></mfrac><mo>≈</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>.</mo><mn>2</mn><mspace width="1em"></mspace><mrow><mrow><mi>s</mi></mrow></mrow></math></div>
+
+<p>超调量从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>6</mn><mn>0</mn><mo>.</mo><mn>4</mn><mo>%</mo></math></span> 暴跌到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span>，调节时间从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>7</mn></math></span> s 缩到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>.</mo><mn>2</mn></math></span> s！老师特别叮嘱：测速反馈本质是<strong>增加阻尼</strong>，若原系统阻尼本就够大，就别再用它。</p>
+
+<h3 id="s5">3.2 比例加微分（PD，串联校正）：同极点，但多了个闭环零点</h3>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1651">27:31</a>PD 控制在误差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 后并联比例支路 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span> 与微分支路 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mi>t</mi></msub><mspace width="0.25em"></mspace><mi>s</mi></math></span>（即 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>G</mi><mi>c</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>K</mi><mi>t</mi></msub><mspace width="0.25em"></mspace><mi>s</mi></math></span>），写出开环与闭环传函：</p>
+
+<div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>Φ</mo><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>K</mi><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>K</mi><mi>t</mi></msub><mspace width="0.25em"></mspace><mi>s</mi><mo>)</mo></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>K</mi><msub><mi>K</mi><mi>t</mi></msub><mo>)</mo><mi>s</mi><mo>+</mo><mi>K</mi></mrow></mfrac></math></div>
+
+<p>代入 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mi>t</mi></msub><mo>=</mo><mn>0</mn><mo>.</mo><mn>2</mn><mn>1</mn><mn>6</mn></math></span>：分母与测速反馈<strong>分毫不差</strong>（同样极点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>s</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>.</mo><mn>5</mn><mn>8</mn><mo>±</mo><mrow><mrow><mi>j</mi></mrow></mrow><mn>2</mn><mo>.</mo><mn>7</mn><mn>4</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span>），但分子多了一个<strong>闭环零点</strong> <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>K</mi><mi>t</mi></msub></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>0</mn><mo>.</mo><mn>2</mn><mn>1</mn><mn>6</mn></mrow></mfrac><mo>≈</mo><mspace width="0.25em"></mspace><mo>−</mo><mn>4</mn><mo>.</mo><mn>6</mn><mn>3</mn></math></span>！</p>
+
+<div class="blk trap">
+  <span class="lbl">考研高频坑 · 有闭环零点时，绝不能直接套纯二阶三公式！</span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1741">29:01</a>许多同学看到分母相同，以为 PD 和测速反馈的超调、峰值时间一样——<span class="bad">大错！</span>附加闭环零点改变了阶跃响应各模态的加权系数（留数），必须改用教材表 3-7 的<strong>零极点法公式</strong>。</p>
+</div>
+
+<div class="ex">
+  <p class="ex-h"><span class="n">例 2</span><span class="ex-q"><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1787">29:47</a>用零极点法（表 3-7）计算上述 PD 系统（极点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>1</mn><mo>.</mo><mn>5</mn><mn>8</mn><mo>±</mo><mrow><mrow><mi>j</mi></mrow></mrow><mn>2</mn><mo>.</mo><mn>7</mn><mn>4</mn></math></span>，闭环零点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mo form="prefix">−</mo><mn>4</mn><mo>.</mo><mn>6</mn><mn>3</mn></math></span>）的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 与 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span>。</span></p>
+  <div class="sol">
+    <span class="lbl">思路：先在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>s</mi></math></span> 平面量出 5 段几何距离与 1 个仰角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>θ</mo></math></span> → 代入表 3-7 公式</span>
+    <p>由图（见下）读出几何参数：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>σ</mo><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>.</mo><mn>5</mn><mn>8</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>d</mi><mo>=</mo><mn>2</mn><mo>.</mo><mn>7</mn><mn>4</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>a</mi><mo>=</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>f</mi><mo>=</mo><mo>|</mo><mi>z</mi><mo>|</mo><mo>=</mo><mn>4</mn><mo>.</mo><mn>6</mn><mn>3</mn></math></span>，零点到极点距离 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>=</mo><msqrt><mrow><mo>(</mo><mn>4</mn><mo>.</mo><mn>6</mn><mn>3</mn><mo>−</mo><mn>1</mn><mo>.</mo><mn>5</mn><mn>8</mn><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>.</mo><mn>7</mn><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt><mo>≈</mo><mspace width="0.25em"></mspace><mn>4</mn><mo>.</mo><mn>1</mn><mn>0</mn></math></span>，零点仰望极点角度 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>θ</mo><mo>=</mo><mi mathvariant="normal">arctan</mi><mfrac><mrow><mn>2</mn><mo>.</mo><mn>7</mn><mn>4</mn></mrow><mrow><mn>4</mn><mo>.</mo><mn>6</mn><mn>3</mn><mo>−</mo><mn>1</mn><mo>.</mo><mn>5</mn><mn>8</mn></mrow></mfrac><mo>≈</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>7</mn><mn>3</mn></math></span> rad。</p>
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>π</mo><mo>−</mo><mo>θ</mo></mrow><mrow><mi>d</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mo>.</mo><mn>1</mn><mn>4</mn><mo>−</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>3</mn></mrow><mrow><mn>2</mn><mo>.</mo><mn>7</mn><mn>4</mn></mrow></mfrac><mo>≈</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>9</mn><mspace width="1em"></mspace><mrow><mrow><mi>s</mi></mrow></mrow></math></div>
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mfrac><mrow><mi>e</mi></mrow><mrow><mi>f</mi></mrow></mfrac><msup><mrow><mrow><mi>e</mi></mrow></mrow><mrow><mo form="prefix">−</mo><msub><mo>σ</mo><mn>1</mn></msub><mspace width="0.25em"></mspace><msub><mi>t</mi><mi>p</mi></msub></mrow></msup><mo>×</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo><mo>=</mo><mfrac><mrow><mn>4</mn><mo>.</mo><mn>1</mn><mn>0</mn></mrow><mrow><mn>4</mn><mo>.</mo><mn>6</mn><mn>3</mn></mrow></mfrac><msup><mrow><mrow><mi>e</mi></mrow></mrow><mrow><mo form="prefix">−</mo><mn>1</mn><mo>.</mo><mn>5</mn><mn>8</mn><mo>×</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>9</mn></mrow></msup><mo>×</mo><mspace width="0.25em"></mspace><mn>1</mn><mn>0</mn><mn>0</mn><mo>%</mo><mo>≈</mo><mspace width="0.25em"></mspace><mn>2</mn><mn>1</mn><mo>.</mo><mn>4</mn><mo>%</mo></math></div>
+    <div class="mb hl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mo>σ</mo><mn>1</mn></msub></mrow></mfrac><mrow><mo stretchy="true">(</mo><mn>3</mn><mo>+</mo><mi mathvariant="normal">ln</mi><mfrac><mrow><mi>a</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>+</mo><mi mathvariant="normal">ln</mi><mfrac><mrow><mi>e</mi></mrow><mrow><mi>f</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><mo>≈</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>.</mo><mn>1</mn><mspace width="1em"></mspace><mrow><mrow><mi>s</mi></mrow></mrow></math></div>
+    <p>验证：若没有零点，则 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>θ</mo><mo>=</mo><mn>0</mn></math></span>、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>/</mo><mi>f</mi><mo>→</mo><mspace width="0.25em"></mspace><mn>1</mn></math></span>，三公式立刻退回纯二阶系统！相比测速反馈（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mn>1</mn><mo>.</mo><mn>1</mn><mn>5</mn></math></span> s，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>=</mo><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span>），<strong>附加负实闭环零点使峰值时间靠前（响应更急），但超调量略增大（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mn>1</mn><mo>.</mo><mn>4</mn><mo>%</mo></math></span>）</strong>。</p>
+  </div>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 248" role="img" aria-label="零极点法几何图：标出原系统极点负0.5加减j3.12左移至负1.58加减j2.74的轨迹，以及PD新增闭环零点负4.63与极点构成的几何量a、d、e、f、sigma1和仰角theta">
+    <defs>
+      <marker id="p20f3k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="d-arrow"/>
+      </marker>
+      <marker id="p20f3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="d-arrow-a"/>
+      </marker>
+    </defs>
+    <rect x="8" y="8" width="624" height="232" rx="6" class="m-panel"/>
+    <!-- Left area: s-plane (origin at x=366, y=206; scale 65px per 1.0 unit -> z=-4.63 at 366-301=65; -1.58 at 263; -0.5 at 333.5; j2.74 at 206-150=56 (y scale 54px/unit)) -->
+    <line x1="28" y1="206" x2="394" y2="206" class="m-line" stroke-width="1.3" marker-end="url(#p20f3k)"/>
+    <line x1="366" y1="228" x2="366" y2="24" class="m-line" stroke-width="1.3" marker-end="url(#p20f3k)"/>
+    <text x="398" y="210" class="m-math" font-size="11.5">σ</text>
+    <text x="374" y="34" class="m-math" font-size="11.5">jω</text>
+    <text x="372" y="222" class="m-sub" font-size="10.5">O</text>
+
+    <!-- Original pole (-0.5, 3.12) -> (333.5, 38) -->
+    <line x1="328" y1="33" x2="339" y2="44" class="m-warn" stroke-width="2"/>
+    <line x1="339" y1="33" x2="328" y2="44" class="m-warn" stroke-width="2"/>
+    <text x="320" y="28" class="m-warn" font-size="10.5" text-anchor="end">原极点 (−0.5+j3.12)</text>
+    <!-- Shift arrow from original to new pole (263, 58) -->
+    <path d="M325,40 Q296,42 271,54" class="d-acc d-dash" fill="none" marker-end="url(#p20f3a)"/>
+
+    <!-- New pole (-1.58, 2.74) -> (263, 58) -->
+    <line x1="257" y1="52" x2="269" y2="64" class="m-acc" stroke-width="2.2"/>
+    <line x1="269" y1="52" x2="257" y2="64" class="m-acc" stroke-width="2.2"/>
+    <text x="255" y="45" class="m-acc" font-size="11" text-anchor="end">新极点 (−1.58+j2.74)</text>
+
+    <!-- Closed-loop zero z = -4.63 -> (65, 206) -->
+    <circle cx="65" cy="206" r="6" class="d-sum-a"/>
+    <text x="65" y="226" class="m-acc" font-size="11" text-anchor="middle">z = −4.63</text>
+
+    <!-- Triangle lines -->
+    <line x1="65" y1="206" x2="263" y2="58" class="m-acc" stroke-width="1.6"/>
+    <line x1="366" y1="206" x2="263" y2="58" class="m-good" stroke-width="1.6"/>
+    <line x1="263" y1="58" x2="263" y2="206" class="m-vio" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+    <!-- Angle theta arc at (65, 206) -->
+    <path d="M100,206 A35,35 0 0,0 93,185" fill="none" class="m-acc" stroke-width="1.4"/>
+    <text x="112" y="198" class="m-acc" font-size="11">θ=0.73 rad</text>
+
+    <!-- Dimension labels -->
+    <text x="150" y="124" class="m-acc" font-size="11">e = 4.10</text>
+    <text x="322" y="128" class="m-good" font-size="11">a = 3.16</text>
+    <text x="270" y="144" class="m-vio" font-size="11">d = 2.74</text>
+    <text x="315" y="222" class="m-vio" font-size="10.5" text-anchor="middle">σ₁ = 1.58</text>
+    <text x="190" y="222" class="m-sub" font-size="10.5" text-anchor="middle">f = 4.63（零点到原点）</text>
+
+    <!-- Right info card -->
+    <rect x="412" y="24" width="208" height="202" rx="5" class="m-panel-s"/>
+    <text x="516" y="46" class="m-txt" font-size="11.5" text-anchor="middle">表 3-7 零极点法速查</text>
+    <line x1="424" y1="56" x2="608" y2="56" class="m-thin"/>
+    <text x="424" y="78" class="m-acc" font-size="11">① 峰值时间（提前）：</text>
+    <text x="434" y="96" class="m-txt" font-size="11">tₚ = (π − θ) / d = 0.9 s</text>
+    <text x="424" y="122" class="m-warn" font-size="11">② 超调量（略增）：</text>
+    <text x="434" y="140" class="m-txt" font-size="11">σ% = (e/f)·exp(−σ₁·tₚ)</text>
+    <text x="434" y="156" class="m-txt" font-size="11">   = 21.4%（原 60.4%）</text>
+    <text x="424" y="182" class="m-good" font-size="11">③ 调节时间：</text>
+    <text x="434" y="200" class="m-txt" font-size="11">tₛ = [3+ln(a/d)+ln(e/f)]/σ₁</text>
+    <text x="434" y="216" class="m-txt" font-size="11">   ≈ 2.1 s（原 7 s）</text>
+  </svg>
+  <figcaption><b>零极点法把复杂解析推导变成“初中几何”。</b>加校正后极点明显左移，衰减加速；PD 独有的闭环零点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mo form="prefix">−</mo><mn>4</mn><mo>.</mo><mn>6</mn><mn>3</mn></math></span> 给出仰角 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>θ</mo><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mn>0</mn></math></span>，使 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mo>(</mo><mo>π</mo><mo>−</mo><mo>θ</mo><mo>)</mo><mo>/</mo><mi>d</mi></math></span> 靠前，同时因 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>/</mo><mi>f</mi></math></span> 与较小的 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span> 让超调比测速反馈略高。</figcaption>
+</figure>
+
+<h2 id="s6">四、为什么 PD 能稳住系统？Simulink 波形看穿“提前控制”</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=2210">36:50</a>测速反馈的机理很直白——增加阻尼；那比例加微分（PD）为什么也能大幅压低超调？老师在课上用 Simulink 对比了“纯比例”和“PD”加到被控对象前端的真实控制信号，一针见血：</p>
+
+<ul class="tight">
+  <li><strong>纯比例（晚刹车）</strong><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=2346">39:06</a>：驱动电机的信号只有误差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span>。上升阶段 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>&amp;</mo><mi>g</mi><mi>t</mi><mo>;</mo><mn>0</mn></math></span> 一直在猛踩油门；<strong>直到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>c</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 已经撞到稳态值 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn></math></span>、误差变负后，它才开始反向刹车！</strong>电机和火炮都有惯性，这时候刹车早来不及了，必然狠狠冲过头（超调 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>6</mn><mn>0</mn><mo>.</mo><mn>4</mn><mo>%</mo></math></span>）。</li>
+  <li><strong>PD 控制（提前刹车）</strong><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=2481">41:21</a>：驱动信号变成 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><msub><mi>K</mi><mi>t</mi></msub><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo></math></span>。上升阶段误差 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 正在剧烈下降，所以微分项 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mi>t</mi></msub><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>0</mn></math></span>！两者一叠加，<strong><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 在 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>t</mi><mo>≈</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>.</mo><mn>2</mn><mn>3</mn></math></span> s（输出刚爬到一半 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn><mn>2</mn></math></span>，离终点还远）就提前过零变负开始减速</strong>；回落时同理提前反向托住。</li>
+</ul>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 258" role="img" aria-label="双栏波形图对比：左为纯比例控制，误差e到c等于1时才过零，导致晚刹车与60.4%大超调；右为PD控制，因微分项K_t e_dot为负，合成控制信号u在输出刚过半时即提前过零刹车">
+    <defs>
+      <marker id="p20f4k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="d-arrow"/>
+      </marker>
+    </defs>
+
+    <!-- Left panel: Pure P -->
+    <rect x="8" y="8" width="306" height="242" rx="6" class="m-panel"/>
+    <text x="161" y="28" class="m-txt" font-size="12" text-anchor="middle">纯比例控制：到终点才刹车（控制不及时）</text>
+    <!-- Zero line at y=169.8, value 1 at y=102.2 -->
+    <line x1="38" y1="169.8" x2="304" y2="169.8" class="m-line" stroke-width="1.1" marker-end="url(#p20f4k)"/>
+    <line x1="38" y1="226" x2="38" y2="44" class="m-line" stroke-width="1.1" marker-end="url(#p20f4k)"/>
+    <line x1="38" y1="102.2" x2="300" y2="102.2" class="m-thin d-dash" stroke-width="1"/>
+    <text x="32" y="106" class="m-sub" font-size="10.5" text-anchor="end">1</text>
+    <text x="32" y="173" class="m-sub" font-size="10.5" text-anchor="end">0</text>
+    <text x="304" y="185" class="m-math" font-size="10.5" text-anchor="end">t</text>
+    <!-- Curves -->
+    <polyline fill="none" class="m-warn" stroke-width="2" points="38.0,169.8 46.7,166.6 55.5,157.6 64.2,144.2 72.9,128.1 81.7,111.1 90.4,94.9 99.1,80.9 107.9,70.2 116.6,63.6 125.3,61.2 134.1,63.0 142.8,68.2 151.5,76.2 160.3,85.8 169.0,96.1 177.7,106.0 186.5,114.6 195.2,121.1 203.9,125.3 212.7,126.9 221.4,126.0 230.1,122.9 238.9,118.2 247.6,112.4 256.3,106.2 265.1,100.2 273.8,94.9 282.5,90.9 291.3,88.3 300.0,87.2"/>
+    <polyline fill="none" class="m-acc" stroke-width="1.8" points="38.0,102.2 46.7,105.4 55.5,114.4 64.2,127.8 72.9,143.9 81.7,160.9 90.4,177.1 99.1,191.1 107.9,201.8 116.6,208.4 125.3,210.8 134.1,209.0 142.8,203.8 151.5,195.8 160.3,186.2 169.0,175.9 177.7,166.0 186.5,157.4 195.2,150.9 203.9,146.7 212.7,145.1 221.4,146.0 230.1,149.1 238.9,153.8 247.6,159.6 256.3,165.8 265.1,171.8 273.8,177.1 282.5,181.1 291.3,183.7 300.0,184.8"/>
+    <!-- Vertical marker at zero crossing t=0.55 -> x=86 -->
+    <line x1="86" y1="96" x2="86" y2="176" class="m-warn d-dash" stroke-width="1.2"/>
+    <circle cx="86" cy="169.8" r="3.5" class="m-fill-w"/>
+    <text x="150" y="56" class="m-warn" font-size="10.5">输出 c(t) 冲过 60.4%</text>
+    <text x="196" y="218" class="m-acc" font-size="10.5" text-anchor="middle">控制信号 u = e(t)</text>
+    <text x="196" y="236" class="m-warn" font-size="10.5" text-anchor="middle">c 到 1 时 e 才变负 → 刹不住！</text>
+
+    <!-- Right panel: PD -->
+    <rect x="326" y="8" width="306" height="242" rx="6" class="m-panel"/>
+    <text x="479" y="28" class="m-txt" font-size="12" text-anchor="middle">PD 控制：微分超前，半路提前刹车</text>
+    <line x1="348" y1="169.8" x2="616" y2="169.8" class="m-line" stroke-width="1.1" marker-end="url(#p20f4k)"/>
+    <line x1="348" y1="226" x2="348" y2="44" class="m-line" stroke-width="1.1" marker-end="url(#p20f4k)"/>
+    <line x1="348" y1="102.2" x2="610" y2="102.2" class="m-thin d-dash" stroke-width="1"/>
+    <text x="342" y="106" class="m-sub" font-size="10.5" text-anchor="end">1</text>
+    <text x="342" y="173" class="m-sub" font-size="10.5" text-anchor="end">0</text>
+    <text x="616" y="185" class="m-math" font-size="10.5" text-anchor="end">t</text>
+    <!-- Curves: c(t) good, e(t) thin acc, K_t de/dt vio dash, u(t)=e+de warn thick -->
+    <polyline fill="none" class="m-good" stroke-width="2" points="348.0,169.8 356.7,154.5 365.5,138.8 374.2,124.3 382.9,111.9 391.7,101.9 400.4,94.7 409.1,90.1 417.9,87.8 426.6,87.3 435.3,88.2 444.1,90.0 452.8,92.4 461.5,95.0 470.3,97.5 479.0,99.7 487.7,101.5 496.5,102.9 505.2,103.8 513.9,104.4 522.7,104.6 531.4,104.5 540.1,104.3 548.9,103.9 557.6,103.5 566.3,103.1 575.1,102.7 583.8,102.4 592.5,102.1 601.3,101.9 610.0,101.8"/>
+    <polyline fill="none" class="m-acc" stroke-width="1.4" points="348.0,102.2 356.7,117.5 365.5,133.2 374.2,147.7 382.9,160.1 391.7,170.1 400.4,177.3 409.1,181.9 417.9,184.2 426.6,184.7 435.3,183.8 444.1,182.0 452.8,179.6 461.5,177.0 470.3,174.5 479.0,172.3 487.7,170.5 496.5,169.1 505.2,168.2 513.9,167.6 522.7,167.4 531.4,167.5 540.1,167.7 548.9,168.1 557.6,168.5 566.3,168.9 575.1,169.3 583.8,169.6 592.5,169.9 601.3,170.1 610.0,170.2"/>
+    <polyline fill="none" class="m-vio" stroke-width="1.3" stroke-dasharray="4 3" points="348.0,201.4 356.7,203.9 365.5,202.8 374.2,199.3 382.9,194.1 391.7,188.3 400.4,182.5 409.1,177.2 417.9,172.7 426.6,169.2 435.3,166.7 444.1,165.1 452.8,164.4 461.5,164.3 470.3,164.7 479.0,165.5 487.7,166.4 496.5,167.3 505.2,168.2 513.9,169.0 522.7,169.7 531.4,170.2 540.1,170.5 548.9,170.7 557.6,170.8 566.3,170.7 575.1,170.6 583.8,170.5 592.5,170.3 601.3,170.2 610.0,170.0"/>
+    <polyline fill="none" class="m-warn" stroke-width="2" points="348.0,133.7 356.7,151.6 365.5,166.1 374.2,177.1 382.9,184.4 391.7,188.6 400.4,190.0 409.1,189.3 417.9,187.1 426.6,184.1 435.3,180.7 444.1,177.3 452.8,174.1 461.5,171.5 470.3,169.4 479.0,168.0 487.7,167.1 496.5,166.6 505.2,166.6 513.9,166.8 522.7,167.3 531.4,167.8 540.1,168.4 548.9,168.9 557.6,169.4 566.3,169.8 575.1,170.1 583.8,170.2 592.5,170.3 601.3,170.4 610.0,170.4"/>
+    <!-- Early brake marker at t=0.23 -> x=368 -->
+    <line x1="368" y1="133" x2="368" y2="176" class="m-good d-dash" stroke-width="1.2"/>
+    <circle cx="368" cy="169.8" r="3.5" class="m-fill-g"/>
+    <text x="488" y="80" class="m-good" font-size="10.5" text-anchor="middle">输出 c(t)（σ% 压至 21.4%）</text>
+    <text x="536" y="156" class="m-acc" font-size="10.5" text-anchor="middle">误差 e(t)</text>
+    <text x="546" y="198" class="m-vio" font-size="10.5" text-anchor="middle">微分 Kₜ·ė（虚线）</text>
+    <text x="498" y="216" class="m-warn" font-size="10.5" text-anchor="middle">总控制 u = e + Kₜ·ė</text>
+    <text x="479" y="236" class="m-good" font-size="10.5" text-anchor="middle">c 刚到 0.52 时 u 就先变负 → 提前刹车！</text>
+  </svg>
+  <figcaption><b>还原课堂 Simulink 仿真：PD 为什么能稳住系统？</b>因为微分信号的相位天然超前于位置误差，合成控制量 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>e</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><msub><mi>K</mi><mi>t</mi></msub><mover accent="true"><mrow><mi>e</mi></mrow><mo>˙</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo></math></span> 在输出远未到达稳态值时就提前过零变负开始减速，本质就是<strong>提前控制</strong>。</figcaption>
+</figure>
+
+<h2 id="s7">五、五种方案全景对比：调参 vs 改结构</h2>
+
+<p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=2663">44:23</a>把今天算过的五种方案放到同一张表和同一张图里，二阶系统改善性能的全局规律一目了然：</p>
+
+<div class="tbl-wrap">
+<table class="cmp">
+  <thead><tr><th>方案</th><th>类型</th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span></th><th>闭环零点</th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span> (s)</th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span></th><th><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> (s)</th><th>核心机理</th></tr></thead>
+  <tbody>
+    <tr><td>基准 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>1</mn><mn>0</mn></math></span></td><td>原系统</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>1</mn><mn>5</mn><mn>8</mn></math></span></td><td>无</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>0</mn><mn>1</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>6</mn><mn>0</mn><mo>.</mo><mn>4</mn><mo>%</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>7</mn><mo>.</mo><mn>0</mn></math></span></td><td>欠阻尼太晃</td></tr>
+    <tr><td>调参 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></math></span></td><td>调增益</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span></td><td>无</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>6</mn><mo>.</mo><mn>2</mn><mn>8</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>7</mn><mo>.</mo><mn>0</mn></math></span>（实约 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>4</mn><mo>.</mo><mn>3</mn></math></span>）</td><td>最佳阻尼，但极点实部受限</td></tr>
+    <tr><td>调参 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi><mo>=</mo><mn>0</mn><mo>.</mo><mn>0</mn><mn>9</mn></math></span></td><td>调增益</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>3</mn><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>6</mn><mn>7</mn></math></span></td><td>无</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>∞</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mn>1</mn><mo>.</mo><mn>0</mn></math></span></td><td>过阻尼平稳但太慢</td></tr>
+    <tr><td>测速反馈</td><td>反馈校正</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn><mn>0</mn></math></span></td><td>无</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>.</mo><mn>1</mn><mn>5</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>.</mo><mn>2</mn></math></span></td><td><strong>增加阻尼</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span> 不变）</td></tr>
+    <tr><td>比例加微分</td><td>串联校正</td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>3</mn><mo>.</mo><mn>1</mn><mn>6</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>5</mn><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo form="prefix">−</mo><mn>4</mn><mo>.</mo><mn>6</mn><mn>3</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>0</mn><mo>.</mo><mn>9</mn><mn>0</mn></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mn>1</mn><mo>.</mo><mn>4</mn><mo>%</mo></math></span></td><td><span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn><mo>.</mo><mn>1</mn></math></span></td><td><strong>提前控制</strong>（响应更急）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 274" role="img" aria-label="五种方案在0至8秒内的精确阶跃响应同图对比：K等于10剧烈振荡，K等于0.09极慢爬升，K等于0.5平稳但偏慢，测速反馈与PD校正均在2秒左右快速平稳进入正负5%误差带">
+    <defs>
+      <marker id="p20f5k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="d-arrow"/>
+      </marker>
+    </defs>
+    <rect x="8" y="8" width="624" height="258" rx="6" class="m-panel"/>
+    <text x="320" y="27" class="m-txt" font-size="12" text-anchor="middle">五种方案单位阶跃响应全景对比（0 ~ 8 s）</text>
+    <!-- 5% band: c=1.0 -> y=238 - (1.0/1.8)*202 = 125.8; 1.05 -> 120.2; 0.95 -> 131.4 -->
+    <rect x="56" y="120.2" width="556" height="11.2" class="m-bg-g"/>
+    <line x1="56" y1="125.8" x2="612" y2="125.8" class="m-thin d-dash" stroke-width="1"/>
+    <!-- Axes -->
+    <line x1="56" y1="238" x2="620" y2="238" class="m-line" stroke-width="1.2" marker-end="url(#p20f5k)"/>
+    <line x1="56" y1="242" x2="56" y2="34" class="m-line" stroke-width="1.2" marker-end="url(#p20f5k)"/>
+    <text x="48" y="42" class="m-math" font-size="11" text-anchor="end">c(t)</text>
+    <text x="620" y="226" class="m-math" font-size="11" text-anchor="end">t / s</text>
+    <text x="48" y="129" class="m-sub" font-size="10.5" text-anchor="end">1.0</text>
+    <text x="48" y="61" class="m-sub" font-size="10.5" text-anchor="end">1.6</text>
+    <text x="56" y="254" class="m-sub" font-size="10.5" text-anchor="middle">0</text>
+    <text x="195" y="254" class="m-sub" font-size="10.5" text-anchor="middle">2</text>
+    <text x="334" y="254" class="m-sub" font-size="10.5" text-anchor="middle">4</text>
+    <text x="473" y="254" class="m-sub" font-size="10.5" text-anchor="middle">6</text>
+    <text x="608" y="254" class="m-sub" font-size="10.5" text-anchor="middle">8</text>
+    <!-- Curves -->
+    <polyline fill="none" class="m-warn" stroke-width="1.5" stroke-dasharray="4 3" points="56.0,238.0 66.4,226.2 76.8,195.5 87.3,154.7 97.7,113.7 108.1,80.9 118.5,61.8 129.0,58.6 139.4,69.5 149.8,90.5 160.2,115.8 170.7,139.6 181.1,157.3 191.5,166.0 202.0,165.3 212.4,156.6 222.8,142.8 233.2,127.4 243.6,113.8 254.1,104.6 264.5,101.0 274.9,103.0 285.4,109.4 295.8,118.2 306.2,127.4 316.6,135.0 327.1,139.6 337.5,140.7 347.9,138.7 358.3,134.2 368.8,128.7 379.2,123.3 389.6,119.2 400.0,117.0 410.4,116.9 420.9,118.7 431.3,121.6 441.7,125.0 452.2,128.1 462.6,130.3 473.0,131.2 483.4,130.9 493.8,129.6 504.3,127.7 514.7,125.7 525.1,123.9 535.5,122.8 546.0,122.5 556.4,122.8 566.8,123.8 577.2,125.0 587.7,126.2 598.1,127.1 608.5,127.7 612.0,127.8"/>
+    <polyline fill="none" class="m-line" stroke-width="1.6" points="56.0,238.0 69.9,237.0 83.8,234.1 97.7,229.8 111.6,224.4 125.5,218.1 139.4,211.4 153.3,204.3 167.2,197.1 181.1,189.9 195.0,182.8 208.9,176.0 222.8,169.5 236.7,163.4 250.6,157.8 264.5,152.5 278.4,147.8 292.3,143.5 306.2,139.6 320.1,136.2 334.0,133.3 347.9,130.7 361.8,128.5 375.7,126.7 389.6,125.1 403.5,123.9 417.4,122.9 431.3,122.2 445.2,121.6 459.1,121.3 473.0,121.0 486.9,120.9 500.8,120.9 514.7,121.0 528.6,121.2 542.5,121.4 556.4,121.7 570.3,122.0 584.2,122.3 598.1,122.6 612.0,122.9"/>
+    <polyline fill="none" class="m-line" stroke-width="1.5" stroke-dasharray="2 3" opacity="0.7" points="56.0,238.0 69.9,237.8 83.8,237.3 97.7,236.5 111.6,235.5 125.5,234.3 139.4,233.0 153.3,231.6 167.2,230.0 181.1,228.5 195.0,226.8 208.9,225.2 222.8,223.5 236.7,221.8 250.6,220.1 264.5,218.4 278.4,216.7 292.3,215.0 306.2,213.3 320.1,211.7 334.0,210.0 347.9,208.4 361.8,206.8 375.7,205.3 389.6,203.7 403.5,202.2 417.4,200.7 431.3,199.2 445.2,197.8 459.1,196.4 473.0,195.0 486.9,193.6 500.8,192.3 514.7,191.0 528.6,189.7 542.5,188.4 556.4,187.2 570.3,186.0 584.2,184.8 598.1,183.6 612.0,182.5"/>
+    <polyline fill="none" class="m-vio" stroke-width="2.2" points="56.0,238.0 66.4,227.4 76.8,202.9 87.3,174.1 97.7,147.7 108.1,127.4 118.5,114.5 129.0,108.4 139.4,107.7 149.8,110.5 160.2,114.8 170.7,119.5 181.1,123.5 191.5,126.4 202.0,128.1 212.4,128.7 222.8,128.6 233.2,128.0 243.6,127.3 254.1,126.6 264.5,126.0 274.9,125.6 285.4,125.3 295.8,125.3 306.2,125.3 316.6,125.5 327.1,125.6 337.5,125.7 347.9,125.8 358.3,125.8 368.8,125.9 379.2,125.9 389.6,125.8 400.0,125.8 410.4,125.8 420.9,125.8 431.3,125.8 441.7,125.8 452.2,125.8 462.6,125.8 473.0,125.8 483.4,125.8 493.8,125.8 504.3,125.8 514.7,125.8 525.1,125.8 535.5,125.8 546.0,125.8 556.4,125.8 566.8,125.8 577.2,125.8 587.7,125.8 598.1,125.8 608.5,125.8 612.0,125.8"/>
+    <polyline fill="none" class="m-acc" stroke-width="2.2" points="56.0,238.0 66.4,199.5 76.8,162.5 87.3,133.1 97.7,113.5 108.1,103.4 118.5,101.1 129.0,104.0 139.4,109.6 149.8,116.0 160.2,121.6 170.7,125.9 181.1,128.5 191.5,129.7 202.0,129.7 212.4,129.0 222.8,128.0 233.2,127.0 243.6,126.2 254.1,125.6 264.5,125.2 274.9,125.1 285.4,125.2 295.8,125.3 306.2,125.5 316.6,125.6 327.1,125.8 337.5,125.8 347.9,125.9 358.3,125.9 368.8,125.9 379.2,125.8 389.6,125.8 400.0,125.8 410.4,125.8 420.9,125.8 431.3,125.8 441.7,125.8 452.2,125.8 462.6,125.8 473.0,125.8 483.4,125.8 493.8,125.8 504.3,125.8 514.7,125.8 525.1,125.8 535.5,125.8 546.0,125.8 556.4,125.8 566.8,125.8 577.2,125.8 587.7,125.8 598.1,125.8 608.5,125.8 612.0,125.8"/>
+    <!-- Legend box in upper right -->
+    <rect x="372" y="40" width="234" height="66" rx="4" class="m-panel-s"/>
+    <line x1="382" y1="54" x2="404" y2="54" class="m-warn" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="410" y="58" class="m-warn" font-size="10.5">K=10 原系统（σ%=60.4%, tₛ=7 s）</text>
+    <line x1="382" y1="70" x2="404" y2="70" class="m-vio" stroke-width="2.2"/>
+    <text x="410" y="74" class="m-vio" font-size="10.5">测速反馈（σ%=16.3%, tₛ=2.2 s）</text>
+    <line x1="382" y1="86" x2="404" y2="86" class="m-acc" stroke-width="2.2"/>
+    <text x="410" y="90" class="m-acc" font-size="10.5">PD 控制（σ%=21.4%, tₛ=2.1 s）</text>
+    <line x1="382" y1="100" x2="404" y2="100" class="m-line" stroke-width="1.6"/>
+    <text x="410" y="103" class="m-txt" font-size="10.5">K=0.5 最佳调参（平稳但慢）</text>
+    <text x="532" y="206" class="m-sub" font-size="10.5" text-anchor="middle">K=0.09（过阻尼，tₛ=31 s）</text>
+    <text x="598" y="144" class="m-good" font-size="10.5" text-anchor="end">±5% 误差带</text>
+  </svg>
+  <figcaption><b>调参“触顶”后，改结构实现性能跃升。</b>测速反馈与 PD 都把调节时间从 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>7</mn></math></span> s 压缩到 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>2</mn></math></span> s 左右，且大幅压低超调；工程上先调参，调不动再果断上校正。</figcaption>
+</figure>
+
+<div class="why">
+  <span class="lbl">测速反馈与 PD 同极点，考研和工程上怎么区分选用？</span>
+  <p>两者虽有相同的特征方程，但存在两处关键差异：① <strong>动态指标</strong>：测速反馈无闭环零点，超调更小（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>2</mn><mn>1</mn><mo>.</mo><mn>4</mn><mo>%</mo></math></span>）；PD 多了负实零点，上升更快、峰值时间更靠前；② <strong>稳态精度</strong>（<a href="../P022-线性系统的稳态误差（上）/index.html">线性系统的稳态误差（上）</a>详讲）：测速反馈会降低开环增益（由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>K</mi></math></span> 降为 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mfrac><mrow><mi>K</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>K</mi><msub><mi>K</mi><mi>t</mi></msub></mrow></mfrac></math></span>），会增大斜坡输入下的稳态误差；PD 不降低开环增益，因此不损害稳态精度。</p>
+</div>
+
+<div class="blk exam">
+  <span class="lbl">考研补充 · 改善二阶性能题型的两招速解</span>
+  <ol class="tight">
+    <li><strong>求测速系数 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>K</mi><mi>t</mi></msub></math></span></strong>：写出闭环特征方程 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>K</mi><msub><mi>K</mi><mi>t</mi></msub><mo>)</mo><mi>s</mi><mo>+</mo><mi>K</mi><mo>=</mo><mn>0</mn></math></span>，对照目标阻尼比 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msup><mo>ξ</mo><mo>∗</mo></msup></math></span> 直接解 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mn>1</mn><mo>+</mo><mi>K</mi><msub><mi>K</mi><mi>t</mi></msub><mo>=</mo><mn>2</mn><msup><mo>ξ</mo><mo>∗</mo></msup><msqrt><mrow><mi>K</mi></mrow></msqrt></math></span>，一步出数。</li>
+    <li><strong>辨析附加闭环零点影响</strong>：选择题高频考——增加负实闭环零点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>/</mo><mi>T</mi></math></span> 会<strong>减小阻尼作用</strong>，使 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span> 减小（加快）、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 增大；零点离虚轴越近，这种作用越明显。</li>
+  </ol>
+</div>
+
+<div class="blk ext">
+  <span class="lbl">知识拓展 · 本节只讲了 PD，为什么先不加 I（积分）？</span>
+  <p><a class="vts" href="https://www.bilibili.com/video/BV1F34y1h7so/?p=20&amp;t=1329">22:09</a>PID 控制里的 P（比例）管纠偏、D（微分）管提前刹车稳动态、I（积分）专门用来消除稳态误差（提升系统型别，见 <a href="../P022-线性系统的稳态误差（上）/index.html">线性系统的稳态误差（上）</a>），但积分会降低相位裕度、恶化动态甚至引起不稳定。所以本节专攻“快和稳”，先把 PD 拿出来单讲，到第 5 章（<a href="../P055-滞后超前与PID校正小结（上）/index.html">滞后超前与PID校正小结（上）</a>）再把完整 PID 串联校正合体。</p>
+</div>
+
+<div class="recall">
+  <span class="lbl">记忆入口 · 一眼回忆</span>
+  <h3>一条链</h3>
+  <div class="chain">
+    <span class="n"><b>只调 K</b> 极点实部锁死</span><span class="ar">→</span>
+    <span class="n"><b>改结构</b> 两种经典校正</span><span class="ar">→</span>
+    <span class="n"><b>测速反馈</b> 增阻尼·无零点</span><span class="ar">→</span>
+    <span class="n"><b>PD 控制</b> 提前刹车·多零点</span>
+  </div>
+  <h3>要背的</h3>
+  <ul class="tight">
+    <li><strong>欠阻尼三公式</strong>：<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub><mo>=</mo><mo>π</mo><mo>/</mo><msub><mo>ω</mo><mi>d</mi></msub></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>5</mn><mo>/</mo><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>)</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 仅由 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo></math></span> 决定；熟记 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn><mo>⇒</mo><mo>σ</mo><mo>%</mo><mo>=</mo><mn>4</mn><mo>.</mo><mn>3</mn><mn>3</mn><mo>%</mo></math></span>，<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn><mo>⇒</mo><mo>σ</mo><mo>%</mo><mo>=</mo><mn>1</mn><mn>6</mn><mo>.</mo><mn>3</mn><mo>%</mo></math></span>。</li>
+    <li><strong>测速反馈机理</strong>：反馈校正，<strong>增加阻尼</strong>（<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mo>ω</mo><mi>n</mi></msub></math></span> 不变，无闭环零点），<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 和 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub></math></span> 同步下降。</li>
+    <li><strong>PD 控制机理</strong>：串联校正，<strong>提前控制</strong>（微分超前提前刹车），与测速反馈同极点但多出闭环零点 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mi>z</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>/</mo><msub><mi>K</mi><mi>t</mi></msub></math></span>，导致 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>p</mi></msub></math></span> 更前、<span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo></math></span> 略大。</li>
+  </ul>
+  <h3>两个坑</h3>
+  <ul class="tight">
+    <li><strong>有闭环零点别硬套纯二阶三公式</strong>：PD 系统分子含 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>K</mi><mi>t</mi></msub><mspace width="0.25em"></mspace><mi>s</mi><mo>)</mo></math></span>，必须改用零极点法（表 3-7）计算。</li>
+    <li><strong>原系统阻尼已够大别乱加测速反馈</strong>：测速反馈专门治“低阻尼大超调”，阻尼本就大时再加只会把系统拖慢。</li>
+  </ul>
+</div>
+
+<div class="conn">
+  <div>
+    <div class="k">前置知识</div>
+    <ul>
+      <li><a href="../P016-一阶与过阻尼二阶系统上/index.html">一阶与过阻尼二阶系统上</a> 一阶与过阻尼二阶系统动态性能</li>
+      <li><a href="../P018-欠阻尼二阶系统动态性能上/index.html">欠阻尼二阶系统动态性能上</a> 欠阻尼二阶系统动态性能指标（上）</li>
+      <li><a href="../P019-欠阻尼二阶系统动态性能下/index.html">欠阻尼二阶系统动态性能下</a> 欠阻尼二阶系统极点分布规律（下）</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">接下来</div>
+    <ul>
+      <li><a href="../P021-高阶系统与稳定性分析下/index.html">高阶系统与稳定性分析下</a> 高阶系统主导极点与稳定性分析（下）</li>
+      <li><a href="../P022-线性系统的稳态误差（上）/index.html">线性系统的稳态误差（上）</a> 线性系统的稳态误差（静态误差）（上）</li>
+      <li><a href="../P055-滞后超前与PID校正小结（上）/index.html">滞后超前与PID校正小结（上）</a> 滞后–超前与 PID 校正小结</li>
+    </ul>
+  </div>
+  <div>
+    <div class="k">容易混</div>
+    <ul>
+      <li>测速反馈（不增零点、降开环增益） ↔ PD（增闭环零点、不降开环增益）</li>
+      <li>公式 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><msub><mi>t</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mo>.</mo><mn>5</mn><mo>/</mo><mo>(</mo><mo>ξ</mo><msub><mo>ω</mo><mi>n</mi></msub><mo>)</mo></math></span>（当 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>σ</mo><mo>%</mo><mo>&amp;</mo><mi>l</mi><mi>t</mi><mo>;</mo><mn>5</mn><mo>%</mo></math></span> 如 <span class="mi"><math xmlns="http://www.w3.org/1998/Math/MathML" class="texmath"><mo>ξ</mo><mo>=</mo><mn>0</mn><mo>.</mo><mn>7</mn><mn>0</mn><mn>7</mn></math></span> 时偏保守）</li>
+    </ul>
+  </div>
+</div>
+
+  <footer class="doc-foot"><span>卢京潮《自动控制原理》· 西北工业大学 · 第 20 讲</span><a href="../P019-欠阻尼二阶系统动态性能下/index.html">← P019</a><a href="../index.html">全部目录</a><a href="../P021-高阶系统与稳定性分析下/index.html">P021 →</a></footer>
   </article>
+  <aside class="toc">
+    <div class="toc-t">本节骨架</div>
+    <a href="#s1">一、课前回顾：二阶系统动态性能的“底牌”</a>
+    <a href="#s2">二、第一条路：只调开环增益 K（有效，但有天花板）</a>
+    <a href="#s3">三、改结构两大经典措施：测速反馈 vs 比例微分（PD）</a>
+    <a class="sub" href="#s4">3.1 测速反馈（反馈校正）：给野马套根绳，纯粹增加阻尼</a>
+    <a class="sub" href="#s5">3.2 比例加微分（PD，串联校正）：同极点，但多了个闭环零点</a>
+    <a href="#s6">四、为什么 PD 能稳住系统？Simulink 波形看穿“提前控制”</a>
+    <a href="#s7">五、五种方案全景对比：调参 vs 改结构</a>
+  </aside>
 </div>
 </body>
 </html>
