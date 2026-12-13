@@ -5,11 +5,13 @@
 
 ## 站点结构
 
-    /                      入口页（两门课 + 手机阅读说明）
+    /                      入口页（三门课 + 手机阅读说明）
     /gaoshu/               高等数学 · 149 页 · 13 章
-    /zikong/               自动控制原理 · 12 页（持续更新中）
+    /zikong/               自动控制原理 · 80 页 · 8 章
+    /english/              考研英语 · 单词学习（6,548 词）+ 语法（预留）
 
-每门课下按课次分页：`P001-映射/index.html`、`P002-…/index.html` …
+数学课按课次分页：`P001-映射/index.html`、`P002-…/index.html` …
+英语模块是单页应用：`index.html`（栏目）/ `words.html`（词表）/ `word.html?w=`（详情）/ `read.html`（连续阅读）。
 
 ## 为什么是分页而不是「整本一个文件」
 
@@ -47,6 +49,35 @@
 `notebuild.py` 依赖 Playwright 做窄屏实测标记，需用装了 Playwright 的解释器
 （`D:/Dev/Languages/python/Python314/python.exe`）。没有 Playwright 时会静默跳过标记，
 不影响构建成功。
+
+## 考研英语模块
+
+```
+english/
+  index.html      栏目页（单词学习 / 语法学习）
+  words.html      词表：列表 · 网格 · 搜索 · 分组筛选 · 导入
+  word.html?w=    单词详情（六节：认识 → 场景 → 搭配 → 辨析 → 词根 → 测试）
+  read.html       连续阅读：全部详情串成一条滚动序列，无限加载
+  assets/base.css 设计系统（与数学课同一套令牌，词头用衬线体）
+  assets/app.js   数据加载 / 导入解析 / 自动出题 / 渐进渲染
+  data/words.js   词库（构建产物）
+  data/details.js 精讲内容（人工撰写，按 word 索引）
+```
+
+**数据来源**：[`3056810551/2027-kaoyan-english-redbook-json`](https://github.com/3056810551/2027-kaoyan-english-redbook-json)（2027 红宝书正序版，MIT）+ [ECDICT](https://github.com/skywind3000/ECDICT)（音标，MIT）。
+
+- 机器可读版共 **6,548 个去重词**（必考词 1,856 / 基础词 2,500 / 简单基础词 1,178 / 超纲词 1,014）。
+- 红宝书标称 7,799 词，差额主要是 PDF 提取时未单独拆出的派生词与词组。缺的词可通过页面上的**导入**功能补齐。
+- 音标采用 ECDICT 的拼读记法（`ˈ` 重音、`ː` 长音），与教材 IPA 略有差异；查不到音标的词会显式留空，不编造。
+
+**构建**（源数据在工作盘 `E:\Desktop\atlas\英语素材\_data`，不进仓库）：
+
+    python E:\Desktop\atlas\英语素材\_build\build_words.py
+    python E:\Desktop\atlas\英语素材\_build\syntax.py     # 全部内联脚本 node --check
+    python E:\Desktop\atlas\英语素材\_build\shot.py       # Playwright 桌面/移动/深色验收
+
+**导入格式**：JSON 数组（`{word, meaning}`）、CSV、或每行 `word 释义` 的 TXT。
+导入结果存 localStorage，与内置词库合并，不上传任何数据。
 
 ## 不发布的内容
 

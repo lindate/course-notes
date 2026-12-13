@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>单词详情 · 考研英语</title>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <nav class="crumb">
+      <a href="../index.html">课程笔记</a>
+      <span class="sep">/</span>
+      <a href="index.html">考研英语</a>
+      <span class="sep">/</span>
+      <a href="words.html">单词学习</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="btn" id="lnk-read" href="read.html">连续阅读</a>
+  </div>
+</header>
+
+<main class="wrap-narrow detail" id="main">
+  <noscript><p class="ph">本页需要 JavaScript 才能显示单词详情。</p></noscript>
+</main>
+
+<div class="wrap-narrow" style="padding-bottom:60px">
+  <nav class="dnav" id="dnav" hidden>
+    <a id="prev" class="prev" href="#"><span class="k">上一个</span><span class="v">—</span></a>
+    <a id="next" class="next" href="#"><span class="k">下一个</span><span class="v">—</span></a>
+  </nav>
+</div>
+
+<footer class="foot">
+  内容结构：认识单词 → 场景联想 → 高频搭配 → 近义辨析 → 词根词缀 → 互动测试
+</footer>
+
+<script src="data/words.js"></script>
+<script src="data/details.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var E = window.ENG;
+  var main = document.getElementById("main");
+  var params = new URLSearchParams(location.search);
+  var key = E.norm(params.get("w") || "");
+  var w = E.find(key);
+
+  if (!w) {
+    main.innerHTML = '<div class="headword"><h1 style="font-size:1.5rem">没有找到这个词</h1>' +
+      '<p class="lead" style="margin-top:12px">' +
+      '地址里的 <code>w</code> 参数是 <b>' + E.esc(key || "（空）") + '</b>，词库里没有对应条目。' +
+      ' <a href="words.html" style="color:var(--acc)">回到单词列表</a>。</p></div>';
+    return;
+  }
+
+  var D = E.detail(key);
+  var ALL = E.all();
+  var idx = ALL.indexOf(w);
+  var prev = idx > 0 ? ALL[idx - 1] : null;
+  var next = idx >= 0 && idx < ALL.length - 1 ? ALL[idx + 1] : null;
+
+  document.title = w.w + " · 考研英语";
+
+  /* ---------- 1. 认识单词 ---------- */
+  var h = '<header class="headword">';
+  h += "<h1>" + E.esc(w.w) + "</h1>";
+  h += '<div class="phon">';
+  h += w.ph ? "<span>/" + E.esc(w.ph) + "</span>" : "<span>（暂无音标）</span>";
+  h += '<span class="spk" id="spk" role="button" tabindex="0" aria-label="朗读">🔊 听发音</span>';
+  h += "</div>";
+  h += '<div class="tags">';
+  (w.units || []).forEach(function (u) { h += '<span class="tag">' + E.esc(u) + "</span>"; });
+  h += "</div>";
+  h += "</header>";
+
+  /* 核心概念 */
+  h += '<section class="sec">';
+  h += '<div class="sec-h"><span class="no">01</span><h2>认识单词</h2>' +
+       '<span class="note">' + (D ? "精讲" : "基础") + "</span></div>";
+
+  h += '<p class="lead">' + (D && D.core ? D.core : "先记住它最核心的意思：<strong>" +
+       E.esc(E.primaryDef(w)) + "</strong>。") + "</p>";
+
+  h += '<div class="defs" style="margin-top:18px">';
+  (w.defs || []).forEach(function (d) {
+    h += '<div class="def"><span class="p">' + E.esc(d.pos || "—") + "</span>" +
+         '<span class="d">' + E.esc(d.def) + "</span></div>";
+  });
+  h += "</div>";
+
+  if (D && D.break && D.break.length) {
+    h += '<div class="syl" style="margin-top:16px">';
+    D.break.forEach(function (s, i) {
+      h += '<span class="' + (i === (D.stress || 0) ? "st" : "") + '">' + E.esc(s) + "</span>";
+    });
+    h += "</div>";
+    h += '<p class="lead" style="font-size:.84rem;color:var(--ink-3);margin-top:9px">' +
+         "发音拆解：实线框是重读音节。跟着音标读两遍，再回到拼写上找对应关系。</p>";
+  }
+  h += "</section>";
+
+  /* ---------- 2. 场景联想 ---------- */
+  h += '<section class="sec">';
+  h += '<div class="sec-h"><span class="no">02</span><h2>场景联想记忆</h2></div>';
+  if (D && D.scenes && D.scenes.length) {
+    h += '<div class="scenes">';
+    D.scenes.forEach(function (s) {
+      h += '<article class="scene">';
+      h += '<div class="art">' + E.art(s.k) + "</div>";
+      h += '<div class="body">';
+      h += "<h3>" + E.esc(s.t) + "</h3>";
+      h += '<div class="en">' + s.en + "</div>";
+      h += '<div class="zh">' + E.esc(s.zh) + "</div>";
+      h += '<div class="note">' + s.n + "</div>";
+      h += "</div></article>";
+    });
+    h += "</div>";
+  } else {
+    h += '<div class="ph"><b>本节结构已预留。</b>每个场景由五部分组成：' +
+         "场景名称 → 配图 → 英文例句（句中目标词加粗/高亮）→ 中文翻译 → 场景解释（说明这个词在这个语境里为什么这么用）。" +
+         "<br>该词暂未收录精讲场景，可以在 <code>data/details.js</code> 里补一条即可生效。</div>";
+  }
+  h += "</section>";
+
+  /* ---------- 3. 高频搭配 ---------- */
+  h += '<section class="sec">';
+  h += '<div class="sec-h"><span class="no">03</span><h2>高频搭配</h2>' +
+       '<span class="note">考研阅读与写作常客</span></div>';
+  if (D && D.colloc && D.colloc.length) {
+    h += '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>英语搭配</th><th>中文意思</th></tr></thead><tbody>';
+    D.colloc.forEach(function (c) {
+      h += "<tr><td>" + E.esc(c[0]) + "</td><td>" + E.esc(c[1]) + "</td></tr>";
+    });
+    h += "</tbody></table></div>";
+    if (D.collocNote) h += '<p class="lead" style="font-size:.84rem;margin-top:12px">' + D.collocNote + "</p>";
+  } else {
+    h += '<div class="ph"><b>本节结构已预留：两列表格（英语搭配 / 中文意思）。</b>' +
+         "按「动词 + 介词」「形容词 + 名词」「固定短语」三类挑最高频的 4~6 条，不是越多越好。</div>";
+  }
+  h += "</section>";
+
+  /* ---------- 4. 近义辨析 ---------- */
+  h += '<section class="sec">';
+  h += '<div class="sec-h"><span class="no">04</span><h2>近义词与相关词辨析</h2></div>';
+  if (D && D.confuse && D.confuse.length) {
+    h += '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>词</th><th>区别</th></tr></thead><tbody>';
+    D.confuse.forEach(function (c) {
+      h += "<tr><td>" + E.esc(c.w) + "</td><td>" + c.diff + "</td></tr>";
+    });
+    h += "</tbody></table></div>";
+  } else {
+    h += '<div class="ph"><b>本节结构已预留。</b>优先比较「看起来像、意思不同」的词（如 affect / effect），' +
+         "其次才是同义词。表格两列：词 / 区别（用一句话说清使用场景的差别）。没有必要就不强行扩展。</div>";
+  }
+  h += "</section>";
+
+  /* ---------- 5. 词根词缀 ---------- */
+  h += '<section class="sec">';
+  h += '<div class="sec-h"><span class="no">05</span><h2>词根词缀记忆</h2></div>';
+  if (D && D.roots && D.roots.length) {
+    h += '<div class="roots">';
+    D.roots.forEach(function (r) {
+      h += '<div class="root"><span class="rpart">' + E.esc(r.p) + '</span><span class="rtxt">' + r.t + "</span></div>";
+    });
+    h += "</div>";
+    if (D.family && D.family.length) {
+      h += '<div class="wordfam">';
+      D.family.forEach(function (f) {
+        var t = E.find(f);
+        h += t
+          ? '<a href="word.html?w=' + encodeURIComponent(t.k) + '">' + E.esc(t.w) + "</a>"
+          : '<a href="words.html" style="opacity:.55">' + E.esc(f) + "</a>";
+      });
+      h += "</div>";
+    }
+  } else {
+    h += '<div class="ph"><b>本节结构已预留。</b>拆成「前缀 + 词根 + 后缀」三段，' +
+         "每段写清含义与该词的对应关系，再列出 2~4 个同族词。没有明确词源的词不要硬编。</div>";
+  }
+  h += "</section>";
+
+  /* ---------- 6. 互动测试 ---------- */
+  h += '<section class="sec">';
+  h += '<div class="sec-h"><span class="no">06</span><h2>互动测试</h2>' +
+       '<span class="note">' + (D && D.quiz ? "3~5 题" : "自动生成") + "</span></div>";
+  var qs = (D && D.quiz && D.quiz.length) ? D.quiz : E.autoQuiz(w);
+  if (qs.length) {
+    h += E.quizHTML(qs, "d");
+    h += '<p class="lead" style="font-size:.82rem;color:var(--ink-3);margin-top:14px">' +
+         "选完即时批改；每道题下面会说明为什么，而不是只给答案。</p>";
+  } else {
+    h += '<div class="ph"><b>本节结构已预留：3~5 道题。</b>题型可为选词、填空、判断词性、英译中、中译英、近义词辨析。</div>';
+  }
+  h += "</section>";
+
+  /* ---------- 底部导航 ---------- */
+  main.innerHTML = h;
+
+  // 交互：批改
+  E.bindQuiz(main);
+
+  // 朗读
+  var spk = document.getElementById("spk");
+  function speak() {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(w.w);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  spk.addEventListener("click", speak);
+  spk.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); speak(); } });
+
+  // 上下篇
+  var dnav = document.getElementById("dnav");
+  if (prev) {
+    var p = document.getElementById("prev");
+    p.href = "word.html?w=" + encodeURIComponent(prev.k);
+    p.querySelector(".v").textContent = prev.w;
+    dnav.hidden = false;
+  }
+  if (next) {
+    var n = document.getElementById("next");
+    n.href = "word.html?w=" + encodeURIComponent(next.k);
+    n.querySelector(".v").textContent = next.w;
+    dnav.hidden = false;
+  }
+  if (prev) document.getElementById("prev").style.visibility = "visible";
+
+  // 连续阅读定位到这个单词
+  document.getElementById("lnk-read").href = "read.html?w=" + encodeURIComponent(w.k);
+
+  // 键盘左右翻词
+  document.addEventListener("keydown", function (e) {
+    if (e.target.matches("input,textarea")) return;
+    if (e.key === "ArrowLeft" && prev) location.href = "word.html?w=" + encodeURIComponent(prev.k);
+    if (e.key === "ArrowRight" && next) location.href = "word.html?w=" + encodeURIComponent(next.k);
+  });
+})();
+</script>
+</body>
+</html>

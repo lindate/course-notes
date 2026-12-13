@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="单词学习">
+<title>单词学习 · 考研英语</title>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <nav class="crumb">
+      <a href="../index.html">课程笔记</a>
+      <span class="sep">/</span>
+      <a href="index.html">考研英语</a>
+      <span class="sep">/</span>
+      <b>单词学习</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="btn-import">导入词表</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="tools">
+      <label class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="搜单词或中文释义…" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="seg" id="seg" role="tablist" aria-label="视图">
+        <button role="tab" data-view="list" aria-selected="true">列表</button>
+        <button role="tab" data-view="grid" aria-selected="false">网格</button>
+      </div>
+      <select class="sel" id="unit" aria-label="单元"></select>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="分组"></div>
+
+    <div class="meta-line">
+      <span id="count">—</span>
+      <span class="dot"></span>
+      <span id="src">2027 红宝书正序版</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" style="padding-bottom:110px">
+  <div id="host" class="list"></div>
+  <div class="empty" id="empty" hidden>没有匹配的单词。换个关键词，或把分组切回「全部」。</div>
+</main>
+
+<a class="fab" href="read.html" id="fab">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  连续阅读
+</a>
+
+<!-- 导入弹层 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="box">
+    <h2 id="mtitle">导入词表</h2>
+    <p>支持三种格式，导入后会与内置词库合并，存在本机浏览器里。</p>
+    <label class="drop" id="drop">
+      <b>点击选择文件，或把文件拖到这里</b>
+      <span>JSON（数组或 {"words":[…]}）· CSV · TXT（每行「word 释义」）</span>
+      <input type="file" id="file" accept=".json,.csv,.txt,application/json,text/plain" hidden>
+    </label>
+    <p style="margin-top:6px">也可以直接粘贴：</p>
+    <textarea id="paste" placeholder="abandon  v. 放弃，抛弃&#10;ability  n. 能力，才能&#10;…"></textarea>
+    <div class="msg" id="msg"></div>
+    <div class="acts">
+      <button class="btn" id="btn-clear" type="button">清空已导入</button>
+      <button class="btn" id="btn-close" type="button">关闭</button>
+      <button class="btn primary" id="btn-parse" type="button">解析并导入</button>
+    </div>
+  </div>
+</div>
+
+<script src="data/words.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var E = window.ENG;
+  var host = document.getElementById("host");
+  var emptyEl = document.getElementById("empty");
+  var countEl = document.getElementById("count");
+  var unitSel = document.getElementById("unit");
+  var chipsEl = document.getElementById("chips");
+  var segEl = document.getElementById("seg");
+
+  var state = {
+    q: "",
+    group: "全部",
+    unit: "",
+    view: localStorage.getItem("eng.view") || (window.innerWidth < 560 ? "grid" : "list")
+  };
+
+  var base = E.all();
+
+  /* ---------- 分组 ---------- */
+  var groups = ["全部", "必考词", "基础词", "简单基础词", "超纲词"];
+  if (E.importedCount()) groups.push("导入");
+
+  function groupCount(g) {
+    if (g === "全部") return base.length;
+    return base.filter(function (w) { return w.group === g; }).length;
+  }
+
+  chipsEl.innerHTML = groups.map(function (g) {
+    return '<button class="chip" data-g="' + g + '" aria-pressed="' + (g === "全部") + '">' +
+      E.esc(g) + (g === "全部" ? " " : " <span style=\"opacity:.6\">" + groupCount(g) + "</span>") +
+      "</button>";
+  }).join("");
+
+  chipsEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.group = b.getAttribute("data-g");
+    state.unit = "";
+    chipsEl.querySelectorAll(".chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", c === b ? "true" : "false");
+    });
+    rebuildUnits();
+    render();
+  });
+
+  /* ---------- 单元下拉 ---------- */
+  function rebuildUnits() {
+    var pool = base.filter(function (w) {
+      return state.group === "全部" || w.group === state.group;
+    });
+    var seen = {}, list = [];
+    pool.forEach(function (w) {
+      (w.units || []).forEach(function (u) {
+        if (!seen[u]) { seen[u] = 1; list.push(u); }
+      });
+    });
+    unitSel.innerHTML = '<option value="">全部单元</option>' +
+      list.map(function (u) { return '<option value="' + E.esc(u) + '">' + E.esc(u) + "</option>"; }).join("");
+    unitSel.value = state.unit;
+  }
+
+  unitSel.addEventListener("change", function () {
+    state.unit = unitSel.value;
+    render();
+  });
+
+  /* ---------- 视图切换 ---------- */
+  function syncSeg() {
+    segEl.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-view") === state.view ? "true" : "false");
+    });
+  }
+  segEl.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    state.view = b.getAttribute("data-view");
+    localStorage.setItem("eng.view", state.view);
+    syncSeg();
+    render();
+  });
+
+  /* ---------- 搜索 ---------- */
+  var doSearch = E.debounce(function (v) {
+    state.q = E.norm(v);
+    render();
+  }, 140);
+
+  document.getElementById("q").addEventListener("input", function (e) { doSearch(e.target.value); });
+
+  /* ---------- 渲染 ---------- */
+  function filtered() {
+    var q = state.q;
+    return base.filter(function (w) {
+      if (state.group !== "全部" && w.group !== state.group) return false;
+      if (state.unit && (w.units || []).indexOf(state.unit) < 0) return false;
+      if (!q) return true;
+      if (w.k.indexOf(q) === 0) return true;
+      if (w.k.indexOf(q) >= 0) return true;
+      for (var i = 0; i < w.defs.length; i++) {
+        if (w.defs[i].def.toLowerCase().indexOf(q) >= 0) return true;
+      }
+      return false;
+    });
+  }
+
+  function render() {
+    var items = filtered();
+    countEl.textContent = items.length === base.length
+      ? "共 " + base.length.toLocaleString("en-US") + " 个单词"
+      : "筛出 " + items.length.toLocaleString("en-US") + " / " + base.length.toLocaleString("en-US") + " 个";
+
+    if (!items.length) {
+      host.innerHTML = "";
+      emptyEl.hidden = false;
+      return;
+    }
+    emptyEl.hidden = true;
+    E.mountList(host, items, state.view, { batch: state.view === "grid" ? 90 : 140 });
+  }
+
+  /* ---------- 导入 ---------- */
+  var modal = document.getElementById("modal");
+  var msg = document.getElementById("msg");
+  var paste = document.getElementById("paste");
+  var fileInput = document.getElementById("file");
+
+  function openModal() { modal.classList.add("show"); msg.textContent = ""; msg.className = "msg"; }
+  function closeModal() { modal.classList.remove("show"); }
+
+  document.getElementById("btn-import").addEventListener("click", openModal);
+  document.getElementById("btn-close").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+
+  var drop = document.getElementById("drop");
+  drop.addEventListener("click", function () { fileInput.click(); });
+  ["dragover", "dragenter"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function (e) {
+    var f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) readFile(f);
+  });
+  fileInput.addEventListener("change", function () {
+    if (fileInput.files[0]) readFile(fileInput.files[0]);
+  });
+
+  function readFile(f) {
+    var r = new FileReader();
+    r.onload = function () { doImport(String(r.result), f.name); };
+    r.readAsText(f, "utf-8");
+  }
+
+  function doImport(text, filename) {
+    try {
+      var list = E.parseImport(text, filename || "");
+      var added = E.importWords(list);
+      msg.className = "msg ok";
+      msg.textContent = "解析到 " + list.length + " 个词，新增 " + added + " 个（重复的已跳过）。";
+      if (groups.indexOf("导入") < 0) { groups.push("导入"); rebuildChips(); }
+      base = E.all();
+      rebuildUnits();
+      render();
+    } catch (err) {
+      msg.className = "msg err";
+      msg.textContent = "导入失败：" + (err && err.message ? err.message : "格式无法识别");
+    }
+  }
+
+  function rebuildChips() {
+    chipsEl.innerHTML = groups.map(function (g) {
+      return '<button class="chip" data-g="' + g + '" aria-pressed="' + (g === state.group) + '">' +
+        E.esc(g) + "</button>";
+    }).join("");
+  }
+
+  document.getElementById("btn-parse").addEventListener("click", function () {
+    if (!paste.value.trim()) { msg.className = "msg err"; msg.textContent = "先粘贴内容，或选择文件。"; return; }
+    doImport(paste.value, "");
+  });
+
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    E.clearImported();
+    base = E.all();
+    state.group = state.group === "导入" ? "全部" : state.group;
+    rebuildChips();
+    rebuildUnits();
+    render();
+    msg.className = "msg";
+    msg.textContent = "已清空本机导入的词。";
+  });
+
+  /* ---------- 启动 ---------- */
+  syncSeg();
+  rebuildUnits();
+  render();
+})();
+</script>
+</body>
+</html>
