@@ -2285,6 +2285,499 @@ window.DETAILS = {
                "remain 只能用于否定"], a: 0, kind: "辨析",
         why: "remain a mystery（仍是个谜）、remain silent 都是状态延续，用 remain 更自然；stay at a hotel 是人停留。B 反了；D 不成立。" }
     ]
-  }
+  },
+  "remark": {
+    core: "<strong>顺口说一句</strong>——评论、谈论。它比 say 正式，比 statement 轻；可以先是一个念头，再是一句出声的话。",
+    use: [
+      "作名词最常用复数：<b>opening remarks</b>（开场致辞）、<b>closing remarks</b>（闭幕辞）。",
+      "<b>remark on / upon sth</b>：就某事发表看法，介词不能省。",
+      "<b>remark that…</b>：接从句，多是「注意到之后说出来」，译作「他指出」比「他评论」更贴。"
+    ],
+    colloc: [
+      ["make a remark", "说一句话／发表看法"],
+      ["opening remarks", "开场致辞"],
+      ["remark on sth", "就某事发表看法"],
+      ["a casual remark", "随口一说"]
+    ],
+    collocNote: "<b>remark</b> 的动作有两步：先注意到，再说出来。所以 remark that 常译成「他指出／他注意到」，而不是「他评论」——评论是 comment，带评价色彩。",
+    confuse: [
+      { w: "comment", diff: "comment 更偏「公开评价」，常带立场（comment on the decision）；remark 更轻，只是「说了一句」。" },
+      { w: "state", diff: "state 是正式、完整地陈述（state one's position），不含「随口」；remark 往往是即兴的一句。" }
+    ],
+    quiz: [
+      { q: "The minister remarked <code>______</code> the poor turnout at the rally.",
+        opts: ["on", "at", "to", "for"], a: 0, kind: "搭配",
+        why: "固定搭配 <b>remark on / upon sth</b>，表示「就某事发表看法」。at、to、for 都不能与 remark 构成这个意思；to 只有 remark to sb（对某人说）这一种用法，后面接人。" },
+      { q: "remark 与 comment 的差别是：",
+        opts: ["remark 更轻，只是「说了一句」；comment 偏公开评价，常带立场",
+               "comment 只能作名词",
+               "两者完全同义",
+               "remark 只能用于否定句"], a: 0, kind: "辨析",
+        why: "remark 的核心是「说」，comment 的核心是「评」。新闻里 comment on the issue 是「就议题表态」，remark 更像「他顺口提到」。B 错，comment 也作动词；C 错，语义与语域都不同；D 是编造的。" }
+    ]
+  },
+
+  "remember": {
+    core: "<strong>把过去的画面调回来</strong>——记得、想起。它不负责「存进去」，只负责「取得出」。",
+    use: [
+      "<b>remember doing</b>：记得做过（动作已发生）；<b>remember to do</b>：记得要去做（动作还没做）。这一对是最高频考点。",
+      "接从句可以省略 that：<b>I remember he was there.</b>",
+      "否定式 <b>I don't remember doing</b> 比 I forget doing 更自然——「不记得」是状态，「忘了」是事件。"
+    ],
+    colloc: [
+      ["remember to do", "记得去做（未做）"],
+      ["remember doing", "记得做过（已做）"],
+      ["remember sb doing", "记得某人做过"],
+      ["as far as I remember", "据我所记得"]
+    ],
+    collocNote: "与 <b>memorize</b> 分工明确：memorize 是「背进去」（过程），remember 是「取得出」（结果）。所以「我背了但记不住」= I memorized it but can't remember it. 两个词不能互换。",
+    confuse: [
+      { w: "memorize", diff: "memorize 是输入过程（背单词、背号码）；remember 是提取结果。背了不等于记得，记得也不一定背过。" },
+      { w: "remind", diff: "方向相反：remember 是自己想起来，remind 是让别人想起来。remember 不带「被提醒的人」这个宾语。" }
+    ],
+    quiz: [
+      { q: "I clearly remember <code>______</code> the door before I left.",
+        opts: ["locking", "to lock", "lock", "locked"], a: 0, kind: "语法",
+        why: "「记得做过某事」用 <b>remember doing</b>，动作已发生，用动名词。to lock 是「记得要去锁」，与 before I left（已离开）矛盾；lock 缺主语标记；locked 是过去分词，不能作 remember 的宾语。" },
+      { q: "下面哪句是「提醒别人」，而不是「自己想起」？",
+        opts: ["Please remind me to call her.", "I remember calling her.",
+               "I remember to call her.", "As far as I remember, she called."], a: 0, kind: "辨析",
+        why: "只有 remind 是「让别人想起来」，且结构为 remind sb to do。B 是「我记得给她打过电话」；C 是「我记得要去打」；D 是「据我记得」——三句主语都是「我」，都是自己想起来。" }
+    ]
+  },
+
+  "remind": {
+    core: "<strong>让某个人想起来</strong>——提醒。它必须有一个「被提醒的人」，所以后面不能直接跟事情。",
+    use: [
+      "<b>remind sb of sth</b>：使某人想起（因为相似而联想到），不是「提醒某人某事」。",
+      "<b>remind sb to do sth</b>：提醒某人去做（还没做）。",
+      "<b>remind sb that…</b>：提醒某人某事。不能说 remind sb sth。"
+    ],
+    colloc: [
+      ["remind sb of sth", "使某人想起"],
+      ["remind sb to do", "提醒某人去做"],
+      ["remind sb that…", "提醒某人……"],
+      ["a gentle reminder", "礼貌的提醒（邮件常用）"]
+    ],
+    collocNote: "remind sb of 是「联想」，remind sb to do 是「催办」，中文都叫「提醒」，英文分得很清。反例：This song reminds me of my school days 是「这首歌让我想起学生时代」，不是「提醒我去上学」。",
+    confuse: [
+      { w: "remember", diff: "remember 是自己想起来，不需要「被提醒的人」；remind 必须有宾语人，且方向是从别人到自己。" },
+      { w: "warn", diff: "warn 是警告，带后果（warn sb of danger）；remind 只是让人记起，不含威胁。" }
+    ],
+    quiz: [
+      { q: "This song reminds me <code>______</code> my hometown.",
+        opts: ["of", "to", "about", "with"], a: 0, kind: "搭配",
+        why: "「使某人想起」固定用 <b>remind sb of sth</b>。to 只用于 remind sb to do（提醒去做）；about 与 with 都不能与 remind 搭配出这个意思。这一题的关键是分清 of（联想）和 to（催办）。" },
+      { q: "「请提醒我明天给她打电话」最准确的表达是：",
+        opts: ["Please remind me to call her tomorrow.",
+               "Please remind me of calling her tomorrow.",
+               "Please remind me calling her tomorrow.",
+               "Please remember me to call her tomorrow."], a: 0, kind: "语法",
+        why: "「提醒某人去做」用 <b>remind sb to do</b>。of calling 变成「让我想起打过电话」，时态与语义都不对；calling 缺 to，remind 不能接 doing 作宾语补足；remember me to 是「代我向……问好」，完全另一个意思。" }
+    ]
+  },
+
+  "remote": {
+    core: "<strong>隔得远</strong>——空间上远，也可以指关系远、可能性小。同一个词，参照系不同。",
+    use: [
+      "<b>a remote village / remote area</b>：偏远地区——重点是不可达，不是荒凉。",
+      "<b>a remote possibility / chance</b>：极小的可能——这里的「远」是离「会发生」很远。",
+      "<b>remote control</b>（遥控）、<b>remote work</b>（远程办公）——现代用法的主流。"
+    ],
+    colloc: [
+      ["remote area", "偏远地区"],
+      ["remote control", "遥控器／遥控"],
+      ["a remote possibility", "极小的可能"],
+      ["remote from", "远离……"]
+    ],
+    collocNote: "remote 的「远」永远是相对的：remote area 相对城市而言；a remote possibility 相对「会发生」而言。所以它不能单独说「远」，必须有个隐含的对照点。",
+    confuse: [
+      { w: "distant", diff: "distant 是中性距离，也可形容人冷淡（a distant manner）；remote 更强调「难以到达、难以联系」。" },
+      { w: "far", diff: "far 多作副词或表语（far away / how far）；remote 作定语修饰名词，不能说 a far village 表示「偏远村庄」。" }
+    ],
+    quiz: [
+      { q: "The chances of finding survivors are <code>______</code>.",
+        opts: ["remote", "far", "distant", "apart"], a: 0, kind: "搭配",
+        why: "「可能性极小」的固定说法是 <b>a remote chance / possibility</b>。far 不能直接修饰 chance；distant 指空间或时间上的远，不用于概率；apart 表示「相隔」，需要具体距离。" },
+      { q: "下面哪句里的 remote 表示「可能性小」？",
+        opts: ["There is a remote chance of rain tomorrow.",
+               "She lives in a remote village.",
+               "He works by remote control.",
+               "The station is remote from the town."], a: 0, kind: "语义",
+        why: "只有 A 的 remote 修饰 chance，指概率低。B 是地理偏远，C 是遥控，D 是空间距离——同一个词四种参照系，靠搭配对象判断意思。" }
+    ]
+  },
+
+  "remove": {
+    core: "<strong>把东西从原位拿开</strong>——去掉、移走。重点是「离开原来的位置」，不是「消灭」。",
+    use: [
+      "<b>remove sth from sth</b>：从……移除，from 不能省。",
+      "<b>remove one's hat / shoes</b>：脱下（比 take off 正式）。",
+      "<b>be removed from office</b>：被免职——remove 也能用于「把人挪走」。"
+    ],
+    colloc: [
+      ["remove sth from sth", "从……移除"],
+      ["remove a barrier", "消除障碍"],
+      ["remove doubts", "消除疑虑"],
+      ["be removed from office", "被免职"]
+    ],
+    collocNote: "remove 与 delete 不同：remove 是「挪开」，东西还在（文件从列表移除，仍可恢复）；delete 是彻底删掉。软件界面里这两个词的分工就是照这个来的。",
+    confuse: [
+      { w: "delete", diff: "delete 是永久删除，不可恢复；remove 只是移出原位，对象往往还在。" },
+      { w: "move", diff: "move 强调「搬到别处」（有目的地）；remove 强调「从这里拿掉」（不关心去哪）。" }
+    ],
+    quiz: [
+      { q: "The stain can be removed <code>______</code> the fabric with vinegar.",
+        opts: ["from", "off", "out", "away"], a: 0, kind: "搭配",
+        why: "「从某物上去除」用 <b>remove sth from sth</b>，from 引出原来的位置。off 是副词（take off 才用它）；out、away 表示方向，不能引出「从哪儿」。" },
+      { q: "remove 与 delete 的差别是：",
+        opts: ["remove 是移出原位、东西还在；delete 是彻底删除",
+               "delete 更口语",
+               "两者完全同义",
+               "remove 只能用于文件"], a: 0, kind: "辨析",
+        why: "这是软件界面里两个词的固定分工，也是本义：remove 只改变位置，delete 消灭存在。B 错，delete 反而更技术化；C 错；D 错，remove 的典型对象是帽子、障碍、职务。" }
+    ]
+  },
+
+  "repeat": {
+    core: "<strong>再来一遍</strong>——重复。它只说「又一次」，不说「更好」，也不说「更强调」。",
+    use: [
+      "<b>repeat sth</b> 是及物动词，后面直接跟被重复的内容。",
+      "不能再加 again：<b>repeat again</b> 是冗余，因为 repeat 本身已含「再一次」。",
+      "<b>repeat oneself</b>：重复自己说过的话（含轻微贬义）。"
+    ],
+    colloc: [
+      ["repeat oneself", "重复自己说过的话"],
+      ["repeat after me", "跟我读"],
+      ["repeat a mistake", "重犯错误"],
+      ["history repeats itself", "历史重演"]
+    ],
+    collocNote: "repeat twice 可以（twice 说的是次数），repeat again 不行（again 与 repeat 重复）。日常口语里 Could you repeat again? 是最常见的口误，规范说法是 Could you repeat that?",
+    confuse: [
+      { w: "reiterate", diff: "reiterate 是「重申」，正式，带「再强调一次」的意图；repeat 只是动作重复，不含强调。" },
+      { w: "copy", diff: "copy 的结果与原物相同（复制）；repeat 只是把动作再做一次，结果未必一样。" }
+    ],
+    quiz: [
+      { q: "下面哪一句有冗余？",
+        opts: ["Could you repeat again?", "Could you repeat that?",
+               "Could you say that again?", "Could you repeat the question?"], a: 0, kind: "语用",
+        why: "<b>repeat</b> 已含「再一次」，再加 again 就重复了。B、D 只用 repeat 加宾语，正确；C 用 say … again，因为 say 本身不含「再一次」，所以 again 必需。判断标准是动词有没有「重复」这层意思。" },
+      { q: "repeat 与 reiterate 的差别是：",
+        opts: ["reiterate 是正式的重申，带强调意图；repeat 只是动作重复",
+               "repeat 更正式",
+               "两者完全同义",
+               "reiterate 只能用于否定句"], a: 0, kind: "辨析",
+        why: "reiterate 多出现在公文与新闻里（The minister reiterated his support），强调「再说一遍以表明立场」；repeat 是中性动作。B 反了；C 错；D 是编造的。" }
+    ]
+  },
+
+  "replace": {
+    core: "<strong>以新替旧</strong>——把旧的取出来，把新的放进去。核心是替换，不是修理。",
+    use: [
+      "<b>replace A with B</b>：用 B 替换 A。注意 A 是被换掉的那个。",
+      "<b>replace sb as…</b>：接替某人的职位（replace him as chairman）。",
+      "<b>be replaced by</b>：被……取代——被动式里 by 后面是新的。"
+    ],
+    colloc: [
+      ["replace A with B", "用 B 替换 A"],
+      ["be replaced by", "被……取代"],
+      ["replace sb as", "接替某人担任……"],
+      ["replace the old system", "替换旧系统"]
+    ],
+    collocNote: "方向是最容易错的地方：<b>replace A with B</b> 里 A 是旧的、B 是新的。很多人把它读成「用 A 换 B」，正好反了。对照 substitute A for B（用 A 代替 B）——两个短语的主客位置相反。",
+    confuse: [
+      { w: "substitute", diff: "substitute A for B 是「用 A 代替 B」，A 是新的；replace A with B 是「把 A 换成 B」，A 是旧的。方向相反，考试常拿这一对设陷阱。" },
+      { w: "repair", diff: "repair 是修好再用，没有新件进场；replace 一定有新旧交替。" }
+    ],
+    quiz: [
+      { q: "We replaced the old printer <code>______</code> a laser one.",
+        opts: ["with", "by", "for", "to"], a: 0, kind: "搭配",
+        why: "主动式用 <b>replace A with B</b>，with 引出新件。by 只用于被动 be replaced by；for 是 substitute A for B 的介词，不能配 replace；to 与 replace 不搭。" },
+      { q: "substitute A for B 与 replace A with B 的关系是：",
+        opts: ["前者 A 是新的，后者 A 是旧的——方向相反",
+               "两者完全同义",
+               "前者 A 是旧的，后者 A 是新的",
+               "substitute 只能用于人"], a: 0, kind: "辨析",
+        why: "substitute A for B = 用 A 顶替 B（A 上场）；replace A with B = 把 A 换成 B（A 下场）。同一个 A，一个进来一个出去，方向正好相反。这是这对词最值钱的区分点。" }
+    ]
+  },
+
+  "represent": {
+    core: "<strong>替某个东西出场</strong>——代表、象征、描绘。三种「代表」共用一个词，中文要分开译。",
+    use: [
+      "<b>represent sb / sth</b>：代表某人、团体、国家（律师代表当事人、议员代表选区）。",
+      "也可表示「占、相当于」：<b>This represents 30% of the total.</b>",
+      "<b>be represented by</b>：由……代表——被动式里 by 后面是代表者。"
+    ],
+    colloc: [
+      ["represent a country", "代表国家"],
+      ["represent an idea", "象征一种理念"],
+      ["be represented by", "由……代表"],
+      ["represent a change", "标志着一种变化"]
+    ],
+    collocNote: "represent 的宾语可以是人（律师）、概念（鸽子代表和平）、数量（占 30%）——三种完全不同的「代表」。读文章时要靠宾语判断是哪种，不能一律译成「代表」。",
+    confuse: [
+      { w: "stand for", diff: "stand for 多指符号、缩写的「表示」（UN stands for the United Nations）；represent 可以是人代表人或数量占比，范围更宽。" },
+      { w: "on behalf of", diff: "on behalf of 是介词短语，「代表某人」做事（I speak on behalf of the team），不能作谓语动词。" }
+    ],
+    quiz: [
+      { q: "Women <code>______</code> only 12% of the workforce in this sector.",
+        opts: ["represent", "stand for", "present", "replace"], a: 0, kind: "语义",
+        why: "「占（比例）」用 <b>represent</b>。stand for 指符号或缩写的「表示」，不能接百分比；present 是「呈现、颁发」；replace 是替换。这一题考的是 represent 的第三种意思。" },
+      { q: "represent 与 stand for 的差别是：",
+        opts: ["stand for 多指符号或缩写的「表示」；represent 还可指人代表人或数量占比",
+               "stand for 更正式",
+               "两者完全同义",
+               "represent 只能用于人"], a: 0, kind: "辨析",
+        why: "stand for 的典型场景是字母缩写（WHO stands for…）或旗号象征；represent 的范围包括「议员代表选民」「占 30%」。B 反了；C 错；D 错，represent 也能接概念与数量。" }
+    ]
+  },
+  "require": {
+    core: "<strong>缺了就不成立</strong>——要求、需要。它说的是前提条件，不是请求，所以没有商量的余地。",
+    use: [
+      "<b>require sb to do sth</b>：要求某人做某事。不能说 require sb do。",
+      "<b>sth requires doing</b>：某物需要被……（主动形式表被动）：The car requires servicing.",
+      "<b>as required</b>（按要求）、<b>be required for</b>（是……所必需的）。"
+    ],
+    colloc: [
+      ["require sb to do", "要求某人做"],
+      ["be required to", "被要求（规定）"],
+      ["require attention", "需要关注"],
+      ["as required", "按要求"]
+    ],
+    collocNote: "require 与 request 的差别在强制力：request 是「请求」，对方可以拒绝；require 是「规定／必需」，不能拒绝。所以 Masks Required 是硬规定，Masks Requested 只是建议——标志牌上差一个词，性质完全不同。",
+    confuse: [
+      { w: "request", diff: "request 是礼貌请求，允许拒绝（request permission）；require 是必需或规定，没有选择余地。" },
+      { w: "demand", diff: "demand 语气强硬，主语多是人（demand an explanation）；require 的主语常是规则、职位、情况。" }
+    ],
+    quiz: [
+      { q: "All passengers are required <code>______</code> seat belts.",
+        opts: ["to wear", "wearing", "wear", "worn"], a: 0, kind: "语法",
+        why: "被动式 <b>be required to do</b>，用不定式。wearing 是主动进行，与被动结构冲突；wear 缺 to；worn 是过去分词，不能作宾语补足语。" },
+      { q: "The car requires <code>______</code> every 10,000 kilometres.",
+        opts: ["servicing", "to service", "service", "serviced"], a: 0, kind: "语法",
+        why: "<b>require doing</b> 用主动形式表被动，意思等于 require to be done。同类动词还有 need、want（The floor needs cleaning）。to service 在 require 后不能用；service 与 serviced 都不符合这个结构。" }
+    ]
+  },
+
+  "research": {
+    core: "<strong>反复找并留下记录</strong>——研究。search 是找一次，research 是系统地找很多次。",
+    use: [
+      "作名词通常不可数：<b>do / conduct research on sth</b>。说「一项研究」要用 a study 或 a piece of research。",
+      "<b>research into / on sth</b>：对……的研究，两个介词都可用。",
+      "也可作动词且及物：<b>research the market</b>（调研市场）。"
+    ],
+    colloc: [
+      ["conduct research", "开展研究"],
+      ["research on / into", "关于……的研究"],
+      ["a research project", "研究项目"],
+      ["market research", "市场调研"]
+    ],
+    collocNote: "research 作名词不可数，所以「他做了一项研究」不能说 He carried out a research——这是中国学生写作里出现率最高的错误之一。改成 a study 或 a piece of research。",
+    confuse: [
+      { w: "study", diff: "study 可数，指具体一项研究（a study of 500 patients）；research 不可数，指研究活动整体。" },
+      { w: "search", diff: "search 是「找」这个动作（search for the key）；research 是有方法、有记录的系统性探究。" }
+    ],
+    quiz: [
+      { q: "下面哪一句正确？",
+        opts: ["She is conducting research on memory loss.",
+               "She is conducting a research on memory loss.",
+               "She is conducting researches on memory loss.",
+               "She is conducting the research on memory loss."], a: 0, kind: "语法",
+        why: "<b>research</b> 作名词不可数，不能加 a，也不用 researches 表示「一项」。B、C 都把它当可数；D 的 the 会让读者以为指某项已知研究，但句中并无上下文。要强调「一项」就说 a study。" },
+      { q: "research 与 search 的差别是：",
+        opts: ["search 是找的动作；research 是有方法的系统探究",
+               "research 更口语",
+               "两者完全同义",
+               "search 只能用于人"], a: 0, kind: "辨析",
+        why: "search 的核心是「搜寻」（search for survivors），可以是几分钟的事；research 需要设计、取样、记录，是长期活动。B 反了，research 更学术；C 错；D 是编造的。" }
+    ]
+  },
+
+  "reserve": {
+    core: "<strong>事先把它留出来</strong>——预订、保留。核心是「先占住」，不让别人用。",
+    use: [
+      "<b>reserve a table / a room / seats</b>：预订餐桌、房间、座位。",
+      "<b>reserve sth for sb</b>：为某人留出某物，for 引出受益人。",
+      "<b>nature reserve</b>（自然保护区）、<b>without reserve</b>（毫无保留地）。"
+    ],
+    colloc: [
+      ["reserve a table", "订一张桌"],
+      ["reserve the right to", "保留……的权利"],
+      ["nature reserve", "自然保护区"],
+      ["in reserve", "留作备用"]
+    ],
+    collocNote: "reserve 与 keep 分工不同：reserve 是「替你留着，别人不能用」；keep 是「我拿着」。所以「我给你留了座位」说 I reserved a seat for you，说 I kept a seat for you 会显得像「我替你保管着」。",
+    confuse: [
+      { w: "book", diff: "book 是日常口语的「订」（book a flight / a hotel），偏交易；reserve 更正式，也用于「保留权利」这类抽象义。" },
+      { w: "keep", diff: "keep 是持有、不放手；reserve 是为某个对象预先留出，暗含「别人不能用」。" }
+    ],
+    quiz: [
+      { q: "I'd like to reserve a table <code>______</code> two at seven o'clock.",
+        opts: ["for", "to", "with", "of"], a: 0, kind: "搭配",
+        why: "「为几个人预留」用 <b>reserve sth for sb</b>，for 引出受益人。to 与 reserve 不构成这个意思；with 表示伴随；of 表所属，都不对。" },
+      { q: "reserve 与 keep 的差别是：",
+        opts: ["reserve 是为某人预先留出、别人不能用；keep 是自己持有",
+               "keep 更正式",
+               "两者完全同义",
+               "reserve 只能用于餐厅"], a: 0, kind: "辨析",
+        why: "reserve 的动作发生在使用之前（先占位），keep 的动作是持有不放。B 反了；C 错；D 错，reserve 还用于房间、座位、权利、自然保护区。" }
+    ]
+  },
+
+  "resist": {
+    core: "<strong>顶住不退</strong>——抵抗、抵制，也可以是「忍住」。三种用法共有一个内核：不让外力推动你。",
+    use: [
+      "<b>resist sth / doing sth</b>：resist 后接名词或动名词，不接不定式（can't resist laughing）。",
+      "<b>resist the temptation</b>：抵挡诱惑——考试高频。",
+      "形容词形式 <b>be resistant to</b>：对……有抵抗力（be resistant to antibiotics）。"
+    ],
+    colloc: [
+      ["resist the temptation", "抵挡诱惑"],
+      ["resist change", "抵制变革"],
+      ["can't resist doing", "忍不住做"],
+      ["be resistant to", "对……有抵抗力"]
+    ],
+    collocNote: "resist 后面只能跟名词或动名词：resist laughing，不能 resist to laugh。结构相同的还有 can't help doing、avoid doing——这一族动词是语法题的高发区。",
+    confuse: [
+      { w: "oppose", diff: "oppose 多是立场上的「反对」（oppose the plan），可以只是表态；resist 是实际顶住，含行动。" },
+      { w: "withstand", diff: "withstand 是承受住外力而不损坏（withstand heat / pressure），对象多为物理条件；resist 的对象可以是诱惑、变革、感染。" }
+    ],
+    quiz: [
+      { q: "She couldn't resist <code>______</code> at his joke.",
+        opts: ["laughing", "to laugh", "laugh", "laughed"], a: 0, kind: "语法",
+        why: "<b>resist</b> 后接动名词，resist doing = 忍住不做。to laugh 是不定式，resist 不接；laugh 缺形式标记；laughed 是过去式，不能作宾语。" },
+      { q: "resist 与 withstand 的差别是：",
+        opts: ["withstand 多指承受住物理外力；resist 的对象可以是诱惑、变革、疾病",
+               "withstand 更口语",
+               "两者完全同义",
+               "resist 只能用于人"], a: 0, kind: "辨析",
+        why: "withstand 的典型宾语是 heat、pressure、attack，强调「不损坏」；resist 的范围宽得多：resist temptation / change / infection。B 反了，withstand 更技术；C 错；D 错，细菌也能 resist antibiotics。" }
+    ]
+  },
+
+  "resource": {
+    core: "<strong>可以调用的东西</strong>——资源。书在架上、能力在人身上、水在地下，都叫 resource。",
+    use: [
+      "常用复数指具体资源：<b>natural resources</b>（自然资源）、<b>human resources</b>（人力资源）。",
+      "<b>a resource for</b>：……的来源或依靠（a resource for teachers）。",
+      "抽象义「足智多谋」：<b>a man of great resource</b>——考研阅读里偶见。"
+    ],
+    colloc: [
+      ["natural resources", "自然资源"],
+      ["human resources", "人力资源"],
+      ["resource allocation", "资源分配"],
+      ["a valuable resource", "宝贵的资源"]
+    ],
+    collocNote: "resource 的可数性看意思：指具体资源（矿产、水、资金）时可数，多用复数；指「资源」这个总体概念时不可数（lack of resource）。看到 resources 一般就是「多种具体资源」。",
+    confuse: [
+      { w: "source", diff: "source 是「来源、出处」（the source of the river / a source of income）；resource 是「可被利用的东西」。一个指向起点，一个指向可用物。" },
+      { w: "resort", diff: "resort 是「度假地」或「手段」（a last resort）；拼写相近但语义无关。" }
+    ],
+    quiz: [
+      { q: "Clean water is a precious <code>______</code> in dry regions.",
+        opts: ["resource", "source", "resort", "reason"], a: 0, kind: "辨析",
+        why: "「可被利用的宝贵东西」是 <b>resource</b>。source 指来源（the source of the water），这里水本身不是来源；resort 是度假地或手段；reason 是原因。四个词拼写近似，靠语义分辨。" },
+      { q: "resource 与 source 的差别是：",
+        opts: ["source 指出处或起点；resource 指可被利用的东西",
+               "resource 更抽象",
+               "两者完全同义",
+               "source 只能用于水"], a: 0, kind: "辨析",
+        why: "source 回答「从哪来」（the source of the Nile），resource 回答「能拿来用什么」（mineral resources）。B 错，两者抽象程度相当；C 错；D 错，source 也用于信息、收入。" }
+    ]
+  },
+
+  "respond": {
+    core: "<strong>对着刺激给出反应</strong>——回应。它比 answer 宽：不必是回答问题，可以是任何回应。",
+    use: [
+      "不及物，必须带 to：<b>respond to sth</b>，to 不能省。",
+      "<b>respond by doing</b>：以……方式回应。",
+      "医疗语境：<b>respond to treatment</b>：对治疗有反应（有好转）。"
+    ],
+    colloc: [
+      ["respond to", "对……作出回应"],
+      ["respond by doing", "以……方式回应"],
+      ["respond to treatment", "对治疗有反应"],
+      ["respond positively", "积极回应"]
+    ],
+    collocNote: "respond 是不及物动词，必须带 to：respond to the question。answer 是及物，直接跟宾语：answer the question。中文「回应问题」不带介词，所以这一处最容易被写成 respond the question。",
+    confuse: [
+      { w: "answer", diff: "answer 及物，专指「回答问题、接电话」；respond 不及物，范围更宽（回应投诉、对药物有反应）。" },
+      { w: "react", diff: "react 偏本能或情绪反应（react angrily），也用于化学反应；respond 更中性，常含「有意识地回应」。" }
+    ],
+    quiz: [
+      { q: "The company has not yet responded <code>______</code> our complaint.",
+        opts: ["to", "for", "with", "at"], a: 0, kind: "搭配",
+        why: "<b>respond to sth</b> 是固定搭配，to 引出回应的对象。for 表原因、with 表手段、at 表目标，都不能与 respond 组成「回应」。" },
+      { q: "respond 与 answer 的语法差别是：",
+        opts: ["respond 不及物，要加 to；answer 及物，直接跟宾语",
+               "answer 必须加 to",
+               "两者用法完全相同",
+               "respond 只能用于书面"], a: 0, kind: "语法",
+        why: "respond to the email / answer the email，一个带介词一个不带。B 反了；C 错，这正是改错题常考处；D 错，口头也能 respond。" }
+    ]
+  },
+
+  "response": {
+    core: "<strong>一次具体的回应</strong>——答复、反应。它是 respond 的名词，可数，指「某一次」的回应。",
+    use: [
+      "<b>in response to</b>：作为对……的回应——最常用的短语，写作里很好用。",
+      "<b>make no response</b>：没有回应（response 前不加冠词时表「任何回应」）。",
+      "<b>response rate</b>：回复率——问卷、邮件场景的固定说法。"
+    ],
+    colloc: [
+      ["in response to", "作为对……的回应"],
+      ["make no response", "不作回应"],
+      ["response rate", "回复率"],
+      ["a positive response", "积极的回应"]
+    ],
+    collocNote: "词性必须分清：「他的回应」是 his response，不能写 his respond。中文「回应」不分词性，英文里 respond 是动词、response 是名词，混用是写作扣分点。",
+    confuse: [
+      { w: "reply", diff: "reply 偏「回话」，多为口头或书面答复（a reply to my letter）；response 范围更宽，可以是行动、情绪或生理反应。" },
+      { w: "reaction", diff: "reaction 偏本能或化学层面的反应（allergic reaction）；response 更常指有意识的回应。" }
+    ],
+    quiz: [
+      { q: "<code>______</code> response to the survey, over 2,000 readers wrote in.",
+        opts: ["In", "On", "At", "For"], a: 0, kind: "搭配",
+        why: "固定短语 <b>in response to</b>，表示「作为对……的回应」。on、at、for 都不能构成这个搭配；这一句是范文里的常用开头，值得整块记住。" },
+      { q: "下面哪一句有词性错误？",
+        opts: ["His respond to the question was vague.",
+               "His response to the question was vague.",
+               "He responded to the question vaguely.",
+               "The response rate was low."], a: 0, kind: "语法",
+        why: "respond 是动词，不能受 his 修饰、也不能作主语——应改为 response。B 用了名词，C 用了动词，D 用了名词修饰名词，三句都对。中文「回应」不分词性，是这类错误的根源。" }
+    ]
+  },
+
+  "responsible": {
+    core: "<strong>责任落在这人身上</strong>——负责的。既可指「该负责」，也可指「是造成……的原因」。",
+    use: [
+      "<b>be responsible for sth</b>：对……负责；也指「是……的原因」（Smoking is responsible for many deaths）。",
+      "<b>be responsible to sb</b>：向某人（上级）负责——for 对事，to 对人。",
+      "<b>hold sb responsible for</b>：要某人为……负责。"
+    ],
+    colloc: [
+      ["be responsible for", "对……负责／是……的原因"],
+      ["hold sb responsible", "要某人负责"],
+      ["responsible to sb", "向某人负责"],
+      ["a responsible position", "责任重大的职位"]
+    ],
+    collocNote: "for 与 to 分工清楚：be responsible for the budget（对预算负责），be responsible to the board（向董事会负责）。写成 responsible to the budget 就错了——这类介词错误在写作里很显眼。",
+    confuse: [
+      { w: "accountable", diff: "accountable 强调「要作出交代」（be accountable to the public），偏问责制度；responsible 更宽，还包含「是成因」。" },
+      { w: "liable", diff: "liable 是法律上的赔偿责任（be liable for damages），范围窄且带法律色彩。" }
+    ],
+    quiz: [
+      { q: "Who is responsible <code>______</code> the delay?",
+        opts: ["for", "to", "of", "with"], a: 0, kind: "搭配",
+        why: "对「事情」负责用 <b>responsible for</b>。to 用于对「人／机构」负责（responsible to the board）；of 与 with 都不能与 responsible 搭配。" },
+      { q: "responsible for 与 responsible to 的分工是：",
+        opts: ["for 接负责的事，to 接负责的对象（上级）",
+               "for 接人，to 接事",
+               "两者可以互换",
+               "to 只能用于否定句"], a: 0, kind: "辨析",
+        why: "be responsible for the budget（对预算负责）／be responsible to the board（向董事会负责），一个管「管什么」，一个管「向谁交代」。B 正好反了；C 错，混用会改变句意；D 是编造的。" }
+    ]
+  },
 
 };

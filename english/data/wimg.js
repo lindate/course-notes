@@ -129,5 +129,85 @@ window.WIMG = {
   "t": "Kirov Oblast Falyonki asv2019-05 img8.jpg",
   "u": "",
   "c": "只剩外墙的老楼：remain 是「还留在那里」，不含「剩下多少」的量。"
+ },
+ "remark": {
+  "t": "Auntu at Bangla WikiConference 2026 - Day 2 - Speaker at the",
+  "u": "",
+  "c": "台上说、台下听：remark 是就某事「说一句」，比 statement 轻，比 say 正式。"
+ },
+ "remember": {
+  "t": "Two men at Old Point Farm, North Bend, Ohio - DPLA - 939d33c",
+  "u": "",
+  "c": "泛黄的老照片：remember 是把过去的画面重新调出来，不是「记住」（那是 memorize）。"
+ },
+ "remind": {
+  "t": "Final Two Days.jpg",
+  "u": "",
+  "c": "倒计时便签：便签不替你记事，它负责「让你想起来」——remind 必须有个人被提醒。"
+ },
+ "remote": {
+  "t": "Television remote control - unbranded-4028.jpg",
+  "u": "",
+  "c": "遥控器：remote 的两层意思都在这只手里——隔得远，以及隔着距离操控。"
+ },
+ "remove": {
+  "t": "Eraser pencil ubt 047.JPG",
+  "u": "",
+  "c": "橡皮与铅笔：remove 是「拿掉」，不是「毁掉」——擦掉的字还能重写。"
+ },
+ "repeat": {
+  "t": "Road to Zero Waste Logo.png",
+  "u": "",
+  "c": "箭头绕回起点：repeat 只是再来一遍，不含「改得更好」。"
+ },
+ "replace": {
+  "t": "STS-125 MS3 Grunsfeld during EVA5 (28240471375).jpg",
+  "u": "",
+  "c": "舱外更换部件：replace 是以新替旧；修好再用是 repair，两回事。"
+ },
+ "represent": {
+  "t": "Seats in Senate Chamber in the Canadian Parliament - panoram",
+  "u": "",
+  "c": "议会坐席：坐在这里的人代表选区里的选民——represent 是「替谁出场」。"
+ },
+ "require": {
+  "t": "Masks Required Sign (50240953021).jpg",
+  "u": "",
+  "c": "Masks Required：required 是硬性规定，不是建议，也不是请求。"
+ },
+ "research": {
+  "t": "Marie Stopes in her laboratory, 1904 - Restoration.jpg",
+  "u": "",
+  "c": "实验室里的记录：search 是找一次，research 是反复找并留下证据。"
+ },
+ "reserve": {
+  "t": "Reserved table sign.jpg",
+  "u": "",
+  "c": "桌上那块 Reserved：reserve 是「事先留出」，不是「保留」（那是 keep）。"
+ },
+ "resist": {
+  "t": "Protest march on Pitt St, Sydney, NSW with representatives f",
+  "u": "",
+  "c": "举牌游行：resist 是「顶住不退」——抵抗、抵制，也可以是「忍不住」。"
+ },
+ "resource": {
+  "t": "Books on library shelves, Davison Building, Royal Holloway U",
+  "u": "",
+  "c": "书架：资源是「可以调用的东西」——书在架上，能力在人身上，都叫 resource。"
+ },
+ "respond": {
+  "t": "A fourth grade student raises his hand to answer questions r",
+  "u": "",
+  "c": "举手的学生：respond 是对刺激作出回应；answer 只对应「回答问题」。"
+ },
+ "response": {
+  "t": "Questionnaire-checklist.png",
+  "u": "",
+  "c": "填好的问卷：一次具体的答复就是 a response——可数，且常与 to 连用。"
+ },
+ "responsible": {
+  "t": "IAEA Team Leader James Lyons (02010066) (6764938965).jpg",
+  "u": "",
+  "c": "会议中的负责人：responsible 是「责任落在这人身上」，既指负责，也指成因。"
  }
 };
