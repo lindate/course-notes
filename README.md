@@ -65,6 +65,7 @@ english/
   data/details.js 精讲内容（人工撰写，按 word 索引）
   data/enrich.js  全量词条的事实字段（构建产物，2.4 MB，仅详情页/阅读页加载）
   data/colloc.js  语料共现搭配（构建产物，0.32 MB，3,817 词）
+  data/wimg.js    词条配图清单（人工挑选，含中文图注）
   data/imgcredits.js 配图署名（构建产物，页脚自动渲染）
 ```
 
