@@ -1090,6 +1090,478 @@ window.DETAILS = {
                "recognize 只能用于人脸"], a: 0, kind: "辨析",
         why: "recognize 强调「记忆匹配」，一见面就认出来；identify 强调「确认、查明」，往往需要比对证据。B 反了；D 过窄，recognize 也用于声音、地点、问题。" }
     ]
+  },
+
+  "identity": {
+    core: "「你是谁」的总和——姓名、来历、认同感。它同时是「身份」和「同一性」：哲学与数学里问 two things 是不是同一个东西，用的也是这个词。",
+    use: [
+      "固定说法 <b>identity theft</b>（身份盗用）、<b>national identity</b>（民族／国家认同）。",
+      "学术语境指「同一性」：<b>the identity of the two samples</b> 是「两份样本是否同源」，不是「样本的身份」。",
+      "抽象「认同」义常与 with 连用：identification with（对……的认同）。"
+    ],
+    colloc: [
+      ["identity card", "身份证件"],
+      ["national identity", "民族认同"],
+      ["identity theft", "身份盗用"],
+      ["a sense of identity", "认同感"]
+    ],
+    collocNote: "identity 是「身份本身」，identification 是「证明身份的过程或证件」。证件可以补办，身份不会因为没带证就消失。",
+    confuse: [
+      { w: "identification", diff: "identification 指「确认身份的过程」或「证件」；two forms of identification 是「两份身份证件」，不是「两种身份」。" },
+      { w: "personality", diff: "personality 是性格特征的总和，偏心理；identity 偏「你是谁」的社会与自我认知，回答的是「我是谁」而不是「我什么脾气」。" }
+    ],
+    quiz: [
+      { q: "The two samples turned out to have the same chemical <code>______</code>.",
+        opts: ["identity", "identification", "identical", "identify"], a: 0, kind: "语境",
+        why: "这里说的是「两者同一」，是抽象名词 <b>identity</b>。identification 是「识别过程」，填进去变成「同样的识别」，语义不通；identical 是形容词；identify 是动词。" },
+      { q: "He lost a fortune to <code>______</code> theft.",
+        opts: ["identity", "identification", "identical", "identify"], a: 0, kind: "搭配",
+        why: "固定说法是 <b>identity theft</b>（身份盗用）。identification theft 不是英语里的固定搭配——被盗的是「身份」，不是「识别」。" }
+    ]
+  },
+
+  "judge": {
+    core: "依法判定是非的人或动作：名词是<strong>法官、评委</strong>，动词是<strong>判断</strong>。它判的是「对不对」，不是「多少钱」。",
+    use: [
+      "动词后可接从句，也可用 <b>judge by / from</b>：Judging from his tone, he was furious.",
+      "<b>judge sb by sth</b> 是「以……为标准评判」，最著名的用例是 Don't judge a book by its cover.",
+      "名词也指比赛评委、选秀评审，不限于法庭。"
+    ],
+    colloc: [
+      ["judge by / from", "根据……判断"],
+      ["judge a case", "审理案件"],
+      ["a fair judge", "公正的法官"],
+      ["judging from", "从……来看（独立结构）"]
+    ],
+    collocNote: "<b>judging from</b> 是固定的独立分词结构，不受主句主语影响；不要写成 Judged from，也不要与主句主语强求一致。",
+    confuse: [
+      { w: "referee", diff: "referee 是体育裁判，只管规则；judge 是法庭法官或比赛评审，涉及裁断与量刑。" },
+      { w: "assess", diff: "assess 是「评估数量、程度、价值」，结果是分数或估值；judge 是「判定是非对错」，结果是判断。" }
+    ],
+    quiz: [
+      { q: "<code>______</code> from her accent, she must be from the south.",
+        opts: ["Judging", "Judged", "To judge", "Judge"], a: 0, kind: "语法",
+        why: "judging from 是固定的独立分词结构，形式固定为 -ing，与主句主语无关。<b>Judged from</b> 在英语里不成立，因为它会被读成「她被判断」，而这里并不存在这个被动关系。" },
+      { q: "下面哪个搭配不成立？",
+        opts: ["judge a case", "judge by appearances", "judge from his words", "judge to his words"], a: 3, kind: "搭配",
+        why: "judge 表示依据时搭配 <b>by / from</b>，不接 to。A 是「审理案件」，B 是「以貌取人」，C 是「从他的话判断」，都成立。" }
+    ]
+  },
+
+  "judicial": {
+    core: "与法院、审判程序有关的——<strong>司法的</strong>。它修饰的是制度与程序，不是「公正」。",
+    use: [
+      "高频搭配 <b>judicial system</b>（司法制度）、<b>judicial review</b>（司法审查）。",
+      "与 <b>judicious</b> 只差几个字母，后者意为「明智的」——考研改错与辨析题的常客。",
+      "不用于描述个人品格：说某人很公正用 fair，不用 judicial。"
+    ],
+    colloc: [
+      ["judicial system", "司法制度"],
+      ["judicial review", "司法审查"],
+      ["judicial process", "司法程序"],
+      ["judicial power", "司法权"]
+    ],
+    collocNote: "<b>judicial</b>（司法的）≠ <b>judicious</b>（明智的）。两者同出拉丁 judicium（判断），但一个指制度、一个指人。",
+    confuse: [
+      { w: "judicious", diff: "judicious 是「有判断力的、明智的」，修饰决定与做法；judicial 只修饰与法院、审判相关的事物。" },
+      { w: "legal", diff: "legal 范围更宽，凡与法律有关或「合法的」都能用；judicial 专指法院与审判权的运作。" }
+    ],
+    quiz: [
+      { q: "The court exercises <code>______</code> review over administrative decisions.",
+        opts: ["judicial", "judicious", "juridical", "judiciary"], a: 0, kind: "搭配",
+        why: "<b>judicial review</b> 是固定术语「司法审查」。judicious 意为明智的，放在这里变成「明智的审查」，术语就没了；juridical 偏「法律上的」；judiciary 是名词「司法部门」。" },
+      { q: "下面哪个词表示「明智的」？",
+        opts: ["judicious", "judicial", "juridical", "jurisdiction"], a: 0, kind: "辨析",
+        why: "<b>judicious</b> 才是「明智的、有判断力的」。judicial 是司法的，juridical 是法律上的，jurisdiction 是管辖权——四个词同源，词性词义全不同。" }
+    ]
+  },
+
+  "jury": {
+    core: "被召来认定事实的一群人——<strong>陪审团</strong>；比赛里也指评审团。",
+    use: [
+      "集体名词，谓语单复数皆可：The jury has / have reached a verdict.",
+      "习语 <b>the jury is still out</b>：尚无定论——写作里用来表示「证据还不充分」。",
+      "与 judge 分工：jury 认定事实，judge 适用法律。"
+    ],
+    colloc: [
+      ["jury trial", "陪审团审判"],
+      ["serve on a jury", "担任陪审员"],
+      ["the jury is still out", "尚无定论"],
+      ["grand jury", "大陪审团"]
+    ],
+    collocNote: "<b>the jury is still out</b> 后面常接 <b>on</b> + 话题：The jury is still out on whether it works.",
+    confuse: [
+      { w: "panel", diff: "panel 是专家组、评审组，可由主办方任意组建；jury 是依法组成的陪审团，有法定程序。" },
+      { w: "judge", diff: "judge 是法官，负责适用法律与量刑；jury 只认定事实，不判刑。" }
+    ],
+    quiz: [
+      { q: "The <code>______</code> is still out on whether the new policy actually works.",
+        opts: ["jury", "judge", "justice", "judgement"], a: 0, kind: "搭配",
+        why: "the <b>jury</b> is still out 是固定习语，意为「尚无定论」。这里取的是「陪审团尚未作出裁断」的比喻义，换成 judge 或 justice 都不成话。" },
+      { q: "在英美法庭上，认定事实与适用法律的分工是：",
+        opts: ["陪审团认定事实，法官适用法律",
+               "法官认定事实，陪审团适用法律",
+               "两者都由法官完成",
+               "两者都由陪审团完成"], a: 0, kind: "常识",
+        why: "这是陪审制的核心设计：<b>jury 认定事实</b>（有没有做、是不是他做的），<b>judge 适用法律</b>（该定什么罪、判多少）。阅读里出现 jury 的段落，多半在讨论事实认定。" }
+    ]
+  },
+
+  "justice": {
+    core: "让每个人拿到应得的那一份——<strong>公正</strong>。大写 Justice 是法官的尊称，也是「司法」本身。",
+    use: [
+      "<b>do justice to</b> 不是「对……公正」那么生硬，日常义是「充分展现」：The photo doesn't do justice to the view.",
+      "<b>bring sb to justice</b>：把某人绳之以法。",
+      "抽象名词，具体「一件公正的事」要说 a just act，just 是形容词。"
+    ],
+    colloc: [
+      ["do justice to", "公平对待；充分展现"],
+      ["bring sb to justice", "将某人绳之以法"],
+      ["social justice", "社会公正"],
+      ["a sense of justice", "正义感"]
+    ],
+    collocNote: "<b>do justice to</b> 有两个常用义：公平地对待某人，以及「（照片、描述）充分展现」。考阅读时看主语：主语是照片、文字，就是后者。",
+    confuse: [
+      { w: "fairness", diff: "fairness 偏「不偏不倚、按规则办」，程序色彩；justice 更重「应得」，带道德与法律分量。" },
+      { w: "justification", diff: "justification 是「理由、辩解」，回答 why it is right；justice 是「公正」本身，是状态与价值。" }
+    ],
+    quiz: [
+      { q: "The photograph doesn't <code>______</code> the beauty of the valley.",
+        opts: ["do justice to", "bring justice to", "make justice of", "take justice on"], a: 0, kind: "搭配",
+        why: "<b>do justice to</b> 在这里是「充分展现」——照片没能把这个山谷的美拍出来。bring sb to justice 是「绳之以法」，对象必须是人，语义完全不合。" },
+      { q: "<code>bring sb to justice</code> 的意思是：",
+        opts: ["将某人绳之以法", "给某人带来好运", "请某人出庭作证", "公平地评价某人"], a: 0, kind: "语义",
+        why: "这个短语只用于「把逃犯或嫌疑人送上法庭受审」，固定搭配 bring … to justice。C 的「作证」是 testify，D 的「公平评价」是 do justice to。" }
+    ]
+  },
+
+  "justify": {
+    core: "拿理由把某件事撑住——<strong>证明它有理</strong>，或为它辩解。",
+    use: [
+      "<b>justify doing sth</b>，后面接动名词，不接不定式。",
+      "<b>justify sth to sb</b>：向某人解释某事为何正当。",
+      "被动 <b>be justified in doing sth</b> = 有理由做某事。"
+    ],
+    colloc: [
+      ["justify doing sth", "为做某事辩解"],
+      ["be justified in doing", "有理由做"],
+      ["justify the means", "使手段正当化"],
+      ["the end justifies the means", "目的证明手段正当"]
+    ],
+    collocNote: "justify 后面是<b>动名词</b>：justify spending money，不是 justify to spend。这类「动词 + doing」的还有 avoid、consider、suggest。",
+    confuse: [
+      { w: "defend", diff: "defend 是「防守、为某人辩护」，对象是人或立场；justify 是「证明其正当」，对象是行为、决定、开支。" },
+      { w: "rationalize", diff: "rationalize 是「事后给自己找理由」，带自我欺骗的贬义；justify 可以完全中性，指客观上站得住脚。" }
+    ],
+    quiz: [
+      { q: "How can you justify <code>______</code> so much money on a car?",
+        opts: ["spending", "to spend", "spend", "spent"], a: 0, kind: "语法",
+        why: "justify 后接<b>动名词</b>。justify to spend 是把动名词位置误当成不定式——这是中国学生最高频的错误之一，同类还有 avoid / consider / suggest / risk。" },
+      { q: "「目的证明手段正当」的英文说法是：",
+        opts: ["The end justifies the means.",
+               "The end judges the means.",
+               "The means justify the end.",
+               "The end is justified by means."], a: 0, kind: "习语",
+        why: "固定说法 <b>The end justifies the means</b>，主语是目的（end），宾语是手段（means）。C 把主宾颠倒了，意思正相反——变成「手段证明目的正当」。" }
+    ]
+  },
+
+  "label": {
+    core: "贴在东西上、说明它是什么的那张纸——引申为<strong>给人贴标签</strong>。",
+    use: [
+      "动词 <b>label sb/sth as</b>：把……称为（常含武断、贴标签的意味）。",
+      "被动 be labelled / labeled 在评论文章里高频：被贴上「激进」的标签。",
+      "拼写：英式 labelling / labelled 双写 l，美式 labeling / labeled 单写。"
+    ],
+    colloc: [
+      ["label sb as", "把某人称为"],
+      ["a warning label", "警示标签"],
+      ["designer label", "名牌标识"],
+      ["be labelled", "被贴上……标签"]
+    ],
+    collocNote: "<b>label A as B</b> 的 as 不能省：label him a liar 也能说，但加 as 更清楚；改成 label him to be 就错了。",
+    confuse: [
+      { w: "tag", diff: "tag 是更小的价签、电子标签，也可指社交媒体的「话题标签」；label 是说明性质的标识，信息更完整。" },
+      { w: "brand", diff: "brand 是品牌；作动词是「打烙印」，语气比 label 重得多，含污名化的意味。" }
+    ],
+    quiz: [
+      { q: "She was <code>______</code> as a troublemaker at school.",
+        opts: ["labelled", "label", "labelling", "labels"], a: 0, kind: "语法",
+        why: "was + 过去分词构成被动，用 <b>labelled</b>（美式 labeled）。label 是原形；labelling 是现在分词；labels 是第三人称单数——三者都不能跟在 was 后面构成被动。" },
+      { q: "label 与 brand 作动词时的差别是：",
+        opts: ["brand 语气更重，含污名化的意味",
+               "label 只能用于商品",
+               "两者完全同义",
+               "brand 只用于人"], a: 0, kind: "辨析",
+        why: "brand 原义是给牲畜打烙印，作动词带强烈的污名化色彩（branded a traitor）；label 相对中性，只是「归类标注」。B 反了，label 也常用于人；D 也不对。" }
+    ]
+  },
+
+  "lag": {
+    core: "落在后面、跟不上——<strong>滞后</strong>。既可指速度落后，也可指时间差。",
+    use: [
+      "核心搭配 <b>lag behind</b>：lag behind competitors / behind inflation。",
+      "名词 <b>time lag</b>（时间差）、<b>jet lag</b>（时差反应）。",
+      "可接 in 指明落后的方面：lag in productivity。"
+    ],
+    colloc: [
+      ["lag behind", "落后于"],
+      ["time lag", "时间差、滞后"],
+      ["jet lag", "时差反应"],
+      ["lag in", "在……方面落后"]
+    ],
+    collocNote: "<b>lag</b> 是不及物动词，不能带宾语：说「落后于对手」必须用 <b>lag behind rivals</b>，不能写 lag rivals。",
+    confuse: [
+      { w: "delay", diff: "delay 是「延误」，一次性的事件；lag 是「持续落后」的状态，往往是长期的、结构性的。" },
+      { w: "fall behind", diff: "fall behind 强调「掉队」这个动作与结果；lag behind 强调「一直处在后面」，后者更常与数据、指标搭配。" }
+    ],
+    quiz: [
+      { q: "Wages have <code>______</code> behind inflation for a decade.",
+        opts: ["lagged", "lag", "lagging", "lags"], a: 0, kind: "语法",
+        why: "for a decade 与现在完成时搭配，用过去分词 <b>lagged</b>。lag 是原形；lagging 需要 be 动词；lags 与 have 不搭。" },
+      { q: "<code>jet lag</code> 的意思是：",
+        opts: ["时差反应", "喷气式飞机", "航班延误", "时间滞后"], a: 0, kind: "语义",
+        why: "<b>jet lag</b> 专指跨时区飞行后生理节律紊乱的「时差反应」。D 的「时间滞后」是 time lag，两者别混——这是科普类阅读里的常见词。" }
+    ]
+  },
+
+  "largely": {
+    core: "在<strong>大的方面</strong>如此——「大部分地、很大程度上」。它说的是「就整体而言」，不是精确比例。",
+    use: [
+      "常修饰 be 动词与 due to：<b>The delay was largely due to weather.</b>",
+      "比 mostly 正式，多见于说明文、评论；口语里更常说 mostly。",
+      "可以修饰被动的过去分词：largely ignored / largely forgotten。"
+    ],
+    colloc: [
+      ["largely due to", "主要由于"],
+      ["largely because", "主要因为"],
+      ["largely ignored", "基本被忽视"],
+      ["depend largely on", "主要取决于"]
+    ],
+    collocNote: "<b>largely</b> 表「整体上」，<b>greatly</b> 表「程度深」。a largely rural area（大部分是农村）≠ a greatly changed area（变化巨大）。",
+    confuse: [
+      { w: "mostly", diff: "mostly 更口语，偏「数量上占多数」；largely 偏「在主要方面」，可以修饰抽象状态，如 largely responsible。" },
+      { w: "greatly", diff: "greatly 只表程度「极大地」，不表「大部分」：greatly improved 是「大大改善」，不是「大部分改善」。" }
+    ],
+    quiz: [
+      { q: "The delay was <code>______</code> due to bad weather.",
+        opts: ["largely", "greatly", "mostly", "highly"], a: 0, kind: "搭配",
+        why: "<b>largely due to</b> 是固定搭配「主要由于」。greatly 不与 due to 连用；mostly due to 语法上可通但少见，不如 largely 地道；highly 只修饰形容词或分词（highly likely），不能这样用。" },
+      { q: "<code>largely</code> 与 <code>greatly</code> 的差别是：",
+        opts: ["largely 表「整体上大部分」，greatly 表「程度深」",
+               "largely 更口语",
+               "两者完全同义",
+               "greatly 只能修饰名词"], a: 0, kind: "辨析",
+        why: "a largely rural area 是「大部分是农村」，说的是构成比例；a greatly changed area 是「变化巨大」，说的是程度。B 反了；D 不成立，greatly 修饰动词与分词。" }
+    ]
+  },
+
+  "latter": {
+    core: "两者中的<strong>后者</strong>。它与 former 严格成对，只能指两样东西里的第二样。",
+    use: [
+      "标准对照结构：<b>the former … the latter …</b>（前者……后者……）。",
+      "三样以上不能用 latter，要说 the last one / the last of these。",
+      "也可表时间「后期的」：in the latter half of the year。"
+    ],
+    colloc: [
+      ["the former … the latter", "前者……后者"],
+      ["in the latter half of", "在……的后半段"],
+      ["the latter part of", "……的后期"],
+      ["the latter option", "后一个选项"]
+    ],
+    collocNote: "<b>latter</b> 只能用于两者。写成 the latter three 是错的，因为它没有「三者中的后几个」这层意思。",
+    confuse: [
+      { w: "last", diff: "last 是「最后一个」，不限于两者，也可指顺序的末尾；latter 严格指「两者中的后者」。" },
+      { w: "latest", diff: "latest 是「最新的」（late 的最高级），与「后者」无关。三个词拼写相近，是改错题常客。" }
+    ],
+    quiz: [
+      { q: "Of the two proposals, the <code>______</code> seems more practical.",
+        opts: ["latter", "latest", "last", "later"], a: 0, kind: "语境",
+        why: "句首已有 <b>of the two</b>，明确是两者选一，用 <b>the latter</b>（后者）。latest 是「最新的」；last 是「最后一个」；later 是「更晚的」，都不能指「两者中的后者」。" },
+      { q: "<code>the latter</code> 使用时必须满足的条件是：",
+        opts: ["指代对象只有两个", "指代对象至少三个", "必须指人", "必须出现在句首"], a: 0, kind: "用法",
+        why: "latter 的语义前提就是「两者中的第二个」。三者以上要用 the last one。B 恰好相反，C、D 都不是限制条件。" }
+    ]
+  },
+
+  "law": {
+    core: "由国家强制力背书的行为规则——<strong>法律</strong>；引申为「定律」，因为两者都被认为不可违。",
+    use: [
+      "作整体概念不可数：<b>the law</b>、<b>by law</b>；指具体条文时可数：a new law。",
+      "<b>break the law</b> 违法，<b>against the law</b> 违法（形容词性短语）。",
+      "学科义不加冠词：study law（学法律）、a law firm（律所）。"
+    ],
+    colloc: [
+      ["break the law", "违法"],
+      ["by law", "依法"],
+      ["law enforcement", "执法"],
+      ["the law of gravity", "万有引力定律"]
+    ],
+    collocNote: "「法律」作整体用 <b>the law</b>；作学科用 <b>law</b> 不加冠词；「一条法律」才是 <b>a law</b>。三者在同一篇文章里都可能出现。",
+    confuse: [
+      { w: "rule", diff: "rule 是任何组织都能定的「规则」，可松可紧；law 必须由国家立法机关制定，有强制力。" },
+      { w: "regulation", diff: "regulation 是行政机关依授权制定的「规章」，层级低于 law，通常更具体。" }
+    ],
+    quiz: [
+      { q: "Everyone is equal before the <code>______</code>.",
+        opts: ["law", "rule", "regulation", "principle"], a: 0, kind: "搭配",
+        why: "<b>before the law</b> 是固定表达「在法律面前」，指法律整体，必须用 the law。rule 与 regulation 都不带这种「国家强制力」的含义，也无法与 before 构成这个固定说法。" },
+      { q: "下面哪一句里的 <code>law</code> 用法有误？",
+        opts: ["She studies law at university.",
+               "The new law takes effect next month.",
+               "He broke a law and was fined.",
+               "He studies the law at university."], a: 3, kind: "用法",
+        why: "「学法律」作学科用 <b>law</b>，不加冠词——A 正确、D 多了一个 the。B 是「一条新法律」，可数；C 是「违反了某条法律」，也可数。" }
+    ]
+  },
+
+  "lawsuit": {
+    core: "向法院提起的那场<strong>民事诉讼</strong>——原被告之间的一桩官司。",
+    use: [
+      "标准动词是 <b>file / bring a lawsuit against sb</b>（对某人提起诉讼）。",
+      "<b>settle a lawsuit</b> 庭外和解；<b>face a lawsuit</b> 面临诉讼。",
+      "只用于民事；刑事用 charge / prosecution。"
+    ],
+    colloc: [
+      ["file a lawsuit", "提起诉讼"],
+      ["a lawsuit against sb", "对某人的诉讼"],
+      ["settle a lawsuit", "达成和解"],
+      ["face a lawsuit", "面临诉讼"]
+    ],
+    collocNote: "<b>lawsuit</b> 是「一件诉讼」，<b>litigation</b> 是「诉讼这件事／过程」，不可数。正式文本里两者常同现：litigation costs of the lawsuit。",
+    confuse: [
+      { w: "case", diff: "case 是「案件」，刑事民事都可用，也可指一次开庭；lawsuit 专指民事诉讼。" },
+      { w: "charge", diff: "charge 是刑事「指控」，由检方提出；lawsuit 由当事人自己提起。" }
+    ],
+    quiz: [
+      { q: "The company filed a <code>______</code> against its former supplier.",
+        opts: ["lawsuit", "case", "charge", "complaint"], a: 0, kind: "搭配",
+        why: "<b>file a lawsuit against</b> 是固定搭配「对……提起诉讼」。case 通常说 bring a case，但 file a case 不如 lawsuit 常用；charge 是刑事指控，由检方提起；complaint 是投诉，还没上升到诉讼。" },
+      { q: "lawsuit 与 litigation 的差别是：",
+        opts: ["lawsuit 是一件诉讼，litigation 是诉讼过程（不可数）",
+               "lawsuit 更正式",
+               "两者完全同义",
+               "litigation 只能指刑事"], a: 0, kind: "辨析",
+        why: "lawsuit 可数，指「一起官司」；litigation 不可数，指「诉讼这件事、这类活动」，如 litigation costs。C 忽略了可数性差异；D 反了，两者都指民事。" }
+    ]
+  },
+
+  "magnitude": {
+    core: "「有多大」——规模、数量、严重程度。地震震级、星星亮度都用这个词，因为问的都是「量级」。",
+    use: [
+      "<b>the magnitude of</b> + 名词：the magnitude of the problem（问题的严重程度）。",
+      "<b>order of magnitude</b>：数量级——差十倍叫差一个数量级。",
+      "地震与天文的专业用法：an earthquake of magnitude 6。"
+    ],
+    colloc: [
+      ["the magnitude of", "……的规模、程度"],
+      ["order of magnitude", "数量级"],
+      ["an earthquake of magnitude 6", "六级地震"],
+      ["of the first magnitude", "头等的、极重要的"]
+    ],
+    collocNote: "<b>order of magnitude</b> 常与 by 连用：costs increased by an order of magnitude（成本涨了十倍）。别按字面理解成「一个数量」。",
+    confuse: [
+      { w: "scale", diff: "scale 也译「规模」，但更强调范围与比例，常与 large / small 搭配；magnitude 强调绝对量的大小与重要性，更常用于灾害、影响。" },
+      { w: "size", diff: "size 偏物理尺寸（衣服、房间）；magnitude 用于抽象量级，不能形容尺码。" }
+    ],
+    quiz: [
+      { q: "The <code>______</code> of the damage became clear only weeks later.",
+        opts: ["magnitude", "size", "scale", "amount"], a: 0, kind: "语境",
+        why: "the magnitude of the damage 是「损失有多严重」，指程度与量级，是这里的固定说法。size 偏物理尺寸；scale 侧重范围比例，通常说 on a large scale；amount 用于不可数数量，不能与 damage 这样搭配。" },
+      { q: "<code>order of magnitude</code> 的意思是：",
+        opts: ["数量级", "命令等级", "排序方式", "规模的顺序"], a: 0, kind: "语义",
+        why: "这是科学语境的固定术语「数量级」。by an order of magnitude 就是「相差约十倍」——这是按字面直译最容易出错的地方。" }
+    ]
+  },
+
+  "magnify": {
+    core: "把东西<strong>放大</strong>——光学上的放大，也指把问题、错误夸大。",
+    use: [
+      "物理义：显微镜、放大镜放大图像（magnify the image）。",
+      "抽象义带贬义：magnify a problem / a fault（把问题、缺点夸大）。",
+      "被动 be magnified by 表示「被……放大」，可用于风险、影响。"
+    ],
+    colloc: [
+      ["magnify the image", "放大图像"],
+      ["magnify a problem", "夸大问题"],
+      ["magnifying glass", "放大镜"],
+      ["be magnified by", "被……放大"]
+    ],
+    collocNote: "<b>magnify</b> 名次形式是 magnification（放大倍数）。显微镜上标 10× 就是 ten times magnification。",
+    confuse: [
+      { w: "enlarge", diff: "enlarge 是「使变大」，对象多是照片、房间、规模，没有「用光学设备」这层意思，也没有「夸大」的引申义。" },
+      { w: "exaggerate", diff: "exaggerate 专指言语上的「夸大其词」；magnify 可以指真实的光学放大，两者只在「夸大」义上重叠。" }
+    ],
+    quiz: [
+      { q: "A magnifying glass <code>______</code> objects so that we can see small details.",
+        opts: ["magnifies", "enlarges", "exaggerates", "expands"], a: 0, kind: "语境",
+        why: "主语是放大镜，动作是光学放大，只有 <b>magnifies</b> 准确。enlarges 偏「使尺寸变大」；exaggerates 只能用于言语夸大；expands 是「膨胀、扩张」，与镜头无关。" },
+      { q: "<code>magnify</code> 与 <code>exaggerate</code> 的重叠义是：",
+        opts: ["夸大", "放大图像", "扩展面积", "提高倍数"], a: 0, kind: "辨析",
+        why: "两者都可用于「夸大」：magnify a problem / exaggerate a problem。但 magnify 还有光学放大义，exaggerate 没有——这是辨析题的考点。" }
+    ]
+  },
+
+  "maintain": {
+    core: "用手<strong>持住</strong>不让它掉下去——维持、保养；把某个说法「持住不放」，就是坚称。",
+    use: [
+      "三义常考：维持（maintain order）、保养（maintain equipment）、坚称（He maintained that he was innocent）。",
+      "<b>maintain that…</b> 后接从句，是「坚持认为」，新闻里常用来转述立场。",
+      "被动 well-maintained 常作形容词：a well-maintained road。"
+    ],
+    colloc: [
+      ["maintain order", "维持秩序"],
+      ["maintain that…", "坚称……"],
+      ["maintain a balance", "保持平衡"],
+      ["well-maintained", "保养良好的"]
+    ],
+    collocNote: "<b>maintain</b> 是「保持在某水平」，<b>sustain</b> 是「支撑住不垮」。sustain growth 是「支撑增长」，maintain growth 是「维持增速」——语感不同，阅读题常在此设选项。",
+    confuse: [
+      { w: "sustain", diff: "sustain 强调「承受住、不中断地支撑」，宾语多是生命、增长、努力；maintain 强调「保持在某个状态」。" },
+      { w: "insist", diff: "insist 语气更强，常接 on doing 或 that 从句（用虚拟）；maintain 只是陈述自己的立场，不含强迫对方接受。" }
+    ],
+    quiz: [
+      { q: "He <code>______</code> that he had never seen the document.",
+        opts: ["maintained", "maintains", "sustained", "insisted"], a: 0, kind: "语境",
+        why: "叙述过去的事，用过去式 <b>maintained</b>（坚称）。sustained 是「支撑、维持」，不能带 that 从句表「声称」；insisted 虽可接 that，但语义是「坚持要求」，且此处时态也不对（应为 insisted）。" },
+      { q: "maintain 与 sustain 的关键差别是：",
+        opts: ["maintain 是保持在某水平，sustain 是支撑住不垮",
+               "maintain 更口语",
+               "两者完全同义",
+               "sustain 只用于人"], a: 0, kind: "辨析",
+        why: "maintain order 是「让秩序维持在原样」；sustain life 是「把生命撑住」。前者讲状态保持，后者讲承重与延续。B 反了；D 不成立，sustain 常用于增长、经济、生态。" }
+    ]
+  },
+
+  "majority": {
+    core: "超过一半的那部分——<strong>多数</strong>。反义 minority。",
+    use: [
+      "<b>the majority of</b> + 可数名词复数，谓语一般用复数：The majority of students are…",
+      "单独作主语时谓语常用单数：The majority has decided.",
+      "选举语境：a majority vote（多数票），注意与 plurality（相对多数，未必过半）区分。"
+    ],
+    colloc: [
+      ["the majority of", "大多数"],
+      ["a majority vote", "多数票决"],
+      ["the vast majority", "绝大多数"],
+      ["in the majority", "占多数"]
+    ],
+    collocNote: "<b>the majority of students are</b>（复数）与 <b>the majority has</b>（单数）并存，取决于后面有没有 of 短语。这是主谓一致的常见考点。",
+    confuse: [
+      { w: "most", diff: "most 是限定词，直接修饰名词：most students；the majority of 更正式，且强调「过了半数」这个量。" },
+      { w: "plurality", diff: "plurality 是「相对多数」——得票最多但未过半，美国选举报道常用；majority 要求超过一半。" }
+    ],
+    quiz: [
+      { q: "The vast <code>______</code> of respondents supported the plan.",
+        opts: ["majority", "number", "amount", "most"], a: 0, kind: "搭配",
+        why: "<b>the vast majority of</b> 是固定搭配「绝大多数」。the vast number of 不地道（应为 a large number of）；amount 用于不可数；most 不能放进 the vast ___ of 这个结构里。" },
+      { q: "majority 与 plurality 的差别是：",
+        opts: ["majority 要求过半，plurality 只是得票最多",
+               "plurality 要求过半",
+               "两者完全同义",
+               "majority 只用于选举"], a: 0, kind: "辨析",
+        why: "majority 是「超过一半」，plurality 是「相对多数」（票最多但不到半）。美国大选报道里这两个词经常并排出现，读错会误解结论。" }
+    ]
   }
 
 };
