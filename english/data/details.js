@@ -1562,6 +1562,236 @@ window.DETAILS = {
                "majority 只用于选举"], a: 0, kind: "辨析",
         why: "majority 是「超过一半」，plurality 是「相对多数」（票最多但不到半）。美国大选报道里这两个词经常并排出现，读错会误解结论。" }
     ]
+  },
+
+  "make": {
+    core: "最泛的动词——<strong>做、使得、构成</strong>。它没有单一含义，词义完全由搭配决定：make a cake 是「做」，make him angry 是「使」。",
+    use: [
+      "<b>make sb do sth</b>：让某人做某事，<b>do 前不带 to</b>；改成被动才补 to：He was made <b>to</b> work overtime.",
+      "<b>be made of</b> 材料还看得出，<b>be made from</b> 已经看不出（Wine is made from grapes）。",
+      "<b>make it</b> 不是「做它」，而是「赶上、成功」：We just made it."
+    ],
+    colloc: [
+      ["make a difference", "产生影响、有区别"],
+      ["make sense", "讲得通、有道理"],
+      ["make use of", "利用"],
+      ["make up for", "弥补"]
+    ],
+    collocNote: "<b>make sb do</b> 不带 to，但被动式 <b>be made to do</b> 必须带 to——这是主被动不对称的典型，语法题常考。",
+    confuse: [
+      { w: "do", diff: "do 强调「做某事」的过程（do the dishes），make 强调「造出某个结果」（make a cake）；习惯搭配要单独记，不能类推。" },
+      { w: "cause", diff: "cause 更正式，直接接结果：cause damage / cause trouble；make 多接形容词或名词作补足语：make him angry。" }
+    ],
+    quiz: [
+      { q: "The boss made him <code>______</code> overtime every day.",
+        opts: ["work", "to work", "working", "worked"], a: 0, kind: "语法",
+        why: "make sb 后面接<b>不带 to 的动词原形</b>。这是少数「主动省 to」的动词之一（同类还有 let、have）。B 是最常见错误——把不定式符号带进来了。" },
+      { q: "改成被动：He <code>______</code> overtime every day.",
+        opts: ["was made to work", "was made work", "was made working", "made to work"], a: 0, kind: "语法",
+        why: "同一句改成被动后，<b>to 必须补回来</b>：be made <b>to</b> do。主动省 to、被动补 to，这一对是考研改错题的常客。" }
+    ]
+  },
+
+  "theme": {
+    core: "贯穿作品或讨论始终的那个「中心」——<strong>主题</strong>。它比 topic 大：topic 是一次的题目，theme 是整片内容围绕的线。",
+    use: [
+      "常与 <b>main / central / recurring</b> 搭配：the main theme of the novel。",
+      "<b>on the theme of</b>：围绕……主题（会议、展览常用）。",
+      "<b>theme park</b> 是固定说法「主题公园」，不是「主题的公园」。"
+    ],
+    colloc: [
+      ["main theme", "主题、主旋律"],
+      ["on the theme of", "围绕……的主题"],
+      ["recurring theme", "反复出现的主题"],
+      ["theme park", "主题公园"]
+    ],
+    collocNote: "<b>theme</b> 是「贯穿的线」，<b>topic</b> 是「这一次的话题」。一篇论文的 topic 可能只有一个，theme 却可以是反复出现的几个。",
+    confuse: [
+      { w: "topic", diff: "topic 指某次谈话、某篇文章的题目，范围小；theme 指贯穿整体的中心思想，常在文学与艺术评论里用。" },
+      { w: "subject", diff: "subject 更中性宽泛：可指学科、邮件标题、实验对象；theme 专指内容的主线。" }
+    ],
+    quiz: [
+      { q: "The <code>______</code> of this year's conference is climate change.",
+        opts: ["theme", "topic", "subject", "title"], a: 0, kind: "语境",
+        why: "会议有贯穿始终的中心，用 <b>theme</b>；topic 偏「一个议题」，title 是「标题」本身，subject 太泛。三者都能进这个句子，但语义侧重点不同——这正是辨析题的考法。" },
+      { q: "「主题公园」的英文是：",
+        opts: ["theme park", "topic park", "subject park", "themed garden"], a: 0, kind: "搭配",
+        why: "固定说法是 <b>theme park</b>，用 theme 不用 topic。这类固定名词组合要整块记，不能按中文逐字替换。" }
+    ]
+  },
+
+  "theory": {
+    core: "一套能自圆其说的解释体系——<strong>理论</strong>；口语里也指「推测」。",
+    use: [
+      "<b>in theory</b> 理论上（常与 in practice 对照），是议论文的固定搭配。",
+      "后接同位语从句：the theory <b>that</b> the earth is round。",
+      "动词搭配 <b>put forward / advance a theory</b>（提出理论）。"
+    ],
+    colloc: [
+      ["in theory", "理论上"],
+      ["evolutionary theory", "进化论"],
+      ["put forward a theory", "提出一种理论"],
+      ["the theory of relativity", "相对论"]
+    ],
+    collocNote: "<b>in theory … in practice …</b> 是一组对照，写作里用来指出「理想与现实」的落差，比 but actually 更有分量。",
+    confuse: [
+      { w: "hypothesis", diff: "hypothesis 是「待验证的假设」，还没有证据支持；theory 是已经过大量证据检验的解释体系。" },
+      { w: "idea", diff: "idea 是「想法」，可以很零散；theory 必须成体系、能解释一批现象。" }
+    ],
+    quiz: [
+      { q: "<code>______</code> theory, the plan works; in practice it does not.",
+        opts: ["In", "On", "At", "By"], a: 0, kind: "搭配",
+        why: "固定说法是 <b>in theory</b>，与 in practice 成对。介词在这里不能替换——这是写作里最容易被改成 on theory 的固定搭配。" },
+      { q: "theory 与 hypothesis 的差别是：",
+        opts: ["hypothesis 是待验证的假设，theory 是已被证据支持的体系",
+               "hypothesis 更正式",
+               "两者完全同义",
+               "theory 只用于自然科学"], a: 0, kind: "辨析",
+        why: "hypothesis 是研究的起点，等你验证；theory 是终点，已经能解释一批现象。B 反了；D 也不对，theory 同样用于社会科学与人文。" }
+    ]
+  },
+
+  "therapy": {
+    core: "不吃药、不开刀的那种治疗——<strong>疗法</strong>，包括康复训练与心理治疗。",
+    use: [
+      "不可数：<b>undergo / receive therapy</b>，不说 a therapy。",
+      "<b>therapy for</b> + 病症：therapy for depression。",
+      "常见复合词：physical therapy（理疗）、speech therapy（语言治疗）。"
+    ],
+    colloc: [
+      ["physical therapy", "物理治疗、康复理疗"],
+      ["speech therapy", "语言治疗"],
+      ["undergo therapy", "接受治疗"],
+      ["therapy session", "一次治疗"]
+    ],
+    collocNote: "<b>therapy</b> 往往是一段持续过程，所以常与 sessions / months of 连用；<b>treatment</b> 可以是一次性的处置。",
+    confuse: [
+      { w: "treatment", diff: "treatment 泛指医疗处置，包含用药、手术；therapy 强调持续性的康复或心理疗程，通常不含手术。" },
+      { w: "cure", diff: "cure 是「治愈」这个结果，也可作动词；therapy 是「治疗」这个过程，不保证治好。" }
+    ],
+    quiz: [
+      { q: "After the accident she needed months of physical <code>______</code>.",
+        opts: ["therapy", "cure", "treatment", "remedy"], a: 0, kind: "搭配",
+        why: "<b>physical therapy</b> 是固定术语「物理治疗/康复理疗」。cure 是「治愈」的结果，months of cure 不成立；treatment 虽可搭配，但「理疗」的固定说法是 physical therapy。" },
+      { q: "therapy 与 treatment 的差别是：",
+        opts: ["therapy 强调持续性疗程，treatment 泛指各种医疗处置",
+               "therapy 只能指心理治疗",
+               "两者完全同义",
+               "treatment 不能用于疾病"], a: 0, kind: "辨析",
+        why: "therapy 是一段过程（几次 session、几个月），treatment 包括吃药、手术等一次性处置。B 过窄，physical therapy 就是身体康复；D 明显不对。" }
+    ]
+  },
+
+  "qualify": {
+    core: "让对方「够格」——<strong>取得资格</strong>；把话说得有限制，也叫 qualify（限定）。",
+    use: [
+      "<b>qualify for</b>：有资格参加（比赛、贷款）；<b>qualify as</b>：取得……资格（职业）。",
+      "<b>be qualified to do / for</b>：具备做某事的资格。",
+      "「限定」义：形容词前加副词就是在 qualify 它（extremely hot 里的 extremely）。"
+    ],
+    colloc: [
+      ["qualify for", "取得……的资格"],
+      ["qualify as", "取得……身份"],
+      ["be qualified to do", "有资格做"],
+      ["qualifying round", "预选赛"]
+    ],
+    collocNote: "<b>qualify for + 赛事/待遇</b>，<b>qualify as + 身份/职业</b>。for 和 as 不能互换：qualify as a lawyer 是成为律师，qualify for the final 是进决赛。",
+    confuse: [
+      { w: "be qualified for", diff: "be qualified for 是「已具备资格（状态）」；qualify for 是「取得资格（动作）」。时态与含义都不同。" },
+      { w: "entitle", diff: "entitle 是「赋予权利」，主语是规则或身份：The ticket entitles you to a seat；qualify 是「自己满足条件」。" }
+    ],
+    quiz: [
+      { q: "Only the top two teams qualify <code>______</code> the final.",
+        opts: ["for", "as", "to", "in"], a: 0, kind: "搭配",
+        why: "进决赛是「取得参加资格」，用 <b>qualify for</b> + 赛事。as 接的是身份（qualify as a doctor），to 与 in 都不成立。" },
+      { q: "She qualified <code>______</code> a doctor in 2020.",
+        opts: ["as", "for", "to", "with"], a: 0, kind: "搭配",
+        why: "取得某个职业身份用 <b>qualify as</b>。for 接的是赛事或待遇，不是身份——for / as 的分工是这个词的核心考点。" }
+    ]
+  },
+
+  "quality": {
+    core: "好坏的程度——<strong>质量</strong>；说人时是「品质」。它回答的是「怎么样」，不是「多少」。",
+    use: [
+      "说物的质量不可数：<b>high quality / of good quality</b>。",
+      "说人的品质可数，常用复数：<b>personal qualities</b>（诚实、耐心这些）。",
+      "与 quantity 成对出现，阅读里常拿来做对比论证。"
+    ],
+    colloc: [
+      ["high quality", "高质量"],
+      ["quality of life", "生活质量"],
+      ["personal qualities", "个人品质"],
+      ["quality control", "质量控制"]
+    ],
+    collocNote: "<b>a quality</b> 单数指「一种品质」，<b>quality</b> 不可数指「质量好坏」。同一个词两种可数性，别混。",
+    confuse: [
+      { w: "quantity", diff: "quantity 是「多少」，quality 是「好坏」，两者常成对出现做对比论证。" },
+      { w: "property", diff: "property 是事物的客观属性（如导电性），中性无评价；quality 往往隐含好坏判断。" }
+    ],
+    quiz: [
+      { q: "Patience and honesty are the personal <code>______</code> of a good teacher.",
+        opts: ["qualities", "quality", "quantity", "qualification"], a: 0, kind: "语法",
+        why: "「几种品质」是可数复数，用 <b>qualities</b>。quality 作不可数时指「质量」；quantity 是数量；qualification 是资格。" },
+      { q: "We should focus on the <code>______</code> of the product, not just the number of units sold.",
+        opts: ["quality", "quantity", "qualification", "property"], a: 0, kind: "语境",
+        why: "与 the number of units 形成对照的是「质量」，用 <b>quality</b>。quantity 恰好是同一维度，会被 number 重复；qualification 是资格；property 是属性。" }
+    ]
+  },
+
+  "quantity": {
+    core: "多少——<strong>数量</strong>。它只回答「几」，不评价「好不好」。",
+    use: [
+      "<b>a large quantity of</b> + 不可数名词；也可接可数复数（比 amount 灵活）。",
+      "<b>in quantity</b>：大量地、成批地（in large quantities）。",
+      "<b>an unknown quantity</b> 是习语：未知数、摸不准的人。"
+    ],
+    colloc: [
+      ["a large quantity of", "大量的"],
+      ["in quantity", "大量地"],
+      ["quantity and quality", "数量与质量"],
+      ["an unknown quantity", "未知数"]
+    ],
+    collocNote: "<b>amount</b> 只能接不可数，<b>number</b> 只接可数，<b>quantity</b> 两者都行——这是三个量词最实用的分工。",
+    confuse: [
+      { w: "amount", diff: "amount 只接不可数名词（amount of water）；接可数复数要用 number 或 quantity。" },
+      { w: "number", diff: "number 只接可数（a number of students）；quantity 的适用范围更宽。" }
+    ],
+    quiz: [
+      { q: "A large <code>______</code> of water was wasted during the drought.",
+        opts: ["quantity", "number", "amount", "deal"], a: 0, kind: "语境",
+        why: "a large <b>quantity</b> of 可接不可数名词，语法与搭配都成立。number 只接可数复数，不能接 water；amount 也接不可数，但 a large amount of 更常见，本题的固定搭配是 quantity；deal 需要 a great deal of。" },
+      { q: "<code>an unknown quantity</code> 的意思是：",
+        opts: ["未知数、摸不准的人或事", "未知的数量", "无法计量的物质", "数学里的未知数 x"], a: 0, kind: "语义",
+        why: "这是习语，用来形容「还没证明过、不好判断的人或局面」，如 The new manager is still an unknown quantity。按字面译成「未知的数量」就丢了语用色彩。" }
+    ]
+  },
+
+  "question": {
+    core: "要人回答的<strong>问句</strong>；引申为「疑问、议题」；作动词是「质疑」。",
+    use: [
+      "<b>out of the question</b> = 不可能；<b>out of question</b> = 毫无疑问（旧式，少用）——只差一个 the，意思相反。",
+      "<b>in question</b>：正在讨论的、有疑问的。",
+      "<b>call sth into question</b>：对……提出质疑。"
+    ],
+    colloc: [
+      ["out of the question", "不可能"],
+      ["in question", "正在讨论的、成问题的"],
+      ["call into question", "质疑"],
+      ["a question of", "……的问题"]
+    ],
+    collocNote: "<b>out of the question</b>（不可能）与 <b>out of question</b>（无疑）只差一个 the。前者是考试高频，后者基本不用，看到别乱套。",
+    confuse: [
+      { w: "problem", diff: "problem 是「要解决的困难」，question 是「要回答的疑问」。solve a problem 对，answer a question 对，反过来就错。" },
+      { w: "issue", diff: "issue 是「有争议的议题」，带立场分歧；question 更中性，只是待回答。" }
+    ],
+    quiz: [
+      { q: "Another loan is out of the <code>______</code> — we simply can't afford it.",
+        opts: ["question", "problem", "issue", "matter"], a: 0, kind: "搭配",
+        why: "<b>out of the question</b> 是固定说法「不可能」，后半句 can't afford it 正是解释。去掉 the 变成 out of question（无疑），意思相反——这是最经典的陷阱。" },
+      { q: "The evidence has been <code>______</code> into question.",
+        opts: ["called", "put", "made", "taken"], a: 0, kind: "搭配",
+        why: "固定搭配是 <b>call sth into question</b>（对……提出质疑）。put / make / take 都不能与 into question 搭配——这类「动词 + 介词短语」的组合只能整块记。" }
+    ]
   }
 
 };
