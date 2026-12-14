@@ -32,6 +32,7 @@
   /* ---------- 数据 ---------- */
   var BASE = (window.WORDS || []).slice();
   var DETAILS = window.DETAILS || {};
+  var ENRICH = window.ENRICH || {};
   var imported = [];
 
   try {
@@ -46,6 +47,7 @@
   function all() { return ALL; }
   function find(key) { return INDEX[norm(key)] || null; }
   function detail(key) { return DETAILS[norm(key)] || null; }
+  function enrichOf(key) { return ENRICH[norm(key)] || null; }
   function primaryDef(w) {
     if (!w || !w.defs || !w.defs.length) return "";
     return w.defs[0].def;
@@ -170,25 +172,33 @@
     return out;
   }
 
-  function autoQuiz(w) {
+  /* 词形标签：与 _build/enrich.py 的 FORM_KEYS 对应 */
+  var FORM_LABEL = {
+    p: "过去式", d: "过去分词", i: "现在分词",
+    "3": "第三人称单数", s: "复数", r: "比较级", t: "最高级"
+  };
+
+  function autoQuiz(w, enr) {
     var qs = [];
     var def = primaryDef(w);
     var pos = posLabel(w);
     if (!def) return qs;
+    enr = enr || enrichOf(w.k);
 
-    // 1. 词义辨认
+    // 1. 词义辨认：给英文选中文
     var d1 = sample(3, w.k);
     if (d1.length === 3) {
       var opts1 = d1.map(function (x) { return primaryDef(x); });
       var right1 = Math.floor(Math.random() * 4);
       opts1.splice(right1, 0, def);
       qs.push({
-        type: "choice",
+        kind: "释义",
         q: "下面哪一项是 <code>" + esc(w.w) + "</code> 的意思？",
         opts: opts1.slice(0, 4),
         a: right1,
         why: "<b>" + esc(w.w) + "</b> " + esc(pos ? pos + " " : "") + esc(def) +
-             "。其余三项分别属于 " + d1.slice(0, 3).map(function (x) { return "<b>" + esc(x.w) + "</b>"; }).join("、") + "。"
+             "。其余三项分别属于 " + d1.slice(0, 3).map(function (x) { return "<b>" + esc(x.w) + "</b>"; }).join("、") +
+             "——看清词形再选，别被相近的拼写带走。"
       });
     }
 
@@ -199,12 +209,12 @@
       var right2 = Math.floor(Math.random() * 4);
       opts2.splice(right2, 0, w.w);
       qs.push({
-        type: "choice",
+        kind: "拼写",
         q: "「" + esc(def.split(/[;；,，]/)[0]) + "」对应的单词是：",
         opts: opts2.slice(0, 4),
         a: right2,
-        why: "<b>" + esc(w.w) + "</b> 表示「" + esc(def) + "」。拼写时注意：" +
-             esc(w.w.length > 6 ? "该词较长，按音节记忆更稳。" : "短词重点记词性与搭配。")
+        why: "<b>" + esc(w.w) + "</b> 表示「" + esc(def) + "」。四个选项都是词库里的真实单词，含义各不相同——" +
+             "分辨的关键是首字母与词根，不是猜。"
       });
     }
 
@@ -216,13 +226,67 @@
       var right3 = Math.floor(Math.random() * 4);
       opts3.splice(right3, 0, opts3.pop());
       qs.push({
-        type: "choice",
+        kind: "词性",
         q: "在「" + esc(def.split(/[;；,，]/)[0]) + "」这个义项里，<code>" + esc(w.w) + "</code> 的词性是：",
         opts: opts3,
         a: right3,
-        why: "该义项标注为 <b>" + esc(firstPos) + "</b>。判断词性最可靠的办法是看它在句子里承担的成分，而不是记中文意思。"
+        why: "该义项标注为 <b>" + esc(firstPos) + "</b>。判断词性最可靠的办法是看它在句子里承担什么成分。" +
+             "这对本题尤其有用：同一个词常有多个词性，义项不同，词性也可能不同。"
       });
     }
+
+    // 4. 词形变化：选项全是该词真实的屈折形式，答案唯一
+    if (enr && enr.f) {
+      var keys = Object.keys(enr.f).filter(function (k) { return FORM_LABEL[k]; });
+      var vals = [];
+      keys.forEach(function (k) { if (vals.indexOf(enr.f[k]) < 0) vals.push(enr.f[k]); });
+      if (keys.length >= 3 && vals.length >= 3) {
+        var tgt = keys.filter(function (k) { return k === "i"; })[0] || keys[0];
+        var ans = enr.f[tgt];
+        var pool = vals.filter(function (v) { return v !== ans; });
+        var opts4 = [ans];
+        for (var a4 = 0; a4 < 3 && pool.length; a4++) {
+          opts4.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+        }
+        if (opts4.length === 4) {
+          var right4 = Math.floor(Math.random() * 4);
+          var cur4 = opts4[0];
+          opts4[0] = opts4[right4]; opts4[right4] = cur4;
+          qs.push({
+            kind: "词形",
+            q: "<code>" + esc(w.w) + "</code> 的<b>" + FORM_LABEL[tgt] + "</b>是：",
+            opts: opts4, a: right4,
+            why: "正确形式是 <b>" + esc(ans) + "</b>。另外三项都是这个词自己的其他形态" +
+                 "（" + keys.filter(function (k) { return k !== tgt; })
+                   .map(function (k) { return FORM_LABEL[k] + " " + esc(enr.f[k]); }).join("、") +
+                 "），所以不能靠「哪个眼熟」判断，要认清题干问的是哪一种形式。"
+          });
+        }
+      }
+    }
+
+    // 5. 英英释义：考的是「英文定义 ↔ 单词」的对接
+    if (enr && enr.en && enr.en.length && enr.en[0].length > 20) {
+      var others2 = [];
+      var pool2 = sample(6, w.k);
+      for (var b = 0; b < pool2.length && others2.length < 3; b++) {
+        var oe = enrichOf(pool2[b].k);
+        if (oe && oe.en && oe.en[0] && oe.en[0].length > 20) others2.push(oe.en[0]);
+      }
+      if (others2.length === 3) {
+        var opts5 = others2.slice();
+        var right5 = Math.floor(Math.random() * 4);
+        opts5.splice(right5, 0, enr.en[0]);
+        qs.push({
+          kind: "英英释义",
+          q: "下面哪条英文释义对应 <code>" + esc(w.w) + "</code>？",
+          opts: opts5, a: right5,
+          why: "对应 <b>" + esc(w.w) + "</b> 的是「" + esc(enr.en[0]) + "」。考研阅读常要求你" +
+               "「用英文理解英文」，而不是逐词翻成中文——这条练习就是针对这一点。"
+        });
+      }
+    }
+
     return qs;
   }
 
@@ -348,7 +412,7 @@
   /* ---------- 对外 ---------- */
   window.ENG = {
     all: all, find: find, detail: detail,
-    primaryDef: primaryDef, posLabel: posLabel,
+    primaryDef: primaryDef, posLabel: posLabel, enrich: enrichOf,
     esc: esc, norm: norm, debounce: debounce,
     art: art, autoQuiz: autoQuiz, quizHTML: quizHTML, bindQuiz: bindQuiz,
     mountList: mountList, rowHTML: rowHTML, cellHTML: cellHTML,
