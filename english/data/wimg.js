@@ -369,5 +369,85 @@ window.WIMG = {
   "t": "King's Observatory, Kew, the observatory dome with telescope",
   "u": "",
   "c": "架在三脚架上的望远镜：scope 是「能看到多远、能覆盖多少」，强调界限之内。"
+ },
+ "score": {
+  "t": "Joe Zimmerman Stadium scoreboard.jpg",
+  "u": "",
+  "c": "记分牌：score 既是「计分」这个动作，也是「分数」这个结果；音乐里的 score 是总谱——都在「记下多少」。"
+ },
+ "scratch": {
+  "t": "A kitten in a cat tree.jpg",
+  "u": "",
+  "c": "猫在树干上磨爪：scratch 是用尖锐的东西划——刮痕、抓痒、从零开始（from scratch）都是它。"
+ },
+ "screen": {
+  "t": "Apple computer monitors desk (Unsplash).jpg",
+  "u": "",
+  "c": "桌上的屏幕：screen 既指「屏」，也指「遮挡、筛查」——作动词是筛选、放映。"
+ },
+ "search": {
+  "t": "Metal Detectors on South Beach - geograph.org.uk - 4908771.j",
+  "u": "",
+  "c": "沙滩上举着探测器的人：search 是有方法的「找」，比 look for 更花时间、更有系统。"
+ },
+ "secure": {
+  "t": "Malacca Malaysia Reddish-door-with-keylock-01.jpg",
+  "u": "",
+  "c": "铁链加挂锁：secure 是「固定住、确保不失去」，比 safe 多一层主动防范。"
+ },
+ "seek": {
+  "t": "Not Your Typical Stargazing (iotw2626a).jpg",
+  "u": "",
+  "c": "对准夜空：seek 是主动去「求」，比 look for 书面，也比 search 更强调目标。"
+ },
+ "seize": {
+  "t": "SPC Brian Redford, a military policeman, handcuffs a suspect",
+  "u": "",
+  "c": "按住、控制住：seize 是「突然抓住」，引申为夺取、查封。"
+ },
+ "seldom": {
+  "t": "Empty road and well laid hedges - geograph.org.uk - 421502.j",
+  "u": "",
+  "c": "空无一人的路：seldom 说的是频率「很少」，不是「从不」（never）。"
+ },
+ "select": {
+  "t": "Catalog of fruit trees vines, ornamentals, etc. (1911) (2056",
+  "u": "",
+  "c": "从树上挑一个：select 是「在多个里挑出」，比 choose 更强调按标准筛选。"
+ },
+ "sense": {
+  "t": "Baby Gecko - Flickr - jurvetson.jpg",
+  "u": "",
+  "c": "指尖碰到嫩芽：sense 是感官接收到的「感觉」，也指「意识到」。"
+ },
+ "sensitive": {
+  "t": "Neumann U87 Condenser Microphone - Studio A, In Your Ear Stu",
+  "u": "",
+  "c": "录音棚的电容麦克风：sensitive 是「能感知细微变化」，也可指人敏感、易受伤。"
+ },
+ "sentence": {
+  "t": "Cell bars from the Marshalsea prison, Charles Dickens Museum",
+  "u": "",
+  "c": "铁栏之后：sentence 不只是「句子」，法律语境里是「判决」——sentenced to five years。"
+ },
+ "separate": {
+  "t": "Twyning Meadow - geograph.org.uk - 899047.jpg",
+  "u": "",
+  "c": "一条线把草地和田分开：separate 是「隔开」，作形容词是「分开的、不同的」。"
+ },
+ "sequence": {
+  "t": "Domino Cascade.JPG",
+  "u": "",
+  "c": "倒下的多米诺：sequence 是「先后顺序」，一步接一步。"
+ },
+ "series": {
+  "t": "Car 8 second class interior of CR400AF-2187 (20240403122238)",
+  "u": "",
+  "c": "一排排座位：series 是「同类事物的连续一串」，彼此并列、按序排列。"
+ },
+ "serious": {
+  "t": "Army Photography Contest - 2007 - FMWRC - Arts and Crafts - ",
+  "u": "",
+  "c": "不笑的脸：serious 是「认真、严重」——a serious problem 是「严重的问题」，不是「严肃的问题」。"
  }
 };

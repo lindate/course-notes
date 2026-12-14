@@ -3760,5 +3760,494 @@ window.DETAILS = {
                "scope 只能用于研究"], a: 0, kind: "辨析",
         why: "the scope of the inquiry 是调查的边界；a wide range of products 是品类跨度。B 错，range 用于温度、价格、产品、话题；C 错；D 错，scope 也用于项目、法律、职责。" }
     ]
+  },
+  "score": {
+    core: "<strong>记下多少</strong>——分数、得分。音乐里的 score 是总谱，也是因为「把音符记下来」。",
+    use: [
+      "可数：<b>the final score</b>（最终比分）、<b>a high score</b>（高分）。",
+      "<b>scores of</b>：许多（= many）——与分数无关，看到复数加 of 要想到「大量」。",
+      "动词：<b>score a goal</b>（进球）、<b>score well in the test</b>（考得好）。"
+    ],
+    colloc: [
+      ["the final score", "最终比分"],
+      ["score a goal", "进球"],
+      ["scores of", "许多"],
+      ["score well", "考得好"]
+    ],
+    collocNote: "scores of 是「许多」，与得分无关：scores of people 是「很多人」。这个义项在阅读里出现率不低，别一看到 score 就往「分数」上想。",
+    confuse: [
+      { w: "point", diff: "point 是得分的单位，也指「要点、观点」（make a point）；score 指整场的比分或成绩。" },
+      { w: "grade", diff: "grade 是等级评价（A grade / grade 5），偏档次；score 是数值化的得分。" }
+    ],
+    quiz: [
+      { q: "<code>______</code> of volunteers helped with the clean-up after the storm.",
+        opts: ["Scores", "Score", "Scoring", "Scored"], a: 0, kind: "搭配",
+        why: "<b>scores of</b> 是固定说法，意为「许多」，用复数形式且首字母大写（句首）。score 单数不表示这个意思；scoring、scored 是动词形态，不能作主语。" },
+      { q: "score 与 point 的差别是：",
+        opts: ["score 指整场比分或成绩；point 是得分单位，也指观点",
+               "point 只能用于考试",
+               "两者完全同义",
+               "score 只能作名词"], a: 0, kind: "辨析",
+        why: "the final score 是 3:1 这样的总比分；a point 是其中一分，而 make a point 又是「提出一个观点」。B 错，point 用于比赛、考试、讨论；C 错；D 错，score a goal 就是动词。" }
+    ]
+  },
+
+  "scratch": {
+    core: "<strong>用尖锐的东西划</strong>——刮、抓、划痕。from scratch 是「从零开始」，原指从地上划出的起跑线起跑。",
+    use: [
+      "<b>from scratch</b>：从零开始（build it from scratch）。",
+      "<b>scratch the surface</b>：只触及表面、浅尝辄止。",
+      "<b>scratch one's head</b>：挠头，表示困惑。"
+    ],
+    colloc: [
+      ["from scratch", "从零开始"],
+      ["scratch the surface", "只触及皮毛"],
+      ["scratch one's head", "挠头（困惑）"],
+      ["without a scratch", "毫发无损"]
+    ],
+    collocNote: "from scratch 不是「抓一下」，是「从零做起」；scratch the surface 也不是真的刮表面，是「只涉及皮毛」。两个短语都不能按字面译。",
+    confuse: [
+      { w: "scrape", diff: "scrape 是用力刮掉表层（scrape the paint off），强调去除；scratch 是划出痕迹，强调留下划痕。" },
+      { w: "carve", diff: "carve 是有意图地雕刻造型（carve a statue）；scratch 只是无意或随手的划。" }
+    ],
+    quiz: [
+      { q: "We had to rebuild the database <code>______</code> scratch.",
+        opts: ["from", "at", "on", "in"], a: 0, kind: "搭配",
+        why: "固定短语 <b>from scratch</b>，意为「从零开始」。at、on、in 都不能与 scratch 组成这个意思——这个短语只能整块记。" },
+      { q: "scratch 与 scrape 的差别是：",
+        opts: ["scratch 留下划痕；scrape 用力刮掉表层",
+               "scrape 更轻",
+               "两者完全同义",
+               "scratch 只能用于皮肤"], a: 0, kind: "辨析",
+        why: "钥匙划车门是 scratch（留下痕），铲掉墙皮是 scrape（去掉层）。B 反了；C 错；D 错，地板、唱片、镜头都能 scratch。" }
+    ]
+  },
+
+  "screen": {
+    core: "<strong>挡在前面的一层</strong>——屏幕、纱窗；作动词是「遮挡、筛查、放映」。三个动作都从「挡一层」来。",
+    use: [
+      "<b>screen sth from sth</b>：把……遮挡住（screen the sun from the room）。",
+      "<b>screen for</b>：筛查（screen patients for cancer）。",
+      "<b>on screen</b>：在屏幕上、在影视中。"
+    ],
+    colloc: [
+      ["on screen", "在屏幕上"],
+      ["screen for", "筛查"],
+      ["screen out", "筛除"],
+      ["a computer screen", "电脑屏幕"]
+    ],
+    collocNote: "screen 的三个动词义都从「挡一层」来：遮挡（screen from）、筛查（把不合格的挡掉）、放映（把影像投到幕上）。看介词判断是哪个：from 是遮挡，for 是筛查，out 是筛除。",
+    confuse: [
+      { w: "filter", diff: "filter 是逐步过滤掉杂质（filter the water）；screen 强调「按条件过一遍」，多用于人、数据。" },
+      { w: "monitor", diff: "monitor 是持续监视、记录（monitor the patient）；screen 是一次性的排查。" }
+    ],
+    quiz: [
+      { q: "All applicants are screened <code>______</code> criminal records.",
+        opts: ["for", "of", "with", "on"], a: 0, kind: "搭配",
+        why: "「筛查某类问题」用 <b>screen for</b>，for 引出要找的东西。screen out 是「筛除」，语义相反；of、with、on 都不能与 screen 组成筛查义。" },
+      { q: "screen 与 filter 的差别是：",
+        opts: ["screen 是按条件把人或数据过一遍；filter 是过滤掉杂质",
+               "filter 只能用于人",
+               "两者完全同义",
+               "screen 只能作名词"], a: 0, kind: "辨析",
+        why: "screen applicants for a job 是「筛人」，filter the water 是「滤水」。B 错，filter 多用于物与数据；C 错；D 错，screen for 就是动词。" }
+    ]
+  },
+
+  "search": {
+    core: "<strong>有方法地找</strong>——搜索。比 look for 正式，比 seek 具体：找的是具体东西。",
+    use: [
+      "<b>search for sth</b>：寻找某物（search for the key）。",
+      "<b>search sth</b>：搜查某处（search the room）——及物时宾语是「被搜的地方」。",
+      "<b>in search of</b>：寻找（介词短语，作状语）。"
+    ],
+    colloc: [
+      ["search for", "寻找"],
+      ["search the room", "搜查房间"],
+      ["in search of", "为了寻找"],
+      ["a search engine", "搜索引擎"]
+    ],
+    collocNote: "search for sth 与 search sth 只差一个介词，意思完全不同：search for the room 是「找那个房间」，search the room 是「搜查那个房间」。这是语法题里最经典的陷阱之一。",
+    confuse: [
+      { w: "seek", diff: "seek 更书面，宾语多为抽象目标（seek advice / seek to do）；search 找的是具体东西或地点。" },
+      { w: "look for", diff: "look for 最口语、最通用；search 强调系统性、费时费力。" }
+    ],
+    quiz: [
+      { q: "Police searched the house <code>______</code> evidence.",
+        opts: ["for", "of", "with", "after"], a: 0, kind: "搭配",
+        why: "search 的宾语是「被搜的场所」（the house），要找的东西用 <b>search … for …</b> 引出。of、with、after 都不能这样搭配；注意 after 只用于 be after sb（追捕某人）。" },
+      { q: "下面哪一句是「找那个房间」？",
+        opts: ["She searched for the room.", "She searched the room.",
+               "She searched in the room.", "She searched with the room."], a: 0, kind: "语法",
+        why: "search for 是「寻找」（目标未知），search + 地点是「搜查那个地点」。B 是搜查房间，C 的 in 多余且语义含糊，D 的 with 表工具。一个介词之差，动作对象完全反过来。" }
+    ]
+  },
+
+  "secure": {
+    core: "<strong>固定住、确保不失去</strong>——安全的、牢固的；作动词是「获得、固定住」。",
+    use: [
+      "<b>secure against / from</b>：防住……（secure against attack）。",
+      "<b>secure a job / a deal / funding</b>：拿到工作、谈成交易、争取到资金——动词义很常用。",
+      "<b>be secure in the knowledge that…</b>：确信……而安心（书面）。"
+    ],
+    colloc: [
+      ["secure against", "防住……"],
+      ["secure a job", "拿到工作"],
+      ["a secure job", "稳定的工作"],
+      ["secure the door", "把门固定好"]
+    ],
+    collocNote: "secure 与 safe 不同：secure 强调「固定住、有保障」（a secure job / secure the door），safe 强调「不会受伤」。而 secure 作动词的「获得」义（secure funding）在阅读里很常见，别只记形容词。",
+    confuse: [
+      { w: "safe", diff: "safe 说「不会出事」（safe place）；secure 说「锁住、有保障」（secure against burglary）。" },
+      { w: "obtain", diff: "obtain 是中性「获得」；secure 含「费力争取到、终于拿下」的意味。" }
+    ],
+    quiz: [
+      { q: "The company has <code>______</code> $20 million in funding for the project.",
+        opts: ["secured", "safe", "saved", "screened"], a: 0, kind: "语义",
+        why: "「争取到资金」用动词 <b>secure</b>。safe 是形容词，不能带宾语；saved 是「省下、救」，与「拿到投资」不符；screened 是「筛查」，语义不通。" },
+      { q: "secure 与 safe 的差别是：",
+        opts: ["secure 强调固定住、有保障；safe 强调不会出事",
+               "safe 更正式",
+               "两者完全同义",
+               "secure 只能作形容词"], a: 0, kind: "辨析",
+        why: "a secure job 是有保障的工作，a safe job 是「不会受伤的工作」；secure the door 是把门锁牢。B 反了；C 错；D 错，secure funding 就是动词用法。" }
+    ]
+  },
+
+  "seek": {
+    core: "<strong>主动去求</strong>——寻求。比 look for 书面，比 search 更强调「目标是什么」。",
+    use: [
+      "<b>seek to do sth</b>：试图、力求做某事（seek to improve）——正式写作极常用。",
+      "<b>seek sth from sb</b>：向某人寻求（seek advice from a lawyer）。",
+      "<b>be sought after</b>：抢手、受欢迎。"
+    ],
+    colloc: [
+      ["seek to do", "试图做"],
+      ["seek advice", "寻求建议"],
+      ["be sought after", "很抢手"],
+      ["seek refuge", "寻求庇护"]
+    ],
+    collocNote: "seek to do 是「试图、力求」，不是「寻找做某事」。这个结构在报告、论文里几乎随处可见（The report seeks to explain…），读成「找」会误解立场。",
+    confuse: [
+      { w: "search", diff: "search 强调「找的过程」，常带 for；seek 强调「所求之物」，且可接 to do 表意图。" },
+      { w: "pursue", diff: "pursue 是持续追求（pursue a career），含长期投入；seek 可以是一次性的。" }
+    ],
+    quiz: [
+      { q: "The report seeks <code>______</code> explain the sudden fall in demand.",
+        opts: ["to", "for", "at", "that"], a: 0, kind: "语法",
+        why: "固定结构 <b>seek to do sth</b>，意为「试图做」。seek 后面直接接不定式，不加 for；at、that 都不能构成这个结构——这类「动词 + to do」在正式文体里要成组记。" },
+      { q: "seek to do 的意思是：",
+        opts: ["试图、力求做某事", "寻找做某事的人", "寻找做某事的方法", "要求别人去做"], a: 0, kind: "语义",
+        why: "seek to explain 是「试图解释」，主语自己就是行动者。B、C 都把它理解成「找人／找方法」，D 变成了「要求别人」——三者都是把 seek 误读成 search for。" }
+    ]
+  },
+
+  "seize": {
+    core: "<strong>突然抓住</strong>——抓住、夺取、查封。动作快而有力。",
+    use: [
+      "<b>seize sth</b>：抓住（seize the chance / seize power）。",
+      "<b>seize on / upon sth</b>：抓住并利用（seize on the idea）。",
+      "<b>be seized by / with</b>：被情绪、疾病攫住（seized with panic）。"
+    ],
+    colloc: [
+      ["seize the opportunity", "抓住机会"],
+      ["seize on", "抓住并利用"],
+      ["be seized with", "被……攫住"],
+      ["seize power", "夺取政权"]
+    ],
+    collocNote: "seize 与 grab 都译「抓」，但 seize 更正式，且能用于抽象（seize power / seize the chance）；grab 偏物理、口语（grab a sandwich）。",
+    confuse: [
+      { w: "grab", diff: "grab 是随手一把抓，口语；seize 更正式，可指夺取权力、抓住机会、查封财产。" },
+      { w: "capture", diff: "capture 是捕获（人、动物）或捕捉（影像、注意力）；seize 强调「突然用力抓住」这个动作。" }
+    ],
+    quiz: [
+      { q: "She seized <code>______</code> the chance to work abroad.",
+        opts: ["on", "at", "for", "to"], a: 0, kind: "搭配",
+        why: "「抓住并利用」用 <b>seize on / upon sth</b>。seize sth 也可以（seize the chance），但后面不能接 at、for、to——这一题考的是「有介词时用哪个」。" },
+      { q: "seize 与 grab 的差别是：",
+        opts: ["seize 更正式，可用于夺取权力、抓住机会；grab 偏口语、物理",
+               "grab 更正式",
+               "两者完全同义",
+               "seize 只能用于人"], a: 0, kind: "辨析",
+        why: "seize power 不能换成 grab power（后者太随意）；grab a coffee 也不宜换成 seize。B 反了；C 错；D 错，seize 的宾语可以是机会、财产、注意力。" }
+    ]
+  },
+
+  "seldom": {
+    core: "<strong>频率「很少」</strong>——不是「从不」（never）。它说的是出现得少，但仍有出现。",
+    use: [
+      "置于句首要部分倒装：<b>Seldom have I seen…</b>（助动词提前）。",
+      "<b>seldom if ever</b>：几乎从不（比 seldom 更强）。",
+      "不能与 never 混用：seldom 是「偶尔」，never 是「零次」。"
+    ],
+    colloc: [
+      ["seldom seen", "很少见到"],
+      ["seldom if ever", "几乎从不"],
+      ["seldom have I", "我很少……（倒装）"],
+      ["rarely or seldom", "很少或几乎不"]
+    ],
+    collocNote: "seldom 是否定副词，置于句首必须部分倒装：Seldom have I seen such courage。写成 Seldom I have seen 就错了。同类的还有 rarely、hardly、never、not only。",
+    confuse: [
+      { w: "rarely", diff: "rarely 与 seldom 基本同义，rarely 更常用、语域略宽；两者都触发倒装。" },
+      { w: "hardly", diff: "hardly 是「几乎不」，含程度意味，常与 any / ever 连用（hardly any money）。" }
+    ],
+    quiz: [
+      { q: "Seldom <code>______</code> such a generous offer.",
+        opts: ["have I received", "I have received", "I received", "did I received"], a: 0, kind: "语法",
+        why: "否定副词置于句首要部分倒装：助动词 + 主语 + 过去分词。B 没有倒装；C 时态与结构都不对；D 的 did 后面必须接原形 receive，不能接 received。" },
+      { q: "seldom 与 never 的差别是：",
+        opts: ["seldom 是「很少」，仍会发生；never 是「从不」，零次",
+               "never 程度更轻",
+               "两者完全同义",
+               "seldom 只能用于书面"], a: 0, kind: "辨析",
+        why: "seldom 保留「偶尔有一次」的余地；never 是彻底否定。B 反了；C 错；D 错，口语里 I seldom go there 很自然。" }
+    ]
+  },
+  "select": {
+    core: "<strong>在多个里挑出</strong>——选择。比 choose 更强调「按标准筛选」。",
+    use: [
+      "<b>select sb / sth from</b>：从……中选出（selected from 200 applicants）。",
+      "<b>be selected to do / for</b>：被选去做／入选。",
+      "形容词 <b>a select group</b>：精选的一小群，含「精英」意味。"
+    ],
+    colloc: [
+      ["select from", "从……中选出"],
+      ["be selected for", "入选"],
+      ["a select group", "精选的一小群"],
+      ["carefully selected", "精心挑选的"]
+    ],
+    collocNote: "select 与 choose 的差别在「标准」：choose 只是决定要哪个（可以凭喜好），select 是按条件从一堆里筛出来（select candidates from 200 applicants）。",
+    confuse: [
+      { w: "choose", diff: "choose 最通用，凭偏好决定即可；select 含「有标准地筛选」的意味。" },
+      { w: "elect", diff: "elect 是投票选举产生（elect a president）；select 不必投票。" }
+    ],
+    quiz: [
+      { q: "Candidates are selected <code>______</code> a shortlist of five.",
+        opts: ["from", "in", "with", "at"], a: 0, kind: "搭配",
+        why: "「从……中选出」用 <b>select from</b>，from 引出候选范围。in 只表示范围之内，不含「从这一堆里挑出」的方向；with、at 都不合。" },
+      { q: "select 与 choose 的差别是：",
+        opts: ["select 强调按标准筛选；choose 凭偏好决定即可",
+               "choose 更正式",
+               "两者完全同义",
+               "select 只能用于人"], a: 0, kind: "辨析",
+        why: "select 常出现在招聘、选拔、抽样里（randomly selected），背后有标准；choose a colour 只是凭喜好。B 反了，select 更正式；C 错；D 错，还能 select a file。" }
+    ]
+  },
+
+  "sense": {
+    core: "<strong>感官接收到的信息</strong>——感觉；也指「判断力、意义」。这三层都靠搭配分辨。",
+    use: [
+      "<b>a sense of</b>：……感（a sense of humour / direction / responsibility）。",
+      "<b>make sense</b>：讲得通；<b>make sense of</b>：理解、弄懂。",
+      "<b>in a sense</b>：在某种意义上（= in one way）。"
+    ],
+    colloc: [
+      ["a sense of", "……感"],
+      ["make sense", "讲得通"],
+      ["make sense of", "理解"],
+      ["in a sense", "在某种意义上"]
+    ],
+    collocNote: "make sense 是「有道理」（主语是事），make sense of 是「弄懂」（主语是人）：The sentence makes sense / I can't make sense of the sentence。差一个 of，主客正好颠倒。",
+    confuse: [
+      { w: "feeling", diff: "feeling 偏情绪与身体感受（a feeling of sadness）；sense 可以是判断力、意义，抽象层更多。" },
+      { w: "meaning", diff: "meaning 是内容上的「意思」；sense 在 in a sense 里是「角度、意义层面」。" }
+    ],
+    quiz: [
+      { q: "I couldn't make sense <code>______</code> his explanation.",
+        opts: ["of", "from", "with", "out"], a: 0, kind: "搭配",
+        why: "「弄懂」是 <b>make sense of sth</b>，of 引出被理解的对象。make sense 单独用时是「有道理」，不能带宾语；from、with、out 都不构成这个短语（make out 才是「辨认出」）。" },
+      { q: "make sense 与 make sense of 的分工是：",
+        opts: ["前者主语是「事」，表示讲得通；后者主语是「人」，表示弄懂",
+               "两者完全同义",
+               "前者主语必须是人",
+               "后者不能带宾语"], a: 0, kind: "辨析",
+        why: "The plan makes sense（这计划说得通）／I can make sense of the plan（我能看懂这计划）。B 错；C 正好相反；D 错，make sense of 必须带宾语。" }
+    ]
+  },
+
+  "sensitive": {
+    core: "<strong>能感知细微变化</strong>——敏感的；也可指「体贴、易受伤」。",
+    use: [
+      "<b>be sensitive to</b>：对……敏感（sensitive to light / criticism）。",
+      "<b>a sensitive issue</b>：敏感话题（易引发争议）。",
+      "<b>sensitive data</b>：敏感数据（需保护）——技术与合规语境常用。"
+    ],
+    colloc: [
+      ["sensitive to", "对……敏感"],
+      ["a sensitive issue", "敏感话题"],
+      ["sensitive data", "敏感数据"],
+      ["highly sensitive", "高度敏感"]
+    ],
+    collocNote: "sensitive 与 sensible 形近义远：sensitive 是「敏感」，sensible 是「明智的、合情理的」。这一对是词汇题的常客，靠词尾分辨：-tive 是「能感受」，-ble 是「可被接受」。",
+    confuse: [
+      { w: "sensible", diff: "sensible 是「明智的」（a sensible decision）；sensitive 是「敏感的」。拼写只差几个字母。" },
+      { w: "susceptible", diff: "susceptible 是「易受影响的」，偏被动易感（susceptible to colds）；sensitive 更中性，也含「体贴」义。" }
+    ],
+    quiz: [
+      { q: "Her skin is very sensitive <code>______</code> sunlight.",
+        opts: ["to", "for", "with", "at"], a: 0, kind: "搭配",
+        why: "「对……敏感」固定用 <b>be sensitive to</b>。for 表目的、with 表伴随、at 表目标，都不能与 sensitive 组成这个意思。" },
+      { q: "sensitive 与 sensible 的差别是：",
+        opts: ["sensitive 是「敏感的」；sensible 是「明智的」",
+               "sensible 是「敏感的」",
+               "两者完全同义",
+               "sensitive 只能形容皮肤"], a: 0, kind: "辨析",
+        why: "a sensitive person 是心思细腻的人，a sensible person 是办事明理的人——两个完全不同的评价。B 正好反了；C 错；D 错，还能说 sensitive issue、sensitive data。" }
+    ]
+  },
+
+  "sentence": {
+    core: "<strong>一句话</strong>——语法里的句子；法律语境里是「判决」。同一个词，两个场景。",
+    use: [
+      "<b>be sentenced to</b>：被判处（sentenced to five years）。",
+      "<b>a life sentence</b>：无期徒刑。",
+      "语法义：<b>a simple / complex sentence</b>（简单句、复合句）。"
+    ],
+    colloc: [
+      ["be sentenced to", "被判处"],
+      ["a life sentence", "无期徒刑"],
+      ["pass sentence", "宣判"],
+      ["a simple sentence", "简单句"]
+    ],
+    collocNote: "sentence 作动词只用于「判刑」，固定搭配 be sentenced to + 刑期。说「判他罚款」不能用 sentence him a fine，要用 fine him——这是法律英语里的一条硬规矩。",
+    confuse: [
+      { w: "verdict", diff: "verdict 是陪审团或法官的「裁决」（有罪／无罪），sentence 是随后的「量刑」。" },
+      { w: "judgment", diff: "judgment 可指判决，也指判断力；sentence 专指刑罚的宣判。" }
+    ],
+    quiz: [
+      { q: "He was sentenced <code>______</code> three years in prison.",
+        opts: ["to", "for", "with", "at"], a: 0, kind: "搭配",
+        why: "「被判处……刑」固定用 <b>be sentenced to</b>，to 引出刑期。for 会读成「因为某罪判刑」（sentenced for fraud），与刑期搭配时用 to。" },
+      { q: "sentence 与 verdict 的差别是：",
+        opts: ["verdict 是有罪无罪的裁决；sentence 是随后的量刑",
+               "sentence 由陪审团作出",
+               "两者完全同义",
+               "verdict 只能用于民事案件"], a: 0, kind: "辨析",
+        why: "先有 verdict（guilty），后有 sentence（five years）。B 错，量刑由法官作出；C 错；D 错，刑事民事都用 verdict。" }
+    ]
+  },
+
+  "separate": {
+    core: "<strong>把连在一起的分开</strong>——分开、隔开；形容词是「分开的、不同的」。",
+    use: [
+      "<b>separate A from B</b>：把 A 与 B 分开。",
+      "<b>separate into</b>：分成（separate into groups）。",
+      "读音随词性变：动词 /ˈsepəreɪt/，形容词 /ˈseprət/——重音与词尾都不同。"
+    ],
+    colloc: [
+      ["separate from", "与……分开"],
+      ["separate into", "分成"],
+      ["keep separate", "分开保存"],
+      ["a separate issue", "另一个问题"]
+    ],
+    collocNote: "separate 作动词与形容词读音不同：动词重音在前、词尾读 /reɪt/；形容词词尾读 /rət/。听力里靠这一点分辨词性，阅读里靠位置分辨。",
+    confuse: [
+      { w: "divide", diff: "divide 是把整体切成几份（divide the cake into six）；separate 是把原本在一起的东西分开（separate the two teams）。" },
+      { w: "split", diff: "split 强调「裂开、劈开」，含断裂感（split the log）；separate 只是分开，不必破坏。" }
+    ],
+    quiz: [
+      { q: "The teacher separated the class <code>______</code> four groups.",
+        opts: ["into", "in", "to", "with"], a: 0, kind: "搭配",
+        why: "「分成几组」用 <b>separate into</b>，into 表示进入某种划分结果。in 表位置；to 表方向；with 表伴随，都不能表示「分成」。" },
+      { q: "separate 与 divide 的差别是：",
+        opts: ["separate 把在一起的东西分开；divide 把整体切成几份",
+               "divide 更口语",
+               "两者完全同义",
+               "separate 只能用于人"], a: 0, kind: "辨析",
+        why: "separate the two teams 是把两队分开（都还完整）；divide the cake into six 是把整体切开。B 错，divide 同样常用；C 错；D 错，separate waste 也常见。" }
+    ]
+  },
+
+  "sequence": {
+    core: "<strong>先后顺序</strong>——一步接一步，不能打乱。",
+    use: [
+      "<b>in sequence</b>：按顺序。",
+      "<b>a sequence of events</b>：一连串事件——叙事、调查里常用。",
+      "生物学：<b>gene sequence</b>（基因序列）。"
+    ],
+    colloc: [
+      ["in sequence", "按顺序"],
+      ["a sequence of", "一连串"],
+      ["the sequence of events", "事件的先后"],
+      ["gene sequence", "基因序列"]
+    ],
+    collocNote: "sequence 与 series 不同：sequence 强调「先后次序」（顺序不能换），series 强调「同类一串」（可以并列）。所以 in sequence 是「按顺序」，a series of 是「一系列」。",
+    confuse: [
+      { w: "series", diff: "series 是同类事物的一串，彼此并列；sequence 强调先后，换顺序就变意思。" },
+      { w: "order", diff: "order 也指顺序，但还可指命令、订单；sequence 专指相继的顺序。" }
+    ],
+    quiz: [
+      { q: "The film tells the story <code>______</code> sequence.",
+        opts: ["in", "on", "at", "by"], a: 0, kind: "搭配",
+        why: "「按顺序」用 <b>in sequence</b>，与 in order 同构。on、at、by 都不能与 sequence 组成这个意思——这类「in + 抽象名词」表方式的短语要整块记。" },
+      { q: "sequence 与 series 的差别是：",
+        opts: ["sequence 强调先后次序；series 强调同类并列的一串",
+               "series 强调先后",
+               "两者完全同义",
+               "sequence 只能用于基因"], a: 0, kind: "辨析",
+        why: "the sequence of events 换了顺序就说不通；a series of lectures 是并列的几场。B 反了；C 错；D 错，sequence 也用于电影镜头、操作步骤。" }
+    ]
+  },
+
+  "series": {
+    core: "<strong>同类事物的连续一串</strong>——系列。彼此并列，按序排列。",
+    use: [
+      "<b>a series of</b>：一系列（a series of tests）——series 单复数同形。",
+      "<b>a TV series</b>：电视剧（可数，但形式不变）。",
+      "电学 <b>in series</b>：串联。"
+    ],
+    colloc: [
+      ["a series of", "一系列"],
+      ["a TV series", "电视剧"],
+      ["in series", "串联"],
+      ["a lecture series", "系列讲座"]
+    ],
+    collocNote: "series 单复数同形：one series / two series，不能写 serieses。谓语看 of 后面的名词，但整体常作单数：A series of tests was carried out。",
+    confuse: [
+      { w: "sequence", diff: "sequence 强调先后次序；series 强调同类并列的一串。" },
+      { w: "succession", diff: "succession 强调一个接一个、不间断（in quick succession），含紧凑感。" }
+    ],
+    quiz: [
+      { q: "A series of experiments <code>______</code> carried out last year.",
+        opts: ["was", "were", "are", "have"], a: 0, kind: "语法",
+        why: "a series of + 复数名词作主语时，整体视为单数，谓语用 was。这一题的关键是「a series」是中心词，of 短语只是修饰。B 会被 of 后面的复数名词带偏。" },
+      { q: "series 与 sequence 的差别是：",
+        opts: ["series 是同类并列的一串；sequence 强调先后次序",
+               "sequence 是同类并列的一串",
+               "两者完全同义",
+               "series 只能用于电视"], a: 0, kind: "辨析",
+        why: "a series of lectures 几场讲座可以调换顺序；the sequence of events 一换就讲不通。B 反了；C 错；D 错，series 还用于实验、文章、电路。" }
+    ]
+  },
+
+  "serious": {
+    core: "<strong>不轻浮</strong>——认真、严重。中文要按所修饰的对象分开译。",
+    use: [
+      "<b>a serious problem / injury / threat</b>：严重的问题、重伤、严重威胁（不是「严肃的」）。",
+      "<b>be serious about</b>：对……认真（serious about changing career）。",
+      "<b>be serious about doing</b>：认真要做某事。"
+    ],
+    colloc: [
+      ["a serious problem", "严重的问题"],
+      ["be serious about", "对……认真"],
+      ["a serious threat", "严重威胁"],
+      ["serious injury", "重伤"]
+    ],
+    collocNote: "serious 修饰「问题、伤害、威胁」时是「严重」，修饰「人、态度」时是「认真」。一律译成「严肃」会把 a serious injury 译成「严肃的伤」——这是中式英语的典型。",
+    confuse: [
+      { w: "severe", diff: "severe 指程度剧烈或惩罚严厉（severe pain / severe punishment），不带「认真」义。" },
+      { w: "earnest", diff: "earnest 是「真诚热切」，偏态度恳切（an earnest young man），不含「严重」义。" }
+    ],
+    quiz: [
+      { q: "She is serious <code>______</code> becoming a doctor.",
+        opts: ["about", "on", "in", "for"], a: 0, kind: "搭配",
+        why: "「认真对待、真心想做」用 <b>be serious about</b>，about 引出对象。on、in、for 都不能与 serious 组成这个意思。" },
+      { q: "serious 与 severe 的差别是：",
+        opts: ["serious 可指「严重」也可指人「认真」；severe 只指程度剧烈或惩罚严厉",
+               "severe 可以指人认真",
+               "两者完全同义",
+               "serious 只能修饰问题"], a: 0, kind: "辨析",
+        why: "a serious student 是「认真的学生」，a severe student 讲不通；severe pain 是剧痛，serious pain 也说得通但语感不同。B 错；C 错；D 错，serious 还能修饰 injury、threat、attempt。" }
+    ]
   }
 };
