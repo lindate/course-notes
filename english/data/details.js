@@ -1792,6 +1792,499 @@ window.DETAILS = {
         opts: ["called", "put", "made", "taken"], a: 0, kind: "搭配",
         why: "固定搭配是 <b>call sth into question</b>（对……提出质疑）。put / make / take 都不能与 into question 搭配——这类「动词 + 介词短语」的组合只能整块记。" }
     ]
+  },
+
+  "quiet": {
+    core: "没有动静——<strong>安静的</strong>。它说的是「声量低」，不是「没人在」。",
+    use: [
+      "形容词与名词两用：<b>keep quiet</b>（保持安静）、<b>peace and quiet</b>（安宁）。",
+      "比较级 quieter / quietest；副词 quietly 常与 speak、close 连用。",
+      "别与 <b>quite</b>（相当）写混——只差一个字母，意思完全不同。"
+    ],
+    colloc: [
+      ["keep quiet", "保持安静"],
+      ["a quiet street", "清静的街道"],
+      ["peace and quiet", "安宁、清静"],
+      ["quiet down", "安静下来"]
+    ],
+    collocNote: "<b>quiet</b> 是「声音小」，<b>silent</b> 是「完全无声」。考场里是 keep quiet（别出声），无声电影才是 silent film。",
+    confuse: [
+      { w: "silent", diff: "silent 是完全无声、一字不发；quiet 只是声音低，仍可以有轻微动静。" },
+      { w: "still", diff: "still 强调「不动」，是视觉上的静止；quiet 强调「不响」，是听觉上的安静。" }
+    ],
+    quiz: [
+      { q: "Please keep <code>______</code> while the exam is in progress.",
+        opts: ["quiet", "quite", "silence", "still"], a: 0, kind: "搭配",
+        why: "固定说法是 <b>keep quiet</b>（保持安静）。quite 是副词「相当」，与安静无关；silence 是名词，keep silence 不如 keep quiet 常用；still 指「不动」，考试要求的是不出声。" },
+      { q: "quiet 与 silent 的差别是：",
+        opts: ["quiet 是声音小，silent 是完全无声",
+               "quiet 更正式",
+               "两者完全同义",
+               "silent 只能形容人"], a: 0, kind: "辨析",
+        why: "quiet 允许有轻微声响（a quiet street 仍有车过），silent 是一点声音都没有（a silent room）。B 反了；D 不成立，silent film、silent protest 都常用。" }
+    ]
+  },
+
+  "quit": {
+    core: "主动「不干了」——<strong>辞职、停止、戒掉</strong>。三个义项的共同点是：由自己主动断开。",
+    use: [
+      "后面接<b>动名词</b>：<b>quit smoking</b>（戒烟），不是 quit to smoke。",
+      "过去式与原形同形：quit - quit - quit（quitted 少见）。",
+      "比 stop 决绝：stop 可以只是暂时停下，quit 是彻底退出。"
+    ],
+    colloc: [
+      ["quit smoking", "戒烟"],
+      ["quit one's job", "辞职"],
+      ["quit doing sth", "停止做某事"],
+      ["call it quits", "就此罢手、两清"]
+    ],
+    collocNote: "<b>quit doing</b>，不接 to do。同类还有 stop doing（停止做）与 stop to do（停下来去做别的，含义相反）。",
+    confuse: [
+      { w: "stop", diff: "stop 是「停下」，可以暂停后继续；quit 是「退出、不再干」，带决心与终局感。" },
+      { w: "resign", diff: "resign 专指正式辞去职务，要递交辞呈，语域比 quit 正式得多。" }
+    ],
+    quiz: [
+      { q: "My father quit <code>______</code> ten years ago and never touched a cigarette since.",
+        opts: ["smoking", "to smoke", "smoke", "smoked"], a: 0, kind: "语法",
+        why: "quit 后接<b>动名词</b>。quit to smoke 是把动名词位置误当不定式，与 stop to do（停下来去做另一件事）一样会改变句意——这里要表达的是「戒掉抽烟」。" },
+      { q: "quit 与 stop 的差别是：",
+        opts: ["quit 是彻底退出，stop 可以只是暂停",
+               "quit 更口语",
+               "两者完全同义",
+               "stop 只能用于机器"], a: 0, kind: "辨析",
+        why: "quit 带「不再继续」的终局感（quit a job / quit smoking），stop 可以是暂时的（stop at the red light）。B 反了，quit 更口语化；D 明显不对。" }
+    ]
+  },
+
+  "quote": {
+    core: "把别人的话<strong>原样搬过来</strong>——引用；名词是「引文」，商业场景里是「报价」。",
+    use: [
+      "<b>quote sb as saying</b>：引述某人说……（新闻高频）。",
+      "<b>quote from</b>：引自某处，介词固定 from。",
+      "名词形式 quotation 更正式；形容词 quotation marks 就是「引号」。"
+    ],
+    colloc: [
+      ["quote from", "引自……"],
+      ["quote sb as saying", "引述某人说"],
+      ["a quote from", "一段……的引文"],
+      ["get a quote", "取得报价"]
+    ],
+    collocNote: "<b>quote</b> 必须原样照抄；只注明出处而不照抄，是 <b>cite</b>。写论文时这两个动作经常并存，但性质不同。",
+    confuse: [
+      { w: "cite", diff: "cite 是「列出出处」的学术动作，可以只给作者与年份；quote 必须逐字引用原话。" },
+      { w: "paraphrase", diff: "paraphrase 是「改写成自己的话」，刻意不照抄；quote 恰恰要求一字不改。" }
+    ],
+    quiz: [
+      { q: "She <code>______</code> a line from Shakespeare in her speech.",
+        opts: ["quoted", "cited", "mentioned", "referred"], a: 0, kind: "语境",
+        why: "引一整行原文用 <b>quote</b>。cite 只需注明出处，不强调照抄；mention 是「提到」；refer 要接 to，且不涉及原话。四个选项都能进句子，差别正在这里。" },
+      { q: "quote 与 cite 的关键差别是：",
+        opts: ["quote 必须原样引用，cite 只需注明出处",
+               "cite 更口语",
+               "两者完全同义",
+               "quote 只用于法律文书"], a: 0, kind: "辨析",
+        why: "quote 要求逐字复制并加引号；cite 是学术上的「标注来源」，可以配合改写一起用。B 反了；D 过窄。" }
+    ]
+  },
+
+  "race": {
+    core: "争谁先到——<strong>赛跑、竞赛</strong>；也指「种族、人种」，因为原义是「同一血统的一群人」。",
+    use: [
+      "<b>a race against time</b>：与时间赛跑，抢救场景的固定说法。",
+      "<b>the human race</b>：人类（整体），不用复数。",
+      "动词可及物：race sb（和某人比赛），也可不及物：race home（飞奔回家）。"
+    ],
+    colloc: [
+      ["a race against time", "与时间赛跑"],
+      ["win the race", "赢得比赛"],
+      ["the human race", "人类"],
+      ["race relations", "种族关系"]
+    ],
+    collocNote: "<b>race</b> 与 <b>game / match</b> 分工：race 比「谁先到」，match 是一局对垒，game 是球类等有规则胜负的活动。",
+    confuse: [
+      { w: "match", diff: "match 是一场具体的对阵（a football match）；race 侧重比速度，有明确终点。" },
+      { w: "competition", diff: "competition 泛指竞争，可以是长期的、没有固定终点的；race 有起点与终点。" }
+    ],
+    quiz: [
+      { q: "Doctors were in a <code>______</code> against time to save the child.",
+        opts: ["race", "match", "game", "contest"], a: 0, kind: "搭配",
+        why: "<b>a race against time</b> 是固定说法「与时间赛跑」，专用于争分夺秒的场景。match / game 都需要对手，与 against time 不搭；contest 是「竞赛」，但没有这个固定搭配。" },
+      { q: "<code>the human race</code> 的意思是：",
+        opts: ["人类", "人类赛跑", "种族歧视", "人类历史"], a: 0, kind: "语义",
+        why: "the human race 是「人类」这一整体的固定说法，race 在这里取「血统、人种」义。按字面译成「人类赛跑」就完全跑偏了。" }
+    ]
+  },
+
+  "raise": {
+    core: "把东西<strong>举高、抬高</strong>——所以是举起、提高、筹集。它是及物动词，必须带宾语。",
+    use: [
+      "<b>raise 及物、rise 不及物</b>：raise prices（提价）／prices rise（涨价）。",
+      "养育义：<b>raise children</b>（美式；英式多说 bring up）。",
+      "提出义：<b>raise a question</b>（提出问题），比 ask 更正式。"
+    ],
+    colloc: [
+      ["raise money", "筹款"],
+      ["raise a question", "提出问题"],
+      ["raise prices", "提价"],
+      ["raise children", "抚养孩子"]
+    ],
+    collocNote: "<b>raise / rose / raised</b> 三个形式最容易混：raise 规则变化，rise 是不规则的 rise-rose-risen。看到句型先判断后面有没有宾语。",
+    confuse: [
+      { w: "rise", diff: "rise 不及物，后面不能有宾语：The sun rises. 说「太阳升起」绝不能用 raises。" },
+      { w: "lift", diff: "lift 强调用体力把重物「抬起」；raise 可以完全是抽象的（raise awareness）。" }
+    ],
+    quiz: [
+      { q: "The government decided to <code>______</code> taxes on tobacco.",
+        opts: ["raise", "rise", "arise", "arouse"], a: 0, kind: "语法",
+        why: "后面有宾语 taxes，必须用及物动词 <b>raise</b>。rise 不及物（prices rise），arise 多指问题「出现」，arouse 是「唤起情绪」，都不能接 taxes。" },
+      { q: "下面哪一句是错的？",
+        opts: ["The sun raises in the east.",
+               "They raised money for the school.",
+               "She raised her hand.",
+               "Prices have risen sharply."], a: 0, kind: "语法",
+        why: "「太阳升起」是 <b>The sun rises</b>——rise 不及物，没有宾语，不能加 s 变成 raises。B、C 都是 raise 带宾语，D 是 rise 的过去分词，全部正确。" }
+    ]
+  },
+
+  "random": {
+    core: "结果<strong>无法预测</strong>——随机的。它说的是「没有规律」，不是「随便」。",
+    use: [
+      "<b>at random</b>：随机地、任意地（介词固定 at）。",
+      "<b>a random sample</b>：随机样本，统计与实验设计的核心术语。",
+      "口语里修饰人时有「莫名其妙的」义：a random guy asked me."
+    ],
+    colloc: [
+      ["at random", "随机地"],
+      ["a random sample", "随机样本"],
+      ["random access", "随机存取"],
+      ["random selection", "随机抽取"]
+    ],
+    collocNote: "<b>at random</b> 是固定介词搭配；<b>by random</b> 是错的，<b>in random</b> 也不成立。",
+    confuse: [
+      { w: "arbitrary", diff: "arbitrary 是「凭个人意志随意定的」，带专断色彩（arbitrary decision）；random 指结果无规律。" },
+      { w: "casual", diff: "casual 是「随便、非正式」，与概率无关：casual clothes。" }
+    ],
+    quiz: [
+      { q: "Names were chosen at <code>______</code> from the list.",
+        opts: ["random", "arbitrary", "casual", "accident"], a: 0, kind: "搭配",
+        why: "<b>at random</b> 是固定搭配「随机地」。at arbitrary / at casual 都不成立；by accident 才是「偶然」，且介词是 by。" },
+      { q: "random 与 arbitrary 的差别是：",
+        opts: ["random 指无规律，arbitrary 指凭个人意志专断",
+               "random 更正式",
+               "两者完全同义",
+               "arbitrary 只用于数学"], a: 0, kind: "辨析",
+        why: "random 是统计概念（每个个体机会均等），arbitrary 是权力概念（我说了算）。B 反了；D 不成立，arbitrary 常用于描述决策与规则。" }
+    ]
+  },
+
+  "range": {
+    core: "一排、一段、一片——<strong>范围、幅度、山脉</strong>。共同点是「从一端到另一端」。",
+    use: [
+      "<b>range from A to B</b>：从……到……不等，说明幅度。",
+      "<b>a wide range of</b>：各种各样的，写作高频。",
+      "山脉义用复数常见：a mountain range（一条山脉）。"
+    ],
+    colloc: [
+      ["range from … to …", "从……到……不等"],
+      ["a wide range of", "各种各样的"],
+      ["within range", "在范围内、在射程内"],
+      ["mountain range", "山脉"]
+    ],
+    collocNote: "<b>range from A to B</b> 的主语是「有幅度的东西」（价格、年龄、话题），不能是人。",
+    confuse: [
+      { w: "scope", diff: "scope 偏「涉及的领域、权限」，抽象；range 强调上下限之间的跨度。" },
+      { w: "extent", diff: "extent 强调「程度、广度」，常与 to some extent 连用；range 强调区间。" }
+    ],
+    quiz: [
+      { q: "Prices range <code>______</code> ten to fifty dollars.",
+        opts: ["from", "between", "of", "in"], a: 0, kind: "搭配",
+        why: "固定结构 <b>range from A to B</b>。between 要与 and 搭配（between ten and fifty），不能与 to 连用；of / in 都不成立。" },
+      { q: "<code>a wide range of</code> 的意思是：",
+        opts: ["各种各样的、范围很广的", "一大片山脉", "很远的距离", "高频的范围"], a: 0, kind: "语义",
+        why: "这是写作高频短语，指「种类多、覆盖面广」：a wide range of options。按字面拆成「宽范围」会丢掉「种类多」这层。" }
+    ]
+  },
+
+  "rank": {
+    core: "排在第几行——<strong>等级、军衔、行列</strong>。动词是「把……排位、位列」。",
+    use: [
+      "<b>rank among</b>：位列……之中；<b>rank first</b>：排名第一。",
+      "<b>the ranks</b>：普通士兵或组织中的普通成员（与 officers 相对）。",
+      "作动词时要说明排序依据：rank second in the world。"
+    ],
+    colloc: [
+      ["rank among", "位列……之中"],
+      ["rank first", "排名第一"],
+      ["high rank", "高阶、高层"],
+      ["the ranks", "普通成员、士兵"]
+    ],
+    collocNote: "<b>rank</b> 强调「在序列中的位次」，<b>grade</b> 强调「按质量分的等第」（钢材、成绩）。考试排名用 rank。",
+    confuse: [
+      { w: "grade", diff: "grade 是按质量标准划分的等级（grade A）；rank 是在同一序列里的名次。" },
+      { w: "class", diff: "class 偏「类别、社会阶层」，也可以是班级；rank 专指位次与军衔。" }
+    ],
+    quiz: [
+      { q: "She <code>______</code> among the best writers of her generation.",
+        opts: ["ranks", "rank", "ranking", "ranked"], a: 0, kind: "语法",
+        why: "主语 She 是第三人称单数，且描述的是一般性评价，用一般现在时 <b>ranks</b>。rank 配复数主语；ranking 需要 be 动词；ranked 是过去式，与「至今仍属最佳」的语境不符。" },
+      { q: "rank 与 grade 的差别是：",
+        opts: ["rank 是在序列中的名次，grade 是按质量分的等第",
+               "rank 只能用于军队",
+               "两者完全同义",
+               "grade 只能用于成绩"], a: 0, kind: "辨析",
+        why: "rank 回答「第几名」，grade 回答「什么档次」。B 过窄，rank 也用于大学排名；D 也不对，grade 还用于商品与材料分级。" }
+    ]
+  },
+
+  "rapid": {
+    core: "连续不断地快——<strong>迅速的</strong>。它修饰的是一个过程，不是单个动作。",
+    use: [
+      "多修饰抽象过程：<b>rapid growth / rapid change / rapid development</b>。",
+      "副词 <b>rapidly</b> 在说明文里高频：has grown rapidly。",
+      "形容具体物体（车、跑者）时更常用 fast，不用 rapid。"
+    ],
+    colloc: [
+      ["rapid growth", "快速增长"],
+      ["rapid change", "迅速变化"],
+      ["rapid development", "快速发展"],
+      ["rapid response", "快速反应"]
+    ],
+    collocNote: "<b>rapid</b> 修饰「过程」，<b>fast</b> 修饰「移动的东西」。说 a rapid car 很怪，说 rapid economic growth 才自然。",
+    confuse: [
+      { w: "fast", diff: "fast 是「速度高」，可形容人、车、跑；rapid 几乎只修饰抽象过程与变化。" },
+      { w: "quick", diff: "quick 强调「用时短」（a quick reply）；rapid 强调「短时间内持续发生」，所以接 growth 而不接 reply。" }
+    ],
+    quiz: [
+      { q: "The country has seen <code>______</code> economic growth over the past decade.",
+        opts: ["rapid", "fast", "quick", "swift"], a: 0, kind: "搭配",
+        why: "修饰 economic growth 这个抽象过程，标准搭配是 <b>rapid growth</b>。fast 主要形容移动物的速度；quick 强调用时短，不接 growth；swift 可以但不如 rapid 在这种固定搭配里常见。" },
+      { q: "rapid 与 quick 的差别是：",
+        opts: ["rapid 强调短时间内持续发生，quick 强调用时短",
+               "rapid 更口语",
+               "两者完全同义",
+               "quick 只能形容人"], a: 0, kind: "辨析",
+        why: "rapid growth 是一段持续的高速增长，a quick reply 是一次简短快速的反应。B 反了，rapid 更书面；D 不成立，quick look、quick decision 都常用。" }
+    ]
+  },
+
+  "rare": {
+    core: "稀少到<strong>难得一见</strong>——稀有的。注意它不表示「奇怪」，奇怪是 strange。",
+    use: [
+      "<b>It is rare for sb to do sth</b>：某人很少做某事，形式主语结构。",
+      "<b>rare species</b>：珍稀物种；<b>a rare opportunity</b>：难得的机会。",
+      "牛排「半熟的」也用 rare：I'd like my steak rare."
+    ],
+    colloc: [
+      ["rare species", "珍稀物种"],
+      ["a rare opportunity", "难得的机会"],
+      ["it is rare to", "很少见"],
+      ["rare earth", "稀土"]
+    ],
+    collocNote: "<b>rare</b> 是「这种东西本身就少」，<b>scarce</b> 是「当前供应不足」。稀有物种是 rare，战时缺粮是 scarce。",
+    confuse: [
+      { w: "scarce", diff: "scarce 指「供不应求、短缺」，是相对需求而言；rare 指「本身数量稀少」。" },
+      { w: "uncommon", diff: "uncommon 只是「不常见」，语气比 rare 弱；rare 带「难得、珍贵」的意味。" }
+    ],
+    quiz: [
+      { q: "It is <code>______</code> for him to be late — he is usually the first to arrive.",
+        opts: ["rare", "scarce", "strange", "seldom"], a: 0, kind: "语境",
+        why: "It is rare for sb to do 是固定结构「某人很少……」。scarce 用于物资短缺；strange 是「奇怪」，与后面的「通常最早到」不构成对比；seldom 是副词，不能放在 is 后面。" },
+      { q: "rare 与 scarce 的差别是：",
+        opts: ["rare 指本身稀少，scarce 指当前供应不足",
+               "scarce 更正式",
+               "两者完全同义",
+               "rare 只能形容动物"], a: 0, kind: "辨析",
+        why: "珍稀物种是 rare（数量本来就少），干旱时的水是 scarce（需求大、供给少）。B 无依据；D 过窄，rare book、rare opportunity 都常用。" }
+    ]
+  },
+
+  "rate": {
+    core: "按某个基准算出来的<strong>比率、速度</strong>；作动词是「评价、评级」。",
+    use: [
+      "<b>at a rate of</b> + 数字：以……的速度／比率。",
+      "<b>at any rate</b>：无论如何（= in any case），议论文常用插入语。",
+      "动词义：<b>rate sth highly</b>（高度评价）。"
+    ],
+    colloc: [
+      ["at a rate of", "以……的速率"],
+      ["exchange rate", "汇率"],
+      ["birth rate", "出生率"],
+      ["at any rate", "无论如何"]
+    ],
+    collocNote: "<b>rate</b> 含「某基准下每单位」的意思（每小时、每千人），<b>ratio</b> 只是两个量的比（3:1）。速度是 rate，配比是 ratio。",
+    confuse: [
+      { w: "ratio", diff: "ratio 是两个量之间的倍数关系，不带时间；rate 通常带基准单位（每小时、每百人）。" },
+      { w: "speed", diff: "speed 只表示快慢；rate 可以表示各种比率——利率、出生率、成功率。" }
+    ],
+    quiz: [
+      { q: "The unemployment <code>______</code> rose to eight percent last quarter.",
+        opts: ["rate", "ratio", "speed", "percentage"], a: 0, kind: "搭配",
+        why: "<b>unemployment rate</b> 是固定术语「失业率」。ratio 指两个量的比（如 3:1）；speed 只说快慢；percentage 后面不能再接「%」，会重复。" },
+      { q: "rate 与 ratio 的差别是：",
+        opts: ["rate 通常带基准单位，ratio 是两个量的比",
+               "ratio 更正式",
+               "两者完全同义",
+               "rate 只能用于经济"], a: 0, kind: "辨析",
+        why: "60 km/h 是 rate（每小时的公里数），3:1 是 ratio（两个量的倍数关系）。B 无依据；D 过窄，birth rate、success rate 都常用。" }
+    ]
+  },
+
+  "reach": {
+    core: "伸手<strong>够到</strong>——所以是到达、达到、联系上。核心动作是「够得着」。",
+    use: [
+      "<b>reach 是及物动词</b>，直接接地点，不加介词：reach the airport。",
+      "<b>reach for</b>：伸手去拿；<b>within reach</b>：触手可及。",
+      "抽象义：reach an agreement（达成协议）、reach a conclusion（得出结论）。"
+    ],
+    colloc: [
+      ["reach an agreement", "达成协议"],
+      ["reach a conclusion", "得出结论"],
+      ["within reach", "触手可及、在能力范围内"],
+      ["reach for", "伸手去拿"]
+    ],
+    collocNote: "<b>reach</b> 后面直接跟宾语，<b>arrive</b> 必须加 at / in。这是写作改错里出现率最高的一处，因为中文「到达」不需要介词。",
+    confuse: [
+      { w: "arrive", diff: "arrive 是不及物动词，必须加 at（小地方）或 in（大地方）：arrive at the airport。" },
+      { w: "achieve", diff: "achieve 强调「经过努力实现目标」，宾语多是成果；reach 可以只是物理上「到达」。" }
+    ],
+    quiz: [
+      { q: "下面哪一句是正确的？",
+        opts: ["We reached the airport at noon.",
+               "We reached to the airport at noon.",
+               "We arrived the airport at noon.",
+               "We reached at the airport at noon."], a: 0, kind: "语法",
+        why: "<b>reach 及物</b>，后面直接跟地点，不加 to 或 at。B、D 多加介词；C 错在 arrive 是不及物动词，必须写 arrive <b>at</b> the airport。" },
+      { q: "reach 与 achieve 的差别是：",
+        opts: ["reach 可指物理到达，achieve 强调经努力实现目标",
+               "achieve 更口语",
+               "两者完全同义",
+               "reach 只能接地点"], a: 0, kind: "辨析",
+        why: "reach the airport 是物理到达，achieve success 是努力达成。B 反了，achieve 更正式；D 不成立，reach an agreement 就是抽象用法。" }
+    ]
+  },
+
+  "react": {
+    core: "对刺激<strong>作出反应</strong>；化学里是「起反应」。两个义项都是「A 碰到 B 之后有变化」。",
+    use: [
+      "<b>react to sth</b>：对……作出反应，介词固定 to。",
+      "<b>react against</b>：反抗、抵制；<b>react with</b>：与……发生化学反应。",
+      "名词 reaction 高频：in reaction to、chain reaction。"
+    ],
+    colloc: [
+      ["react to", "对……作出反应"],
+      ["react against", "反抗、抵制"],
+      ["react with", "与……发生化学反应"],
+      ["chain reaction", "连锁反应"]
+    ],
+    collocNote: "<b>react to</b> 是被动接受刺激，<b>react against</b> 是主动抵制。介词一换，态度就反了。",
+    confuse: [
+      { w: "respond", diff: "respond 偏「回应」，多用于言语与正式场合（respond to an email）；react 更本能、更即时。" },
+      { w: "reply", diff: "reply 专指口头或书面的答复，必须针对某个问题或来信。" }
+    ],
+    quiz: [
+      { q: "How did she react <code>______</code> the news?",
+        opts: ["to", "for", "with", "on"], a: 0, kind: "搭配",
+        why: "对消息作出反应用 <b>react to</b>。react with 是化学上的「与……反应」，放在这里是「她和消息发生化学反应」，语义不通。" },
+      { q: "react 与 respond 的差别是：",
+        opts: ["react 更本能即时，respond 偏正式回应",
+               "respond 只能用于化学",
+               "两者完全同义",
+               "react 必须带宾语"], a: 0, kind: "辨析",
+        why: "react 常用于情绪与本能反应（react angrily），respond 更常用于正式回应（respond to a request）。B 反了；D 不成立，react 常作不及物动词。" }
+    ]
+  },
+
+  "ready": {
+    core: "<strong>已经准备好</strong>——是状态，不是「将要」。",
+    use: [
+      "<b>be ready to do sth</b>：准备好做某事；<b>be ready for sth</b>：为……做好准备。",
+      "<b>get ready</b>：做准备（动作），与 be ready（状态）成对。",
+      "也可表「现成的」：ready-made（现成的、老一套的）。"
+    ],
+    colloc: [
+      ["be ready to do", "准备好做"],
+      ["get ready", "做准备"],
+      ["ready for", "为……做好准备"],
+      ["ready-made", "现成的"]
+    ],
+    collocNote: "<b>ready for + 名词</b>，<b>ready to + 动词</b>。写成 ready for go 或 ready to the exam 都是把两个结构拼错了。",
+    confuse: [
+      { w: "prepare", diff: "prepare 是「做准备」的动作，ready 是「准备好」的状态；试题常把两者放在同一句里对照。" },
+      { w: "willing", diff: "willing 是「愿意」，涉及意愿；ready 是「就绪」，涉及条件。" }
+    ],
+    quiz: [
+      { q: "Are you ready <code>______</code> the final exam?",
+        opts: ["for", "to", "with", "on"], a: 0, kind: "搭配",
+        why: "<b>be ready for + 名词</b>。若是动词则用 be ready to do（ready to take the exam）。to 后面不能直接跟名词 the exam——这是 ready 最常见的错法。" },
+      { q: "ready 与 willing 的差别是：",
+        opts: ["ready 是条件就绪，willing 是意愿上愿意",
+               "ready 更正式",
+               "两者完全同义",
+               "willing 只能用于否定句"], a: 0, kind: "辨析",
+        why: "I'm ready 是「我准备好了」，I'm willing 是「我愿意」。B 无依据；D 不成立，willing 肯定句很常见。" }
+    ]
+  },
+
+  "relax": {
+    core: "把绷紧的<strong>松开</strong>——身体放松，也可以是规则放宽。",
+    use: [
+      "既可不及物（Just relax.），也可及物：<b>relax the rules</b>（放宽规定）。",
+      "不说 relax yourself——relax 本身就含「使自己松弛」，加 yourself 是多余的。",
+      "名词 <b>relaxation</b>；形容词 relaxed（人）与 relaxing（事）。"
+    ],
+    colloc: [
+      ["relax the rules", "放宽规定"],
+      ["relax at home", "在家放松"],
+      ["feel relaxed", "感到放松"],
+      ["a relaxing evening", "轻松的一晚"]
+    ],
+    collocNote: "<b>relaxed</b> 形容人（I felt relaxed），<b>relaxing</b> 形容事（a relaxing bath）。用错就变成「我很轻松地泡了个澡」。",
+    confuse: [
+      { w: "rest", diff: "rest 是「停下来休息」，强调停止活动；relax 强调紧张状态解除，可以边活动边放松。" },
+      { w: "loosen", diff: "loosen 是物理上「弄松」（loosen a screw）；relax 用于身体与规定，不用于螺丝。" }
+    ],
+    quiz: [
+      { q: "The school agreed to <code>______</code> the rules on uniforms.",
+        opts: ["relax", "loosen", "rest", "release"], a: 0, kind: "搭配",
+        why: "「放宽规定」的固定说法是 <b>relax the rules</b>。loosen 指物理松开（螺丝、绳结）；rest 是休息；release 是「释放、发布」。" },
+      { q: "relaxed 与 relaxing 的差别是：",
+        opts: ["relaxed 形容人感到放松，relaxing 形容事物令人放松",
+               "两者完全同义",
+               "relaxed 只能形容天气",
+               "relaxing 只能形容人"], a: 0, kind: "辨析",
+        why: "这是 -ed / -ing 形容词的通用规律：I was relaxed（我感到放松）／The music was relaxing（音乐让人放松）。B、C、D 都不成立。" }
+    ]
+  },
+
+  "remain": {
+    core: "<strong>仍然留在那里</strong>——剩下、保持。它强调状态的延续，不含「剩下多少」的量。",
+    use: [
+      "作系动词时接形容词：<b>remain silent / remain unchanged</b>。",
+      "<b>It remains to be seen</b>：尚待观察——议论文结尾的常用句式。",
+      "<b>remain to be done</b>：还有待完成。"
+    ],
+    colloc: [
+      ["remain silent", "保持沉默"],
+      ["remain unchanged", "保持不变"],
+      ["it remains to be seen", "尚待观察"],
+      ["remain in", "留在……"]
+    ],
+    collocNote: "<b>remain</b> 比 stay 正式，且能接抽象状态（remain a mystery）；<b>stay</b> 多指人「停留、暂住」。",
+    confuse: [
+      { w: "stay", diff: "stay 偏口语，指人停留、暂住；remain 更书面，可指事物状态延续（remain a problem）。" },
+      { w: "leave", diff: "leave 是「离开／留下」，方向与 remain 相反：leave the city 是走，remain in the city 是留。" }
+    ],
+    quiz: [
+      { q: "It remains <code>______</code> whether the new policy will work.",
+        opts: ["to be seen", "to see", "seeing", "seen"], a: 0, kind: "搭配",
+        why: "固定句式 <b>It remains to be seen</b>（尚待观察），用被动不定式，因为「被看见」的是结果。to see 主动、seeing、seen 都不符合这个固定结构。" },
+      { q: "remain 与 stay 的差别是：",
+        opts: ["remain 更书面，可指抽象状态延续；stay 多指人停留",
+               "stay 更正式",
+               "两者完全同义",
+               "remain 只能用于否定"], a: 0, kind: "辨析",
+        why: "remain a mystery（仍是个谜）、remain silent 都是状态延续，用 remain 更自然；stay at a hotel 是人停留。B 反了；D 不成立。" }
+    ]
   }
 
 };
