@@ -146,7 +146,9 @@
   /* ---------- 当前词 + 进度 ---------- */
   function updateCur() {
     if (!mounted.length) return;
-    var top = 64;
+    /* 吸附条（topbar + rhead）实际盖住的高度，比固定值可靠 */
+    var rh = document.querySelector(".rhead");
+    var top = (rh ? rh.getBoundingClientRect().bottom : 92) + 10;
     var cur = mounted[0];
     for (var i = mounted.length - 1; i >= 0; i--) {
       if (mounted[i].getBoundingClientRect().top <= top) { cur = mounted[i]; break; }
@@ -184,14 +186,11 @@
 
   /* ---------- 启动 ---------- */
   if (startIdx > 0) {
-    // 先把目标之前的补齐（保证进度数与锚点正确），再继续铺
-    var guard = 0;
-    while (ptr < startIdx && guard < 900) {
-      var end0 = Math.min(ptr + BATCH, startIdx);
-      appendRange(ptr, end0);
-      ptr = end0;
-      guard++;
-    }
+    /* 只往前铺 6 个当回滚缓冲，不补 0 到 startIdx 的全部——
+       词条现在是整页详情，补 1700 个会直接把页面压死。 */
+    ptr = Math.max(0, startIdx - 6);
+    appendRange(ptr, startIdx);
+    ptr = startIdx;
   }
 
   io.observe(sentinel);
@@ -199,13 +198,21 @@
   onScroll();
 
   if (startIdx > 0) {
-    requestAnimationFrame(function () {
+    /* content-visibility 的词条在未渲染前只有估算高度，
+       一次跳转必然偏，所以分几步滚并逐步收敛。 */
+    var tries = 0;
+    function alignToTarget() {
       var target = document.getElementById("w-" + startIdx);
       if (!target) return;
-      var y = target.getBoundingClientRect().top + window.scrollY - 62;
-      window.scrollTo({ top: y, behavior: "auto" });
-      updateCur();
-    });
+      var rh2 = document.querySelector(".rhead");
+      var off = (rh2 ? rh2.getBoundingClientRect().bottom : 92) + 4;
+      var dy = target.getBoundingClientRect().top - off;
+      if (Math.abs(dy) > 2) window.scrollBy(0, dy);
+      tries++;
+      if (tries < 5) setTimeout(alignToTarget, 90);
+      else updateCur();
+    }
+    setTimeout(alignToTarget, 60);
   }
 })();
 </script>
