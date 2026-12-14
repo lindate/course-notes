@@ -180,19 +180,53 @@
     push("英英释义", "WordNet", se);
   }
 
-  /* 双语例句（Tatoeba 真实语料） */
+  /* 例句（Tatoeba 真实语料 / WordNet 词典例句） */
   if (enr && enr.ex && enr.ex.length) {
     var sx = '<div class="exs">';
+    var hasZh = false;
     enr.ex.forEach(function (p) {
       var en = E.esc(p[0]);
       var hit = String(p[2] || w.w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       en = en.replace(new RegExp("\\b(" + hit + ")\\b", "gi"), "<mark>$1</mark>");
-      sx += '<div class="ex"><p class="en">' + en + '</p><p class="zh">' + E.esc(p[1]) + "</p></div>";
+      sx += '<div class="ex"><p class="en">' + en + "</p>";
+      if (p[1]) { hasZh = true; sx += '<p class="zh">' + E.esc(p[1]) + "</p>"; }
+      sx += "</div>";
     });
     sx += "</div>";
     sx += '<p class="lead" style="font-size:.83rem;color:var(--ink-3);margin-top:12px">' +
-          "例句取自 Tatoeba 语料库，均为使用者贡献的真实句子，附中文对照。</p>";
-    push("双语例句", "Tatoeba 语料", sx);
+          (hasZh
+            ? "例句取自 Tatoeba 语料库（使用者贡献的真实句子），附中文对照。"
+            : "这个用法在语料里没有配到中文译本，因此只给英文原句——宁可不译，也不用机器硬翻。" +
+              "句子本身来自 Tatoeba 或 WordNet 例句库。") + "</p>";
+    push("例句", hasZh ? "Tatoeba · 附译文" : "英文原句", sx);
+  }
+
+  /* 近义词与反义词（WordNet 同义集） */
+  if (enr && ((enr.sy && enr.sy.length) || (enr.an && enr.an.length))) {
+    function chips(list, cls) {
+      var out = "";
+      list.forEach(function (x) {
+        var t = E.find(x);
+        out += t
+          ? '<a class="' + cls + '" href="word.html?w=' + encodeURIComponent(t.k) + '">' + E.esc(t.w) + "</a>"
+          : '<span class="' + cls + ' is-plain">' + E.esc(x) + "</span>";
+      });
+      return out;
+    }
+    var sg = "";
+    if (enr.sy && enr.sy.length) {
+      sg += '<div class="synrow"><span class="synlab">近义' +
+            (enr.p ? "<i>" + E.esc(enr.p) + "</i>" : "") + "</span>" +
+            '<div class="wordfam">' + chips(enr.sy, "syn") + "</div></div>";
+    }
+    if (enr.an && enr.an.length) {
+      sg += '<div class="synrow"><span class="synlab">反义</span>' +
+            '<div class="wordfam">' + chips(enr.an, "ant") + "</div></div>";
+    }
+    sg += '<p class="lead" style="font-size:.83rem;color:var(--ink-3);margin-top:12px">' +
+          "同义集取自 WordNet：同一义项下可以互换的词。它们<strong>不是完全等义</strong>——" +
+          "语域、搭配、程度都有差别，这里只给线索，别当同义词表背。标灰的词不在本书词表内。</p>";
+    push("近义词与反义词", "WordNet 同义集", sg);
   }
 
   /* 词根词缀：人工优先，否则用切分结果 */
