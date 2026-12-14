@@ -10,6 +10,7 @@
   "use strict";
 
   var LS_KEY = "eng.imported.v1";
+  var POS_KEY = "eng.pos.v1";          // 学习进度：最后一个学到的词
 
   /* ---------- 基础工具 ---------- */
   function esc(s) {
@@ -28,6 +29,21 @@
   }
 
   function norm(s) { return String(s || "").toLowerCase().trim(); }
+
+  /* 学习进度：记住最后一个学到的词，下次直接从这儿继续 */
+  function setLast(key) {
+    if (!key) return;
+    try {
+      localStorage.setItem(POS_KEY, JSON.stringify({ k: String(key), t: Date.now() }));
+    } catch (e) {}
+  }
+  function lastPos() {
+    try {
+      var o = JSON.parse(localStorage.getItem(POS_KEY) || "null");
+      if (o && o.k) return o;
+    } catch (e) {}
+    return null;
+  }
 
   /* ---------- 数据 ---------- */
   var BASE = (window.WORDS || []).slice();
@@ -413,6 +429,7 @@
   window.ENG = {
     all: all, find: find, detail: detail,
     primaryDef: primaryDef, posLabel: posLabel, enrich: enrichOf,
+    setLast: setLast, lastPos: lastPos,
     esc: esc, norm: norm, debounce: debounce,
     art: art, autoQuiz: autoQuiz, quizHTML: quizHTML, bindQuiz: bindQuiz,
     mountList: mountList, rowHTML: rowHTML, cellHTML: cellHTML,

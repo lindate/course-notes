@@ -55,6 +55,10 @@
 
   var params = new URLSearchParams(location.search);
   var startKey = E.norm(params.get("w") || "");
+  if (!startKey) {                       // 没指定就从上次读到的词继续
+    var lp0 = E.lastPos();
+    if (lp0 && E.find(lp0.k)) startKey = lp0.k;
+  }
   var startIdx = 0;
   if (startKey) {
     for (var s = 0; s < ALL.length; s++) { if (ALL[s].k === startKey) { startIdx = s; break; } }
@@ -232,10 +236,16 @@
     }
     var key = cur.getAttribute("data-w");
     var w = E.find(key);
+    if (key && key !== lastSavedKey) {   // 只在换词时写一次，避免滚动里反复写盘
+      lastSavedKey = key;
+      E.setLast(key);
+    }
     curEl.textContent = w ? w.w : "";
     var n = parseInt((/w-(\d+)/.exec(cur.id) || [0, 0])[1], 10);
     posEl.textContent = (n + 1) + " / " + ALL.length;
   }
+
+  var lastSavedKey = "";
 
   var raf = 0;
   function onScroll() {
