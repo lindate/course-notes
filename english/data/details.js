@@ -2779,5 +2779,495 @@ window.DETAILS = {
         why: "be responsible for the budget（对预算负责）／be responsible to the board（向董事会负责），一个管「管什么」，一个管「向谁交代」。B 正好反了；C 错，混用会改变句意；D 是编造的。" }
     ]
   },
+  "rest": {
+    core: "<strong>停下来歇</strong>——也可以指「剩下的部分」。两个意思毫不相干，靠搭配分辨。",
+    use: [
+      "作动词不及物：<b>rest for a while</b>；<b>rest on sth</b> 指「靠在、落在」某物上。",
+      "<b>the rest of</b> + 名词：剩下的……。谓语单复数看 of 后面的名词，不看 rest。",
+      "<b>rest assured</b>（放心）、<b>rest with sb</b>（取决于某人、由某人负责）——两个高频固定表达。"
+    ],
+    colloc: [
+      ["take a rest", "休息一下"],
+      ["the rest of", "其余的"],
+      ["rest on", "靠在……上／取决于"],
+      ["rest assured", "请放心"]
+    ],
+    collocNote: "rest 的两个意思必须靠搭配分开：have a rest 是「歇一会儿」，the rest of 是「其余」。而 rest on 还分两种——书 rest on the table 是「放在」，决定 rest on him 是「取决于」。",
+    confuse: [
+      { w: "relax", diff: "relax 是「放松身心」，可以是躺着听音乐，不必停下手中的事；rest 是「停止活动、恢复体力」。" },
+      { w: "remain", diff: "remain 是「仍然留在某处／某种状态」；表示「剩下的部分」的名词是 the rest，不是 remain。" }
+    ],
+    quiz: [
+      { q: "The rest of the students <code>______</code> still waiting outside.",
+        opts: ["are", "is", "was", "has been"], a: 0, kind: "语法",
+        why: "<b>the rest of</b> 作主语时，谓语跟 of 后面的名词一致：students 是复数，所以用 are。若说 the rest of the water，就用 is。这是主谓一致的经典考法。" },
+      { q: "rest 与 relax 的差别是：",
+        opts: ["rest 是停止活动恢复体力；relax 是放松身心，不必停下",
+               "relax 更正式",
+               "两者完全同义",
+               "rest 只能用于人躺下"], a: 0, kind: "辨析",
+        why: "rest 的核心是「停下来」，所以 rest your eyes 是让眼睛歇一歇；relax 的核心是「不紧张」，坐着聊天也可以是 relaxing。B 反了；C 错；D 错，物也能 rest（The book rests on the shelf）。" }
+    ]
+  },
 
+  "restore": {
+    core: "<strong>回到原来的样子</strong>——修复、恢复。核心是「复原」，不是「换新」，也不是「修好能用」。",
+    use: [
+      "<b>restore sth to sth</b>：把……恢复到（restore the building to its former glory）。",
+      "抽象宾语很常见：<b>restore order / confidence / calm</b>（恢复秩序、信心、平静）。",
+      "计算机语境：<b>restore a file / a backup</b>（还原文件、恢复备份）。"
+    ],
+    colloc: [
+      ["restore order", "恢复秩序"],
+      ["restore confidence", "恢复信心"],
+      ["restore sth to", "把……恢复到"],
+      ["restore a backup", "恢复备份"]
+    ],
+    collocNote: "restore 与 repair 不同：repair 是「修到能用」（修水管、修车），restore 是「修回原样」（修复古画、修复教堂）。前者关心功能，后者关心原貌。",
+    confuse: [
+      { w: "repair", diff: "repair 关注功能恢复，东西修好能用即可；restore 关注原貌恢复，常用于文物、建筑、秩序。" },
+      { w: "recover", diff: "recover 多不及物，指「自己恢复」（He recovered quickly）；restore 是及物，指「使某物恢复」。" }
+    ],
+    quiz: [
+      { q: "The old painting was restored <code>______</code> its original condition.",
+        opts: ["to", "in", "into", "for"], a: 0, kind: "搭配",
+        why: "固定结构 <b>restore sth to sth</b>，to 引出恢复到的状态。in 只表示「处于某状态」，不能表示「恢复到」这个变化方向；into 用于 turn into 这类转变；for 表目的。" },
+      { q: "restore 与 recover 的差别是：",
+        opts: ["restore 是及物，使某物恢复；recover 多不及物，自己恢复",
+               "recover 更正式",
+               "两者完全同义",
+               "restore 只能用于建筑"], a: 0, kind: "辨析",
+        why: "He recovered from the illness（自己好起来）与 The doctor restored his sight（使视力恢复），一个自动一个使动。B 反了；C 错；D 错，restore 还用于秩序、信心、数据。" }
+    ]
+  },
+
+  "restrict": {
+    core: "<strong>划一条边界</strong>——限制。它说的是「范围收窄」，不是「一律禁止」。",
+    use: [
+      "<b>restrict sth to sth</b>：把……限制在某个范围（restrict access to staff）。",
+      "<b>restrict oneself to</b>：自我约束，只做……（I'll restrict myself to three points）。",
+      "常用被动 <b>be restricted to</b>：仅限于——阅读里出现频率最高。"
+    ],
+    colloc: [
+      ["restrict access", "限制进入"],
+      ["restrict sth to", "把……限制在"],
+      ["be restricted to", "仅限于"],
+      ["restrict freedom", "限制自由"]
+    ],
+    collocNote: "restrict 与 forbid 力度不同：restricted area 是「限制区」（有许可就能进），forbidden area 是「禁区」（谁都不能进）。阅读题里把 restricted 读成「禁止」，会误判政策的松紧。",
+    confuse: [
+      { w: "limit", diff: "limit 多指数量或程度的上限（limit the number to 50）；restrict 强调范围与条件（restrict access to staff）。" },
+      { w: "forbid", diff: "forbid 是完全不许（forbid smoking）；restrict 是缩小范围但仍允许。" }
+    ],
+    quiz: [
+      { q: "The laboratory is restricted <code>______</code> senior students.",
+        opts: ["to", "for", "with", "on"], a: 0, kind: "搭配",
+        why: "被限制在某个范围用 <b>be restricted to</b>，to 引出被允许的那部分对象。for 表目的、with 表伴随、on 表关涉，都不能构成「仅限于」这个意思。" },
+      { q: "restrict 与 forbid 的差别是：",
+        opts: ["restrict 缩小范围但仍允许；forbid 是完全不许",
+               "forbid 更温和",
+               "两者完全同义",
+               "restrict 只能用于法律"], a: 0, kind: "辨析",
+        why: "restricted 是「有条件的开放」，forbidden 是「彻底关闭」。B 反了；C 错，力度差一个量级；D 错，restrict 用于权限、饮食、自由等各种范围。" }
+    ]
+  },
+
+  "result": {
+    core: "<strong>事情落下来的那个点</strong>——结果。它可数，一次一个；as a result 是「因此」。",
+    use: [
+      "<b>result in</b>：导致（主语是原因）；<b>result from</b>：由……造成（主语是结果）。方向最容易错。",
+      "<b>as a result</b>（因此）、<b>as a result of</b>（由于）——写作连接词，位置不同。",
+      "具体结果常用复数：<b>the results of the survey</b>（调查结果）。"
+    ],
+    colloc: [
+      ["result in", "导致"],
+      ["result from", "由……造成"],
+      ["as a result", "因此"],
+      ["the results of", "……的结果"]
+    ],
+    collocNote: "result in 与 result from 是反的：The accident resulted in three deaths（事故导致三人死亡）；Three deaths resulted from the accident（三人死亡由事故造成）。同一件事，主语一换，介词就得换——这是因果题最爱设的陷阱。",
+    confuse: [
+      { w: "consequence", diff: "consequence 多带负面色彩，指「后果」；result 中性，好坏都可用。" },
+      { w: "outcome", diff: "outcome 指最终的结局（the outcome of the election），偏一次性、已定型；result 可以是任何阶段的结果。" }
+    ],
+    quiz: [
+      { q: "The delay resulted <code>______</code> a loss of two million dollars.",
+        opts: ["in", "from", "of", "to"], a: 0, kind: "搭配",
+        why: "主语 the delay 是原因，后面是结果，用 <b>result in</b>（导致）。若主语是 loss，才用 result from（由……造成）。of 与 to 都不能与 result 组成这个意思。" },
+      { q: "「三人死亡由这场事故造成」应说：",
+        opts: ["Three deaths resulted from the accident.",
+               "Three deaths resulted in the accident.",
+               "The accident resulted from three deaths.",
+               "Three deaths were resulted from the accident."], a: 0, kind: "语法",
+        why: "主语是结果（deaths），原因在后面，用 <b>result from</b>。B 把方向弄反了；C 也反了，变成「事故由死亡造成」；D 错在 result 是不及物动词，没有被动语态。" }
+    ]
+  },
+
+  "retain": {
+    core: "<strong>让东西留在手里不流失</strong>——保留、留住、记住。比 keep 更正式，也更强调「不失去」。",
+    use: [
+      "<b>retain control / heat / water</b>：保留控制权、保温、保水——宾语多为抽象物或物理属性。",
+      "<b>retain information</b>：记住信息（强调「保持住」而非「想起来」）。",
+      "法律与商务义：<b>retain a lawyer</b>（聘请律师）、<b>retain staff</b>（留住员工）。"
+    ],
+    colloc: [
+      ["retain control", "保留控制权"],
+      ["retain heat", "保温"],
+      ["retain information", "记住信息"],
+      ["retain staff", "留住员工"]
+    ],
+    collocNote: "retain 与 keep 的分量不同：retain employees 含「防止他们流失」的意味，是企业年报里的标准说法；keep 只是「保持拥有」。所以谈人才、客户、市场份额时用 retain。",
+    confuse: [
+      { w: "keep", diff: "keep 是一般意义的保持，中性；retain 更正式，暗含「本来可能失去，但守住了」。" },
+      { w: "maintain", diff: "maintain 强调持续投入以维持水平（maintain quality）；retain 强调不丢失（retain talent）。" }
+    ],
+    quiz: [
+      { q: "The company is struggling to retain <code>______</code> experienced staff.",
+        opts: ["its", "their", "them", "they"], a: 0, kind: "语法",
+        why: "主语 the company 是单数集合名词，指代它自己的员工用 <b>its</b>。their 会与单数主语不一致；them 是宾格，不能修饰名词；they 是主格，同样不能作定语。" },
+      { q: "retain 与 maintain 的差别是：",
+        opts: ["retain 强调不丢失；maintain 强调持续投入以维持水平",
+               "maintain 更口语",
+               "两者完全同义",
+               "retain 只能用于物"], a: 0, kind: "辨析",
+        why: "retain talent 是「把人才留住」，maintain quality 是「把质量维持在某个水平」。一个防流失，一个保水准。B 反了，maintain 更技术；C 错；D 错，retain 也用于权利、记忆。" }
+    ]
+  },
+
+  "reveal": {
+    core: "<strong>把挡着的东西揭开</strong>——揭示、透露。它一定有个前提：原先看不见。",
+    use: [
+      "<b>reveal that…</b>：揭示出——研究报告的标准句式（The survey revealed that…）。",
+      "<b>reveal sth to sb</b>：向某人透露某事。",
+      "也可指物理上的「露出」：The dress revealed her shoulders."
+    ],
+    colloc: [
+      ["reveal that", "揭示出……"],
+      ["reveal the truth", "揭露真相"],
+      ["reveal a secret", "泄露秘密"],
+      ["reveal sth to sb", "向某人透露"]
+    ],
+    collocNote: "reveal 与 show 的差别就在那个前提：reveal 一定是「原本藏着的东西被揭开」，所以研究揭示规律、调查揭露真相都用它；show 只是中性展示，没有「隐藏」的含义。",
+    confuse: [
+      { w: "show", diff: "show 是中性展示（show the way），不含「原先隐藏」；reveal 一定暗示此前的遮蔽。" },
+      { w: "disclose", diff: "disclose 更正式，多用于信息披露、财务公开（disclose the figures）；reveal 范围更宽，可用于物理与抽象。" }
+    ],
+    quiz: [
+      { q: "The survey revealed <code>______</code> most students sleep less than seven hours.",
+        opts: ["that", "what", "which", "whether"], a: 0, kind: "语法",
+        why: "后面是一个完整的陈述句（主谓齐全），用 <b>reveal that</b> 引导宾语从句。what 要在从句里充当成分；which 需要有选择范围；whether 表「是否」，与句意不符。" },
+      { q: "reveal 与 show 的差别是：",
+        opts: ["reveal 暗示原先被遮住；show 是中性展示",
+               "show 更正式",
+               "两者完全同义",
+               "reveal 只能用于秘密"], a: 0, kind: "辨析",
+        why: "reveal 的语义里带着「揭开」这个动作，所以 the survey revealed 才成立；show me the way 只是指路，没有任何隐藏前提。B 反了；C 错；D 错，reveal 也用于露出肩膀这类物理场景。" }
+    ]
+  },
+
+  "reverse": {
+    core: "<strong>把方向掉过来</strong>——倒转、相反。倒车只是其中一种，核心是「反过来」。",
+    use: [
+      "<b>in reverse</b>：相反地、倒着（Do the steps in reverse）。",
+      "<b>reverse a decision / a trend</b>：推翻决定、扭转趋势——抽象宾语很常见。",
+      "作形容词：<b>the reverse side</b>（反面）；作名词：<b>the reverse is true</b>（反过来也成立）。"
+    ],
+    colloc: [
+      ["in reverse", "相反地／倒着"],
+      ["reverse the trend", "扭转趋势"],
+      ["reverse a decision", "推翻决定"],
+      ["the reverse is true", "反之亦然"]
+    ],
+    collocNote: "reverse 与 opposite 不同：reverse 是动态的「掉转方向」（reverse the car / reverse a policy），opposite 是静态的「相对位置或性质」（the opposite side）。所以「反之亦然」说 the reverse is true。",
+    confuse: [
+      { w: "opposite", diff: "opposite 是静态的相对（the opposite direction）；reverse 含「把它反过来」的动作或结果。" },
+      { w: "invert", diff: "invert 多指物理或数学上的上下颠倒（invert the image）；reverse 可用于方向、顺序、决定。" }
+    ],
+    quiz: [
+      { q: "The government has reversed its decision <code>______</code> the tax rise.",
+        opts: ["on", "of", "for", "to"], a: 0, kind: "搭配",
+        why: "「推翻关于某事的决定」用 <b>reverse a decision on sth</b>，on 引出决定所针对的事项。of 表所属、for 表目的、to 表方向，都不能这样搭配。" },
+      { q: "reverse 与 opposite 的差别是：",
+        opts: ["reverse 含「掉转」的动作；opposite 是静态的相对",
+               "opposite 只能作名词",
+               "两者完全同义",
+               "reverse 只能用于车辆"], a: 0, kind: "辨析",
+        why: "reverse 有「把方向拧过来」的动感，所以能说 reverse the trend；opposite 只是位置或性质相对。B 错，opposite 也作形容词；C 错；D 错，reverse 还用于决定、趋势、顺序。" }
+    ]
+  },
+
+  "review": {
+    core: "<strong>再看一遍</strong>——复习、审查、评论。三个中文意思，其实是同一个动作。",
+    use: [
+      "及物：<b>review the notes</b>（复习笔记）、<b>review the case</b>（复审案件）。",
+      "<b>under review</b>：正在审查中——政策、提案的常见状态。",
+      "名词：<b>a book review</b>（书评）、<b>a review of the year</b>（年度回顾）。"
+    ],
+    colloc: [
+      ["review the evidence", "审查证据"],
+      ["under review", "正在审查中"],
+      ["a book review", "书评"],
+      ["peer review", "同行评议"]
+    ],
+    collocNote: "「复习」这个词英式用 revise、美式用 review：revise for an exam（英）／review for an exam（美）。考研阅读两种都会出现，别把 revise 只当成「修订」。",
+    confuse: [
+      { w: "revise", diff: "revise 在英式英语里是「复习」，也指「修订」（revise the draft）；美式里「复习」多用 review。" },
+      { w: "comment", diff: "comment 是发表意见（comment on），不必通读；review 是先通看再给判断。" }
+    ],
+    quiz: [
+      { q: "The policy is currently <code>______</code> review.",
+        opts: ["under", "in", "on", "at"], a: 0, kind: "搭配",
+        why: "固定表达 <b>under review</b>（正在审查中），与 under discussion、under construction 同属「under + 名词」表进行中的结构。in review 不表示这个意思。" },
+      { q: "review 与 revise 在「复习」上的关系是：",
+        opts: ["英式多用 revise，美式多用 review",
+               "revise 只能表示修订",
+               "两者在英美都不表示复习",
+               "review 只能表示评论"], a: 0, kind: "辨析",
+        why: "revise for an exam 是英式说法，review for an exam 是美式说法，两者都指复习。B 错，revise 在英式里就是复习；C 错；D 错，review 还有审查、复审义。" }
+    ]
+  },
+  "revolution": {
+    core: "<strong>转一整圈</strong>——「革命」是引申义。天文里 revolution 就是公转一圈，机械里就是转一圈。",
+    use: [
+      "<b>the Industrial Revolution</b>：工业革命——历史事件，习惯大写。",
+      "<b>a revolution in sth</b>：在……方面的革命性变化（a revolution in medicine）。",
+      "物理义仍在使用：<b>one revolution per minute</b>（每分钟一转）。"
+    ],
+    colloc: [
+      ["the Industrial Revolution", "工业革命"],
+      ["a revolution in", "在……方面的变革"],
+      ["bring about a revolution", "带来一场变革"],
+      ["per revolution", "每转一圈"]
+    ],
+    collocNote: "revolution 的「转」义没死：the revolution of the earth around the sun 是地球公转。所以看到这个词别条件反射译成「革命」，要看主语是机器、星球还是社会。",
+    confuse: [
+      { w: "reform", diff: "reform 是体制内的改良，不推翻原有框架（economic reform）；revolution 是根本性的推翻与重建。" },
+      { w: "rotation", diff: "rotation 是纯物理的「旋转」动作（the rotation of the wheel）；revolution 既有「转一圈」也有「变革」，看语境。" }
+    ],
+    quiz: [
+      { q: "The Internet brought <code>______</code> a revolution in communication.",
+        opts: ["about", "in", "up", "out"], a: 0, kind: "搭配",
+        why: "<b>bring about</b> 意为「引起、带来」，是固定短语动词。bring in 是「引入、收入」，bring up 是「抚养、提出」，bring out 是「推出、使显现」——四个短语方向完全不同，靠宾语判断。" },
+      { q: "revolution 与 reform 的差别是：",
+        opts: ["revolution 是根本性推翻重建；reform 是体制内改良",
+               "reform 更激烈",
+               "两者完全同义",
+               "revolution 只能指政治"], a: 0, kind: "辨析",
+        why: "reform 承认原有框架、只做调整（tax reform）；revolution 要换掉框架本身。而且 revolution 还能指技术、观念上的剧变（the computer revolution），不止政治。B 反了；C 错；D 错。" }
+    ]
+  },
+
+  "reward": {
+    core: "<strong>因做到了某事而得到回报</strong>——奖励。它是「回报」这个动作或结果，不是「奖品」本身。",
+    use: [
+      "<b>reward sb for sth</b>：因某事奖励某人，for 引出原因。",
+      "<b>as a reward for</b>：作为对……的回报——写作里很好用。",
+      "<b>be rewarded with</b>：得到……作为回报（She was rewarded with a smile）。"
+    ],
+    colloc: [
+      ["reward sb for", "因……奖励某人"],
+      ["as a reward", "作为回报"],
+      ["be rewarded with", "得到……的回报"],
+      ["financial reward", "经济回报"]
+    ],
+    collocNote: "reward 与 prize 分工清楚：prize 是竞赛评出来的奖品（the Nobel Prize），reward 是因付出或提供帮助而得到的回报（a reward for finding the dog）。一个靠竞争，一个靠贡献。",
+    confuse: [
+      { w: "prize", diff: "prize 是竞赛、评奖的结果；reward 是对某种行为或付出的回报，不必有比赛。" },
+      { w: "award", diff: "award 多指正式评选授予的奖项（an award for best actor）；reward 更强调「应得」，也可是钱。" }
+    ],
+    quiz: [
+      { q: "She was rewarded <code>______</code> her honesty with a promotion.",
+        opts: ["for", "with", "by", "to"], a: 0, kind: "搭配",
+        why: "「因某事而奖励」用 <b>reward sb for sth</b>，for 引出原因。with 是「以……作为回报」（be rewarded with a promotion），这一句里 with 已经被后面的 with a promotion 占用，所以前面必须是 for。" },
+      { q: "reward 与 prize 的差别是：",
+        opts: ["prize 是竞赛评出的奖品；reward 是对付出或帮助的回报",
+               "reward 更正式",
+               "两者完全同义",
+               "prize 只能用于金钱"], a: 0, kind: "辨析",
+        why: "诺贝尔奖是 prize，寻回走失宠物的酬金是 reward——一个由评委会给，一个由受益人给。B 错，两者正式程度相当；C 错；D 错，prize 也可是实物、荣誉。" }
+    ]
+  },
+
+  "rich": {
+    core: "<strong>拥有得多</strong>——富有。引申为丰富、浓郁、油腻，共同点是「含量高」。",
+    use: [
+      "<b>be rich in</b>：富含（rich in vitamins）——介词固定为 in。",
+      "<b>the rich</b>：富人，作复数名词用（The rich are getting richer）。",
+      "<b>a rich source of</b>：……的丰富来源。"
+    ],
+    colloc: [
+      ["be rich in", "富含"],
+      ["the rich", "富人（群体）"],
+      ["a rich source of", "……的丰富来源"],
+      ["rich soil", "肥沃的土壤"]
+    ],
+    collocNote: "rich in 是固定搭配，不能写 rich of 或 rich with。「富含维生素 C」= rich in vitamin C，这是写作里最常被改错的一处介词。",
+    confuse: [
+      { w: "wealthy", diff: "wealthy 专指「有钱」，对象多是人或家庭；rich 的适用范围宽得多，可指土壤肥沃、食物油腻、色彩浓艳。" },
+      { w: "abundant", diff: "abundant 只讲数量多（abundant evidence），不能形容人有钱。" }
+    ],
+    quiz: [
+      { q: "Oranges are rich <code>______</code> vitamin C.",
+        opts: ["in", "of", "with", "on"], a: 0, kind: "搭配",
+        why: "「富含」的固定搭配是 <b>be rich in</b>。of 会让人联想到 be full of（充满），但 rich 不用 of；with 与 on 都不能与 rich 组成这个意思。" },
+      { q: "rich 与 wealthy 的差别是：",
+        opts: ["rich 适用范围宽，可指土壤、食物、色彩；wealthy 专指有钱",
+               "wealthy 更口语",
+               "两者完全同义",
+               "rich 只能形容人"], a: 0, kind: "辨析",
+        why: "rich soil（肥沃）、rich cake（油腻）、rich colors（浓艳）都不能换成 wealthy。wealthy 只覆盖「财富」这一条线。B 反了，wealthy 更书面；C 错；D 错。" }
+    ]
+  },
+
+  "rid": {
+    core: "<strong>摆脱</strong>——清掉不想要的东西。它几乎不单独作谓语，总要带 get 或 be。",
+    use: [
+      "<b>get rid of</b>：摆脱、处理掉——最常用，口语书面都行。",
+      "<b>be rid of</b>：已经摆脱（I'm glad to be rid of it）。",
+      "<b>rid A of B</b>：使 A 摆脱 B（rid the house of rats）。"
+    ],
+    colloc: [
+      ["get rid of", "摆脱／处理掉"],
+      ["be rid of", "已摆脱"],
+      ["rid A of B", "使 A 摆脱 B"],
+      ["rid oneself of", "使自己摆脱"]
+    ],
+    collocNote: "rid 的过去式和过去分词都是 rid（不是 ridded），与 put、cost、quit 同类。而且它极少单独作谓语——「我把它扔了」说 I got rid of it，不说 I rid it。",
+    confuse: [
+      { w: "remove", diff: "remove 是把东西从原位移开，中性，不必是「不想要的」；rid 一定带「想摆脱」的态度。" },
+      { w: "eliminate", diff: "eliminate 是彻底消除，正式，多用于问题、对手、隐患；rid 更日常，常与 get 连用。" }
+    ],
+    quiz: [
+      { q: "It took years to get rid <code>______</code> the smell.",
+        opts: ["of", "off", "from", "out"], a: 0, kind: "搭配",
+        why: "固定短语 <b>get rid of</b>，of 不能换成 off——off 是副词（get off the bus），而这里需要一个介词引出被摆脱的对象。from、out 也都不构成这个短语。" },
+      { q: "rid 的过去式是：",
+        opts: ["rid", "ridded", "rode", "ridden"], a: 0, kind: "语法",
+        why: "rid 是「AAA 型」动词，原形、过去式、过去分词同形：rid - rid - rid。rode、ridden 是 ride 的变化，属于另一组。同类还有 put、cut、cost、quit、hit。" }
+    ]
+  },
+
+  "rise": {
+    core: "<strong>自己往上升</strong>——不及物。这是它与 raise 的全部分界。",
+    use: [
+      "不及物，后面不接宾语：Prices are rising. 不能说 rise prices。",
+      "<b>rise by / rise to</b>：上升了／上升到——by 是幅度，to 是终点。",
+      "<b>give rise to</b>：引起（= cause）——这里的 rise 是名词，整个短语固定。"
+    ],
+    colloc: [
+      ["rise by", "上升了（幅度）"],
+      ["rise to", "上升到（某数值）"],
+      ["a rise in", "……的上升"],
+      ["give rise to", "引起"]
+    ],
+    collocNote: "give rise to 是「引起」，不是「上升」，常出现在因果句里（The policy gave rise to widespread criticism）。把 rise 换成 raise 就错了——raise 没有这个短语。",
+    confuse: [
+      { w: "raise", diff: "raise 是及物动词，必须带宾语（raise prices）；rise 不及物，自己升。中文都译「提高」，英文一个要宾语一个不要。" },
+      { w: "arise", diff: "arise 指「发生、出现」，主语多是问题、机会、需求（Problems arise）；rise 指位置或数值上升。" }
+    ],
+    quiz: [
+      { q: "The sun <code>______</code> in the east.",
+        opts: ["rises", "raises", "is raised", "rose up"], a: 0, kind: "语法",
+        why: "太阳自己升起，用不及物动词 <b>rise</b>，第三人称单数加 s。raise 是及物，后面必须有宾语，raise in the east 讲不通；is raised 是被动，等于「被抬起来」；rose up 时态与一般真理不符。" },
+      { q: "下面哪一句是错的？",
+        opts: ["The government decided to rise taxes.",
+               "Prices have risen sharply.",
+               "The sun rises at six.",
+               "He raised his hand."], a: 0, kind: "辨析",
+        why: "rise 不及物，不能带宾语 taxes，应改为 raise taxes。B 的 risen 是不及物完成式；C 的 rises 不及物；D 的 raised 及物带宾语。判断标准只有一个：后面有没有宾语。" }
+    ]
+  },
+
+  "risk": {
+    core: "<strong>明知可能失去，仍然去做</strong>——冒险。它是承担不确定性，不是「危险」本身。",
+    use: [
+      "<b>at risk</b>：处于危险中；<b>at the risk of</b>：冒着……的风险。",
+      "<b>risk doing sth</b>：冒险做某事（risk losing everything）——接动名词。",
+      "<b>take a risk</b>：承担风险——名词用法最常见。"
+    ],
+    colloc: [
+      ["at risk", "处于危险中"],
+      ["at the risk of", "冒着……的风险"],
+      ["risk doing", "冒险做"],
+      ["take a risk", "承担风险"]
+    ],
+    collocNote: "risk 后面只接动名词：risk losing，不接不定式。同族还有 avoid、consider、suggest、mind、practise——这一串动词是语法题的高发区，要成组记。",
+    confuse: [
+      { w: "danger", diff: "danger 是客观存在的危险（in danger of collapse）；risk 是人主动承担的不确定性（take a risk）。" },
+      { w: "hazard", diff: "hazard 指具体的危害源，多用于安全、环境语境（fire hazard / health hazard）。" }
+    ],
+    quiz: [
+      { q: "He risked <code>______</code> his job to tell the truth.",
+        opts: ["losing", "to lose", "lose", "lost"], a: 0, kind: "语法",
+        why: "<b>risk doing</b> 是固定结构，后面接动名词。to lose 是不定式，risk 不接；lose 缺形式标记；lost 是过去式，不能作宾语。这类动词（avoid / consider / suggest / mind）都只接 doing。" },
+      { q: "risk 与 danger 的差别是：",
+        opts: ["risk 是主动承担的不确定性；danger 是客观存在的危险",
+               "danger 更口语",
+               "两者完全同义",
+               "risk 只能用于金钱"], a: 0, kind: "辨析",
+        why: "take a risk 说明风险是人主动选的；in danger 说明危险已经在那里，与意愿无关。B 反了；C 错；D 错，risk 也用于健康、声誉、机会。" }
+    ]
+  },
+
+  "role": {
+    core: "<strong>演员扮演的那个人物</strong>——角色，引申为「作用、职能」。",
+    use: [
+      "<b>play a role in</b>：在……中起作用，in 后接名词或动名词。",
+      "<b>the role of</b>：……的作用／角色（the role of the state）。",
+      "<b>role model</b>：榜样——固定搭配，不加冠词时泛指。"
+    ],
+    colloc: [
+      ["play a role in", "在……中起作用"],
+      ["a key role", "关键作用"],
+      ["the role of", "……的角色／作用"],
+      ["role model", "榜样"]
+    ],
+    collocNote: "冠词看结构：play a key role（有形容词，泛指一个角色）与 play the role of Hamlet（特指某个角色，用 the）。写成 play a role of 就不自然——要么 a role in，要么 the role of。",
+    confuse: [
+      { w: "part", diff: "play a part in 与 play a role in 几乎同义，part 更口语；但 part 还有「部分」义，阅读里要注意区分。" },
+      { w: "position", diff: "position 指职位、位置（apply for the position），不含「扮演」的动作感。" }
+    ],
+    quiz: [
+      { q: "Parents play a vital role <code>______</code> shaping a child's habits.",
+        opts: ["in", "on", "at", "for"], a: 0, kind: "搭配",
+        why: "固定搭配 <b>play a role in doing sth</b>，in 后接动名词。on、at、for 都不能与 play a role 组成这个意思；role 后面跟介词时，永远是 in。" },
+      { q: "role 与 part 的关系是：",
+        opts: ["play a part in 与 play a role in 基本同义，part 更口语",
+               "part 不能表示「起作用」",
+               "两者完全同义且可互换所有义项",
+               "role 只能用于戏剧"], a: 0, kind: "辨析",
+        why: "两个短语都能表示「起作用」，差别在语域：part 更口语，role 更书面。但 part 还有「部分」义项，role 没有——所以不能说「完全同义」。B 错；C 错；D 错，role 也用于社会职能。" }
+    ]
+  },
+
+  "rough": {
+    core: "<strong>表面不平、过程不顺</strong>——粗糙、粗略、艰难。共同点是「不精细」。",
+    use: [
+      "<b>a rough estimate</b>：粗略估计——这个「粗」说的是不精确。",
+      "<b>rough sea / rough road</b>：波涛汹涌的海面、颠簸的路面。",
+      "<b>have a rough time</b>：过得很艰难——口语常用。"
+    ],
+    colloc: [
+      ["a rough estimate", "粗略估计"],
+      ["rough sea", "波涛汹涌的海面"],
+      ["a rough draft", "草稿"],
+      ["have a rough time", "过得很艰难"]
+    ],
+    collocNote: "rough 的「粗」有两条线：物理表面（rough skin）与精确程度（a rough estimate）。同一个词，一个说手感，一个说精度，翻译时要分开处理。",
+    confuse: [
+      { w: "coarse", diff: "coarse 指质地的颗粒粗（coarse sand），也可指言语粗俗；rough 的范围更宽，还指路况、海况、估算。" },
+      { w: "tough", diff: "tough 强调「难对付、需要承受力」（a tough decision）；rough 强调「不平顺、不精细」。" }
+    ],
+    quiz: [
+      { q: "Could you give me a rough <code>______</code> of the cost?",
+        opts: ["estimate", "estimation", "estimating", "estimated"], a: 0, kind: "搭配",
+        why: "「粗略的估计」是 <b>a rough estimate</b>，用名词 estimate。estimation 多指「判断、评价」（in my estimation）；estimating 是动名词，不能受 a rough 修饰；estimated 是形容词/过去分词，结构不通。" },
+      { q: "rough 与 tough 的差别是：",
+        opts: ["rough 强调不平顺、不精细；tough 强调难对付、要硬扛",
+               "tough 只用于食物",
+               "两者完全同义",
+               "rough 只能形容表面"], a: 0, kind: "辨析",
+        why: "a rough road 是路面颠簸，a tough decision 是决策难做——一个说「不平」，一个说「不易」。B 错，tough 还指强硬、艰难；C 错；D 错，rough 还指估算、海况、日子难过。" }
+    ]
+  }
 };

@@ -175,11 +175,33 @@
   function art(kind) { return ART[kind] || ART.bulb; }
 
   /* ---------- 自动出题（无精讲内容时兜底） ---------- */
-  function sample(n, excludeKey) {
+  /* 确定性伪随机：同一单词每次生成的题目必须完全一样，
+     否则详情页与连续阅读页会抽到不同的干扰项，「内容一致」就成了空话。 */
+  function seedOf(s) {
+    var h = 2166136261;
+    s = String(s || "");
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = (h * 16777619) >>> 0;
+    }
+    return h >>> 0 || 1;
+  }
+  function rngOf(seed) {
+    var x = seed >>> 0;
+    return function () {
+      x ^= x << 13; x >>>= 0;
+      x ^= x >>> 17;
+      x ^= x << 5;  x >>>= 0;
+      return x / 4294967296;
+    };
+  }
+
+  function sample(n, excludeKey, rnd) {
     var pool = ALL, out = [], guard = 0;
-    while (out.length < n && guard < n * 40) {
+    var r = rnd || Math.random;
+    while (out.length < n && guard < n * 80) {
       guard++;
-      var x = pool[Math.floor(Math.random() * pool.length)];
+      var x = pool[Math.floor(r() * pool.length)];
       if (!x || x.k === excludeKey) continue;
       if (!x.defs || !x.defs.length) continue;
       if (out.indexOf(x) >= 0) continue;
@@ -200,12 +222,13 @@
     var pos = posLabel(w);
     if (!def) return qs;
     enr = enr || enrichOf(w.k);
+    var rnd = rngOf(seedOf(w.k));      // 同一个词永远生成同一套题
 
     // 1. 词义辨认：给英文选中文
-    var d1 = sample(3, w.k);
+    var d1 = sample(3, w.k, rnd);
     if (d1.length === 3) {
       var opts1 = d1.map(function (x) { return primaryDef(x); });
-      var right1 = Math.floor(Math.random() * 4);
+      var right1 = Math.floor(rnd() * 4);
       opts1.splice(right1, 0, def);
       qs.push({
         kind: "释义",
@@ -219,10 +242,10 @@
     }
 
     // 2. 反向：给中文选单词
-    var d2 = sample(3, w.k);
+    var d2 = sample(3, w.k, rnd);
     if (d2.length === 3) {
       var opts2 = d2.map(function (x) { return x.w; });
-      var right2 = Math.floor(Math.random() * 4);
+      var right2 = Math.floor(rnd() * 4);
       opts2.splice(right2, 0, w.w);
       qs.push({
         kind: "拼写",
@@ -239,7 +262,7 @@
     if (firstPos) {
       var others = ["n.", "v.", "adj.", "adv."].filter(function (p) { return p !== firstPos; });
       var opts3 = others.slice(0, 3).concat([firstPos]);
-      var right3 = Math.floor(Math.random() * 4);
+      var right3 = Math.floor(rnd() * 4);
       opts3.splice(right3, 0, opts3.pop());
       qs.push({
         kind: "词性",
@@ -262,10 +285,10 @@
         var pool = vals.filter(function (v) { return v !== ans; });
         var opts4 = [ans];
         for (var a4 = 0; a4 < 3 && pool.length; a4++) {
-          opts4.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+          opts4.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
         }
         if (opts4.length === 4) {
-          var right4 = Math.floor(Math.random() * 4);
+          var right4 = Math.floor(rnd() * 4);
           var cur4 = opts4[0];
           opts4[0] = opts4[right4]; opts4[right4] = cur4;
           qs.push({
@@ -284,14 +307,14 @@
     // 5. 英英释义：考的是「英文定义 ↔ 单词」的对接
     if (enr && enr.en && enr.en.length && enr.en[0].length > 20) {
       var others2 = [];
-      var pool2 = sample(6, w.k);
+      var pool2 = sample(6, w.k, rnd);
       for (var b = 0; b < pool2.length && others2.length < 3; b++) {
         var oe = enrichOf(pool2[b].k);
         if (oe && oe.en && oe.en[0] && oe.en[0].length > 20) others2.push(oe.en[0]);
       }
       if (others2.length === 3) {
         var opts5 = others2.slice();
-        var right5 = Math.floor(Math.random() * 4);
+        var right5 = Math.floor(rnd() * 4);
         opts5.splice(right5, 0, enr.en[0]);
         qs.push({
           kind: "英英释义",

@@ -209,5 +209,85 @@ window.WIMG = {
   "t": "IAEA Team Leader James Lyons (02010066) (6764938965).jpg",
   "u": "",
   "c": "会议中的负责人：responsible 是「责任落在这人身上」，既指负责，也指成因。"
+ },
+ "rest": {
+  "t": "Man sitting on a park bench with the Tagus River in the back",
+  "u": "",
+  "c": "面海的长椅：rest 是「停下来歇」，不是「睡着了」——所以可以说 rest your eyes。"
+ },
+ "restore": {
+  "t": "Moscow - 2026 - Restoration of the Cathedral of Christ the S",
+  "u": "",
+  "c": "修复中的教堂：restore 是把旧物恢复到原来的样子，不是换成新的（那是 replace）。"
+ },
+ "restrict": {
+  "t": "Right turn road sign with speed limit.jpg",
+  "u": "",
+  "c": "限速牌：restrict 是「划定边界」，不是「禁止」——限制≠不许。"
+ },
+ "result": {
+  "t": "Florists' review (microform) (1912) (16703124385).jpg",
+  "u": "",
+  "c": "一份成绩报告：result 是可数的「结果」，一次一个；as a result 才是「因此」。"
+ },
+ "retain": {
+  "t": "Hands holding water balloons.jpg",
+  "u": "",
+  "c": "水球把水兜住：retain 是让东西留在原处不流失——留住、保住、记住。"
+ },
+ "reveal": {
+  "t": "Tableau curtain central opening system - Grand théâtre d'Ang",
+  "u": "",
+  "c": "幕布被拉开：reveal 是把原本挡着的东西露出来，主语不必是人。"
+ },
+ "reverse": {
+  "t": "Isotta Fraschini 8A (1927) (4670444044).jpg",
+  "u": "",
+  "c": "后视镜里是走过的路：reverse 的核心是「方向掉过来」，倒车只是其中一种。"
+ },
+ "review": {
+  "t": "Jill Biden visits Malawi, July 2016 05.jpg",
+  "u": "",
+  "c": "摊开的笔记：review 是「再看一遍」，考试前复习、期刊评论都是这个动作。"
+ },
+ "revolution": {
+  "t": "Gears - Thomas Claveirole.jpg",
+  "u": "",
+  "c": "咬合的齿轮：转一整圈就是一次 revolution——「革命」是这个词的引申义。"
+ },
+ "reward": {
+  "t": "2026 Ball Hockey World Championship medal ceremony - United ",
+  "u": "",
+  "c": "举起奖杯的那一刻：reward 是「因做到了某事而得到」，不是「奖品」本身（那是 prize）。"
+ },
+ "rich": {
+  "t": "DFC 4172 A handheld magnifying glass resting on a scattered ",
+  "u": "",
+  "c": "金条与金币：rich 首先指「拥有得多」，引申才是「丰富、油腻、浓郁」。"
+ },
+ "rid": {
+  "t": "Déverser des ordures dans un bac.jpg",
+  "u": "",
+  "c": "清运的垃圾：get rid of 是「摆脱」，rid 从不单独作谓语。"
+ },
+ "rise": {
+  "t": "Baltic Sea sunrise - 16667379220.jpg",
+  "u": "",
+  "c": "太阳升出海平线：rise 不及物，后面不接宾语——这是与 raise 的全部分界。"
+ },
+ "risk": {
+  "t": "Rock climbing - geograph.org.uk - 2025310.jpg",
+  "u": "",
+  "c": "陡崖下的海：risk 是「明知有失而仍然去做」，不是「危险」本身（那是 danger）。"
+ },
+ "role": {
+  "t": "Painecur by LaFamilia at Escenarios del Mundo (19th Ed) - En",
+  "u": "",
+  "c": "舞台上的角色：role 本义是「演员扮演的人物」，引申为「职能、作用」。"
+ },
+ "rough": {
+  "t": "Costa Adeje (Tenerife, Spain), Playa del Veril -- 2026 -- 52",
+  "u": "",
+  "c": "浪拍礁石：rough 是「表面不平、过程不顺」，也可指「大致」——a rough estimate。"
  }
 };

@@ -43,7 +43,11 @@
 <script src="data/words.js"></script>
 <script src="data/details.js"></script>
 <script src="data/enrich.js"></script>
+<script src="data/colloc.js"></script>
+<script src="data/wimg.js"></script>
+<script src="data/imgcredits.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/entry.js"></script>
 <script>
 (function () {
   var E = window.ENG;
@@ -64,109 +68,16 @@
     for (var s = 0; s < ALL.length; s++) { if (ALL[s].k === startKey) { startIdx = s; break; } }
   }
 
-  var BATCH = 12;
+  var BATCH = 8;
   var ptr = 0;
   var mounted = [];
 
-  /* ---------- 单节 HTML ---------- */
+  /* ---------- 单节：与详情页同一份渲染 ---------- */
   function sectionHTML(w, n) {
-    var D = E.detail(w.k);
     var h = '<section class="rsec" id="w-' + n + '" data-w="' + E.esc(w.k) + '">';
-
-    h += '<div class="rword">' + E.esc(w.w) + "</div>";
-    h += '<div class="rphon">' + (w.ph ? "/" + E.esc(w.ph) + "/" : "（暂无音标）") +
-         (w.group ? "  ·  " + E.esc(w.group) : "") + "</div>";
-    h += '<div class="rdef">' + (D && D.core ? D.core : E.esc(E.primaryDef(w))) + "</div>";
-
-    h += '<div class="rmin" style="margin-top:14px">';
-    (w.defs || []).forEach(function (d) {
-      h += '<div class="item"><span class="p">' + E.esc(d.pos || "—") + '</span><span class="d">' + E.esc(d.def) + "</span></div>";
-    });
-    h += "</div>";
-
-    if (D) {
-      if (D.scenes && D.scenes.length) {
-        h += '<div style="margin-top:18px">';
-        D.scenes.forEach(function (sc) {
-          h += '<div style="margin-top:14px">';
-          h += '<div style="display:flex;gap:14px;align-items:flex-start">';
-          h += '<div style="flex:0 0 104px;height:78px;border:1px solid var(--line);border-radius:8px;background:var(--paper-3);overflow:hidden">' +
-               (sc.img
-                 ? '<img src="assets/img/' + encodeURIComponent(sc.img) + '.jpg" alt="" loading="lazy" decoding="async" ' +
-                   'style="width:100%;height:100%;object-fit:cover;display:block">'
-                 : "") + "</div>";
-          h += '<div style="flex:1;min-width:0">';
-          h += '<div style="font-size:.78rem;color:var(--acc-ink);font-weight:620;letter-spacing:.02em">' + E.esc(sc.t) + "</div>";
-          h += '<div style="font-family:var(--serif);font-size:.98rem;line-height:1.55;margin-top:4px">' + sc.en + "</div>";
-          h += '<div style="color:var(--ink-3);font-size:.82rem">' + E.esc(sc.zh) + "</div>";
-          h += "</div></div>";
-          h += '<div style="margin-top:8px;font-size:.82rem;color:var(--ink-2);line-height:1.72">' + sc.n + "</div>";
-          h += "</div>";
-        });
-        h += "</div>";
-      }
-
-      if (D.colloc && D.colloc.length) {
-        h += '<div style="margin-top:18px"><div style="font-size:.78rem;color:var(--ink-3);margin-bottom:8px">高频搭配</div>';
-        h += '<div style="display:flex;flex-wrap:wrap;gap:7px">';
-        D.colloc.forEach(function (c) {
-          h += '<span style="border:1px solid var(--line-2);border-radius:999px;padding:3px 11px;font-size:.8rem;color:var(--ink-2)">' +
-               '<b style="font-family:var(--serif);font-weight:560;color:var(--ink)">' + E.esc(c[0]) + "</b>" +
-               ' <span style="color:var(--ink-3)">' + E.esc(c[1]) + "</span></span>";
-        });
-        h += "</div></div>";
-      }
-
-      if (D.confuse && D.confuse.length) {
-        h += '<div style="margin-top:16px"><div style="font-size:.78rem;color:var(--ink-3);margin-bottom:6px">辨析</div>';
-        D.confuse.forEach(function (c) {
-          h += '<div style="font-size:.83rem;color:var(--ink-2);line-height:1.7;padding:5px 0;border-bottom:1px solid var(--line)">' +
-               '<b style="font-family:var(--serif);color:var(--ink)">' + E.esc(c.w) + "</b> — " + c.diff + "</div>";
-        });
-        h += "</div>";
-      }
-
-      if (D.roots && D.roots.length) {
-        h += '<div style="margin-top:16px;display:flex;flex-direction:column;gap:7px">';
-        D.roots.forEach(function (r) {
-          h += '<div style="font-size:.83rem;color:var(--ink-2);line-height:1.7;border-left:3px solid var(--acc);padding-left:11px">' +
-               '<b style="font-family:var(--mono);color:var(--acc-ink)">' + E.esc(r.p) + "</b> " + r.t + "</div>";
-        });
-        h += "</div>";
-        if (D.family && D.family.length) {
-          h += '<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">';
-          D.family.forEach(function (f) {
-            var t = E.find(f);
-            h += '<a href="word.html?w=' + encodeURIComponent((t || { k: f }).k) + '" style="font-family:var(--serif);font-size:.82rem;border:1px solid var(--line-2);border-radius:999px;padding:2px 10px;color:var(--ink-2)">' + E.esc(f) + "</a>";
-          });
-          h += "</div>";
-        }
-      }
-
-      var qs = (D.quiz || []).slice(0, 2);
-      if (qs.length) h += '<div style="margin-top:20px">' + E.quizHTML(qs, "r" + n) + "</div>";
-    } else {
-      var enr = E.enrich(w.k);
-      if (enr && enr.ex && enr.ex.length) {
-        h += '<div class="exs" style="margin-top:16px">';
-        enr.ex.slice(0, 1).forEach(function (p) {
-          var t = E.esc(p[0]).replace(
-            new RegExp("\\b(" + w.w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")\\b", "gi"),
-            "<mark>$1</mark>");
-          h += '<div class="ex"><p class="en">' + t + '</p><p class="zh">' + E.esc(p[1]) + "</p></div>";
-        });
-        h += "</div>";
-      }
-      h += '<div style="margin-top:16px;font-size:.8rem;color:var(--ink-3)">' +
-           "该词的场景精讲暂未收录，可到 " +
-           '<a href="word.html?w=' + encodeURIComponent(w.k) + '" style="color:var(--acc)">详情页</a>' +
-           "查看英英释义、词根、词形变化与练习。</div>";
-      var aq = E.autoQuiz(w, enr).slice(0, 1);
-      if (aq.length) h += '<div style="margin-top:16px">' + E.quizHTML(aq, "ra" + n) + "</div>";
-    }
-
-    h += '<div style="margin-top:22px"><a class="rjump" href="word.html?w=' +
-         encodeURIComponent(w.k) + '">展开完整详情 →</a></div>';
+    h += window.ENTRY.render(w, { heading: "h2", quizPrefix: "r" + n });
+    h += '<p class="rjump"><a href="word.html?w=' + encodeURIComponent(w.k) +
+         '">在详情页单独打开 ↗</a></p>';
     h += "</section>";
     return h;
   }
@@ -178,7 +89,7 @@
 
   var io = new IntersectionObserver(function (es) {
     if (es.some(function (e) { return e.isIntersecting; })) more();
-  }, { rootMargin: "1400px" });
+  }, { rootMargin: "900px" });
 
   function appendRange(from, to) {
     var html = "";
@@ -194,13 +105,19 @@
     }
   }
 
+  /* 一次只允许铺一批：DOM 变化会让 observer 连续回调，
+     不加锁会在一次滚动里叠进上百个词条。 */
+  var loading = false;
   function more() {
+    if (loading) return;
     if (ptr >= ALL.length) { finish(); return; }
+    loading = true;
     var end = Math.min(ptr + BATCH, ALL.length);
     appendRange(ptr, end);
     ptr = end;
     updateCur();
     if (ptr >= ALL.length) finish();
+    setTimeout(function () { loading = false; }, 220);
   }
 
   var finished = false;
@@ -262,11 +179,14 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
 
+  /* 朗读：委托一次，覆盖后续动态插入的所有词条 */
+  window.ENTRY.bindSpeak(host);
+
   /* ---------- 启动 ---------- */
   if (startIdx > 0) {
     // 先把目标之前的补齐（保证进度数与锚点正确），再继续铺
     var guard = 0;
-    while (ptr < startIdx && guard < 400) {
+    while (ptr < startIdx && guard < 900) {
       var end0 = Math.min(ptr + BATCH, startIdx);
       appendRange(ptr, end0);
       ptr = end0;
