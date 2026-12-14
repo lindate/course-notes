@@ -235,7 +235,9 @@
     qs.forEach(function (q, i) {
       var qid = (idPrefix || "q") + "-" + i;
       h += '<div class="q" data-q="' + qid + '" data-a="' + q.a + '">';
-      h += '<div class="qh"><span class="qn">Q' + (i + 1) + '</span><span class="qt">' + q.q + "</span></div>";
+      h += '<div class="qh"><span class="qn">Q' + (i + 1) + '</span>' +
+           '<span class="qt">' + q.q + "</span>" +
+           (q.kind ? '<span class="kind">' + esc(q.kind) + "</span>" : "") + "</div>";
       h += '<div class="opts">';
       (q.opts || []).forEach(function (o, j) {
         h += '<button class="opt" type="button" data-i="' + j + '">' +
@@ -243,6 +245,8 @@
       });
       h += "</div>";
       h += '<div class="fb" hidden></div>';
+      // 解析用隐藏节点保存，避免塞进 HTML 属性
+      h += '<div class="why" hidden>' + (q.why || "") + "</div>";
       h += "</div>";
     });
     h += "</div>";
@@ -266,7 +270,8 @@
             else if (i === picked) b.classList.add("is-wrong");
             b.disabled = true;
           });
-          var why = q.getAttribute("data-why") || "";
+          var wEl = q.querySelector(".why");
+          var why = wEl ? wEl.innerHTML : "";
           fb.hidden = false;
           fb.innerHTML = (ok
             ? '<span class="ok">✓ 答对了。</span> '

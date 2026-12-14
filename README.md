@@ -60,9 +60,16 @@ english/
   read.html       连续阅读：全部详情串成一条滚动序列，无限加载
   assets/base.css 设计系统（与数学课同一套令牌，词头用衬线体）
   assets/app.js   数据加载 / 导入解析 / 自动出题 / 渐进渲染
+  assets/img/     场景配图（41 张，已裁成 16:10、压缩后本地化）
   data/words.js   词库（构建产物）
   data/details.js 精讲内容（人工撰写，按 word 索引）
+  data/imgcredits.js 配图署名（构建产物，页脚自动渲染）
 ```
+
+**场景配图**：41 张全部取自 [Wikimedia Commons](https://commons.wikimedia.org)，只选 CC0 / CC BY / CC BY-SA
+授权，本地裁切压缩为 1200×750 后随仓库发布——**页面运行时仍然零外部请求**，断网也能看。
+每张图的作者与许可写在 `data/imgcredits.js`，并在词条页脚自动列出，满足署名要求。
+配图只说明词义场景，不参与释义判断；没有配图的词不影响任何功能。
 
 **数据来源**：[`3056810551/2027-kaoyan-english-redbook-json`](https://github.com/3056810551/2027-kaoyan-english-redbook-json)（2027 红宝书正序版，MIT）+ [ECDICT](https://github.com/skywind3000/ECDICT)（音标，MIT）。
 

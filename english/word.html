@@ -41,6 +41,7 @@
 
 <script src="data/words.js"></script>
 <script src="data/details.js"></script>
+<script src="data/imgcredits.js"></script>
 <script src="assets/app.js"></script>
 <script>
 (function () {
@@ -65,8 +66,9 @@
   var next = idx >= 0 && idx < ALL.length - 1 ? ALL[idx + 1] : null;
 
   document.title = w.w + " · 考研英语";
+  var usedImgs = [];
 
-  /* ---------- 1. 认识单词 ---------- */
+  /* ---------- 词头 + 一句话本质 ---------- */
   var h = '<header class="headword">';
   h += "<h1>" + E.esc(w.w) + "</h1>";
   h += '<div class="phon">';
@@ -76,17 +78,17 @@
   h += '<div class="tags">';
   (w.units || []).forEach(function (u) { h += '<span class="tag">' + E.esc(u) + "</span>"; });
   h += "</div>";
+  h += '<p class="essence">' + (D && D.core
+        ? D.core
+        : "先记住它最核心的意思：<strong>" + E.esc(E.primaryDef(w)) + "</strong>。") + "</p>";
   h += "</header>";
 
-  /* 核心概念 */
+  /* ---------- 01 认识单词 ---------- */
   h += '<section class="sec">';
   h += '<div class="sec-h"><span class="no">01</span><h2>认识单词</h2>' +
-       '<span class="note">' + (D ? "精讲" : "基础") + "</span></div>";
+       '<span class="note">' + (D ? "分层释义 · 发音拆解" : "基础") + "</span></div>";
 
-  h += '<p class="lead">' + (D && D.core ? D.core : "先记住它最核心的意思：<strong>" +
-       E.esc(E.primaryDef(w)) + "</strong>。") + "</p>";
-
-  h += '<div class="defs" style="margin-top:18px">';
+  h += '<div class="defs">';
   (w.defs || []).forEach(function (d) {
     h += '<div class="def"><span class="p">' + E.esc(d.pos || "—") + "</span>" +
          '<span class="d">' + E.esc(d.def) + "</span></div>";
@@ -94,40 +96,52 @@
   h += "</div>";
 
   if (D && D.break && D.break.length) {
-    h += '<div class="syl" style="margin-top:16px">';
+    h += '<div class="syl">';
     D.break.forEach(function (s, i) {
       h += '<span class="' + (i === (D.stress || 0) ? "st" : "") + '">' + E.esc(s) + "</span>";
     });
     h += "</div>";
-    h += '<p class="lead" style="font-size:.84rem;color:var(--ink-3);margin-top:9px">' +
-         "发音拆解：实线框是重读音节。跟着音标读两遍，再回到拼写上找对应关系。</p>";
+    h += '<p class="lead" style="font-size:.83rem;color:var(--ink-3);margin-top:10px">' +
+         "实线框是重读音节。先按音标读两遍，再回到拼写上找对应关系——" +
+         "拼写和读音对不上，是这类词最容易被扣分的地方。</p>";
+  }
+
+  if (D && D.use && D.use.length) {
+    h += '<div class="use"><h3>用法要点</h3><ol>';
+    D.use.forEach(function (u) { h += "<li><span>" + u + "</span></li>"; });
+    h += "</ol></div>";
   }
   h += "</section>";
 
-  /* ---------- 2. 场景联想 ---------- */
+  /* ---------- 02 场景联想 ---------- */
   h += '<section class="sec">';
-  h += '<div class="sec-h"><span class="no">02</span><h2>场景联想记忆</h2></div>';
+  h += '<div class="sec-h"><span class="no">02</span><h2>场景联想记忆</h2>' +
+       '<span class="note">' + (D && D.scenes ? "看图记用法" : "") + "</span></div>";
   if (D && D.scenes && D.scenes.length) {
-    h += '<div class="scenes">';
     D.scenes.forEach(function (s) {
       h += '<article class="scene">';
-      h += '<div class="art">' + E.art(s.k) + "</div>";
-      h += '<div class="body">';
+      if (s.img) {
+        usedImgs.push(s.img);
+        h += '<figure class="scene-fig">';
+        h += '<img src="assets/img/' + encodeURIComponent(s.img) + '.jpg" alt="' +
+             E.esc(s.t) + '" loading="lazy" decoding="async">';
+        if (s.cap) h += "<figcaption>" + s.cap + "</figcaption>";
+        h += "</figure>";
+      }
       h += "<h3>" + E.esc(s.t) + "</h3>";
-      h += '<div class="en">' + s.en + "</div>";
-      h += '<div class="zh">' + E.esc(s.zh) + "</div>";
-      h += '<div class="note">' + s.n + "</div>";
-      h += "</div></article>";
+      h += '<p class="en">' + s.en + "</p>";
+      h += '<p class="zh">' + E.esc(s.zh) + "</p>";
+      h += '<p class="note">' + s.n + "</p>";
+      h += "</article>";
     });
-    h += "</div>";
   } else {
-    h += '<div class="ph"><b>本节结构已预留。</b>每个场景由五部分组成：' +
-         "场景名称 → 配图 → 英文例句（句中目标词加粗/高亮）→ 中文翻译 → 场景解释（说明这个词在这个语境里为什么这么用）。" +
-         "<br>该词暂未收录精讲场景，可以在 <code>data/details.js</code> 里补一条即可生效。</div>";
+    h += '<div class="ph"><b>本节结构已预留。</b>每个场景由四部分组成：' +
+         "场景名称 → 配图（含图注）→ 英文例句（目标词高亮）→ 中文翻译 → 场景解释（说明这个词在这个语境里为什么这么用、错在哪）。" +
+         "<br>该词暂未收录精讲场景，在 <code>data/details.js</code> 里补一条即可生效。</div>";
   }
   h += "</section>";
 
-  /* ---------- 3. 高频搭配 ---------- */
+  /* ---------- 03 高频搭配 ---------- */
   h += '<section class="sec">';
   h += '<div class="sec-h"><span class="no">03</span><h2>高频搭配</h2>' +
        '<span class="note">考研阅读与写作常客</span></div>';
@@ -137,14 +151,14 @@
       h += "<tr><td>" + E.esc(c[0]) + "</td><td>" + E.esc(c[1]) + "</td></tr>";
     });
     h += "</tbody></table></div>";
-    if (D.collocNote) h += '<p class="lead" style="font-size:.84rem;margin-top:12px">' + D.collocNote + "</p>";
+    if (D.collocNote) h += '<p class="lead" style="font-size:.85rem;margin-top:12px">' + D.collocNote + "</p>";
   } else {
     h += '<div class="ph"><b>本节结构已预留：两列表格（英语搭配 / 中文意思）。</b>' +
          "按「动词 + 介词」「形容词 + 名词」「固定短语」三类挑最高频的 4~6 条，不是越多越好。</div>";
   }
   h += "</section>";
 
-  /* ---------- 4. 近义辨析 ---------- */
+  /* ---------- 04 近义辨析 ---------- */
   h += '<section class="sec">';
   h += '<div class="sec-h"><span class="no">04</span><h2>近义词与相关词辨析</h2></div>';
   if (D && D.confuse && D.confuse.length) {
@@ -159,7 +173,7 @@
   }
   h += "</section>";
 
-  /* ---------- 5. 词根词缀 ---------- */
+  /* ---------- 05 词根词缀 ---------- */
   h += '<section class="sec">';
   h += '<div class="sec-h"><span class="no">05</span><h2>词根词缀记忆</h2></div>';
   if (D && D.roots && D.roots.length) {
@@ -184,21 +198,32 @@
   }
   h += "</section>";
 
-  /* ---------- 6. 互动测试 ---------- */
+  /* ---------- 06 互动测试 ---------- */
   h += '<section class="sec">';
   h += '<div class="sec-h"><span class="no">06</span><h2>互动测试</h2>' +
-       '<span class="note">' + (D && D.quiz ? "3~5 题" : "自动生成") + "</span></div>";
+       '<span class="note">' + (D && D.quiz ? D.quiz.length + " 题 · 即时批改" : "自动生成") + "</span></div>";
   var qs = (D && D.quiz && D.quiz.length) ? D.quiz : E.autoQuiz(w);
   if (qs.length) {
     h += E.quizHTML(qs, "d");
     h += '<p class="lead" style="font-size:.82rem;color:var(--ink-3);margin-top:14px">' +
-         "选完即时批改；每道题下面会说明为什么，而不是只给答案。</p>";
+         "每题只给一个正确选项，选完立刻批改；解析不只说答案，也说清楚另外几个为什么不行。</p>";
   } else {
     h += '<div class="ph"><b>本节结构已预留：3~5 道题。</b>题型可为选词、填空、判断词性、英译中、中译英、近义词辨析。</div>';
   }
   h += "</section>";
 
-  /* ---------- 底部导航 ---------- */
+  /* ---------- 图片来源 ---------- */
+  var CR = window.IMGCREDITS || {};
+  var creds = [];
+  usedImgs.forEach(function (s) {
+    var c = CR[s];
+    if (c && creds.indexOf(c.line) < 0) creds.push(c.line);
+  });
+  if (creds.length) {
+    h += '<p class="credits"><b>配图来源</b>　Wikimedia Commons（CC0 / CC BY / CC BY-SA）。' +
+         creds.join("；") + "。图片仅用于词义场景说明，均为可自由使用的授权版本。</p>";
+  }
+
   main.innerHTML = h;
 
   // 交互：批改
