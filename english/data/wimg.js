@@ -289,5 +289,85 @@ window.WIMG = {
   "t": "Costa Adeje (Tenerife, Spain), Playa del Veril -- 2026 -- 52",
   "u": "",
   "c": "浪拍礁石：rough 是「表面不平、过程不顺」，也可指「大致」——a rough estimate。"
+ },
+ "rub": {
+  "t": "Naval Health Clinic, Cherry Point offers tips to fight the f",
+  "u": "",
+  "c": "两只手互相搓：rub 是「摩擦」这个动作，不是「洗」——rub your hands 可以是取暖，也可以是搓干净。"
+ },
+ "ruin": {
+  "t": "Restored ruins of the Temple of Hera, ancient Doric Greek te",
+  "u": "",
+  "c": "只剩石柱的神庙：ruin 是「毁到只剩残骸」，比 damage 重，比 destroy 多一层「留下的是废墟」。"
+ },
+ "rule": {
+  "t": "Ruler on table.jpg",
+  "u": "",
+  "c": "尺子上的刻度：rule 既量长度（ruler），也定「能不能做」——一个管尺寸，一个管边界。"
+ },
+ "run": {
+  "t": "Flickr cc runner wisconsin u.jpg",
+  "u": "",
+  "c": "跑道上的人：run 是「自己跑」；让别的东西跑（开车、开机器）是 drive、operate。"
+ },
+ "sacrifice": {
+  "t": "Clark Howard, SDF and community partners help Georgia's fost",
+  "u": "",
+  "c": "义卖摊位前：把时间、钱、东西拿出来给别人——sacrifice 的第一层是舍掉自己那一份。"
+ },
+ "safe": {
+  "t": "University National Bank building - door to safe deposit roo",
+  "u": "",
+  "c": "厚重的圆门：safe 两层意思——形容词「不会出事」，名词「放贵重东西的柜子」。"
+ },
+ "sake": {
+  "t": "Offering a toast with sparkling wine flutes.jpg",
+  "u": "",
+  "c": "举起的杯：for the sake of 是「为了……的缘故」，不求回报，只为那个目的本身。"
+ },
+ "sample": {
+  "t": "Ramstein Humanitarian Efforts- Medical prowess (6402075).jpg",
+  "u": "",
+  "c": "试管里的样本：sample 是「从整体里取出的一小份」，靠它推断整体。"
+ },
+ "satisfy": {
+  "t": "Thumbs Up.JPG",
+  "u": "",
+  "c": "竖起的大拇指：satisfy 是「达到对方的要求」，不是「让他高兴」（那是 please）。"
+ },
+ "save": {
+  "t": "Money saving growth.jpg",
+  "u": "",
+  "c": "硬币与嫩芽：save 是「留到以后用」——存钱、省时间、救人，都是这一个词。"
+ },
+ "scale": {
+  "t": "Abwaage der Zutaten.JPG",
+  "u": "",
+  "c": "厨房秤：scale 是「刻度、比例」，秤只是它最直观的样子——on a scale of 1 to 10。"
+ },
+ "scarce": {
+  "t": "Drought land dry mud BOUHANIFIA Algeria 02.jpg",
+  "u": "",
+  "c": "龟裂的河床：scarce 是「相对需求不够」，不是「总数很少」（那是 rare）。"
+ },
+ "scene": {
+  "t": "ANABenois Curtain of Starinij Teatr 1907a.jpg",
+  "u": "",
+  "c": "拉开的幕布：scene 是「眼前这一幕」——舞台、现场、事故现场都叫 scene。"
+ },
+ "schedule": {
+  "t": "Arrival and departure board (11407588285).jpg",
+  "u": "",
+  "c": "车站时刻表：schedule 是「把时间排定」，不是「计划的内容」（那是 plan）。"
+ },
+ "scheme": {
+  "t": "Blueprint of St. John's Anglican Church (Morpeth, Ontario).p",
+  "u": "",
+  "c": "建筑蓝图：scheme 是「一套安排好的结构」——可以是一个方案，也可以是一个阴谋。"
+ },
+ "scope": {
+  "t": "King's Observatory, Kew, the observatory dome with telescope",
+  "u": "",
+  "c": "架在三脚架上的望远镜：scope 是「能看到多远、能覆盖多少」，强调界限之内。"
  }
 };

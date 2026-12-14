@@ -3269,5 +3269,496 @@ window.DETAILS = {
                "rough 只能形容表面"], a: 0, kind: "辨析",
         why: "a rough road 是路面颠簸，a tough decision 是决策难做——一个说「不平」，一个说「不易」。B 错，tough 还指强硬、艰难；C 错；D 错，rough 还指估算、海况、日子难过。" }
     ]
+  },
+  "rub": {
+    core: "<strong>来回蹭</strong>——摩擦。它是「贴住并施力移动」，洗不洗都行：搓手取暖、揉眼睛、擦亮银器都是 rub。",
+    use: [
+      "<b>rub sth on / into sth</b>：把……涂上去并揉（rub the cream into your skin）——into 强调揉进去。",
+      "<b>rub it in</b>：反复揭人短处（口语，贬义）。",
+      "<b>rub shoulders with sb</b>：与某人打交道、来往（习语，不是「擦肩」）。"
+    ],
+    colloc: [
+      ["rub your hands", "搓手"],
+      ["rub sth into", "把……揉进去"],
+      ["rub it in", "哪壶不开提哪壶"],
+      ["rub shoulders with", "与……有来往"]
+    ],
+    collocNote: "rub 与 wipe 不同：rub 是「来回用力蹭」，有摩擦；wipe 是「抹一遍擦掉」，方向单一、以清洁为目的。所以 rub your eyes 是揉眼睛，wipe your eyes 是擦掉眼泪。",
+    confuse: [
+      { w: "wipe", diff: "wipe 是单向擦掉（wipe the table），以清洁为目的；rub 是来回摩擦，可以是为了取暖、涂抹、抛光。" },
+      { w: "polish", diff: "polish 是「擦到发亮」，含打磨；rub 只描述摩擦动作，不保证结果。" }
+    ],
+    quiz: [
+      { q: "She rubbed the cream <code>______</code> her skin.",
+        opts: ["into", "on", "at", "with"], a: 0, kind: "搭配",
+        why: "把膏体「揉进去」用 <b>rub sth into sth</b>，into 表示进入。on 只是「涂在表面」，与「揉进去」的语义不符；at 表目标点；with 表工具。" },
+      { q: "rub 与 wipe 的差别是：",
+        opts: ["rub 是来回用力摩擦；wipe 是单向擦掉、以清洁为目的",
+               "wipe 更用力",
+               "两者完全同义",
+               "rub 只能用于手"], a: 0, kind: "辨析",
+        why: "rub your hands together 是搓手取暖，没有任何清洁目的；wipe the table 是抹一遍桌子。B 反了；C 错；D 错，rub 用于皮肤、金属、布料都行。" }
+    ]
+  },
+
+  "ruin": {
+    core: "<strong>毁到只剩残骸</strong>——毁灭、破产。比 damage 重，比 destroy 多一层「废墟留下来了」。",
+    use: [
+      "<b>ruin sth</b>：毁掉（ruin the plan / one's health / one's reputation）——宾语常是抽象的好东西。",
+      "复数名词 <b>ruins</b>：废墟、遗址（the ruins of the temple）。",
+      "<b>be in ruins</b>：成了废墟、彻底垮掉（The economy is in ruins）。"
+    ],
+    colloc: [
+      ["be in ruins", "成为废墟／彻底垮掉"],
+      ["ancient ruins", "古代遗址"],
+      ["ruin one's career", "毁掉前程"],
+      ["be ruined by", "被……毁掉"]
+    ],
+    collocNote: "damage / destroy / ruin 是三级：damage 是「可修复的损坏」（damage the car），destroy 是「彻底消灭、不留」（destroy the files），ruin 介于两者之间，常带「价值或前途毁掉」的意味（ruin his reputation）。",
+    confuse: [
+      { w: "damage", diff: "damage 指损坏，通常还能修（damage the roof）；ruin 往往不可挽回，且多指价值、名声、计划。" },
+      { w: "destroy", diff: "destroy 是彻底消灭，强调「不存在了」；ruin 强调「还剩个烂摊子」。" }
+    ],
+    quiz: [
+      { q: "The ancient city now lies <code>______</code> ruins.",
+        opts: ["in", "on", "at", "under"], a: 0, kind: "搭配",
+        why: "固定表达 <b>be / lie in ruins</b>（成为废墟），in 表示处于某种状态，与 in danger、in trouble 同构。on ruins 只表示「在废墟上面」，不是这个意思。" },
+      { q: "ruin 与 damage 的差别是：",
+        opts: ["ruin 往往不可挽回，多指名声、前程、计划；damage 通常可修",
+               "damage 更严重",
+               "两者完全同义",
+               "ruin 只能用于建筑"], a: 0, kind: "辨析",
+        why: "damage the roof 修一修还能用；ruin his reputation 基本无法复原。B 反了；C 错；D 错，ruin 的常见宾语是事业、健康、心情。" }
+    ]
+  },
+
+  "rule": {
+    core: "<strong>划出「可以做什么」</strong>——规则；作动词是「统治、裁定」。同族的 ruler 是尺子，因为尺子也在划界。",
+    use: [
+      "<b>as a rule</b>：通常、一般说来（= usually），放句首。",
+      "<b>rule out</b>：排除（rule out the possibility）——阅读里几乎每篇都可能出现。",
+      "<b>rule that…</b>：裁定（法庭、委员会作出裁决）。"
+    ],
+    colloc: [
+      ["as a rule", "通常"],
+      ["rule out", "排除"],
+      ["rule on", "就……作出裁定"],
+      ["the rules of", "……的规则"]
+    ],
+    collocNote: "rule out 是「排除」，不是「不管」——它常出现在否定和结论句里（We cannot rule out the possibility），语气是「还不能否定」，不是「已经否定」。",
+    confuse: [
+      { w: "regulation", diff: "regulation 是可数的具体条文，多为官方发布（safety regulations）；rule 可以是明文，也可以是约定俗成的。" },
+      { w: "law", diff: "law 是国家层面的法律，有强制力；rule 范围更宽，游戏、语法、家规都算。" }
+    ],
+    quiz: [
+      { q: "We cannot rule <code>______</code> the possibility of a second wave.",
+        opts: ["out", "off", "up", "away"], a: 0, kind: "搭配",
+        why: "短语动词 <b>rule out</b> 意为「排除（可能性）」。rule off 是「划线隔开」，rule up 不成立，away 也不能与 rule 组成这个意思。" },
+      { q: "rule 与 regulation 的差别是：",
+        opts: ["regulation 是可数的官方具体条文；rule 可以是明文也可以是惯例",
+               "rule 只用于法律",
+               "两者完全同义",
+               "regulation 不能作名词"], a: 0, kind: "辨析",
+        why: "safety regulations 是安监部门发的条文；the rules of chess 是游戏约定。B 错，rule 覆盖面更广；C 错；D 错，regulation 就是名词。" }
+    ]
+  },
+
+  "run": {
+    core: "<strong>自己跑</strong>——也可指「运转、经营」。一个词管「跑」和「管」，靠宾语分辨。",
+    use: [
+      "<b>run out of</b>：把……用完（run out of money）——of 后面是被用完的东西。",
+      "<b>run a business / a machine</b>：经营企业、操作机器。",
+      "<b>in the long run</b>：从长远看——议论文常用。"
+    ],
+    colloc: [
+      ["run out of", "用完"],
+      ["run a business", "经营企业"],
+      ["in the long run", "从长远看"],
+      ["run into", "遇到（困难、某人）"]
+    ],
+    collocNote: "run out of 与 run out 主宾相反：We ran out of money（我们把钱用完了，主语是人）／The money ran out（钱用完了，主语是钱）。写作时主语一换，of 就必须去掉。",
+    confuse: [
+      { w: "operate", diff: "operate 是「操作」机器或系统，正式、技术化；run 更口语，还能指经营一家公司。" },
+      { w: "manage", diff: "manage 偏管理人与流程（manage a team）；run 偏「让它转起来」（run the shop）。" }
+    ],
+    quiz: [
+      { q: "We have run out <code>______</code> paper for the printer.",
+        opts: ["of", "off", "from", "with"], a: 0, kind: "搭配",
+        why: "<b>run out of sth</b> 表示「把某物用完」，of 引出被消耗的对象。run out 单独用时主语是被用完的东西（The paper ran out），不能带宾语。off、from、with 都不构成这个短语。" },
+      { q: "下面哪一句是正确的？",
+        opts: ["Our supply of paper has run out.",
+               "We have run out the paper.",
+               "Our supply of paper has run out of.",
+               "We have run out from paper."], a: 0, kind: "语法",
+        why: "不及物的 run out 主语是「被用完的东西」，不加 of——A 对。B 缺 of；C 多了一个悬空的 of（后面没宾语）；D 介词错。这一组题的核心就是「主语是人还是物」。" }
+    ]
+  },
+
+  "sacrifice": {
+    core: "<strong>为了别的什么，舍掉这个</strong>——牺牲。核心是取舍，不是单纯的损失。",
+    use: [
+      "<b>sacrifice sth for sth</b>：为……牺牲……（sacrifice sleep for study）。",
+      "<b>at the sacrifice of</b>：以牺牲……为代价。",
+      "<b>make sacrifices</b>：作出牺牲——可数，常用复数。"
+    ],
+    colloc: [
+      ["sacrifice sth for", "为……牺牲"],
+      ["at the sacrifice of", "以牺牲……为代价"],
+      ["make sacrifices", "作出牺牲"],
+      ["personal sacrifice", "个人牺牲"]
+    ],
+    collocNote: "sacrifice 一定含「自愿」：士兵牺牲、父母为孩子放弃事业都是 sacrifice；车祸造成的伤亡只能叫 loss，不能叫 sacrifice——差别就在有没有「主动选择」。",
+    confuse: [
+      { w: "cost", diff: "cost 是客观代价（the cost of the decision），不含意愿；sacrifice 是主动舍弃。" },
+      { w: "loss", diff: "loss 是损失，可以是意外造成的；sacrifice 必须是自愿付出的。" }
+    ],
+    quiz: [
+      { q: "She sacrificed her career <code>______</code> her family.",
+        opts: ["for", "to", "with", "at"], a: 0, kind: "搭配",
+        why: "「为……而牺牲」用 <b>sacrifice sth for sth</b>，for 引出目的。to 用于 sacrifice sth to sb（献给神、献给某人），语义不同；with 表伴随；at 只出现在 at the sacrifice of 这个名词短语里。" },
+      { q: "sacrifice 与 loss 的差别是：",
+        opts: ["sacrifice 必须出于自愿；loss 可以是意外造成的",
+               "loss 更庄重",
+               "两者完全同义",
+               "sacrifice 只能用于战争"], a: 0, kind: "辨析",
+        why: "sacrifice 的关键是「主动选择舍弃」；地震造成的伤亡是 loss，不是 sacrifice。B 反了；C 错；D 错，父母为孩子放弃事业也是 sacrifice。" }
+    ]
+  },
+
+  "safe": {
+    core: "<strong>不会出事</strong>——安全。也可以指「有把握」（a safe bet）；作名词是保险箱。",
+    use: [
+      "<b>safe from</b>：免受……侵害（safe from harm / attack）。",
+      "<b>it is safe to say that…</b>：可以肯定地说——写作里的稳妥句式。",
+      "<b>play it safe</b>：求稳、不冒险（口语）。"
+    ],
+    colloc: [
+      ["safe from", "不受……侵害"],
+      ["safe and sound", "安然无恙"],
+      ["play it safe", "求稳"],
+      ["a safe bet", "十拿九稳的选择"]
+    ],
+    collocNote: "safe 与 secure 不同：safe 说「不会受到伤害」（safe from attack），secure 说「牢固、有保障」（a secure job / secure against burglary）。一个讲风险高低，一个讲稳固程度。",
+    confuse: [
+      { w: "secure", diff: "secure 强调「牢固、有保障」，也指心理上的安全感；safe 强调「不会受伤、不会出事」。" },
+      { w: "harmless", diff: "harmless 指「本身无害」（a harmless snake）；safe 指「处于不会受害的状态」。" }
+    ],
+    quiz: [
+      { q: "Keep the medicine safe <code>______</code> children.",
+        opts: ["from", "of", "for", "with"], a: 0, kind: "搭配",
+        why: "「不让……碰到、免于……」用 <b>safe from</b>。of 会让人想到 afraid of，但 safe 不用 of；for 表目的；with 表伴随，都不合。药瓶上的英文警示常写 keep out of reach of children，也是同一思路。" },
+      { q: "safe 与 secure 的差别是：",
+        opts: ["safe 说不会受伤出事；secure 说牢固、有保障",
+               "secure 更口语",
+               "两者完全同义",
+               "safe 只能形容人"], a: 0, kind: "辨析",
+        why: "a safe place 是「待着不会出事的地方」；a secure place 是「不容易被闯入的地方」。B 反了，secure 更正式；C 错；D 错，place、drug、bet 都能用 safe。" }
+    ]
+  },
+
+  "sake": {
+    core: "<strong>为了……的缘故</strong>——只活在固定短语里，几乎不单独使用。",
+    use: [
+      "<b>for the sake of</b>：为了……（for the sake of convenience）。",
+      "<b>for sb's sake</b>：为了某人（for God's sake 表强烈情绪）。",
+      "<b>for its own sake</b>：为其本身（art for art's sake）。"
+    ],
+    colloc: [
+      ["for the sake of", "为了……的缘故"],
+      ["for sb's sake", "为了某人"],
+      ["for its own sake", "为其本身"],
+      ["for the sake of argument", "姑且这么说"]
+    ],
+    collocNote: "for the sake of argument 是「姑且这么说、假定如此」，不是「为了辩论」。这个短语在议论文里用来引入假设，读成「为了吵架」就全错了。",
+    confuse: [
+      { w: "benefit", diff: "benefit 是实际的利益、好处，可数；for the sake of 说的是「目的」，不保证有好处。" },
+      { w: "purpose", diff: "purpose 是意图本身（the purpose of the study）；sake 只出现在 for … sake 结构里，不能单说 the sake of the plan。" }
+    ],
+    quiz: [
+      { q: "He moved to the countryside <code>______</code> the sake of his health.",
+        opts: ["for", "on", "at", "in"], a: 0, kind: "搭配",
+        why: "固定短语 <b>for the sake of</b>，for 表目的。on、at、in 都不能与 the sake of 搭配——这个短语是整块记的，拆开就没有意义。" },
+      { q: "for the sake of argument 的意思是：",
+        opts: ["姑且这么说、假定如此", "为了赢得辩论", "为了吵架", "为了论证清楚"], a: 0, kind: "语用",
+        why: "这是议论文里的固定说法，用来引入一个假设（For the sake of argument, let us assume he is right）。B、C 都把它理解成「争胜负」，D 看似合理但偏离——它的功能是「先假设」，不是「把道理讲清」。" }
+    ]
+  },
+
+  "sample": {
+    core: "<strong>从整体里取出的一小份</strong>——样本。靠它推断整体。",
+    use: [
+      "<b>a sample of</b>：……的样本（a sample of 500 adults）——of 后是总体。",
+      "<b>free sample</b>：试用装、赠品——商业语境最常见。",
+      "作动词：<b>sample the food</b>（尝一尝）。"
+    ],
+    colloc: [
+      ["a sample of", "……的样本"],
+      ["free sample", "试用装"],
+      ["blood sample", "血样"],
+      ["sample size", "样本量"]
+    ],
+    collocNote: "sample 与 example 拼写相近但无关：sample 是「取样」（从整体里取一份用于检验），example 是「例子」（用来说明观点）。sample size（样本量）是研究方法里的固定术语。",
+    confuse: [
+      { w: "example", diff: "example 用来说明观点（give an example）；sample 用于检验或推断，强调「代表整体」。" },
+      { w: "specimen", diff: "specimen 是标本，多用于生物、医学、地质（a blood specimen）；sample 更通用。" }
+    ],
+    quiz: [
+      { q: "The study was based on a sample <code>______</code> 500 adults.",
+        opts: ["of", "from", "in", "with"], a: 0, kind: "搭配",
+        why: "<b>a sample of + 数量</b> 是固定说法，of 引出总体。from 会说成「从某处取来」（a sample from the river），但接数量时用 of；in、with 都不合。" },
+      { q: "sample 与 example 的差别是：",
+        opts: ["sample 用于检验、代表整体；example 用来说明观点",
+               "example 更学术",
+               "两者完全同义",
+               "sample 只能用于血液"], a: 0, kind: "辨析",
+        why: "a sample of 500 adults 是为了推断总体；give an example 是为了把话说清。B 反了；C 错；D 错，sample 还用于商品、数据、音乐。" }
+    ]
+  },
+  "satisfy": {
+    core: "<strong>达到对方的要求</strong>——满足。不是「让他高兴」（那是 please）：要求达到了，人未必笑。",
+    use: [
+      "<b>satisfy the requirements / conditions</b>：符合要求、条件——合同与考试里高频。",
+      "<b>be satisfied with</b>：对……满意——介词固定为 with。",
+      "<b>satisfy oneself that…</b>：亲自核实后确信（satisfy yourself that the door is locked）。"
+    ],
+    colloc: [
+      ["satisfy the requirements", "符合要求"],
+      ["be satisfied with", "对……满意"],
+      ["satisfy a need", "满足需求"],
+      ["satisfy oneself", "亲自核实确信"]
+    ],
+    collocNote: "satisfied 与 satisfying 方向相反：人 satisfied（感到满意），事物 satisfying（令人满意）。a satisfied customer 是满意的顾客，a satisfying meal 是令人满足的一餐——形容词题常在这里设选项。",
+    confuse: [
+      { w: "please", diff: "please 是「让人高兴」，偏情绪；satisfy 是「达到要求」，偏标准。合同用 satisfy，服务体验用 please。" },
+      { w: "meet", diff: "meet the requirements 与 satisfy the requirements 同义，meet 更中性简洁；satisfy 稍正式。" }
+    ],
+    quiz: [
+      { q: "The manager was satisfied <code>______</code> the result of the trial.",
+        opts: ["with", "to", "for", "of"], a: 0, kind: "搭配",
+        why: "「对……感到满意」固定用 <b>be satisfied with</b>。to 只出现在 satisfied to do（乐意做某事）这个结构里；for、of 都不能与 satisfied 搭配出「满意」。" },
+      { q: "satisfied 与 satisfying 的分工是：",
+        opts: ["人 satisfied（感到满意）；事物 satisfying（令人满意）",
+               "两者完全同义",
+               "satisfying 只能修饰人",
+               "satisfied 只能修饰物"], a: 0, kind: "辨析",
+        why: "-ed 形容词描述「人的感受」，-ing 描述「引起感受的东西」：a satisfied look（满意的神色）／a satisfying answer（令人满意的答复）。B 错；C、D 正好颠倒。" }
+    ]
+  },
+
+  "save": {
+    core: "<strong>留到以后用</strong>——也可指「救」。一个词三条线：存、省、救，靠宾语分辨。",
+    use: [
+      "<b>save sb from</b>：把某人从……中救出（save him from drowning）。",
+      "<b>save time / money / energy</b>：省时间、省钱、省力。",
+      "<b>save up for</b>：为……攒钱（save up for a car）。"
+    ],
+    colloc: [
+      ["save sb from", "把某人从……中救出"],
+      ["save time", "省时间"],
+      ["save up for", "为……攒钱"],
+      ["save on", "在……上省（开支）"]
+    ],
+    collocNote: "save 的三个意思靠宾语判断：save money（省钱或存钱）、save a life（救）、save the file（保存）。看到 save 后面跟 from，一定是「救」。",
+    confuse: [
+      { w: "rescue", diff: "rescue 是「营救」，多指从危险现场把人救出来（rescue survivors）；save 范围更宽，也可以指省钱、保存。" },
+      { w: "store", diff: "store 是物理存放（store the boxes），不含「留着以后用」的目的性；save 带明确的未来用途。" }
+    ],
+    quiz: [
+      { q: "He saved the child <code>______</code> drowning.",
+        opts: ["from", "of", "off", "out"], a: 0, kind: "搭配",
+        why: "「把某人从危险中救出」用 <b>save sb from doing</b>，from 引出危险。of 是「剥夺」义（rob sb of sth）的介词；off、out 都不能这样搭配 save。" },
+      { q: "save 与 rescue 的差别是：",
+        opts: ["rescue 多指从危险现场营救；save 还能指省钱、保存",
+               "save 更专业",
+               "两者完全同义",
+               "rescue 只能用于火灾"], a: 0, kind: "辨析",
+        why: "rescue survivors from the rubble 是现场营救；save money / save the file 与救人无关。B 反了，rescue 更专门；C 错；D 错，rescue 也用于海上、山区。" }
+    ]
+  },
+
+  "scale": {
+    core: "<strong>刻度、比例、规模</strong>——三条线都跟「分级丈量」有关，靠搭配分辨。",
+    use: [
+      "<b>on a scale of 1 to 10</b>：按 1 到 10 打分。",
+      "<b>large-scale / small-scale</b>：大规模的／小规模的（连字符形容词，放名词前）。",
+      "<b>scale up / scale down</b>：按比例扩大／缩小。"
+    ],
+    colloc: [
+      ["on a scale of", "按……的等级"],
+      ["large-scale", "大规模的"],
+      ["scale up", "扩大规模"],
+      ["economies of scale", "规模经济"]
+    ],
+    collocNote: "scale 的「规模」义只看搭配：at scale（大规模地）、large-scale（大规模的）、economies of scale（规模经济）。作「秤」时是可数名词（a kitchen scale）——靠冠词与语境分开。",
+    confuse: [
+      { w: "size", diff: "size 是单件东西的大小（shoe size）；scale 是整体规模或比例，常指相对关系。" },
+      { w: "range", diff: "range 是「从…到…」的跨度（a wide range of prices）；scale 是分级的刻度或整体规模。" }
+    ],
+    quiz: [
+      { q: "Participants rated their pain <code>______</code> a scale of 1 to 10.",
+        opts: ["on", "in", "at", "by"], a: 0, kind: "搭配",
+        why: "「按某个量表」用 <b>on a scale of</b>，on 表示「依据某个刻度」。in、at、by 都不能与 scale 组成这个意思——问卷、实验报告里这句几乎是模板。" },
+      { q: "scale 与 size 的差别是：",
+        opts: ["scale 指整体规模或分级比例；size 指单件东西的大小",
+               "size 更抽象",
+               "两者完全同义",
+               "scale 只能用于地图"], a: 0, kind: "辨析",
+        why: "the scale of the disaster 是灾难的规模；the size of the shoes 是鞋的尺码。B 反了；C 错；D 错，scale 还用于量表、比例尺、规模经济。" }
+    ]
+  },
+
+  "scarce": {
+    core: "<strong>相对需求不够</strong>——稀缺。不是「总数很少」（那是 rare）：少不少要看有多少人要。",
+    use: [
+      "<b>scarce resources</b>：稀缺资源——经济学的固定说法。",
+      "<b>be scarce</b>：稀少、难找（Jobs are scarce in the region）。",
+      "<b>make oneself scarce</b>：溜走、避开（口语，别直译「让自己稀缺」）。"
+    ],
+    colloc: [
+      ["scarce resources", "稀缺资源"],
+      ["become scarce", "变得稀缺"],
+      ["scarce water", "紧缺的水"],
+      ["make oneself scarce", "溜走"]
+    ],
+    collocNote: "scarce 与 rare 不同：rare 是「客观上少见」（a rare bird），scarce 是「相对需求不足」（water is scarce in the region）。前者讲稀有，后者讲不够用——经济学只用 scarce。",
+    confuse: [
+      { w: "rare", diff: "rare 强调出现频率低、珍贵；scarce 强调供给满足不了需求，可以总量不少但仍然 scarce。" },
+      { w: "insufficient", diff: "insufficient 是「数量不足」的中性判断（insufficient evidence）；scarce 是供给面的紧缺状态。" }
+    ],
+    quiz: [
+      { q: "Clean water is becoming <code>______</code> in many regions.",
+        opts: ["scarce", "rare", "few", "little"], a: 0, kind: "辨析",
+        why: "水「不够用」是 <b>scarce</b>（供给满足不了需求）。rare 指「罕见、珍贵」，水并不罕见；few 只能修饰可数名词复数；little 修饰不可数名词但表示「量少」，不表示「紧缺」这个状态。" },
+      { q: "scarce 与 rare 的差别是：",
+        opts: ["scarce 是供不应求；rare 是客观少见、珍贵",
+               "rare 更常用于经济学",
+               "两者完全同义",
+               "scarce 只能修饰水"], a: 0, kind: "辨析",
+        why: "rare bird、rare book 都在说「少见」；scarce resources 说的是「不够分」。B 反了；C 错；D 错，scarce 可修饰 jobs、housing、labour。" }
+    ]
+  },
+
+  "scene": {
+    core: "<strong>眼前这一幕</strong>——场景、现场。戏剧、电影、事故现场都用它。",
+    use: [
+      "<b>on the scene</b>：在现场（police arrived on the scene）。",
+      "<b>the scene of the crime</b>：犯罪现场——固定说法。",
+      "<b>behind the scenes</b>：在幕后（也指不公开的运作）。"
+    ],
+    colloc: [
+      ["on the scene", "在现场"],
+      ["the scene of", "……的现场"],
+      ["behind the scenes", "在幕后"],
+      ["set the scene", "铺垫背景"]
+    ],
+    collocNote: "scene 与 scenery 不同：scene 是可数的一个场景（a scene in the film），scenery 是不可数的「风景总体」（The scenery is beautiful）。同一词根，一个数得清，一个数不清。",
+    confuse: [
+      { w: "scenery", diff: "scenery 是不可数的自然风景总体；scene 是可数的具体场面或现场。" },
+      { w: "sight", diff: "sight 指景象、景点（a tourist sight），也指视力；scene 强调「发生事情的现场」。" }
+    ],
+    quiz: [
+      { q: "Police arrived <code>______</code> the scene within minutes.",
+        opts: ["on", "in", "at", "to"], a: 0, kind: "搭配",
+        why: "固定说法 <b>on the scene</b>（在现场），与 on the spot 同义。in the scene 是「在场景之中」（用于电影分析）；at、to 都不能与 scene 组成这个短语。" },
+      { q: "scene 与 scenery 的差别是：",
+        opts: ["scene 可数、指具体场面；scenery 不可数、指风景总体",
+               "scenery 可数",
+               "两者完全同义",
+               "scene 只能用于戏剧"], a: 0, kind: "辨析",
+        why: "a scene in the film 可以数；the scenery of the valley 不能加 a、也不加 s。B 反了；C 错；D 错，scene 还指事故现场、争吵场面。" }
+    ]
+  },
+
+  "schedule": {
+    core: "<strong>把时间排定</strong>——日程、时刻表。作动词是「安排」，重点是「排进时间里」。",
+    use: [
+      "<b>on schedule</b>：按计划（= on time）。",
+      "<b>be scheduled to do</b>：定于……（The train is scheduled to arrive at six）。",
+      "<b>ahead of / behind schedule</b>：提前／落后于计划。"
+    ],
+    colloc: [
+      ["on schedule", "按计划"],
+      ["be scheduled to", "定于"],
+      ["ahead of schedule", "提前"],
+      ["a tight schedule", "日程很紧"]
+    ],
+    collocNote: "schedule 与 plan 不同：plan 是「打算做什么」（内容），schedule 是「把它排进时间」（时间表）。所以 be scheduled to 后面一定是确定的时间安排，不是意向。",
+    confuse: [
+      { w: "plan", diff: "plan 是计划的内容与目标；schedule 是时间上的排定，可以只是执行细节。" },
+      { w: "timetable", diff: "timetable 多指交通、课程的时刻表（a bus timetable）；schedule 范围更宽，可指个人日程、项目进度。" }
+    ],
+    quiz: [
+      { q: "The project is running two weeks ahead <code>______</code> schedule.",
+        opts: ["of", "on", "in", "to"], a: 0, kind: "搭配",
+        why: "「提前」的固定说法是 <b>ahead of schedule</b>，of 不能省。on schedule 是「按计划」，与 ahead 不能叠用；in、to 都不合。" },
+      { q: "schedule 与 plan 的差别是：",
+        opts: ["schedule 是把事情排进时间；plan 是打算做什么",
+               "plan 更具体到时刻",
+               "两者完全同义",
+               "schedule 只能用于交通"], a: 0, kind: "辨析",
+        why: "be scheduled to arrive at six 有明确时刻；plan to arrive 只是意向。B 反了；C 错；D 错，schedule 也用于项目、会议、个人日程。" }
+    ]
+  },
+
+  "scheme": {
+    core: "<strong>一套安排好的结构</strong>——方案、体系，也可以指阴谋。同一词，褒贬看语境。",
+    use: [
+      "<b>a scheme to do / for doing</b>：做……的方案。",
+      "<b>pension scheme / insurance scheme</b>：养老金计划、保险方案（英式常用，美式多说 plan）。",
+      "<b>the scheme of things</b>：事物的格局（in the grand scheme of things）。"
+    ],
+    colloc: [
+      ["a scheme for", "关于……的方案"],
+      ["pension scheme", "养老金计划"],
+      ["a clever scheme", "巧妙的方案／狡诈的计谋"],
+      ["the scheme of things", "事物的格局"]
+    ],
+    collocNote: "scheme 的褒贬全靠语境：政府文件里的 scheme 是「方案」（a training scheme），社会新闻里的 scheme 常是「骗局、阴谋」（a get-rich-quick scheme）。不要一律译成「阴谋」。",
+    confuse: [
+      { w: "plan", diff: "plan 中性、最常用，不带褒贬；scheme 在英式里可指官方方案，在新闻里常含算计。" },
+      { w: "plot", diff: "plot 贬义明确，多指故事里的情节或犯罪阴谋；scheme 可以是完全正当的方案。" }
+    ],
+    quiz: [
+      { q: "The government launched a new training <code>______</code> for young workers.",
+        opts: ["scheme", "plot", "trick", "trap"], a: 0, kind: "语义",
+        why: "官方推出的培训「方案」用 <b>scheme</b>（英式英语的标准说法）。plot 是阴谋或情节；trick 是花招；trap 是陷阱——三个都带贬义，与 launched a new training 不搭。" },
+      { q: "scheme 与 plot 的差别是：",
+        opts: ["scheme 可以是正当方案；plot 贬义明确，指阴谋或情节",
+               "plot 更正式",
+               "两者完全同义",
+               "scheme 只能表示阴谋"], a: 0, kind: "辨析",
+        why: "a pension scheme 完全正当；a plot to overthrow the government 一定是阴谋。B 反了；C 错；D 错，正是本词条要纠正的误解。" }
+    ]
+  },
+
+  "scope": {
+    core: "<strong>能看到多远、能覆盖多少</strong>——范围。强调「界限之内」。",
+    use: [
+      "<b>within / beyond the scope of</b>：在……范围内／超出……范围。",
+      "<b>scope for</b>：……的余地（scope for improvement）。",
+      "<b>broaden / narrow the scope</b>：扩大／缩小范围。"
+    ],
+    colloc: [
+      ["within the scope of", "在……范围内"],
+      ["beyond the scope of", "超出……范围"],
+      ["scope for", "……的余地"],
+      ["broaden the scope", "扩大范围"]
+    ],
+    collocNote: "scope 与 range 近义但不同：range 是「从…到…的跨度」（a wide range of products），scope 是「一项工作、研究覆盖的界限」（the scope of the study）。说「超出范围」用 beyond the scope。",
+    confuse: [
+      { w: "range", diff: "range 强调跨度的两端与多样性；scope 强调边界，回答「管到哪儿为止」。" },
+      { w: "extent", diff: "extent 是「程度」（to some extent），回答「到什么地步」，不指覆盖范围。" }
+    ],
+    quiz: [
+      { q: "This question is beyond the <code>______</code> of our study.",
+        opts: ["scope", "scopes", "scoping", "scoped"], a: 0, kind: "语法",
+        why: "the scope of sth 是固定名词结构，scope 在这里不可数、不加 s——A 对。scopes 是动词第三人称单数形式；scoping、scoped 都是动词形态，不能受 the 修饰。" },
+      { q: "scope 与 range 的差别是：",
+        opts: ["scope 强调边界、管到哪儿；range 强调跨度与多样性",
+               "range 只能用于价格",
+               "两者完全同义",
+               "scope 只能用于研究"], a: 0, kind: "辨析",
+        why: "the scope of the inquiry 是调查的边界；a wide range of products 是品类跨度。B 错，range 用于温度、价格、产品、话题；C 错；D 错，scope 也用于项目、法律、职责。" }
+    ]
   }
 };
