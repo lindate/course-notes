@@ -5232,5 +5232,989 @@ window.DETAILS = {
                "silly 只能形容孩子"], a: 0, kind: "辨析",
         why: "It was silly of me 是自嘲（我真是犯傻）；You're stupid 是骂人。B 反了；C 错；D 错，成人也会说 silly mistake。" }
     ]
+  },
+  "similar": {
+    core: "<strong>像，但不是同一个</strong>——相似的。核心是「有共同点」，不是「完全相同」。",
+    use: [
+      "<b>be similar to</b>：与…相似，介词固定为 to。",
+      "<b>be similar in</b>：在…方面相似（in size / in style）——in 引出相似的点。",
+      "<b>similarly</b>：同样地（副词，写作里的衔接词）。"
+    ],
+    colloc: [
+      ["be similar to", "与……相似"],
+      ["be similar in", "在……方面相似"],
+      ["a similar case", "类似的案例"],
+      ["similarly", "同样地"]
+    ],
+    collocNote: "similar to 与 similar in 不同：similar to 引出比较对象（similar to mine），similar in 引出相似点（similar in size）。一个比「跟谁」，一个比「哪方面」。",
+    confuse: [
+      { w: "same", diff: "same 是「完全相同」，前面必须有 the（the same as）；similar 只是「像」，可以差不少。" },
+      { w: "alike", diff: "alike 是表语形容词，只能后置（They look alike），不能作定语；similar 可放名词前。" }
+    ],
+    quiz: [
+      { q: "The two designs are similar <code>______</code> size but different in colour.",
+        opts: ["in", "to", "with", "at"], a: 0, kind: "搭配",
+        why: "「在某方面相似」用 <b>be similar in sth</b>，in 引出相似点（size、style）；similar to 是「与…相似」，后面要接比较对象（similar to the old one）。这题的关键是别混这两个介词。" },
+      { q: "similar 与 same 的差别是：",
+        opts: ["similar 是「像」；same 是「完全相同」，前必加 the",
+               "same 是「像」",
+               "两者完全同义",
+               "similar 只能形容东西"], a: 0, kind: "辨析",
+        why: "the same size 是「尺寸一模一样」；similar in size 是「尺寸相近」。B 反了；C 错；D 错，similar opinions、similar conditions 都常见。" }
+    ]
+  },
+
+  "simple": {
+    core: "<strong>只有一层</strong>——简单的、朴素的。没有外加的东西。",
+    use: [
+      "<b>a simple question / a simple life</b>：简单问题、简朴生活。",
+      "<b>it is simple to do</b>：做…很简单。",
+      "语法术语：<b>the simple past / present</b>（一般过去时、一般现在时）。"
+    ],
+    colloc: [
+      ["a simple question", "简单的问题"],
+      ["a simple life", "简朴的生活"],
+      ["simple to do", "容易做"],
+      ["the simple past", "一般过去时"]
+    ],
+    collocNote: "simple 与 simplified 不同：simple 是「本来就简单」，simplified 是「被人简化过的」（simplified Chinese 简体中文）。a simple plan 与 a simplified plan 不是一回事。",
+    confuse: [
+      { w: "easy", diff: "easy 是「容易做到」，偏难度、偏主观；simple 是「不复杂、朴素」，偏结构。" },
+      { w: "plain", diff: "plain 是「朴素无装饰」，也指「明白的」（in plain English）；simple 更偏结构简单。" }
+    ],
+    quiz: [
+      { q: "The instructions are simple <code>______</code> follow.",
+        opts: ["to", "for", "in", "with"], a: 0, kind: "搭配",
+        why: "「做…很简单」用 <b>simple to do</b>，不定式 to 不能省。for 表对象（for beginners），不接动词原形；in、with 都不构成这个结构。" },
+      { q: "simple 与 easy 的差别是：",
+        opts: ["simple 是「不复杂、朴素」；easy 是「容易做到」，偏难度",
+               "easy 更正式",
+               "两者完全同义",
+               "simple 只能用于句子"], a: 0, kind: "辨析",
+        why: "a simple recipe 是「做法不复杂」（步骤少、材料少）；an easy recipe 是「做起来容易」。B 反了；C 错；D 错，simple life、simple question。" }
+    ]
+  },
+
+  "simply": {
+    core: "<strong>只有一个</strong>——仅仅；也可指「简单地、简直」。",
+    use: [
+      "<b>simply + 形容词</b>：简直、仅仅（simply impossible / simply a matter of time）。",
+      "<b>put simply / to put it simply</b>：简单说。",
+      "方式副词：<b>explain simply</b>（简单地解释）。"
+    ],
+    colloc: [
+      ["simply put", "简单说"],
+      ["simply because", "仅仅因为"],
+      ["simply impossible", "简直不可能"],
+      ["simply a question of", "只是个……的问题"]
+    ],
+    collocNote: "simply 有两个方向：一是「仅仅」（simply a coincidence = 只是巧合），二是加强语气「简直」（simply wonderful = 简直太棒了）。看语气分量判断，别一律译「简单地」。",
+    confuse: [
+      { w: "only", diff: "only 是「只有」，数量或范围上的限定；simply 是「不过是」，语气上淡化。" },
+      { w: "just", diff: "just 更口语，还兼「刚刚、正好」；simply 更书面、语气更强。" }
+    ],
+    quiz: [
+      { q: "She is not <code>______</code> a good teacher; she is an inspiration.",
+        opts: ["simply", "simple", "simplest", "simplify"], a: 0, kind: "语法",
+        why: "修饰后面的名词短语、表示「不仅仅是」要用副词 <b>simply</b>。simple 是形容词，不能修饰 a good teacher 这个名词短语；simplest 是最高级形容词；simplify 是动词。" },
+      { q: "simply 的「仅仅」与「简直」怎么分？",
+        opts: ["修饰名词短语时多为「仅仅」；修饰形容词表极大程度时是「简直」",
+               "两者完全一样",
+               "simply 只有「简单地」义",
+               "simply 只能用在句首"], a: 0, kind: "语义",
+        why: "simply a coincidence 是「只是巧合」（仅仅）；simply wonderful 是「简直太棒了」（简直）。B 错；C 错，方式义（explain simply）也存在；D 错。" }
+    ]
+  },
+
+  "simulate": {
+    core: "<strong>做出一个像真的</strong>——模拟。不是「假装」（那是 pretend）。",
+    use: [
+      "<b>simulate conditions / the effects</b>：模拟条件、模拟效果（研究、实验）。",
+      "<b>simulate flight / conversation</b>：模拟飞行、模拟对话。",
+      "名词 <b>simulation</b>：仿真、模拟；<b>simulator</b>：模拟器。"
+    ],
+    colloc: [
+      ["simulate conditions", "模拟条件"],
+      ["a flight simulator", "飞行模拟器"],
+      ["simulate the effects", "模拟效果"],
+      ["computer simulation", "计算机仿真"]
+    ],
+    collocNote: "simulate 与 pretend 不同：simulate 是「造一个真的系统或条件」用于研究、训练（simulate zero gravity）；pretend 是「假装」（pretend to be asleep）。一个是逼真系统，一个是嘴上不认。",
+    confuse: [
+      { w: "imitate", diff: "imitate 是「模仿」别人的样子或声音（imitate his accent）；simulate 是「复现一种条件或过程」。" },
+      { w: "pretend", diff: "pretend 是「假装」，明知是假而装成真的；simulate 往往是为了研究而造出仿真环境。" }
+    ],
+    quiz: [
+      { q: "The experiment <code>______</code> zero gravity to study bone loss in astronauts.",
+        opts: ["simulated", "pretended", "imitated", "faked"], a: 0, kind: "语义",
+        why: "科研中「模拟条件」用 <b>simulate</b>。pretend 是「假装」（pretend that…），不接条件作宾语这种用法；imitate 是「模仿」声音或动作；fake 是「伪造」，含欺骗意味。" },
+      { q: "simulate 与 pretend 的差别是：",
+        opts: ["simulate 是造出逼真的条件或系统；pretend 是假装，明知是假",
+               "pretend 更科学",
+               "两者完全同义",
+               "simulate 只能用于飞行"], a: 0, kind: "辨析",
+        why: "a flight simulator 是训练用的真实系统；The child pretended to be asleep 是装睡。B 反了；C 错；D 错，simulate conversation、simulate conditions 都常见。" }
+    ]
+  },
+
+  "simultaneous": {
+    core: "<strong>同一时刻</strong>——同时发生的。",
+    use: [
+      "<b>simultaneous interpretation</b>：同声传译（边说边译）。",
+      "<b>be simultaneous with</b>：与…同时。",
+      "数学：<b>simultaneous equations</b>（联立方程）。"
+    ],
+    colloc: [
+      ["simultaneous interpretation", "同声传译"],
+      ["simultaneous with", "与……同时"],
+      ["simultaneous equations", "联立方程"],
+      ["simultaneous release", "同步发布"]
+    ],
+    collocNote: "simultaneous 与 consecutive 别混：simultaneous 是「同时」（差不多一个时刻发生），consecutive 是「连续」（一个接一个不中断，three consecutive days）。时间表类题目里两个词都出现。",
+    confuse: [
+      { w: "concurrent", diff: "concurrent 是「并发、同时存在」，偏法律、计算机（concurrent sentences / concurrent processes）；simultaneous 更日常。" },
+      { w: "consecutive", diff: "consecutive 是「连续的」，逐个相接；simultaneous 是「同刻的」，叠在一起。" }
+    ],
+    quiz: [
+      { q: "<code>______</code> translation requires interpreters to speak while listening.",
+        opts: ["Simultaneous", "Consecutive", "Simultaneousness", "Simulative"], a: 0, kind: "搭配",
+        why: "「同声传译」固定说 <b>simultaneous interpretation</b>（或 simultaneous translation），特点是边听边译。consecutive 是「交替传译」（讲一段、译一段），与此句「speak while listening」矛盾；另两项是生造形式。" },
+      { q: "simultaneous 与 consecutive 的差别是：",
+        opts: ["simultaneous 是同时发生；consecutive 是逐个相接、连续不断",
+               "consecutive 是同时",
+               "两者完全同义",
+               "simultaneous 只能形容人"], a: 0, kind: "辨析",
+        why: "two simultaneous explosions 是两声同时的爆炸；three consecutive days 是连续三天。B 反了；C 错；D 错，simultaneous release、simultaneous equations 都常见。" }
+    ]
+  },
+
+  "sincere": {
+    core: "<strong>不掺杂念</strong>——真诚的。核心是「没有私心、不装」。",
+    use: [
+      "<b>a sincere apology / thanks</b>：真诚的道歉、感谢。",
+      "<b>be sincere about (doing) sth</b>：对…是真心认真的。",
+      "名词 <b>sincerity</b>；副词 <b>sincerely</b>（信件结尾 Yours sincerely）。"
+    ],
+    colloc: [
+      ["a sincere apology", "真诚的道歉"],
+      ["sincere thanks", "由衷的感谢"],
+      ["be sincere about", "对……是真心"],
+      ["in all sincerity", "完全真诚地"]
+    ],
+    collocNote: "sincere 与 honest 不同：honest 是「不说谎」（事实层面），sincere 是「不装、不掺假」（意图层面）。一句道歉可以 sincere（真心悔过）但其中仍有事实错误。",
+    confuse: [
+      { w: "honest", diff: "honest 关乎真假（He was honest about his mistakes）；sincere 关乎心意是否真诚。" },
+      { w: "genuine", diff: "genuine 是「真的、非伪造」（genuine leather），也可指感情真实；sincere 专指人/态度真诚。" }
+    ],
+    quiz: [
+      { q: "Please accept my <code>______</code> apologies for the delay.",
+        opts: ["sincere", "honest", "sincerity", "genuine"], a: 0, kind: "搭配",
+        why: "「诚挚的道歉」固定搭配 <b>sincere apologies</b>。honest 说「诚实」，修饰道歉不地道；sincerity 是名词，不能修饰 apologies；genuine 多修饰物（genuine leather），用于道歉不如 sincere 常见。" },
+      { q: "sincere 与 honest 的差别是：",
+        opts: ["sincere 关心意是否真，honest 关事实是否真",
+               "honest 更偏感情",
+               "两者完全同义",
+               "sincere 只能修饰道歉"], a: 0, kind: "辨析",
+        why: "a sincere apology 是「真心实意地道歉」；an honest answer 是「如实回答」。B 反了；C 错；D 错，sincere thanks、sincere friend 都常见。" }
+    ]
+  },
+
+  "single": {
+    core: "<strong>只有一个</strong>——单一的；也指「单身」。",
+    use: [
+      "<b>a single + 名词</b>：一个（强调只有一个）；否定句里加强语气（not a single mistake）。",
+      "<b>single out</b>：挑出（single sb out for praise）。",
+      "<b>single-handed</b>：独自（= alone）；<b>single parent</b>：单亲家长。"
+    ],
+    colloc: [
+      ["not a single", "一个也没有"],
+      ["single out", "挑出"],
+      ["single parent", "单亲家长"],
+      ["single-handed", "独自地"]
+    ],
+    collocNote: "single 作定语多是「唯一的一个」：not a single mistake = 一个错都没有——否定句里加强语气，别译成「单独」。要表「单独的」用 alone 或 on one's own。",
+    confuse: [
+      { w: "only", diff: "only 是「只有」，位置灵活（only one / only he）；single 强调「数量为一」，常带情感强调。" },
+      { w: "sole", diff: "sole 是「唯一的」，正式，多指权利或责任（the sole owner）。" }
+    ],
+    quiz: [
+      { q: "Not a <code>______</code> mistake was found in the whole report.",
+        opts: ["single", "only", "sole", "one"], a: 0, kind: "搭配",
+        why: "<b>not a single + 名词</b> 是加强否定的固定说法，意为「连一个…都没有」。only 不与 not a 连用加强；sole 多指法律上的「唯一」（sole owner）；one 在 not a one 里语法不通。" },
+      { q: "single 与 only 的差别是：",
+        opts: ["single 强调数量仅为一，常用于否定加强；only 是「只有」，位置灵活",
+               "single 只能用于否定句",
+               "两者完全同义",
+               "only 不能作形容词"], a: 0, kind: "辨析",
+        why: "not a single word 是「一个字都没有」；only two words 是「只有两个词」。B 错，a single room 是「单人间」；C 错；D 错，only child 是「独生子女」。" }
+    ]
+  },
+
+  "sink": {
+    core: "<strong>向下沉</strong>——下沉；也是厨房的「水槽」。",
+    use: [
+      "不及物：<b>The ship sank.</b>；及物：<b>sink the ship</b>（击沉）。",
+      "<b>sink into</b>：陷入（sink into silence / despair）。",
+      "名词 <b>kitchen sink</b>：厨房水槽（因为凹下去）。"
+    ],
+    colloc: [
+      ["sink into", "陷入"],
+      ["sink or swim", "成败在此一举"],
+      ["kitchen sink", "厨房水槽"],
+      ["sink below", "沉到……以下"]
+    ],
+    collocNote: "sink 的三态是 sink–sank–sunk（不是 sinked）。名词「水槽」与动词「下沉」同形：水槽就是「凹下去」的地方；a sinking feeling 是「不安的预感」。",
+    confuse: [
+      { w: "drop", diff: "drop 是「掉下」，可指物体自由落体（drop the key）；sink 是「沉入液体或陷下去」。" },
+      { w: "descend", diff: "descend 是「下降」，正式，偏高度或谱系（descend the stairs）；sink 强调沉没或下陷。" }
+    ],
+    quiz: [
+      { q: "The ship <code>______</code> to the bottom within minutes.",
+        opts: ["sank", "sunk", "sink", "sinking"], a: 0, kind: "语法",
+        why: "sink 的三态是 sink–sank–sunk，过去式用 <b>sank</b>。sunk 是过去分词，需配 have 或 be；sink 是原形，时态不合；sinking 是现在分词，不能单独作谓语。" },
+      { q: "sink 与 drop 的差别是：",
+        opts: ["sink 是沉入液体或下陷；drop 是掉下，可及物可不及物",
+               "drop 只能用于液体",
+               "两者完全同义",
+               "sink 只能作名词"], a: 0, kind: "辨析",
+        why: "The ship sank 是「沉没」；He dropped the keys 是「把钥匙掉了」（drop 有及物用法）。B 错；C 错；D 错，sink the ship 是动词「击沉」。" }
+    ]
+  },
+  "site": {
+    core: "<strong>地点</strong>——一块具体的地方；也指网站（a site）。",
+    use: [
+      "<b>a construction site</b>：工地；<b>the site of the battle</b>：战场遗址。",
+      "<b>on site</b>：在现场；<b>a web site</b>：网站。",
+      "作动词：<b>site the factory</b>（选址）——较正式。"
+    ],
+    colloc: [
+      ["construction site", "建筑工地"],
+      ["on site", "在现场"],
+      ["the site of", "……的地点"],
+      ["a web site", "网站"]
+    ],
+    collocNote: "site 与 sight 同音不同义：site 是地点（building site），sight 是看见/景象（catch sight of）。拼写只差一个字母，是词汇题常客。",
+    confuse: [
+      { w: "location", diff: "location 是地理上的「位置」，也指影视拍摄地（on location）；site 多指被使用的一块地（工地、遗址、站点）。" },
+      { w: "spot", diff: "spot 是口语的「地点」，尤指小地方（a quiet spot）；site 更正式，偏功能性（work site）。" }
+    ],
+    quiz: [
+      { q: "All equipment on the <code>______</code> must be checked daily.",
+        opts: ["site", "sight", "cite", "seat"], a: 0, kind: "辨析",
+        why: "「工地」是 <b>construction site</b>，句中说 on the site 指现场。sight 是「景象、视力」；cite 是动词「引用」；seat 是「座位」。四词同音或近形，靠语义和搭配区分。" },
+      { q: "site 与 sight 的差别是：",
+        opts: ["site 是地点；sight 是看见／景象",
+               "sight 是地点",
+               "两者完全同义",
+               "site 只能指网站"], a: 0, kind: "辨析",
+        why: "a building site 是一块地；a beautiful sight 是一处景。B 反了；C 错；D 错，site 还有考古遗址、军事用地等。" }
+    ]
+  },
+
+  "situation": {
+    core: "<strong>所处的局面</strong>——情况、处境。",
+    use: [
+      "<b>in a difficult situation</b>：处于困境。",
+      "<b>a situation where / in which</b>：…的局面（定语从句常用 where）。",
+      "<b>the current situation</b>：当前局势。"
+    ],
+    colloc: [
+      ["in a difficult situation", "处于困境"],
+      ["the current situation", "当前局势"],
+      ["a situation where", "……的局面"],
+      ["save the situation", "挽回局面"]
+    ],
+    collocNote: "situation 与 condition 不同：situation 是「局面、处境」（what's happening），condition 是「条件、状态」（under these conditions / in good condition）。谈事态用 situation，谈条件与健康状态用 condition。",
+    confuse: [
+      { w: "condition", diff: "condition 指条件或身体状态（working conditions / in bad condition）；situation 指正在发生的局面。" },
+      { w: "circumstance", diff: "circumstance 是「环境、情形」，多用复数（under the circumstances）；situation 更强调眼下的处境。" }
+    ],
+    quiz: [
+      { q: "We are in a situation <code>______</code> every hour counts.",
+        opts: ["where", "which", "that", "what"], a: 0, kind: "语法",
+        why: "先行词 situation 在定语从句里作「抽象地点」，用 <b>where</b>（= in which）。从句 every hour counts 主谓齐全，缺的是状语；which 要在从句里充当主宾；that 同理；what 不引导定语从句。" },
+      { q: "situation 与 condition 的差别是：",
+        opts: ["situation 是局面、处境；condition 是条件或（健康）状态",
+               "condition 是局面",
+               "两者完全同义",
+               "situation 只能指经济"], a: 0, kind: "辨析",
+        why: "The situation is getting worse 是「局势变糟」；The car is in good condition 是「车况良好」。B 反了；C 错；D 错，situation 可用于个人处境、谈判、危机。" }
+    ]
+  },
+
+  "size": {
+    core: "<strong>有多大</strong>——大小、尺码、规模。",
+    use: [
+      "<b>the size of</b>：…的大小；<b>medium size</b>：中号。",
+      "<b>size up</b>：估计、打量（size up the situation）。",
+      "<b>a shoe size</b>：鞋码。"
+    ],
+    colloc: [
+      ["the size of", "……的大小"],
+      ["medium size", "中号"],
+      ["size up", "打量／判断"],
+      ["a shoe size", "鞋码"]
+    ],
+    collocNote: "size 与 scale 不同：size 看单个物体的尺寸（shoe size），scale 看整体规模或比例（the scale of the disaster）。只说「多大」用 size，说「规模、比例」用 scale。",
+    confuse: [
+      { w: "scale", diff: "scale 是规模、比例（on a scale of 1 to 10）；size 是具体尺寸、码数。" },
+      { w: "measure", diff: "measure 是度量或措施（take measures）；size 是既成的尺寸。" }
+    ],
+    quiz: [
+      { q: "What is the <code>______</code> of the largest room in the hotel?",
+        opts: ["size", "scale", "measure", "extent"], a: 0, kind: "辨析",
+        why: "问房间「多大」用 <b>size</b>。scale 指规模或比例（the scale of the project）；measure 指措施或度量单位；extent 指程度（to some extent）。四词都跟「量」有关，问尺寸只能用 size。" },
+      { q: "size 与 scale 的差别是：",
+        opts: ["size 是具体尺寸；scale 是整体规模或比例",
+               "scale 是具体尺寸",
+               "两者完全同义",
+               "size 只能用于衣服"], a: 0, kind: "辨析",
+        why: "the size of the box 是箱子的尺寸；the scale of the disaster 是灾难的规模；a scale of 1 to 10 是量表。B 反了；C 错；D 错，size 用于房间、文件、公司。" }
+    ]
+  },
+
+  "sketch": {
+    core: "<strong>几笔勾出个大概</strong>——素描、草稿；也可指「简短描述」。",
+    use: [
+      "<b>make a sketch of</b>：画…的素描。",
+      "<b>sketch out</b>：草拟、概述（sketch out a plan）。",
+      "<b>a brief sketch of</b>：…的简述。"
+    ],
+    colloc: [
+      ["make a sketch", "画素描"],
+      ["sketch out", "草拟轮廓"],
+      ["a rough sketch", "草图"],
+      ["a sketch of", "……的速写"]
+    ],
+    collocNote: "sketch 与 draft 不同：sketch 是「画出或勾出轮廓」（视觉或概要），draft 是「文书的初稿」（draft a letter）。sketch out a plan 是用几句话描出计划大致轮廓。",
+    confuse: [
+      { w: "draft", diff: "draft 多指文字初稿（the first draft）；sketch 偏画面或思路轮廓。" },
+      { w: "drawing", diff: "drawing 是「图画」，更完整；sketch 是快速的速写、草图。" }
+    ],
+    quiz: [
+      { q: "She <code>______</code> out the main points of the talk in five minutes.",
+        opts: ["sketched", "sketch", "sketching", "sketches"], a: 0, kind: "语法",
+        why: "句中缺谓语动词，且描述过去的事，用过去式 <b>sketched</b>。sketch 是原形；sketching 是现在分词，缺助动词；sketches 是第三人称单数，与过去时态不合。" },
+      { q: "sketch 与 draft 的差别是：",
+        opts: ["sketch 偏画面或轮廓；draft 偏文字初稿",
+               "draft 偏画面",
+               "两者完全同义",
+               "sketch 只能作名词"], a: 0, kind: "辨析",
+        why: "a pencil sketch 是铅笔速写；the first draft of the essay 是文章的初稿。B 反了；C 错；D 错，sketch out 就是动词。" }
+    ]
+  },
+
+  "skill": {
+    core: "<strong>练出来的本事</strong>——技能。",
+    use: [
+      "<b>a skill</b>：一项技能（可数：a practical skill）。",
+      "<b>the skill of doing / skill in doing</b>：做…的技能。",
+      "<b>be skilled at / in</b>：擅长（形容词）；<b>skilled workers</b>：技术工人。"
+    ],
+    colloc: [
+      ["a practical skill", "实用技能"],
+      ["skill in", "在……方面的技能"],
+      ["be skilled at", "擅长"],
+      ["people skills", "人际交往能力"]
+    ],
+    collocNote: "skill 可数指「一种技能」（language skills），不可数指「熟练度」（He played with skill）。skilled 是形容词「熟练的、有技术的」（skilled workers），不能写成 skill workers。",
+    confuse: [
+      { w: "ability", diff: "ability 是「能力」，偏天赋或总体水平（the ability to do sth）；skill 是练出来的具体本事，可数。" },
+      { w: "technique", diff: "technique 是具体「技巧、方法」（a new technique for teaching），偏做法；skill 偏综合本领。" }
+    ],
+    quiz: [
+      { q: "Good managers need strong communication <code>______</code>.",
+        opts: ["skills", "skill", "skilled", "skilling"], a: 0, kind: "语法",
+        why: "communication skills 泛指多种沟通本事，用复数 <b>skills</b>。skill 单数也可说 a communication skill，但与 strong 搭配泛指通常用复数；skilled 是形容词，不能作宾语；skilling 不是名词形式。" },
+      { q: "skill 与 ability 的差别是：",
+        opts: ["skill 是练出来的具体本事，可数；ability 是能力，偏总体或天赋",
+               "ability 是可数的具体技能",
+               "两者完全同义",
+               "skill 只能用于体育"], a: 0, kind: "辨析",
+        why: "cooking skills 是「做菜的本事」（可数、练出来）；the ability to learn 是「学习能力」（偏总体、不可数）。B 错，ability 虽也可数，但多指总体或天赋能力，不是具体技能；C 错；D 错，skills 用于语言、管理、社交。" }
+    ]
+  },
+
+  "skip": {
+    core: "<strong>一蹦一蹦地越过</strong>——跳、跳过、略过。",
+    use: [
+      "<b>skip breakfast / a class</b>：不吃早饭、翘课（略过）。",
+      "<b>skip rope</b>：跳绳（美式）。",
+      "<b>skip over</b>：略过（skip over the details）。"
+    ],
+    colloc: [
+      ["skip breakfast", "不吃早饭"],
+      ["skip rope", "跳绳"],
+      ["skip over", "略过"],
+      ["skip a class", "翘课"]
+    ],
+    collocNote: "skip 的「跳过」有两层：物理的轻跳（The child skipped along），抽象的略过（skip the details）。与 omit 同义时更口语，与 jump 同义时更轻快。",
+    confuse: [
+      { w: "jump", diff: "jump 是「跳跃」，用力、通用（jump over the fence）；skip 是轻快的蹦跳或略过。" },
+      { w: "omit", diff: "omit 是「省略、遗漏」，正式（omit a detail）；skip 是「主动略过」，口语。" }
+    ],
+    quiz: [
+      { q: "You shouldn't <code>______</code> breakfast before an exam.",
+        opts: ["skip", "skips", "skipping", "skipped"], a: 0, kind: "语法",
+        why: "shouldn't 后接动词原形 <b>skip</b>。skips 是第三人称单数；skipping 是现在分词，不能单独接在情态动词后；skipped 是过去式，也不合。" },
+      { q: "skip 与 omit 的差别是：",
+        opts: ["skip 是主动略过，口语；omit 是省略、遗漏，正式",
+               "omit 更口语",
+               "两者完全同义",
+               "skip 只能用于跳绳"], a: 0, kind: "辨析",
+        why: "She skipped the meeting 是她没去（主动）；The report omitted the figures 是报告漏了数字（可能无意）。B 反了；C 错；D 错，skip a meal、skip a chapter 都常见。" }
+    ]
+  },
+
+  "slight": {
+    core: "<strong>很小的一点</strong>——轻微的；也指「纤细」（人）。",
+    use: [
+      "<b>a slight difference / increase</b>：轻微差异、小幅增长。",
+      "<b>not in the slightest</b>：一点也不（否定加强）。",
+      "作动词 <b>slight sb</b>：冷落、轻视。"
+    ],
+    colloc: [
+      ["a slight difference", "细微差别"],
+      ["not in the slightest", "一点也不"],
+      ["a slight increase", "小幅增长"],
+      ["feel slighted", "觉得被冷落"]
+    ],
+    collocNote: "slight 作形容词是「轻微的」，作动词是「冷落」（He felt slighted）。slight 与 light 形近：light rain 是「小雨」，slight rain 也小，但 light 还管重量与光线。",
+    confuse: [
+      { w: "minor", diff: "minor 是「次要的、较小的」，偏「不重要」（a minor issue）；slight 是「程度轻」。" },
+      { w: "light", diff: "light 是「轻的、淡的」，也指光线；slight 只表程度轻微。" }
+    ],
+    quiz: [
+      { q: "There has been a <code>______</code> increase in the number of applicants.",
+        opts: ["slight", "slightly", "slightness", "light"], a: 0, kind: "语法",
+        why: "修饰名词 increase 要用形容词 <b>slight</b>。slightly 是副词，不能修饰名词；slightness 是名词，不能作定语；light increase 不地道。" },
+      { q: "slight 与 minor 的差别是：",
+        opts: ["slight 指程度轻；minor 指次要、不重要",
+               "minor 指程度轻",
+               "两者完全同义",
+               "slight 只能修饰数字"], a: 0, kind: "辨析",
+        why: "a slight cold 是「轻微感冒」；a minor issue 是「无关紧要的问题」。B 反了；C 错；D 错，slight problem、slight injury 都常用。" }
+    ]
+  },
+
+  "slip": {
+    core: "<strong>滑一下</strong>——滑倒、滑落；也可指小纸条、口误。",
+    use: [
+      "<b>slip on the ice</b>：在冰上滑倒。",
+      "<b>slip out / away</b>：溜出去、悄悄离开。",
+      "<b>a slip of paper</b>：一张纸条；<b>a slip of the tongue</b>：口误。"
+    ],
+    colloc: [
+      ["slip on the ice", "在冰上滑倒"],
+      ["slip away", "悄悄离开"],
+      ["a slip of paper", "一张纸条"],
+      ["slip of the tongue", "口误"]
+    ],
+    collocNote: "slip 与 slide 不同：slip 是「失去平衡滑倒」（意外），slide 是「顺着表面滑动」（可控，slide on the ice 是滑着玩）。slip of the tongue 是口误，slip out 是「说漏嘴」。",
+    confuse: [
+      { w: "slide", diff: "slide 是「滑动」，可控动作（slide the door open）；slip 是意外滑倒或悄悄溜走。" },
+      { w: "fall", diff: "fall 是「摔倒」，是结果；slip 是「打滑」这个原因，也可不倒下（slip away）。" }
+    ],
+    quiz: [
+      { q: "He slipped <code>______</code> the ice and hurt his wrist.",
+        opts: ["on", "in", "over", "at"], a: 0, kind: "搭配",
+        why: "「在冰上滑倒」用 <b>slip on + 表面</b>（on the ice / on the wet floor）。in、at、over 都不能与 slip 组成「在…上滑倒」这个意思。" },
+      { q: "slip 与 slide 的差别是：",
+        opts: ["slip 是失去平衡意外滑倒；slide 是可控地滑动",
+               "slide 是意外滑倒",
+               "两者完全同义",
+               "slip 只能用于纸"], a: 0, kind: "辨析",
+        why: "He slipped on the stairs 是失足；The children slid on the ice 是滑着玩。B 反了；C 错；D 错，slip away、slip of the tongue 都不指纸。" }
+    ]
+  },
+  "slow": {
+    core: "<strong>速度低</strong>——慢的。",
+    use: [
+      "<b>slow down / slow up</b>：放慢。",
+      "<b>be slow to do</b>：不急于做、反应慢（He was slow to react）。",
+      "副词 <b>slowly</b>：比较级 slower / more slowly。"
+    ],
+    colloc: [
+      ["slow down", "放慢"],
+      ["be slow to do", "不急于做／反应慢"],
+      ["slow progress", "进展缓慢"],
+      ["a slow train", "慢车"]
+    ],
+    collocNote: "slow 与 late 不同：slow 说速度（a slow train），late 说时间点（a late train 晚点的车）。中文都译「慢/晚」，英文管的东西不一样。",
+    confuse: [
+      { w: "late", diff: "late 是「迟到、晚的」，针对时间点；slow 是「速度慢」，与用时有关。" },
+      { w: "gradual", diff: "gradual 是「逐渐的」，针对变化过程（a gradual change）；slow 只表速度。" }
+    ],
+    quiz: [
+      { q: "Traffic is very heavy; please <code>______</code> down.",
+        opts: ["slow", "slowly", "slowness", "slowest"], a: 0, kind: "语法",
+        why: "please 后面是祈使句，要用动词原形 <b>slow</b>（slow down 是短语动词）。slowly 是副词，不能作谓语；slowness 是名词；slowest 是最高级形容词/副词。" },
+      { q: "slow 与 late 的差别是：",
+        opts: ["slow 说速度；late 说时间点（迟到、晚点）",
+               "late 说速度",
+               "两者完全同义",
+               "slow 只能形容人"], a: 0, kind: "辨析",
+        why: "a slow train 是「慢车」；a late train 是「晚点的车」。B 反了；C 错；D 错，slow reader、slow internet 都常用。" }
+    ]
+  },
+
+  "smart": {
+    core: "<strong>反应快、机灵</strong>——聪明的；英式还指「利落」，现代义是「智能」。",
+    use: [
+      "<b>a smart student</b>：机灵的学生（美式）。",
+      "英式 <b>look smart</b>：显得利落/精神；<b>a smart suit</b>：挺括的西装。",
+      "<b>smartphone / smart home</b>：智能手机、智能家居（smart = 智能）。"
+    ],
+    colloc: [
+      ["a smart student", "机灵的学生"],
+      ["look smart", "显得精神利落"],
+      ["a smart suit", "挺括的西装"],
+      ["a smartphone", "智能手机"]
+    ],
+    collocNote: "smart 与 clever 不同：clever 更偏「脑子灵、会做题」（英式常用），smart 美式更常用；英式 smart 还能指「衣着利落」（a smart outfit）。看语境判断是「聪明」还是「利落」。",
+    confuse: [
+      { w: "clever", diff: "clever 偏智力、机智（英式）；smart 美式常用，另外还有「利落、智能」义。" },
+      { w: "wise", diff: "wise 是「明智、有智慧」，偏判断与经验（a wise decision）；smart 偏反应快。" }
+    ],
+    quiz: [
+      { q: "He was wearing a <code>______</code> dark suit at the interview.",
+        opts: ["smart", "clever", "wise", "bright"], a: 0, kind: "搭配",
+        why: "形容衣着「挺括、利落」用 <b>smart</b>（英式常见用法）。clever 只指人聪明；wise 指明智；bright 指聪慧或明亮，都不修饰衣服。" },
+      { q: "smart 与 clever 的差别是：",
+        opts: ["smart 美式常用，还指「利落、智能」；clever 偏智力、机智",
+               "clever 指衣着利落",
+               "两者完全同义",
+               "smart 只能形容设备"], a: 0, kind: "辨析",
+        why: "a smart suit 是「挺括的西装」（clever suit 不通）；a clever answer 是「巧妙的回答」。B 反了；C 错；D 错，smart student 很常见。" }
+    ]
+  },
+
+  "smell": {
+    core: "<strong>用鼻子感受</strong>——闻；也是「气味」。",
+    use: [
+      "系动词：<b>smell nice / smell of smoke</b>（后接形容词，不接副词）。",
+      "<b>a smell of</b>：一股…的气味；smell 作名词可数（a smell）。",
+      "<b>smell bad</b>：变质／难闻。"
+    ],
+    colloc: [
+      ["smell of", "有……的气味"],
+      ["smell nice", "闻起来香"],
+      ["a smell of", "一股……气味"],
+      ["smell out", "嗅出"]
+    ],
+    collocNote: "smell 后接形容词不接副词：The soup smells good（不是 well）。同类的系动词还有 taste、sound、feel、look——感官动词都是「后接形容词」。",
+    confuse: [
+      { w: "scent", diff: "scent 是「气味、香气」，偏香；smell 中性，可香可臭。" },
+      { w: "odor", diff: "odor 是「气味」，多指不好的（body odor），偏书面。" }
+    ],
+    quiz: [
+      { q: "The kitchen smelled <code>______</code> fresh bread.",
+        opts: ["of", "with", "about", "by"], a: 0, kind: "搭配",
+        why: "「有…的气味」用 <b>smell of sth</b>（The room smelled of smoke）。with 只表示带着，不表气味来源；about、by 都不合。" },
+      { q: "下面哪一句正确？",
+        opts: ["The soup smells good.", "The soup smells well.",
+               "The soup smells nicely.", "The soup smells goodly."], a: 0, kind: "语法",
+        why: "smell 是系动词，后接形容词 <b>good</b> 作表语。well 作形容词只表「身体好」；nicely、goodly 都是副词，不作表语。同类：taste、sound、feel、look 后都用形容词。" }
+    ]
+  },
+
+  "smile": {
+    core: "<strong>嘴角上扬</strong>——微笑；不出声。",
+    use: [
+      "<b>smile at sb</b>：对某人微笑。",
+      "<b>with a smile</b>：面带微笑。",
+      "<b>smile back</b>：回以微笑。"
+    ],
+    colloc: [
+      ["smile at", "对……微笑"],
+      ["a warm smile", "温暖的微笑"],
+      ["smile back", "回以微笑"],
+      ["with a smile", "面带微笑"]
+    ],
+    collocNote: "smile 与 laugh 不同：smile 无声、只是表情（smile at sb），laugh 出声（laugh at 还有「嘲笑」义）。fortune smiles on him 是「运气眷顾他」。",
+    confuse: [
+      { w: "laugh", diff: "laugh 是「出声笑」；laugh at 还有「嘲笑」义（Don't laugh at him）。" },
+      { w: "grin", diff: "grin 是「露齿笑」，幅度大；smile 可含蓄。" }
+    ],
+    quiz: [
+      { q: "As the saying goes, fortune smiles <code>______</code> those who are prepared.",
+        opts: ["on", "at", "to", "for"], a: 0, kind: "搭配",
+        why: "习语 <b>fortune smiles on sb</b>（命运眷顾某人），on 引出受眷顾者。smile at 是「对…微笑」（态度），不表眷顾；to、for 都不合。" },
+      { q: "smile 与 laugh 的差别是：",
+        opts: ["smile 不出声；laugh 出声，laugh at 还可指嘲笑",
+               "laugh 不出声",
+               "两者完全同义",
+               "smile 只能用于照片"], a: 0, kind: "辨析",
+        why: "She smiled at the baby 是「对孩子微笑」；They laughed at the joke 是「听了笑话笑出声」，laugh at him 则可能是「笑他」。B 反了；C 错；D 错，smile back、smile to oneself 都常见。" }
+    ]
+  },
+
+  "smoke": {
+    core: "<strong>燃烧冒出的烟</strong>——不可数；动词是「抽烟、冒烟」。",
+    use: [
+      "不可数：<b>thick smoke</b>（浓烟）。",
+      "动词：<b>smoke a cigarette</b>（抽一支烟）；<b>smoke heavily</b>（烟瘾大）。",
+      "<b>go up in smoke</b>：化为乌有。"
+    ],
+    colloc: [
+      ["thick smoke", "浓烟"],
+      ["smoke heavily", "抽烟很凶"],
+      ["go up in smoke", "化为乌有"],
+      ["a cloud of smoke", "一团烟"]
+    ],
+    collocNote: "smoke（烟，不可数）、smoking（吸烟这个行为）——不能说 a smoke 表示「一支烟」（那是 a cigarette）。smoker 是「吸烟者」，smoking section 是吸烟区。",
+    confuse: [
+      { w: "fog", diff: "fog 是「雾」，由水汽形成（thick fog）；smoke 由燃烧产生。" },
+      { w: "steam", diff: "steam 是「蒸汽」，水受热变成的气体；smoke 含颗粒物、通常有色。" }
+    ],
+    quiz: [
+      { q: "The room was filled with <code>______</code> smoke from the fire.",
+        opts: ["thick", "strongly", "much heavy", "thickly"], a: 0, kind: "搭配",
+        why: "「浓烟」固定说 <b>thick smoke</b>，用形容词 thick。strongly、thickly 是副词，不能修饰名词 smoke；much heavy 语序与搭配都不对。" },
+      { q: "下面哪一句正确？",
+        opts: ["He went outside for a cigarette.", "He went outside for a smoke.",
+               "He went outside for smokes.", "He went outside for the smoking."], a: 0, kind: "语法",
+        why: "英语里「一支烟」是 <b>a cigarette</b>；smoke 作名词指「烟」这个物质，不可数，不说 a smoke / smokes。D 的 the smoking 更不通（smoking 表行为）。这一题考的是可数性。" }
+    ]
+  },
+
+  "smooth": {
+    core: "<strong>表面平滑</strong>——光滑；过程顺利；说话圆滑。",
+    use: [
+      "<b>smooth surface / skin</b>：平滑表面、光滑皮肤。",
+      "<b>a smooth flight / process</b>：顺利的航班、顺利的过程。",
+      "<b>smooth over / smooth out</b>：缓和、消除（smooth over the differences）。"
+    ],
+    colloc: [
+      ["a smooth surface", "平滑的表面"],
+      ["a smooth process", "顺利的过程"],
+      ["smooth over", "缓和／抹平"],
+      ["smooth out", "弄平／消除"]
+    ],
+    collocNote: "smooth 与 flat 不同：flat 是「平的、扁的」（a flat surface 不一定滑），smooth 是「平整无摩擦感」（silk is smooth）。smooth 也可作动词「使平顺」。",
+    confuse: [
+      { w: "flat", diff: "flat 是「平的、扁的」（a flat tyre 瘪胎），也指公寓；smooth 是光滑、顺滑。" },
+      { w: "even", diff: "even 是「平坦／均匀／偶数」，书面；smooth 更口语，也指过程顺。" }
+    ],
+    quiz: [
+      { q: "The negotiations went <code>______</code> than expected.",
+        opts: ["smoothly", "smooth", "smoothness", "smoothing"], a: 0, kind: "语法",
+        why: "修饰动词 went，要用副词 <b>smoothly</b>。smooth 是形容词；smoothness 是名词；smoothing 是动名词/分词，都不能修饰 went。" },
+      { q: "smooth 与 flat 的差别是：",
+        opts: ["smooth 是光滑、顺滑；flat 是平的、扁的",
+               "flat 是光滑的",
+               "两者完全同义",
+               "smooth 只能形容布"], a: 0, kind: "辨析",
+        why: "silk is smooth 是「丝绸滑」；a flat roof 是「平屋顶」（可能很粗糙）。B 反了；C 错；D 错，smooth skin、smooth talk 都常见。" }
+    ]
+  },
+
+  "social": {
+    core: "<strong>跟人打交道的</strong>——社交的、社会的（形容词）。",
+    use: [
+      "<b>social skills / social life</b>：社交技能、社交生活。",
+      "<b>social media</b>：社交媒体。",
+      "<b>social worker</b>：社工；<b>social problems</b>：社会问题。"
+    ],
+    colloc: [
+      ["social skills", "社交技能"],
+      ["social media", "社交媒体"],
+      ["social life", "社交生活"],
+      ["a social worker", "社工"]
+    ],
+    collocNote: "social 与 society 不同：social 是形容词（social problems 社会问题），society 是名词（modern society 现代社会）。social 也指「社交」（social life），society 不能当形容词用。",
+    confuse: [
+      { w: "society", diff: "society 是名词「社会；协会」，不能修饰名词；形容词用 social。" },
+      { w: "societal", diff: "societal 也是形容词「社会的」，学术用，极少；日常一律 social。" }
+    ],
+    quiz: [
+      { q: "The study examines the <code>______</code> causes of crime.",
+        opts: ["social", "society", "socially", "society's"], a: 0, kind: "语法",
+        why: "修饰名词 causes 要用形容词 <b>social</b>。society 是名词，不能作定语修饰 causes（two nouns 相叠在此不成立）；socially 是副词；society's 是所有格，含义变成「社会的…」但结构与语义都不自然。" },
+      { q: "social 与 society 的差别是：",
+        opts: ["social 是形容词；society 是名词（社会/协会）",
+               "social 是名词",
+               "两者完全同义",
+               "society 只能作形容词"], a: 0, kind: "辨析",
+        why: "social media 是「社交媒体」；modern society 是「现代社会」。B 反了；C 错；D 错，society 是名词。" }
+    ]
+  },
+
+  "society": {
+    core: "<strong>社会</strong>——整体，不可数；也可指「社团、协会」，可数。",
+    use: [
+      "<b>modern / human society</b>：现代社会（泛指时不加 the）。",
+      "<b>a member of society</b>：社会一员。",
+      "<b>a literary society</b>：文学社（可数，协会）。"
+    ],
+    colloc: [
+      ["modern society", "现代社会"],
+      ["in society", "在社会中"],
+      ["a member of society", "社会一员"],
+      ["a learned society", "学术团体"]
+    ],
+    collocNote: "society 表「社会」时泛指不加冠词（In modern society），表「社团」时可数（found a society）。别把两者混为一谈：the society of 常指「…的社团」。",
+    confuse: [
+      { w: "community", diff: "community 是「社区、群体」，规模较小、有共同地域或身份（the local community）；society 是整体社会。" },
+      { w: "association", diff: "association 是「协会」，偏组织（the football association）；society 可指协会，也可指社会。" }
+    ],
+    quiz: [
+      { q: "Education plays a key role in <code>______</code> society.",
+        opts: ["modern", "the modern", "a modern", "some modern"], a: 0, kind: "语法",
+        why: "society 泛指「社会」时不加冠词，<b>in modern society</b>（在现代社会）。the modern society 会指某个特定的社会；a modern society 是「一个现代社会」（可接受但改变了泛指语气）；some modern society 不合。" },
+      { q: "society 与 community 的差别是：",
+        opts: ["society 是社会整体；community 是社区、群体",
+               "community 是社会整体",
+               "两者完全同义",
+               "society 只能指协会"], a: 0, kind: "辨析",
+        why: "Education shapes society 是「教育塑造社会」；the local community 是「本地社区」。B 反了；C 错；D 错，society 也指协会，但更常指社会。" }
+    ]
+  },
+  "soft": {
+    core: "<strong>按下去会陷</strong>——软的；也可指声音轻、光柔和、态度软。",
+    use: [
+      "<b>a soft bed / voice</b>：软床、轻声。",
+      "<b>soft drink</b>：软饮料（不含酒精）；<b>soft landing</b>：软着陆。",
+      "<b>be soft on</b>：对…心软（be soft on crime）。"
+    ],
+    colloc: [
+      ["a soft voice", "轻声"],
+      ["soft drink", "软饮料"],
+      ["soft light", "柔和的光"],
+      ["be soft on", "对……心软"]
+    ],
+    collocNote: "soft 与 gentle 不同：soft 偏触感与强度弱（soft voice / soft light），gentle 偏动作温柔（a gentle touch）或性格温和。be soft on crime 是「对犯罪软弱」。",
+    confuse: [
+      { w: "gentle", diff: "gentle 是「温柔的」，偏动作与性格（a gentle smile）；soft 偏触感、声音、光线。" },
+      { w: "tender", diff: "tender 是「嫩的、温柔的」，偏食物与情意（tender meat / tender words）。" }
+    ],
+    quiz: [
+      { q: "Could you speak in a <code>______</code> voice? The baby is asleep.",
+        opts: ["soft", "softly", "soften", "softness"], a: 0, kind: "语法",
+        why: "修饰名词 voice 要用形容词 <b>soft</b>。softly 是副词（speak softly，不用 in a）；soften 是动词「使变软」；softness 是名词，不能作定语。" },
+      { q: "soft 与 gentle 的差别是：",
+        opts: ["soft 偏触感与强度弱；gentle 偏动作温柔或性格温和",
+               "gentle 偏触感",
+               "两者完全同义",
+               "soft 只能形容床"], a: 0, kind: "辨析",
+        why: "a soft voice 说音量小、音色柔；a gentle voice 说语气温柔（不一定小声）。B 反了；C 错；D 错，soft light、soft drink 都常见。" }
+    ]
+  },
+
+  "soil": {
+    core: "<strong>土壤</strong>——能栽种的那层；不是「脏」（那是 dirt）。",
+    use: [
+      "<b>fertile soil</b>：肥沃土壤；<b>soil erosion</b>：水土流失。",
+      "多不可数：<b>The soil here is poor.</b>",
+      "<b>native soil</b>：故土（比喻）。"
+    ],
+    colloc: [
+      ["fertile soil", "肥沃的土壤"],
+      ["soil erosion", "水土流失"],
+      ["the soil here", "这里的土壤"],
+      ["native soil", "故土"]
+    ],
+    collocNote: "soil 与 dirt 不同：soil 是「可耕种的土」（农业与科学用词），dirt 是「脏东西、泥垢」（His shoes were covered with dirt）。不是 soil = dirt。",
+    confuse: [
+      { w: "earth", diff: "earth 是「泥土、大地」的泛称，也指地球；soil 偏可耕种的土壤层。" },
+      { w: "dirt", diff: "dirt 是「污垢、泥」，带「脏」的意味；soil 中性，是植物生长的那层。" }
+    ],
+    quiz: [
+      { q: "The area is known for its rich, fertile <code>______</code>.",
+        opts: ["soil", "soils", "soiling", "soiled"], a: 0, kind: "语法",
+        why: "soil 作「土壤」是不可数名词，用 <b>soil</b>。soils 是复数，用于指不同类型土壤（soil types）时可以，但此处「肥沃的土壤」泛指用不可数；soiling 是动名词「弄脏」；soiled 是形容词/过去分词。" },
+      { q: "soil 与 dirt 的差别是：",
+        opts: ["soil 是可耕种的土壤，中性；dirt 是污垢、泥，带「脏」意",
+               "dirt 是可耕种的土壤",
+               "两者完全同义",
+               "soil 只能指故土"], a: 0, kind: "辨析",
+        why: "The soil here is good for rice 是「这里适合种稻」；His shoes were covered with dirt 是「鞋上全是泥」。B 反了；C 错；D 错，soil erosion、fertile soil 都常用。" }
+    ]
+  },
+
+  "solid": {
+    core: "<strong>固态的、坚固的</strong>——也可指「确凿的」「整体一致的」。",
+    use: [
+      "<b>solid evidence / support</b>：确凿证据、坚定支持。",
+      "<b>solid wood / gold</b>：实木、纯金。",
+      "<b>solid fuel / ice</b>：固体燃料、冰块。"
+    ],
+    colloc: [
+      ["solid evidence", "确凿的证据"],
+      ["solid support", "坚定的支持"],
+      ["solid wood", "实木"],
+      ["a solid foundation", "坚实的基础"]
+    ],
+    collocNote: "solid 与 firm 不同：solid 偏「结实、实心」（solid wood table），firm 偏「稳固、坚定」（a firm decision / stand firm）。solid evidence 是「站得住的证据」。",
+    confuse: [
+      { w: "firm", diff: "firm 是「坚固的、坚定的」，偏稳固与决心；solid 偏实心、可靠。" },
+      { w: "hard", diff: "hard 是「硬的」（偏硬度）；solid 是「固态、结实」，与 liquid/gas 相对。" }
+    ],
+    quiz: [
+      { q: "The table is made of <code>______</code> wood, not a thin veneer.",
+        opts: ["solid", "firm", "hard", "strong"], a: 0, kind: "搭配",
+        why: "「实木」固定说 <b>solid wood</b>（不是空心或贴皮的）。firm wood、hard wood（hardwood 是「硬木」树种）语义不同；strong 说结实，不表实心。" },
+      { q: "solid 与 firm 的差别是：",
+        opts: ["solid 偏实心、可靠；firm 偏稳固、坚定",
+               "firm 偏实心",
+               "两者完全同义",
+               "solid 只能用于冰"], a: 0, kind: "辨析",
+        why: "solid wood 是实木；a firm decision 是坚定的决定。B 反了；C 错；D 错，solid evidence、solid support 都常用。" }
+    ]
+  },
+
+  "solution": {
+    core: "<strong>化开</strong>——溶液；也是「问题的解」。",
+    use: [
+      "<b>a solution to</b>：…的解决办法（介词固定 to）。",
+      "<b>a salt solution</b>：盐溶液。",
+      "<b>find / come up with a solution</b>：找到办法。"
+    ],
+    colloc: [
+      ["a solution to", "……的解决办法"],
+      ["find a solution", "找到办法"],
+      ["a chemical solution", "化学溶液"],
+      ["come up with a solution", "想出办法"]
+    ],
+    collocNote: "solution to 是「…的解决办法」——介词固定 to（与 key to、answer to 同类），不是 of。a solution of salt and water 才用 of，指的是「溶液」的成分。",
+    confuse: [
+      { w: "answer", diff: "answer 是「回答、答案」，对应 question；solution 是「解决办法」，对应 problem。" },
+      { w: "approach", diff: "approach 是「方法、途径」，偏思路（a new approach to teaching）；solution 偏最终解决。" }
+    ],
+    quiz: [
+      { q: "We need to find a practical solution <code>______</code> the problem.",
+        opts: ["to", "of", "for", "with"], a: 0, kind: "搭配",
+        why: "「…的解决办法」用 <b>a solution to sth</b>，to 是介词（同 key to、answer to）。of 只用于溶液成分（a solution of salt and water）；for 会读成「为…而解救」；with 不合。" },
+      { q: "solution 与 answer 的差别是：",
+        opts: ["solution 对应 problem（解决办法）；answer 对应 question（答案）",
+               "answer 对应 problem",
+               "两者完全同义",
+               "solution 只能指化学溶液"], a: 0, kind: "辨析",
+        why: "a solution to the problem 是解决问题；an answer to the question 是回答问题。B 反了；C 错；D 错，solution 最常用义就是「解决办法」。" }
+    ]
+  },
+
+  "solve": {
+    core: "<strong>解开</strong>——解决（问题、谜题、方程）。",
+    use: [
+      "<b>solve a problem / a puzzle / a mystery</b>：解决问题、谜题、谜团。",
+      "数学：<b>solve for x</b>（解出 x）。",
+      "名词 <b>solver</b>：解题者。"
+    ],
+    colloc: [
+      ["solve a problem", "解决问题"],
+      ["solve a puzzle", "解谜"],
+      ["solve a mystery", "揭开谜团"],
+      ["solve for", "解出（某未知数）"]
+    ],
+    collocNote: "solve 的宾语是「问题、谜题、方程」，不接「人」；answer 的宾语是「问题、电话、门」（answer the question / phone / door）。problem 用 solve，question 用 answer。",
+    confuse: [
+      { w: "answer", diff: "answer 是「回答」，用于 question、电话、门；solve 用于 problem、puzzle。" },
+      { w: "resolve", diff: "resolve 是「解决（冲突、争议）」，正式（resolve the dispute）；solve 偏解出问题。" }
+    ],
+    quiz: [
+      { q: "Staff worked through the night to <code>______</code> the technical problem.",
+        opts: ["solve", "answer", "reply", "respond"], a: 0, kind: "搭配",
+        why: "「解决技术问题」用 <b>solve the problem</b>。answer 用于 answer the question / the phone；reply 是不及物（reply to）；respond 也不及物（respond to）。四个词里只有 solve 能直接带 problem 作宾语。" },
+      { q: "solve 与 answer 的差别是：",
+        opts: ["solve 用于 problem / puzzle；answer 用于 question / phone",
+               "solve 用于 question",
+               "两者完全同义",
+               "answer 只能用于数学"], a: 0, kind: "辨析",
+        why: "solve the problem 是「解决问题」；answer the question 是「回答问题」。B 反了；C 错；D 错，answer 用于问答、电话、门铃。" }
+    ]
+  },
+
+  "somewhat": {
+    core: "<strong>某种程度上</strong>——有点、稍微（书面）。",
+    use: [
+      "<b>somewhat + 形容词／副词</b>：有点（somewhat surprised / somewhat better）。",
+      "<b>somewhat of a + 名词</b>：有点像个…（somewhat of a mystery）。",
+      "修饰名词不能直接用 somewhat。"
+    ],
+    colloc: [
+      ["somewhat surprised", "有点惊讶"],
+      ["somewhat of a", "有点像个……"],
+      ["somewhat better", "稍好一些"],
+      ["somewhat different", "有些不同"]
+    ],
+    collocNote: "somewhat 修饰形容词或副词，不修饰名词（不能说 somewhat problem）；要修饰名词用 some 或 a little。「somewhat of a + 名词」是固定结构（somewhat of a surprise）。",
+    confuse: [
+      { w: "a little", diff: "a little 可修饰名词（a little money）和形容词；somewhat 更书面，只修饰形容词/副词。" },
+      { w: "rather", diff: "rather 是「相当」，偏口语，语气更强（rather good）；somewhat 更含蓄、正式。" }
+    ],
+    quiz: [
+      { q: "The results were <code>______</code> better than we had expected.",
+        opts: ["somewhat", "somewhat of", "somewhatness", "some"], a: 0, kind: "语法",
+        why: "修饰比较级 better 用副词 <b>somewhat</b>。somewhat of 后要接名词（somewhat of a surprise）；somewhatness 不是常用词；some 是限定词，不能修饰比较级。" },
+      { q: "somewhat 与 a little 的差别是：",
+        opts: ["somewhat 更书面，只修饰形容词/副词；a little 还能修饰名词",
+               "somewhat 可以修饰名词",
+               "两者完全同义",
+               "a little 更正式"], a: 0, kind: "辨析",
+        why: "somewhat tired 可以；somewhat money 不行（要用 a little money）。B 反了；C 错；D 反了，a little 更口语。" }
+    ]
+  },
+
+  "soon": {
+    core: "<strong>不久之后</strong>——时间点近。",
+    use: [
+      "<b>soon after</b>：不久之后；<b>as soon as</b>：一…就…。",
+      "<b>sooner or later</b>：迟早。",
+      "<b>no sooner … than</b>：一…就…（主句部分倒装）。"
+    ],
+    colloc: [
+      ["as soon as", "一……就……"],
+      ["sooner or later", "迟早"],
+      ["soon after", "不久之后"],
+      ["no sooner than", "一……就……"]
+    ],
+    collocNote: "no sooner … than 里主句要倒装：No sooner had he left than it began to rain。soon 与 fast 不同：soon 是「不久之后」（时间点），fast 是「快」（速度）。",
+    confuse: [
+      { w: "fast", diff: "fast 是「快」，指速度；soon 是「不久」，指时间上的即将到来。" },
+      { w: "early", diff: "early 是「早」，指比预期时间提前；soon 是「过不久」。" }
+    ],
+    quiz: [
+      { q: "No sooner had the bell rung <code>______</code> the students rushed out.",
+        opts: ["than", "when", "then", "as"], a: 0, kind: "语法",
+        why: "固定结构 <b>no sooner … than</b>（一…就…），主句用过去完成时并倒装（had the bell rung）。when 只用于 hardly/scarcely … when；then、as 都不构成这个搭配。" },
+      { q: "soon 与 fast 的差别是：",
+        opts: ["soon 指时间上「不久之后」；fast 指速度「快」",
+               "fast 指时间上不久",
+               "两者完全同义",
+               "soon 只能作形容词"], a: 0, kind: "辨析",
+        why: "He will come soon 是「他很快就来」（时间点近）；He runs fast 是「跑得快」（速度）。B 反了；C 错；D 错，soon 是副词（也可作形容词如 the soon arrival? 不常用）。" }
+    ]
+  },
+
+  "sophisticated": {
+    core: "<strong>老练、精致、复杂先进</strong>——词根是「智慧」。",
+    use: [
+      "<b>sophisticated equipment / technology</b>：精密、先进的设备。",
+      "<b>a sophisticated person / taste</b>：老练的人、高雅的品味。",
+      "<b>a sophisticated argument</b>：精妙复杂的论证。"
+    ],
+    colloc: [
+      ["sophisticated equipment", "精密设备"],
+      ["a sophisticated technique", "精巧的技术"],
+      ["sophisticated tastes", "高雅品味"],
+      ["a sophisticated argument", "精妙论证"]
+    ],
+    collocNote: "sophisticated 与 complex 不同：complex 是「复杂」（中性客观），sophisticated 含「高级、老练」（褒义或中性评判）。a sophisticated system 不仅复杂，而且精密先进。",
+    confuse: [
+      { w: "complex", diff: "complex 是「复杂的」，中性描述结构；sophisticated 含「精致、老练」评价。" },
+      { w: "refined", diff: "refined 是「精炼的、有修养的」，偏品味与工艺；sophisticated 还指技术先进与老练。" }
+    ],
+    quiz: [
+      { q: "The lab is equipped with <code>______</code> instruments for gene analysis.",
+        opts: ["sophisticated", "complication", "sophisticate", "sophisticating"], a: 0, kind: "语法",
+        why: "修饰 instruments 要用形容词 <b>sophisticated</b>（精密的）。complication 是名词「并发症、复杂化」；sophisticate 是名词「老于世故的人」；sophisticating 是动词分词。" },
+      { q: "sophisticated 与 complex 的差别是：",
+        opts: ["sophisticated 含「精密、老练、高级」评价；complex 只表复杂，中性",
+               "complex 含「高级」义",
+               "两者完全同义",
+               "sophisticated 只能形容机器"], a: 0, kind: "辨析",
+        why: "a complex problem 是「复杂的问题」（可能很麻烦）；sophisticated equipment 是「精密设备」（先进、精良）。B 反了；C 错；D 错，sophisticated tastes、sophisticated argument 都常见。" }
+    ]
   }
 };

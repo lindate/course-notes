@@ -604,5 +604,155 @@ window.WIMG = {
   "t": "Jim Gaffigan making a goofy excited face, Jan 2014, NYC.jpg",
   "u": "",
   "c": "做鬼脸的男人：silly 是「傻气、不明智」，语气轻——骂人用 stupid。"
+ },
+ "similar": {
+  "t": "Twin sisters wearing school uniform in Si Phan Don.jpg",
+  "u": "",
+  "c": "穿同款校服的双胞胎：similar 是「像」，不是「一样」——same 才是完全相同。"
+ },
+ "simply": {
+  "t": "DFC 6183 A single tealight glows warmly inside a glass holde",
+  "u": "",
+  "c": "黑暗里的一支小茶烛：simply 是「仅此而已」，也可指 simply put（简单说）——副词修饰整句。"
+ },
+ "simulate": {
+  "t": "A350-900 full flight simulator cockpit VHHH.jpg",
+  "u": "",
+  "c": "飞行模拟机的座舱：simulate 是「做出一个像真的来」——模拟不是伪装（那是 pretend）。"
+ },
+ "simultaneous": {
+  "t": "Sign Language interpreter on the stage (35610141096)",
+  "u": "",
+  "c": "台上边听边打手势的译员：simultaneous 是「同一时刻」——说话的人不停，译的人同步跟上。"
+ },
+ "sincere": {
+  "t": "EFTA00001929 - Heartfelt handwritten letter from a friend ex",
+  "u": "",
+  "c": "写了又写的一封信：sincere 是「不掺杂念」——中文说「真诚」，英文看有没有私心。"
+ },
+ "single": {
+  "t": "Red rose with black background.jpg",
+  "u": "",
+  "c": "黑底上的一朵玫瑰：single 是「只有这一个」——可作「单身」，也可作「唯一的」。"
+ },
+ "sink": {
+  "t": "Premier Inn bathroom handwash basin, Horsham, West Sussex.jp",
+  "u": "",
+  "c": "洗手池：sink 是「向下沉」，也是厨房浴室里的「水槽」。"
+ },
+ "site": {
+  "t": "Tower crane at a building construction site in Taichung 2023",
+  "u": "",
+  "c": "塔吊林立的工地：site 是「地点」——工地、网站、遗址都叫 site。"
+ },
+ "situation": {
+  "t": "Sign forest at the crossroads - geograph.org.uk - 8118305.jp",
+  "u": "",
+  "c": "岔路口的一片路牌：situation 是「所处的局面」——先看清路口，才知道往哪走。"
+ },
+ "size": {
+  "t": "Centroinstrument measuring tape.JPG",
+  "u": "",
+  "c": "卷尺：size 量的是「大小、码数」——尺码与规模，都在这把卷尺上。"
+ },
+ "sketch": {
+  "t": "Brockhampton Manor House, Herefordshire – Pencil sketch by P",
+  "u": "",
+  "c": "铅笔素描的房子：sketch 是「几下画出个大概」——草稿、速写、小品文都用它。"
+ },
+ "skill": {
+  "t": "Cooking with Allagash.jpg",
+  "u": "",
+  "c": "厨房里切配的手：skill 是「练出来的本事」——可数指具体技能，不可数指熟练。"
+ },
+ "skip": {
+  "t": "Children skipping rope-South Sudan.jpg",
+  "u": "",
+  "c": "跳绳的孩子：skip 是「一蹦一蹦地跳过」——也指跳过、略过（skip breakfast）。"
+ },
+ "slip": {
+  "t": "Slippery When Wet Sign, Caution, Floor (16209750221).jpg",
+  "u": "",
+  "c": "湿滑警示牌：slip 是「滑一下、不小心」——slip of the tongue 是口误。"
+ },
+ "slow": {
+  "t": "Grove snail (50527808742).jpg",
+  "u": "",
+  "c": "蜗牛在叶上：slow 是速度低——不是「迟」（late），也不是「拖」（delay）。"
+ },
+ "smart": {
+  "t": "1964 Hammond Slides Student Raising Hand.jpg",
+  "u": "",
+  "c": "课堂上举手的学生：smart 是「反应快、机灵」——英式还指「干净利落」，smartphone 是「智能」。"
+ },
+ "smell": {
+  "t": "Woman smelling rose.jpg",
+  "u": "",
+  "c": "凑近闻一朵玫瑰：smell 是「用鼻子的动作」，也是「闻到的气味」——可数与否看搭配。"
+ },
+ "smile": {
+  "t": "Smiling girl in sunshine wearing bib overalls in Laos at gol",
+  "u": "",
+  "c": "阳光下笑起来的女孩：smile 只是「嘴角上扬」；laugh 是「出声笑」——程度不同。"
+ },
+ "smoke": {
+  "t": "Clicquot Smoke Stack, Millis-Clicquot MA.jpg",
+  "u": "",
+  "c": "冒烟的烟囱剪影：smoke 是不可数的「烟」；smoking 才是「抽烟」。"
+ },
+ "smooth": {
+  "t": "Japanese Silk Scarf Depicting the \"Spirit of St. Louis\" - DP",
+  "u": "",
+  "c": "一块丝绸围巾：smooth 是「表面平滑」——路顺、过程顺、说话圆滑，都是它的引申。"
+ },
+ "social": {
+  "t": "Easton Lodge Gardens, Little Easton, Essex, England outdoor ",
+  "u": "",
+  "c": "户外伞下的咖啡座：social 是「跟人打交道的」——不是「社会」（那是 society）。"
+ },
+ "society": {
+  "t": "DFC 1690 Nighttime street scene in a busy urban market with ",
+  "u": "",
+  "c": "街市上的人群：society 是「社会」整体（不可数）——也可指「社团、协会」（可数）。"
+ },
+ "soft": {
+  "t": "Fluffies f sh dilute calico 0226 (4117879169).jpg",
+  "u": "",
+  "c": "蜷着的灰猫：soft 是「按下去会陷」——声音轻、光柔和、性格软，都从触感来。"
+ },
+ "soil": {
+  "t": "Plant a Sapling for Better Future.jpg",
+  "u": "",
+  "c": "手捧一捧土和苗：soil 是「土壤」——能栽种的那层土，不是「脏」（dirt 才是）。"
+ },
+ "solid": {
+  "t": "Ice Cube (22699287466).jpg",
+  "u": "",
+  "c": "一块冰：solid 是「固态、坚固」——solid evidence 是「确凿的证据」。"
+ },
+ "solution": {
+  "t": "L-22-04-29-A-022 (52039777780).jpg",
+  "u": "",
+  "c": "握手的双方：solution 是「解」——把分歧化开、拿出办法；化学里的溶液也用它。"
+ },
+ "solve": {
+  "t": "Rubik cube (345056969).jpg",
+  "u": "",
+  "c": "手里拧着的魔方：solve 是「解开」——问题、谜题、方程都能 solve；answer 只对「回答」。"
+ },
+ "somewhat": {
+  "t": "Moon and clouds over Brofjorden 1.jpg",
+  "u": "",
+  "c": "云和月亮都半明半暗：somewhat 是「某种程度上」——修饰形容词/副词，比 a little 正式。"
+ },
+ "soon": {
+  "t": "Sand clock Enschede.jpg",
+  "u": "",
+  "c": "沙漏：soon 是「不久之后」——与 fast 不同，soon 说时间点。"
+ },
+ "sophisticated": {
+  "t": "DZ6 2629 A cozy table for two - soft lights a single orchid ",
+  "u": "",
+  "c": "灯下摆好的餐桌与兰花：sophisticated 是「老练、精致」——也说「复杂先进」（sophisticated equipment）。"
  }
 };
