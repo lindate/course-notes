@@ -8963,5 +8963,869 @@ window.DETAILS = {
         opts: ["is", "should be", "will be", "must being"], a: 1, kind: "语法",
         why: "suggestion 后的表语从句用虚拟语气 (should) + 动词原形，report 是被改写的对象，用 should be rewritten，选 B。" }
     ]
+  },
+  "suicide": {
+    core: "<strong>把自己杀掉</strong>——「自杀」；也指「自毁的行为」（political suicide）。",
+    use: [
+      "固定搭配：<b>commit suicide</b> 自杀；<b>suicide attempt</b> 自杀未遂；<b>suicide prevention</b> 自杀预防；<b>suicide note</b> 遗书。",
+      "引申：<b>political/career suicide</b> 政治/职业生涯上的自毁；<b>suicidal</b> adj. 有自杀倾向的、自毁的。",
+      "用法提醒：suicide 是名词，不说 He suicided；动词说 commit suicide 或 take one's own life。"
+    ],
+    colloc: [
+      ["commit suicide", "自杀"],
+      ["suicide attempt", "自杀未遂"],
+      ["suicide prevention", "自杀预防"],
+      ["political suicide", "政治上的自毁"]
+    ],
+    collocNote: "「自杀」固定说 commit suicide（或 take one's own life），不说 do/make suicide；suicide 也可作定语：a suicide bomb/note。",
+    confuse: [
+      { w: "murder", diff: "murder 是「谋杀、杀害他人」；suicide 是「自杀」——杀的对象不同：homicide 才是「他杀」。" },
+      { w: "sacrifice", diff: "sacrifice 是「牺牲、献出」（sacrifice one's life for others）；suicide 是「自杀」——拼写相近，含义不同。" }
+    ],
+    quiz: [
+      { q: "The campaign aims to prevent <code>______</code> among teenagers.",
+        opts: ["suicide", "suicidal", "suiciding", "suicides"], a: 0, kind: "搭配",
+        why: "prevent suicide「预防自杀」用名词 suicide 泛指这一行为，选 A。suicidal 是形容词；suiciding 不是词；suicides 指多起事件，此处泛指用单数。" },
+      { q: "He was deeply depressed and <code>______</code> after losing his job.",
+        opts: ["commit", "committed", "suicidal", "suicide"], a: 2, kind: "语法",
+        why: "be suicidal「有自杀倾向的」用形容词，选 C。commit 是动词原形/过去式，不能直接作表语；suicide 是名词。" }
+    ]
+  },
+  "suit": {
+    core: "<strong>配得上、对得上</strong>——作动词「适合、适宜」；名词「西装、套装」「诉讼」。",
+    use: [
+      "动词：<b>suit sb</b>（The colour suits you. 这颜色适合你）；<b>be suited to/for sth</b> 适合于；<b>suit oneself</b> 随自己的便。",
+      "名词：<b>a business suit</b> 西装；<b>a suit of clothes</b> 一套衣服；<b>a lawsuit</b> 诉讼；纸牌的「花色」也是 suit（cards of one suit）。",
+      "辨析：suit（款式、颜色、场合对路）vs fit（尺寸合身）vs match（相配、搭配）。"
+    ],
+    colloc: [
+      ["suit sb fine", "很适合某人"],
+      ["be suited to", "适合于"],
+      ["suit oneself", "请便、随意"],
+      ["a business suit", "一套西装"]
+    ],
+    collocNote: "「这衣服合身」说 It fits me（尺寸）；「这颜色/款式适合我」说 It suits me（气质、场合）。suit oneself 常用于口头「随你便」。",
+    confuse: [
+      { w: "fit", diff: "fit 指尺寸、大小「合身」（The shoes fit well.）；suit 指款式、颜色、场合「适合」（The colour suits you.）。" },
+      { w: "match", diff: "match 是「相配、配套」（The tie matches the shirt.），强调两者协调；suit 强调对单方合适。" }
+    ],
+    quiz: [
+      { q: "That colour really <code>______</code> you—you look great.",
+        opts: ["fits", "suits", "matches", "suiting"], a: 1, kind: "辨析",
+        why: "颜色、款式适合人用 suit，选 B。fit 指尺寸合身，不用于颜色；match 要接相配的对象（matches your coat），不能直接接人；suiting 形式不对。" },
+      { q: "If you want to stay, stay—<code>______</code> yourself.",
+        opts: ["suiting", "to suit", "suited", "suit"], a: 3, kind: "搭配",
+        why: "suit yourself「随你的便」是固定祈使句，用动词原形 suit，选 D。" }
+    ]
+  },
+  "suitable": {
+    core: "<strong>能对得上用途的</strong>——「合适的、适宜的、相配的」。",
+    use: [
+      "<b>suitable for sb/sth</b>：Is this film suitable for children?；<b>suitable to do</b>：a room suitable for meetings。",
+      "派生：<b>suit</b> v. 适合 → <b>suitable</b> adj. → <b>suitability</b> n.；反义 <b>unsuitable</b>（be unsuitable for）。",
+      "辨析：suitable（符合需要、用途）vs proper（恰当、合乎体统）vs fit（体健/合适，be fit for）。"
+    ],
+    colloc: [
+      ["be suitable for", "适合于"],
+      ["suitable for children", "适合儿童"],
+      ["suitable candidate", "合适人选"],
+      ["suitable for the job", "适合这份工作"]
+    ],
+    collocNote: "suitable 后常用 for（suitable for the job / for children）或 to do（suitable to use）；名词形式是 suitability（Its suitability for the job）。",
+    confuse: [
+      { w: "proper", diff: "proper 是「适当的、合乎规范的、体面的」（the proper way/medicine）；suitable 强调「与用途、对象相称」。" },
+      { w: "convenient", diff: "convenient 是「方便的」（a convenient time/place，省事）；suitable 是「合适的、合用的」。" }
+    ],
+    quiz: [
+      { q: "Is this film <code>______</code> for young children?",
+        opts: ["suitable to", "fit to", "suitable", "suited with"], a: 2, kind: "搭配",
+        why: "be suitable for sb「适合某人」用 suitable + for，选 C。suited to 多接事物、职位；fit to 搭配不对；with 错。" },
+      { q: "We need to find a <code>______</code> person for the position.",
+        opts: ["suitable", "suitably", "suit", "suitability"], a: 0, kind: "语法",
+        why: "修饰名词 person 用形容词 suitable，选 A。suitably 是副词；suit 是动词/名词；suitability 是名词。" }
+    ]
+  },
+  "suite": {
+    core: "<strong>一套配齐的</strong>——「套房、一套家具」；也指音乐「组曲」。",
+    use: [
+      "<b>a hotel suite</b> 酒店套房；<b>a suite of rooms</b> 一套房间；<b>a three-piece suite</b> 三件套沙发。",
+      "音乐/技术：<b>a suite for orchestra</b> 管弦乐组曲；<b>software suite</b> 软件套件（office suite）。",
+      "同音词：<b>sweet</b> /swiːt/（甜的）；辨析 suite（套房）vs suit（西装）。"
+    ],
+    colloc: [
+      ["a hotel suite", "酒店套房"],
+      ["a suite of rooms", "一套房间"],
+      ["three-piece suite", "三件套沙发"],
+      ["software suite", "软件套件"]
+    ],
+    collocNote: "suite 与 sweet 同音（/swiːt/），与 suit 拼写只差一个 e、意思不同：suite 是「套房、套件」，suit 是「西装、适合」。",
+    confuse: [
+      { w: "suit", diff: "suit 是「西装、套装」或动词「适合」；suite 是「套房、一套（家具/软件）、组曲」——注意词尾 e。" },
+      { w: "flat", diff: "flat 是「一套公寓住房」（英式）；suite 是酒店或楼内「套间」，设备更全、更独立的成套房间。" }
+    ],
+    quiz: [
+      { q: "They booked the presidential <code>______</code> for the summit.",
+        opts: ["suit", "sweet", "sweat", "suite"], a: 3, kind: "辨析",
+        why: "总统套房是 presidential suite，选 D。suit 是西装；sweet 是甜；sweat 是汗。" },
+      { q: "The hotel offers a <code>______</code> of rooms with a private pool.",
+        opts: ["suit", "suite", "suite's", "sweet"], a: 1, kind: "搭配",
+        why: "a suite of rooms「一套房间」用 suite，选 B。" }
+    ]
+  },
+  "sum": {
+    core: "<strong>加起来的总数</strong>——「总和、总数、金额」；作动词「合计、总结」。",
+    use: [
+      "名词：<b>the sum of</b>「…的总和」（the sum of 5 and 3 is 8）；<b>a large/small sum of money</b> 一大笔/一小笔钱；<b>in sum</b> 总之。",
+      "动词：<b>sum up</b>「总结、概括；算出总数」（To sum up, the plan is practical.）；<b>sum to</b> 总计达。",
+      "固定表达：<b>to sum up / in sum</b> 总而言之。"
+    ],
+    colloc: [
+      ["the sum of", "…的总和"],
+      ["a large sum of money", "一大笔钱"],
+      ["sum up", "总结；概括"],
+      ["in sum", "总之"]
+    ],
+    collocNote: "sum of 后接并列成分：the sum of A and B；「总结」用 sum up（及物或插入语 To sum up），in sum 是介词短语作状语。",
+    confuse: [
+      { w: "amount", diff: "amount 是「数量、数额」，常接不可数名词（a large amount of water/money）；sum 是加起来的「总数」，也指一笔钱。" },
+      { w: "total", diff: "total 是「总数、合计」，强调全部加起来的结果（a total of 50）；sum 更常指数额本身或数学上的和。" }
+    ],
+    quiz: [
+      { q: "The <code>______</code> of 5 and 3 is 8.",
+        opts: ["sum", "amount", "total of", "sums"], a: 0, kind: "搭配",
+        why: "the sum of A and B「A 与 B 的和」用 sum，选 A。amount 是数量（不可数）；total of 多了 of；sums 数不对。" },
+      { q: "<code>______</code> up, the plan has more advantages than disadvantages.",
+        opts: ["In sum", "To summing", "To sum", "Sum"], a: 2, kind: "搭配",
+        why: "To sum up「总而言之」是固定插入语，选 C。In sum 不加 up；Summing up 作状语需另说；Sum up 祈使式不合。" }
+    ]
+  },
+  "summarize": {
+    core: "<strong>把一大段抓成几句</strong>——「总结、概括、概述」。",
+    use: [
+      "<b>summarize sth (in a sentence)</b>；<b>summarize the main points</b> 概括要点；<b>summarize the findings/report</b>。",
+      "常见句型：<b>To summarize, …</b>「总而言之」（= To sum up）；<b>In summary</b>。",
+      "词族：<b>summary</b> n. 摘要 → <b>summarize</b> v.；英式也拼 summarise。"
+    ],
+    colloc: [
+      ["summarize the main points", "概括要点"],
+      ["summarize the findings", "总结研究结果"],
+      ["To summarize", "总而言之"],
+      ["briefly summarize", "简要概述"]
+    ],
+    collocNote: "summarize 是及物动词，直接带宾语：summarize the article；表示「把…总结为」用 summarize A as B。名词是 summary。",
+    confuse: [
+      { w: "conclude", diff: "conclude 是「得出结论、推断」或「结束」；summarize 是「把内容要点压缩复述」，不一定是结论。" },
+      { w: "summary", diff: "summary 是名词「总结、摘要」（write a summary）；summarize 是动词「总结、概括」——别把名词当动词用。" }
+    ],
+    quiz: [
+      { q: "Please <code>______</code> the article in no more than 100 words.",
+        opts: ["summary", "summarize", "summaries", "summarizing"], a: 1, kind: "语法",
+        why: "Please 后是祈使句，用动词原形 summarize，选 B。summary/summaries 是名词；summarizing 不能单独作谓语。" },
+      { q: "<code>______</code>, the report argues that housing costs are rising too fast.",
+        opts: ["Summarize", "Summarizing", "Summary", "To summarize"], a: 3, kind: "搭配",
+        why: "To summarize「总而言之」是独立插入语，选 D。Summary 是名词；其余形式不能这样放在句首作状语。" }
+    ]
+  },
+  "summary": {
+    core: "<strong>提炼后的要点</strong>——「总结、摘要、概要」；形容词「简略的、概括的」。",
+    use: [
+      "名词：<b>a summary of the report</b>；<b>write/give a summary</b>；<b>in summary</b> 总之；<b>executive summary</b> 内容提要。",
+      "形容词：<b>summary justice</b> 即决裁判、<b>a summary report</b> 简明报告。",
+      "辨析：summary（摘要，可数）vs abstract（学术论文摘要）vs outline（提纲）。"
+    ],
+    colloc: [
+      ["in summary", "总之"],
+      ["a summary of", "…的摘要"],
+      ["executive summary", "内容提要"],
+      ["write a summary", "写摘要"]
+    ],
+    collocNote: "summary 可数：a summary of the report；也可作形容词「简略的」。in summary 与 in sum 同义。",
+    confuse: [
+      { w: "abstract", diff: "abstract 专指学术论文、专著的「摘要」（an abstract of the thesis），也作形容词「抽象的」；summary 用途更广，任何内容的总结。" },
+      { w: "outline", diff: "outline 是「提纲、大纲」，按顺序列出框架（an outline of the essay）；summary 是已经浓缩成文的概要。" }
+    ],
+    quiz: [
+      { q: "The first page of the paper contains a short <code>______</code> of the main findings.",
+        opts: ["summarize", "summarizing", "summary", "summaries"], a: 2, kind: "语法",
+        why: "冠词 a + 形容词 short + 空格 + of 需要单数名词 summary，选 C。其余词性或数不对。" },
+      { q: "<code>______</code> summary, the two sides have reached a basic agreement.",
+        opts: ["In", "On", "At", "For"], a: 0, kind: "搭配",
+        why: "in summary「总之」固定用 in，选 A。" }
+    ]
+  },
+  "summer": {
+    core: "<strong>一年中最热的季节</strong>——「夏天、夏季」。",
+    use: [
+      "名词：<b>in summer</b> 在夏天；<b>in the summer of 2024</b>；<b>this/next/last summer</b>；<b>summer holiday/vacation</b> 暑假。",
+      "作定语：<b>summer camp</b> 夏令营、<b>summer dress</b> 夏装；<b>summer time</b>（英）夏令时。",
+      "注意：季节前用 in；「在某个夏天」in the summer；「过夏天」spend the summer。"
+    ],
+    colloc: [
+      ["in summer", "在夏天"],
+      ["summer holiday", "暑假"],
+      ["summer camp", "夏令营"],
+      ["summer vacation", "暑假（美）"]
+    ],
+    collocNote: "季节前一般用 in：in summer / in the summer；「今年夏天」说 this summer，不加 in。",
+    confuse: [
+      { w: "summit", diff: "summit 是「顶峰、峰会」；summer 是「夏天」——形近，别混。" },
+      { w: "season", diff: "season 是「季节」的统称（spring, summer, autumn, winter）；summer 是具体的「夏季」。" }
+    ],
+    quiz: [
+      { q: "We usually go swimming <code>______</code> summer.",
+        opts: ["at", "on", "of", "in"], a: 3, kind: "搭配",
+        why: "在夏天用 in summer，选 D。" },
+      { q: "The children are away at <code>______</code> camp for two weeks.",
+        opts: ["summer's", "summer", "summers", "summery"], a: 1, kind: "搭配",
+        why: "summer camp「夏令营」用名词作定语 summer，选 B，不用所有格或复数；summery 是形容词「夏天般的」。" }
+    ]
+  },
+  "summit": {
+    core: "<strong>山的最高点</strong>——「顶峰、顶点」；引申「峰会、最高级会议」。",
+    use: [
+      "地理：<b>reach the summit</b> 登顶；<b>at the summit</b> 在山顶；<b>the summit of a mountain</b>。",
+      "引申：<b>a summit meeting/conference</b> 峰会（a summit of world leaders）；<b>the summit of one's career</b> 事业的巅峰。",
+      "辨析：summit（山顶、峰会）vs peak（山峰、峰值）vs top（顶部，最泛）。"
+    ],
+    colloc: [
+      ["reach the summit", "登顶"],
+      ["a summit meeting", "峰会"],
+      ["the summit of one's career", "事业巅峰"],
+      ["at the summit", "在顶峰"]
+    ],
+    collocNote: "summit 指「山顶、顶峰」也指「最高级峰会」；peak 指数值的「峰值」或尖峰；top 是「顶部」的通用词。",
+    confuse: [
+      { w: "peak", diff: "peak 是「山峰、峰值、尖顶」（traffic peak 交通高峰）；summit 是「最高点」，也可指政治「峰会」。" },
+      { w: "climax", diff: "climax 是「高潮、极点」，多指故事、事件发展的高潮；summit 是实指「山顶」或最高级会议。" }
+    ],
+    quiz: [
+      { q: "The climbers finally reached the <code>______</code> at dawn.",
+        opts: ["summit", "summit's", "summer", "summon"], a: 0, kind: "辨析",
+        why: "reach the summit「登顶」用名词 summit，选 A。summer 是夏天；summon 是动词「传唤」；所有格不对。" },
+      { q: "World leaders gathered for a climate <code>______</code> in Paris.",
+        opts: ["summit's", "peak", "summit", "top"], a: 2, kind: "搭配",
+        why: "climate summit「气候峰会」用 summit，选 C。peak 指峰值；top 指顶部。" }
+    ]
+  },
+  "summon": {
+    core: "<strong>喊人来</strong>——「召唤、传唤、召集」；也指「鼓起（勇气）」（summon up）。",
+    use: [
+      "<b>summon sb</b> 召唤某人；<b>summon a meeting</b> 召集会议；<b>be summoned to court</b> 被传唤到庭；<b>summon help</b> 求援。",
+      "短语：<b>summon up courage/strength</b> 鼓起勇气/力气；<b>summon up a smile</b> 勉强挤出笑容。",
+      "派生：<b>summons</b> n. 传票（a court summons，复数 summonses）。"
+    ],
+    colloc: [
+      ["summon sb to court", "传唤某人出庭"],
+      ["summon a meeting", "召集会议"],
+      ["summon up courage", "鼓起勇气"],
+      ["a court summons", "法庭传票"]
+    ],
+    collocNote: "summon 是「正式召见、传唤、召集」；日常「叫某人来」用 call。summons 是名词「传票」（复数 summonses）。",
+    confuse: [
+      { w: "call", diff: "call 是「叫、呼叫」的日常词（call a taxi）；summon 强调「以权力或正式命令召来」，语气正式。" },
+      { w: "remind", diff: "remind 是「提醒」（remind sb to do）；summon 是「召唤、传唤」——形近但义不同。" }
+    ],
+    quiz: [
+      { q: "He was <code>______</code> to appear in court as a witness.",
+        opts: ["summoned up", "summoned", "summoning", "summons"], a: 1, kind: "语法",
+        why: "be summoned to court「被传唤出庭」用过去分词 summoned，选 B。summoned up 是「鼓起」；summons 是名词；summoning 不能作被动谓语。" },
+      { q: "She <code>______</code> up all her courage before walking on stage.",
+        opts: ["calling", "rose", "picked", "summoned"], a: 3, kind: "搭配",
+        why: "summon up courage「鼓起勇气」是固定搭配，选 D。" }
+    ]
+  },
+  "sun": {
+    core: "<strong>天上的太阳</strong>——「太阳、阳光」。",
+    use: [
+      "名词：<b>the sun rises/sets</b> 日出/日落；<b>in the sun</b> 在阳光下；<b>under the sun</b> 普天之下、世上。",
+      "不可数「阳光」：<b>sit in the sun</b> 晒太阳；形容词 <b>sunny</b> 晴朗的（a sunny day）。",
+      "合成词：sunrise 日出、sunset 日落、sunshine 阳光、sunburn 晒伤。"
+    ],
+    colloc: [
+      ["in the sun", "在阳光下"],
+      ["the sun rises", "太阳升起"],
+      ["under the sun", "天底下；世上"],
+      ["sunny day", "晴天"]
+    ],
+    collocNote: "sun 作「太阳」这一唯一天体要加 the（the sun）；泛指「阳光」不可数：sit in the sun。形容词是 sunny。",
+    confuse: [
+      { w: "sunshine", diff: "sunshine 是「阳光」，不可数名词（bright sunshine）；sun 是「太阳」这一天体，也泛指阳光。" },
+      { w: "sum", diff: "sum 是「总数、金额」；sun 是「太阳」——拼写只差一个字母。" }
+    ],
+    quiz: [
+      { q: "The cat loves lying <code>______</code> the sun in the afternoon.",
+        opts: ["under", "on", "in", "at"], a: 2, kind: "搭配",
+        why: "in the sun「在阳光下」用介词 in，选 C。" },
+      { q: "It was a <code>______</code> day, so we went to the beach.",
+        opts: ["sunny", "sun", "sunny's", "sunning"], a: 0, kind: "语法",
+        why: "修饰名词 day 用形容词 sunny，选 A。sun 是名词；sunning 是分词；所有格不对。" }
+    ]
+  },
+  "sunrise": {
+    core: "<strong>太阳升起的时刻</strong>——「日出、拂晓」。",
+    use: [
+      "名词：<b>at sunrise</b> 在日出时；<b>watch the sunrise</b> 看日出；<b>from sunrise to sunset</b> 从早到晚。",
+      "可数：<b>a beautiful sunrise</b>；<b>before sunrise</b>。",
+      "反义 <b>sunset</b> 日落；对比 sunrise（日出这一时刻）vs dawn（黎明时分）。"
+    ],
+    colloc: [
+      ["at sunrise", "日出时"],
+      ["watch the sunrise", "看日出"],
+      ["from sunrise to sunset", "从早到晚"],
+      ["the sunrise over the sea", "海上日出"]
+    ],
+    collocNote: "sunrise 是「日出」这一事件/时刻，可数（a nice sunrise）；dawn 更指「天刚亮的那段时间」。at sunrise 用 at。",
+    confuse: [
+      { w: "dawn", diff: "dawn 是「黎明、破晓」，指天开始亮的时段，也比喻「开端」；sunrise 是「日出」，指太阳升起的时刻，更具体。" },
+      { w: "sunset", diff: "sunset 是「日落、傍晚」；sunrise 是「日出」——方向相反，注意 rise/set。" }
+    ],
+    quiz: [
+      { q: "We got up early to watch the <code>______</code> over the sea.",
+        opts: ["sunset", "dawn's", "sunrising", "sunrise"], a: 3, kind: "辨析",
+        why: "watch the sunrise「看日出」用 sunrise，选 D。sunset 是日落；dawn 不构成 dawn's 这样用；sunrising 不是词。" },
+      { q: "The fisherman sets out <code>______</code> sunrise every day.",
+        opts: ["in", "at", "on", "to"], a: 1, kind: "搭配",
+        why: "at sunrise「在日出时」用 at，选 B。" }
+    ]
+  },
+  "sunset": {
+    core: "<strong>太阳落下的时刻</strong>——「日落、傍晚、晚霞」。",
+    use: [
+      "名词：<b>at sunset</b> 在日落时；<b>watch the sunset</b> 看日落；<b>a red/golden sunset</b> 红霞/金色晚霞。",
+      "引申：<b>the sunset of one's life</b> 晚年；<b>sunset industry</b> 夕阳产业（反义 sunrise industry 朝阳产业）。",
+      "对比 sunrise / sunset；dawn / dusk（黎明 / 黄昏）。"
+    ],
+    colloc: [
+      ["at sunset", "日落时"],
+      ["watch the sunset", "看日落"],
+      ["a golden sunset", "金色晚霞"],
+      ["sunset industry", "夕阳产业"]
+    ],
+    collocNote: "sunset 可数（a beautiful sunset）；「在日落时」用 at sunset；「夕阳产业」译为 sunset industry，对应 sunrise industry。",
+    confuse: [
+      { w: "dusk", diff: "dusk 是「黄昏、暮色」，指日落之后天色变暗的时段；sunset 是「日落」的时刻和景象。" },
+      { w: "sunrise", diff: "sunrise 是「日出」；sunset 是「日落」——一升一落，注意 rise/set。" }
+    ],
+    quiz: [
+      { q: "We watched the sun go down and stayed on the beach until after <code>______</code>.",
+        opts: ["sunset", "sunrise", "dawn", "sunny"], a: 0, kind: "辨析",
+        why: "after sunset「日落后」用 sunset，选 A。sunrise 是日出；dawn 是黎明；sunny 是形容词。" },
+      { q: "Coal mining is often regarded as a <code>______</code> industry.",
+        opts: ["sunrise", "sunny", "sunset", "sun"], a: 2, kind: "搭配",
+        why: "sunset industry「夕阳产业」是固定说法，选 C。" }
+    ]
+  },
+  "superb": {
+    core: "<strong>好得没话说</strong>——「极好的、卓越的、一流的」。",
+    use: [
+      "定语/表语：<b>a superb view/performance/meal</b>；<b>The weather was superb.</b>；副词 <b>superbly</b>（superbly organized）。",
+      "辨析：superb（极好的，比 excellent 还强，带赞叹）vs excellent（优秀的）vs supreme（至高的）。",
+      "读音 /suːˈpɜːb/；与 superficial（表面的、肤浅的）同以 super- 开头，别混。"
+    ],
+    colloc: [
+      ["a superb view", "绝佳的景色"],
+      ["superb performance", "精彩的表演"],
+      ["superb food", "极好的食物"],
+      ["superbly organized", "组织得极好"]
+    ],
+    collocNote: "superb 是形容词「极好的」，修饰名词或作表语；副词用 superbly（superbly done），不是 superb 直接修饰动词。",
+    confuse: [
+      { w: "superficial", diff: "superficial 是「表面的、肤浅的」；superb 是「极好的」——同以 super- 开头但意思不同。" },
+      { w: "excellent", diff: "excellent 是「优秀的、极好的」常用词；superb 程度更高、更带赞叹，常形容景色、表演、水准。" }
+    ],
+    quiz: [
+      { q: "The mountain trail offers <code>______</code> views of the valley.",
+        opts: ["superficial", "superb", "superbly", "supreme"], a: 1, kind: "语法",
+        why: "修饰名词 views 用形容词 superb，选 B。superficial 是肤浅的/表面的；superbly 是副词；supreme 是至高的。" },
+      { q: "The team was <code>______</code> organized for the event.",
+        opts: ["superb", "supreme", "superficial", "superbly"], a: 3, kind: "语法",
+        why: "修饰过去分词 organized 用副词 superbly「极好地」，选 D。" }
+    ]
+  },
+  "superior": {
+    core: "<strong>位置更高的</strong>——「（级别）更高的、上级的；更好的、更优的」；名词「上级、上司」。",
+    use: [
+      "表语 + to：<b>be superior to</b>「比…好/强、高于」（This model is superior to that one.）；反义 <b>inferior to</b>。",
+      "定语/名词：<b>a superior officer</b> 上级军官；<b>one's superior</b> 上司（可数：my superiors）；<b>superior quality</b> 优质。",
+      "注意：superior 比较用 to，不用 than；也不与 more 连用（本身已含比较义）。"
+    ],
+    colloc: [
+      ["be superior to", "比…好；高于"],
+      ["superior officer", "上级军官"],
+      ["superior quality", "优质"],
+      ["one's superiors", "上司"]
+    ],
+    collocNote: "superior 已含比较义：说 superior to，不说 more superior than；反义词 inferior（inferior to）。",
+    confuse: [
+      { w: "better", diff: "better 是 good 的比较级，一般用 better than；superior 是「更高档、更优的」，用 superior to，语气更正式。" },
+      { w: "senior", diff: "senior 是「年长的、资深的、高级的」（senior manager / senior to me）；superior 强调「层级更高、品质更优」。" }
+    ],
+    quiz: [
+      { q: "This new model is far <code>______</code> to the old one.",
+        opts: ["superior", "more superior", "superior than", "senior than"], a: 0, kind: "搭配",
+        why: "be superior to「优于」用 superior，不加 more，不接 than，选 A。" },
+      { q: "He was always respectful to his <code>______</code> in the company.",
+        opts: ["superior's", "superiority", "superiors", "superb"], a: 2, kind: "语法",
+        why: "名词「上司」可数，用复数 superiors，选 C。superiority 是「优越性」；superb 是形容词；所有格不对。" }
+    ]
+  },
+  "supermarket": {
+    core: "<strong>自助选购的大商店</strong>——「超级市场、超市」。",
+    use: [
+      "名词：<b>go to the supermarket</b>；<b>a supermarket chain</b> 连锁超市；<b>at the supermarket</b>。",
+      "对比：<b>grocery store</b>（美式食品杂货店）vs <b>supermarket</b>（大型自选超市）vs <b>mall</b>（购物中心，含多店铺）。",
+      "合成：super- 表「超大、超级」；supermarket 可作定语：supermarket shelves。"
+    ],
+    colloc: [
+      ["go to the supermarket", "去超市"],
+      ["supermarket chain", "连锁超市"],
+      ["at the supermarket", "在超市"],
+      ["supermarket shelves", "超市货架"]
+    ],
+    collocNote: "去超市用 go to the supermarket；购物中心是 shopping mall，不是 supermarket。",
+    confuse: [
+      { w: "mall", diff: "mall 是「购物中心」，由许多商店组成；supermarket 是单一的大型自选食品超市。" },
+      { w: "grocery", diff: "grocery（store）是美式「食品杂货店」，规模较小；supermarket 规模大、品类全、自助选购。" }
+    ],
+    quiz: [
+      { q: "I need to stop by the <code>______</code> to buy some milk and bread.",
+        opts: ["mall", "supermarket", "marketplace", "warehouse"], a: 1, kind: "辨析",
+        why: "买牛奶面包去 supermarket，选 B。mall 是购物中心；marketplace 集市；warehouse 仓库。" },
+      { q: "The <code>______</code> chain plans to open ten new stores this year.",
+        opts: ["supermarket's", "supermarkets", "supermarket of", "supermarket"], a: 3, kind: "语法",
+        why: "supermarket chain「连锁超市」用单数名词作定语，选 D。" }
+    ]
+  },
+  "supervise": {
+    core: "<strong>站在上面看着</strong>——「监督、管理、指导」。",
+    use: [
+      "及物：<b>supervise children/workers</b>；<b>supervise the operation</b>；<b>be supervised by…</b> 由…监督。",
+      "派生：<b>supervisor</b> n. 主管、监督人；<b>supervision</b> n. 监督（under the supervision of…）；<b>supervisory</b> adj.。",
+      "辨析：supervise（监督、指导过程）vs monitor（监控、监测）vs oversee（监管、俯瞰）。"
+    ],
+    colloc: [
+      ["supervise the work", "监督工作"],
+      ["be supervised by", "由…监督"],
+      ["under the supervision of", "在…监督下"],
+      ["a site supervisor", "现场主管"]
+    ],
+    collocNote: "supervise 是及物动词，直接接宾语（supervise the staff）；名词 supervision 常用 under the supervision of sb。",
+    confuse: [
+      { w: "monitor", diff: "monitor 是「监控、监测」（monitor progress/heart rate），偏观察记录；supervise 是「监督、主管工作」，含指导、负责。" },
+      { w: "manage", diff: "manage 是「经营、管理」（manage a company），偏事务、经营；supervise 偏「在现场看着、指导」。" }
+    ],
+    quiz: [
+      { q: "Student teachers are <code>______</code> by an experienced mentor.",
+        opts: ["supervised", "supervising", "supervision", "supervisor"], a: 0, kind: "语法",
+        why: "be supervised by「由…指导」用过去分词，选 A。supervising 表主动；supervision、supervisor 是名词。" },
+      { q: "The experiment was carried out under the <code>______</code> of Professor Li.",
+        opts: ["supervise", "supervisor", "supervision", "supervisory"], a: 2, kind: "搭配",
+        why: "under the supervision of「在…监督下」用名词 supervision，选 C。supervisor 指人；supervise 是动词。" }
+    ]
+  },
+  "supplement": {
+    core: "<strong>补上去让它完整</strong>——名词「补充（物）、补充剂、增刊、附录」；动词「补充、增补」。",
+    use: [
+      "名词：<b>a vitamin/dietary supplement</b> 维生素/膳食补充剂；<b>a supplement to the magazine</b> 杂志增刊；<b>a supplement to one's income</b> 收入的补充。",
+      "动词：<b>supplement A with/by B</b>「用 B 补充 A」（He supplements his income by teaching.）；<b>supplement one's diet</b>。",
+      "派生：<b>supplementary</b> adj. 补充的、附加的（supplementary materials）。"
+    ],
+    colloc: [
+      ["vitamin supplement", "维生素补充剂"],
+      ["supplement one's income", "补贴收入"],
+      ["a supplement to", "…的补充/增刊"],
+      ["supplementary materials", "补充材料"]
+    ],
+    collocNote: "supplement 作动词是及物：supplement one's income with a part-time job（用兼职补贴收入）；名词常接 to：a supplement to the book。",
+    confuse: [
+      { w: "complement", diff: "complement 是「补足、使完整、相得益彰」（The wine complements the meal.）；supplement 是「额外补充、增补」，添在原有之外。" },
+      { w: "supply", diff: "supply 是「供应、供给（所需物资）」；supplement 是「补充不足、额外添加」。" }
+    ],
+    quiz: [
+      { q: "Many office workers take a <code>______</code> to make up for a poor diet.",
+        opts: ["complement", "supplement", "supply", "supplementary"], a: 1, kind: "辨析",
+        why: "膳食补充剂用 supplement，选 B。complement 是「补足使完整」；supply 是供应；supplementary 是形容词。" },
+      { q: "He <code>______</code> his income by teaching evening classes.",
+        opts: ["supplemented with", "supplied", "complemented", "supplemented"], a: 3, kind: "搭配",
+        why: "supplement one's income「补贴收入」用及物动词，选 D。supplied 是「供应」；complemented 是「补足使完整」，不这样搭配 income。" }
+    ]
+  },
+  "supply": {
+    core: "<strong>把需要的东西送上去</strong>——动词「供应、供给」；名词「供应（量）；supplies 物资」。",
+    use: [
+      "动词：<b>supply sb with sth</b> / <b>supply sth to sb</b>「向某人提供某物」；<b>supply the demand</b> 满足需求。",
+      "名词：<b>a supply of</b>（a supply of food）；<b>supply and demand</b> 供给与需求；<b>in short supply</b> 供应不足、短缺；<b>medical supplies</b> 医疗物资。",
+      "派生：<b>supplier</b> n. 供应商。"
+    ],
+    colloc: [
+      ["supply sb with sth", "向某人提供某物"],
+      ["supply and demand", "供求关系"],
+      ["in short supply", "供应不足、短缺"],
+      ["medical supplies", "医疗物资"]
+    ],
+    collocNote: "supply 的双宾语结构：supply sb with sth（= supply sth to sb）；「短缺」in short supply；「供求」supply and demand。",
+    confuse: [
+      { w: "provide", diff: "provide 也接 with：provide sb with sth；supply 更强调「持续供给、供应物资」，宾语常是货物、材料。" },
+      { w: "offer", diff: "offer 是「主动给予、提供（帮助、机会）」，不一定实际交付；supply 是按需求持续供货。" }
+    ],
+    quiz: [
+      { q: "The company <code>______</code> the hospital with medical equipment.",
+        opts: ["supplied to", "provided to", "supplied", "offered with"], a: 2, kind: "搭配",
+        why: "supply sb with sth「向…供应…」，用过去式 supplied，选 C。supplied to/provided to 结构不接 with；offered 不与 with 这样搭配。" },
+      { q: "Fresh vegetables are often <code>______</code> short supply in winter.",
+        opts: ["in", "on", "at", "for"], a: 0, kind: "搭配",
+        why: "in short supply「供应不足」固定用 in，选 A。" }
+    ]
+  },
+  "support": {
+    core: "<strong>从下面托住</strong>——「支撑、托住」；引申「支持、拥护、供养」；名词「支持（者）、支撑物」。",
+    use: [
+      "动词：<b>support a family</b> 养家；<b>support a team/plan</b> 支持；<b>be supported by</b> 由…支撑/支持；<b>support oneself</b> 自食其力。",
+      "名词：<b>in support of</b> 支持、为了…；<b>support for</b>（public support for the reform）；<b>financial support</b> 经济资助；<b>a support</b> 支撑物、支柱。",
+      "派生：<b>supporter</b> n. 支持者；<b>supportive</b> adj. 支持的、体贴的。"
+    ],
+    colloc: [
+      ["in support of", "支持；为了…"],
+      ["support a family", "养家"],
+      ["financial support", "经济资助"],
+      ["supportive of", "支持…的"]
+    ],
+    collocNote: "support 及物：support the plan（不说 support to the plan）；「支持某人做某事」说 support sb in doing sth；名词 support for 接支持对象。",
+    confuse: [
+      { w: "endorse", diff: "endorse 是「（公开）背书、赞同、为…代言」（endorse a candidate/product）；support 是通用的「支持、支撑」。" },
+      { w: "uphold", diff: "uphold 是「维护、支持（法律、原则、判决）」（uphold the law）；support 更宽泛，可实可虚。" }
+    ],
+    quiz: [
+      { q: "The workers went on strike <code>______</code> support of higher pay.",
+        opts: ["for", "at", "on", "in"], a: 3, kind: "搭配",
+        why: "in support of「支持、声援」固定用 in，选 D。" },
+      { q: "Her parents fully <code>______</code> her decision to study abroad.",
+        opts: ["supported to", "supported", "supported for", "supporting"], a: 1, kind: "语法",
+        why: "support 及物，直接接宾语，用过去式 supported，选 B，不加 to/for；supporting 是非谓语。" }
+    ]
+  },
+  "suppose": {
+    core: "<strong>先在脑子里放个假设</strong>——「假设、设想、猜想、认为」。",
+    use: [
+      "<b>suppose (that) …</b>：I suppose he's right.；<b>be supposed to do</b>「应该、理应、据说」（You're supposed to be here at 8.）。",
+      "<b>Suppose/Supposing (that) …</b>「假设…」（Suppose you had ten million dollars, what would you do?），常用于虚拟语气。",
+      "<b>I don't suppose…</b> 否定前移；<b>not supposed to do</b> 不允许做。"
+    ],
+    colloc: [
+      ["be supposed to do", "应该；理应"],
+      ["Suppose that…", "假设…"],
+      ["I suppose so", "我想是吧"],
+      ["be supposed to be", "应该是；据说是"]
+    ],
+    collocNote: "be supposed to do 有两个高频义：「按理应该」（You are supposed to wear a seatbelt）和「据说/被认为」（He is supposed to be rich）；否定式 not supposed to do 常表「不许」。",
+    confuse: [
+      { w: "assume", diff: "assume 是「假定、想当然地认为」，常指未经证实地接受；suppose 是「猜想、设想」，语气更轻，也用于假设句型。" },
+      { w: "guess", diff: "guess 是「猜测」，凭直觉或信息不足；suppose 可以是基于推理的「认为」，也用于正式的假设 Suppose that…。" }
+    ],
+    quiz: [
+      { q: "You <code>______</code> to hand in the report by Friday.",
+        opts: ["are supposed", "suppose", "are supposing", "were suppose"], a: 0, kind: "语法",
+        why: "be supposed to do「应该、理应」固定结构，选 A。其余形式不构成该结构。" },
+      { q: "<code>______</code> you had a million dollars—what would you do?",
+        opts: ["Supposed", "To suppose", "Suppose", "Supposing to"], a: 2, kind: "语法",
+        why: "Suppose (that)… 引导条件句用动词原形，选 C。Supposed 是过去分词；supposing to 结构不对。" }
+    ]
+  },
+  "supreme": {
+    core: "<strong>高到没有比它更高</strong>——「最高的、至高的、极度的」。",
+    use: [
+      "定语：<b>the Supreme Court</b> 最高法院；<b>supreme leader/commander</b> 最高领导人/统帅；<b>supreme power</b> 最高权力。",
+      "程度：<b>a matter of supreme importance</b> 极其重要的事；<b>with supreme confidence</b> 极其自信；<b>make the supreme effort</b> 尽最大努力。",
+      "派生：<b>supremacy</b> n. 最高地位、霸权（military supremacy）。"
+    ],
+    colloc: [
+      ["the Supreme Court", "最高法院"],
+      ["supreme leader", "最高领导人"],
+      ["a matter of supreme importance", "极其重要的事"],
+      ["military supremacy", "军事霸权"]
+    ],
+    collocNote: "Supreme Court 是专名，首字母大写；supreme 作「至高的」通常作定语，不用 more supreme 比较。",
+    confuse: [
+      { w: "superb", diff: "superb 是「极好的、出色的」（a superb meal）；supreme 是「最高的、至高的」，讲地位、程度、权力。" },
+      { w: "superior", diff: "superior 是「更高的、更优的、上级的」（superior to）；supreme 是「至高无上的」，程度最高。" }
+    ],
+    quiz: [
+      { q: "The case was finally decided by the <code>______</code> Court.",
+        opts: ["Superb", "Supreme", "Superior", "Super"], a: 1, kind: "搭配",
+        why: "最高法院是 the Supreme Court，选 B。" },
+      { q: "It is a matter of <code>______</code> importance that we finish on time.",
+        opts: ["superb", "superior", "supremacy", "supreme"], a: 3, kind: "搭配",
+        why: "of supreme importance「极其重要」用形容词 supreme，选 D。supremacy 是名词「霸权」。" }
+    ]
+  },
+  "sure": {
+    core: "<strong>心里有底、肯定</strong>——「确信的、肯定的、一定的」；口语「当然」。",
+    use: [
+      "<b>be sure of/about sth</b> 确信；<b>be sure (that) …</b>；<b>be sure to do</b>「一定会、务必」（Be sure to lock the door.）；<b>make sure (that) …</b> 确保。",
+      "口语：<b>Sure!</b> 当然；<b>for sure</b> 肯定地；<b>to be sure</b> 诚然。",
+      "辨析：sure（确信，主语多为人）vs certain（确定，也可用 It is certain that…）。"
+    ],
+    colloc: [
+      ["make sure", "确保；查明"],
+      ["be sure of", "确信"],
+      ["be sure to do", "务必；一定会"],
+      ["for sure", "肯定地"]
+    ],
+    collocNote: "「一定要做」用 be sure to do 或 make sure (that)；「确信某事」用 be sure of/about sth；make sure 后接从句或 to do。",
+    confuse: [
+      { w: "certain", diff: "certain 与 sure 近义，但 It is certain that… 很常见，而 It is sure that… 较少；certain 更正式。" },
+      { w: "confident", diff: "confident 是「自信的、有把握的」（confident of success），强调信心；sure 强调「确定、不怀疑」。" }
+    ],
+    quiz: [
+      { q: "<code>______</code> sure you turn off the lights before you leave.",
+        opts: ["Be", "Being", "Make", "Do"], a: 2, kind: "搭配",
+        why: "make sure「确保、务必」用 Make，后接从句，选 C。Be sure to do 后面要接不定式，不接从句。" },
+      { q: "I'm not <code>______</code> whether he will come to the party.",
+        opts: ["sure", "surely", "certainty", "sureness"], a: 0, kind: "语法",
+        why: "be not sure whether…「不确定是否…」用形容词 sure，选 A。surely 是副词；certainty、sureness 是名词。" }
+    ]
+  },
+  "surface": {
+    core: "<strong>最外面那一层</strong>——「表面、水面、地面」；形容词「表面的、肤浅的」；动词「浮出水面、显露」。",
+    use: [
+      "名词：<b>on the surface</b> 在表面上、表面上看起来（On the surface, all seems well.）；<b>the surface of the water/earth</b>；<b>water surface</b>。",
+      "动词：<b>surface</b>「浮出水面；显露、被公开」（New evidence has surfaced.）；<b>resurface</b> 重新出现。",
+      "形容词：<b>surface mail</b> 平信（陆运/海运）；<b>surface tension</b> 表面张力；辨析 surface（表面）vs face（脸/正面）。"
+    ],
+    colloc: [
+      ["on the surface", "表面上；从表面看"],
+      ["the surface of the water", "水面"],
+      ["surface area", "表面积"],
+      ["surface tension", "表面张力"]
+    ],
+    collocNote: "surface 作名词可数（the Earth's surface）；「表面上看起来」是 on the surface；作动词「显露」是不及物：Doubts began to surface。",
+    confuse: [
+      { w: "face", diff: "face 是「脸」或物体的「正面」；surface 是「最外层表面」，可指水、地、材料（the surface of the moon）。" },
+      { w: "superficial", diff: "superficial 是形容词「表面的、肤浅的」；surface 是名词「表面」——注意词性。" }
+    ],
+    quiz: [
+      { q: "The submarine rose to the <code>______</code> to recharge its batteries.",
+        opts: ["face", "top", "front", "surface"], a: 3, kind: "搭配",
+        why: "rise to the surface「浮出水面」用 surface，选 D。face 是脸/正面；top 顶部；front 前部。" },
+      { q: "<code>______</code> the surface, the plan looks perfect, but it has hidden risks.",
+        opts: ["In", "On", "At", "For"], a: 1, kind: "搭配",
+        why: "on the surface「表面上看起来」用 on，选 B。" }
+    ]
+  },
+  "surgeon": {
+    core: "<strong>拿手术刀的医生</strong>——「外科医生」。",
+    use: [
+      "名词：<b>a heart/brain/plastic surgeon</b> 心脏/脑/整形外科医生；<b>consultant surgeon</b> 主任外科医生。",
+      "搭配：<b>the surgeon operated on the patient</b> 外科医生给病人做手术；<b>dental surgeon</b> 牙科医师。",
+      "辨析：surgeon（外科医生，动手术）vs physician（内科医生，用药诊治）vs doctor（医生统称）。"
+    ],
+    colloc: [
+      ["heart surgeon", "心脏外科医生"],
+      ["plastic surgeon", "整形外科医生"],
+      ["surgeon general", "卫生署长；军医总监"],
+      ["operating surgeon", "主刀医生"]
+    ],
+    collocNote: "surgeon 专指「外科医生」，内科医生是 physician；「主刀医生」the surgeon who performed the operation。",
+    confuse: [
+      { w: "physician", diff: "physician 是「内科医生」，以诊查、用药为主；surgeon 是「外科医生」，以手术治疗为主。" },
+      { w: "surgery", diff: "surgery 是「外科手术、手术室」；surgeon 是「外科医生」——一个是事或场所，一个是人。" }
+    ],
+    quiz: [
+      { q: "The <code>______</code> performed a five-hour operation on the boy's heart.",
+        opts: ["surgeon", "surgery", "physician", "surplus"], a: 0, kind: "辨析",
+        why: "做手术的人是 surgeon，选 A。surgery 是「手术」；physician 是内科医生；surplus 是「剩余」。" },
+      { q: "She is a famous <code>______</code> who specializes in brain operations.",
+        opts: ["surgery", "physician", "surgeon", "surgical"], a: 2, kind: "辨析",
+        why: "特指做脑外科手术的大夫用 surgeon，选 C。surgery 是手术；surgical 是形容词。" }
+    ]
+  },
+  "surgery": {
+    core: "<strong>用手术刀治疗</strong>——「外科手术、外科」；英式也指「诊所」。",
+    use: [
+      "不可数「外科手术」：<b>have/undergo surgery</b> 做手术；<b>major/minor surgery</b> 大/小手术；<b>cardiac surgery</b> 心脏手术。",
+      "英式 <b>the doctor's surgery</b> 诊所；<b>plastic surgery</b> 整形外科。",
+      "派生：<b>surgical</b> adj. 外科的（surgical instruments）；<b>surgeon</b> n. 外科医生。"
+    ],
+    colloc: [
+      ["undergo surgery", "接受手术"],
+      ["major surgery", "大手术"],
+      ["cardiac surgery", "心脏手术"],
+      ["surgical instruments", "外科器械"]
+    ],
+    collocNote: "「做手术」用 have/undergo surgery（不可数，不加 a）；「手术室」是 theatre / operating room，不是 surgery room。",
+    confuse: [
+      { w: "operation", diff: "operation 是可数的「一次手术」（have an operation on one's knee）；surgery 泛指「外科手术」不可数，也可指外科这一学科。" },
+      { w: "surgeon", diff: "surgeon 是「外科医生」；surgery 是「外科手术、外科」。" }
+    ],
+    quiz: [
+      { q: "He will <code>______</code> surgery on his knee next week.",
+        opts: ["do", "undergo", "take", "make"], a: 1, kind: "搭配",
+        why: "undergo surgery「接受手术」是固定搭配，选 B。" },
+      { q: "The hospital has invested in new <code>______</code> instruments.",
+        opts: ["surgeon", "surgery's", "surgical to", "surgical"], a: 3, kind: "语法",
+        why: "surgical instruments「外科器械」用形容词 surgical，选 D。" }
+    ]
+  },
+  "surplus": {
+    core: "<strong>用不完多出来的</strong>——「过剩、剩余、盈余」；形容词「过剩的、剩余的」。",
+    use: [
+      "名词：<b>a surplus of</b>（a surplus of grain 粮食过剩）；<b>trade surplus</b> 贸易顺差；<b>budget surplus</b> 预算盈余（反义 deficit 赤字）。",
+      "形容词：<b>surplus grain/oil</b> 余粮/过剩的石油；<b>surplus value</b> 剩余价值（马克思）；<b>surplus labor</b> 剩余劳动力。",
+      "反义：<b>shortage / deficit</b>。"
+    ],
+    colloc: [
+      ["trade surplus", "贸易顺差"],
+      ["budget surplus", "预算盈余"],
+      ["a surplus of grain", "粮食过剩"],
+      ["surplus value", "剩余价值"]
+    ],
+    collocNote: "surplus 可数（a trade surplus / surpluses）；形容词 surplus 放名词前（surplus grain）；反义是 deficit（赤字、逆差）。",
+    confuse: [
+      { w: "excess", diff: "excess 是「超过、过量」（in excess of 超过；excess sugar 糖分过量，偏贬义）；surplus 是「剩余、盈余」，中性或正面。" },
+      { w: "deficit", diff: "deficit 是「赤字、短缺、逆差」；surplus 是「盈余、顺差」——方向相反。" }
+    ],
+    quiz: [
+      { q: "The country recorded a trade <code>______</code> of $20 billion last year.",
+        opts: ["deficit", "shortage", "surplus", "surplus of"], a: 2, kind: "搭配",
+        why: "trade surplus「贸易顺差」用 surplus，选 C。deficit 是逆差；shortage 是短缺；surplus of 多了 of。" },
+      { q: "Farmers stored the <code>______</code> grain in case of a poor harvest.",
+        opts: ["surplus", "deficit", "surpluses", "excessive"], a: 0, kind: "搭配",
+        why: "surplus grain「余粮」用形容词 surplus，选 A。deficit 是赤字；excessive 是过度的（贬义）。" }
+    ]
+  },
+  "surprise": {
+    core: "<strong>没料到的撞见</strong>——「惊讶、意外；惊喜」；动词「使惊讶」。",
+    use: [
+      "名词：<b>to one's surprise</b> 令某人惊讶的是；<b>in surprise</b> 惊讶地；<b>a surprise party</b> 惊喜派对；<b>take sb by surprise</b> 使措手不及。",
+      "动词：<b>surprise sb</b>（It surprised me that…）；<b>be surprised at/by</b> 对…感到惊讶；<b>be surprised to do</b>。",
+      "派生：<b>surprised</b> adj. 感到惊讶的；<b>surprising</b> adj. 令人惊讶的。"
+    ],
+    colloc: [
+      ["to one's surprise", "令某人惊讶的是"],
+      ["take sb by surprise", "使某人措手不及"],
+      ["be surprised at", "对…感到惊讶"],
+      ["a surprise party", "惊喜派对"]
+    ],
+    collocNote: "surprised 修饰人（a surprised look）；surprising 修饰事物（a surprising result）；to one's surprise 用抽象所有格，不用 to one's surprising。",
+    confuse: [
+      { w: "astonish", diff: "astonish 是「使大为惊讶」，程度比 surprise 重、更书面；surprise 可大可小，也指「惊喜」。" },
+      { w: "amaze", diff: "amaze 是「使惊叹、使深感惊奇」，强调不可思议；surprise 只是一时没料到。" }
+    ],
+    quiz: [
+      { q: "<code>______</code> my surprise, the little boy solved the puzzle in seconds.",
+        opts: ["For", "At", "With", "To"], a: 3, kind: "搭配",
+        why: "to one's surprise「令某人惊讶的是」用 To，选 D。" },
+      { q: "The news was so <code>______</code> that everyone fell silent.",
+        opts: ["surprised", "surprising", "surprise", "surprisingly"], a: 1, kind: "语法",
+        why: "主语 the news 是事物，用 surprising「令人惊讶的」，选 B。surprised 修饰人；surprisingly 是副词。" }
+    ]
+  },
+  "surround": {
+    core: "<strong>一圈圈围在旁边</strong>——「环绕、包围、围绕」。",
+    use: [
+      "及物：<b>be surrounded by/with</b>「被…环绕」（a lake surrounded by forest）；<b>surround sb with sth</b>。",
+      "名词：<b>surroundings</b> n.（复数）周围环境（live in pleasant surroundings）；<b>surrounding</b> adj. 周围的（the surrounding villages）。",
+      "被动高频：<b>surrounded by</b> 侧重四周环绕；<b>surrounded with</b> 侧重「身边围满、四周摆满」。"
+    ],
+    colloc: [
+      ["be surrounded by", "被…环绕"],
+      ["surrounding area", "周边地区"],
+      ["pleasant surroundings", "宜人的环境"],
+      ["surrounded with", "四周摆满…"]
+    ],
+    collocNote: "surroundings 恒用复数表「周围环境」（in beautiful surroundings）；surrounding 作形容词（the surrounding villages）。",
+    confuse: [
+      { w: "enclose", diff: "enclose 是「把…围起来、装入信封」（enclose the garden with a fence）；surround 是「环绕在四周」，可指自然环境、人群包围。" },
+      { w: "envelop", diff: "envelop 是「笼罩、包裹住」（fog enveloped the town）；surround 是「环绕在周围」，宾语多为人或物。" }
+    ],
+    quiz: [
+      { q: "The small village is <code>______</code> by mountains on three sides.",
+        opts: ["surrounded", "surrounding", "surround", "surroundings"], a: 0, kind: "语法",
+        why: "be surrounded by「被…环绕」用过去分词，选 A。surrounding 是形容词；surroundings 是名词。" },
+      { q: "They moved to a quiet house in pleasant <code>______</code>.",
+        opts: ["surrounding", "surround", "surroundings", "surrounds"], a: 2, kind: "搭配",
+        why: "surroundings「周围环境」恒用复数，选 C。" }
+    ]
+  },
+  "survey": {
+    core: "<strong>从上面把整体看一遍</strong>——「调查、民意调查」；动词「测量、勘测、审视」。",
+    use: [
+      "名词：<b>carry out/conduct a survey</b> 开展调查；<b>a survey of public opinion</b> 民意调查；<b>a survey shows/found that…</b>。",
+      "动词（重音在后 /səˈveɪ/）：<b>survey the area</b> 测量、勘察；<b>survey the scene</b> 环视现场；<b>survey the market</b> 调查市场。",
+      "派生：<b>surveyor</b> n. 测量员、勘测员。"
+    ],
+    colloc: [
+      ["carry out a survey", "开展调查"],
+      ["a survey of public opinion", "民意调查"],
+      ["survey the market", "调查市场"],
+      ["land surveyor", "土地测量员"]
+    ],
+    collocNote: "survey 作名词重音在前（/ˈsɜːveɪ/），作动词重音在后（/səˈveɪ/）；「开展调查」用 carry out / conduct a survey。",
+    confuse: [
+      { w: "investigation", diff: "investigation 是「调查、侦查」，多指为查清问题、罪行而进行的正式调查；survey 多指问卷式、抽样式的了解或现场测绘。" },
+      { w: "inspect", diff: "inspect 是「检查、视察」（inspect the goods），看有没有问题；survey 是「总体审视、测量、调查」。" }
+    ],
+    quiz: [
+      { q: "The researchers <code>______</code> a survey of 2,000 adults last month.",
+        opts: ["carry out", "carrying out", "carried out", "carries out"], a: 2, kind: "语法",
+        why: "carry out a survey「开展调查」，last month 表过去用过去式 carried out，选 C。carry out 原形、carrying out 现在分词、carries out 单三现在时都不合时态。" },
+      { q: "The <code>______</code> showed that most people support the new policy.",
+        opts: ["surveyor", "survey", "surveying", "survive"], a: 1, kind: "辨析",
+        why: "主语是「调查」用 survey，选 B。surveyor 是测量员；surveying 是测量学；survive 是动词「幸存」。" }
+    ]
+  },
+  "survive": {
+    core: "<strong>从要命的事里活下来</strong>——「幸存、活下来、挺过」；及物可接「经历（灾难）」。",
+    use: [
+      "不及物：<b>survive on sth</b>「靠…活下来、维生」（survive on bread and water）；<b>survive from…</b> 从…留存下来。",
+      "及物：<b>survive the accident/war/earthquake</b> 在事故/战争/地震中幸存；<b>survive sb</b> 比某人活得长。",
+      "派生：<b>survival</b> n. 幸存、生存（survival skills）；<b>survivor</b> n. 幸存者。"
+    ],
+    colloc: [
+      ["survive the accident", "在事故中幸存"],
+      ["survive on", "靠…活下来"],
+      ["survival skills", "生存技能"],
+      ["the only survivor", "唯一的幸存者"]
+    ],
+    collocNote: "survive 作及物动词直接接「灾难、病」：survive a heart attack（不说 survive from a heart attack）；「靠…维生」用 survive on。",
+    confuse: [
+      { w: "live", diff: "live 是「居住、活着」的日常词；survive 强调「经历危险、灾难而活下来」。" },
+      { w: "exist", diff: "exist 是「存在、生存」，强调存在状态；survive 强调「在恶劣条件下挺过来、继续存活」。" }
+    ],
+    quiz: [
+      { q: "Only three passengers <code>______</code> the plane crash.",
+        opts: ["survived", "survived from", "survival", "surviving"], a: 0, kind: "语法",
+        why: "survive 作及物动词直接接 the plane crash，选 A，不加 from；survival 是名词；surviving 是非谓语。" },
+      { q: "Many plants can <code>______</code> on very little water.",
+        opts: ["live on with", "stay", "survive", "exist with"], a: 2, kind: "搭配",
+        why: "survive on「靠…活下来」是固定搭配，选 C。live on with 结构不对；exist 不与 on 这样搭配；stay 语义不合。" }
+    ]
+  },
+  "suspect": {
+    core: "<strong>从下面偷看→起疑</strong>——动词「怀疑、猜想」；名词「嫌疑人、可疑分子」。",
+    use: [
+      "动词：<b>suspect sb of (doing) sth</b>「怀疑某人（做了）某事」：He was suspected of theft.；<b>suspect that…</b> 猜想、觉得（I suspect he's lying.）。",
+      "名词：<b>a murder suspect</b> 谋杀案嫌疑人；<b>the main suspect</b> 主要嫌疑人；<b>suspect</b> 形容词「可疑的」（a suspect package）。",
+      "辨析：suspect（怀疑是真的、某人有罪）vs doubt（怀疑是假的、不相信）。"
+    ],
+    colloc: [
+      ["suspect sb of", "怀疑某人（做了…）"],
+      ["the main suspect", "主要嫌疑人"],
+      ["suspect that", "猜想；觉得"],
+      ["a suspect package", "可疑包裹"]
+    ],
+    collocNote: "suspect sb of sth 用 of；I suspect he's right（觉得他对）/ I doubt he's right（觉得他不对），含义相反。",
+    confuse: [
+      { w: "doubt", diff: "doubt 是「怀疑（不相信、认为不真）」（I doubt the story.）；suspect 是「怀疑（觉得可能、有罪）」，两者倾向相反。" },
+      { w: "suspicion", diff: "suspicion 是名词「怀疑、嫌疑」（under suspicion）；suspect 是动词「怀疑」或名词「嫌疑人」。" }
+    ],
+    quiz: [
+      { q: "The police <code>______</code> him of setting fire to the warehouse.",
+        opts: ["suspected", "doubted", "suspicion", "suspects of"], a: 0, kind: "搭配",
+        why: "suspect sb of doing sth「怀疑某人做某事」用过去式 suspected，选 A。doubt 不接 of doing；suspicion 是名词。" },
+      { q: "I <code>______</code> that he knows more than he says.",
+        opts: ["doubt", "wonder", "question", "suspect"], a: 3, kind: "辨析",
+        why: "suspect that「猜想、觉得（可能是真的）」选 D。doubt 表「不相信、怀疑不真」；wonder 是「想知道」；question 是「质疑」。" }
+    ]
   }
 };

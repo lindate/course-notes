@@ -1249,5 +1249,165 @@ window.WIMG = {
   "t": "Betsure-Uganda-Express-FC-Sponsorship-deal-09-22.jpg",
   "u": "",
   "c": "赞助商发布会上的巨型支票与赞助背景板——sponsor 赞助商、赞助者；也作动词「赞助、发起」。"
+ },
+ "suicide": {
+  "t": "Suicide barrier on Burgoyne Bridge, St. Catharines.jpg",
+  "u": "",
+  "c": "桥上安装的防自杀护栏（Burgoyne Bridge）：suicide 是「自杀」——面对身处低谷的人，多一分关心、及时寻求专业帮助。"
+ },
+ "suit": {
+  "t": "Portrait of man in suit (AM 79070-1).jpg",
+  "u": "",
+  "c": "穿西装打领带的男子：suit 是「西装、套装」——作动词是「适合、相称」。"
+ },
+ "suitable": {
+  "t": "Car Seat - Booster.png",
+  "u": "",
+  "c": "安全固定在儿童安全座椅里的宝宝：suitable 是「合适的、适宜的」——a suitable child seat 合适的儿童座椅。"
+ },
+ "suite": {
+  "t": "Abraj Suites Hotel suite living room, Doha.jpg",
+  "u": "",
+  "c": "酒店套房的客厅（多哈 Abraj Suites）：suite 是「套房」——也指「一套家具」和音乐「组曲」。"
+ },
+ "sum": {
+  "t": "Stacks of Canadian Coins (16269886909).jpg",
+  "u": "",
+  "c": "由低到高码起的一摞摞硬币：sum 是「总和、金额」——作动词是「合计、总结」。"
+ },
+ "summarize": {
+  "t": "Pen-writing-notes-studying.jpg",
+  "u": "",
+  "c": "笔尖在螺旋本上写下要点：summarize 是「总结、概括」——把长内容缩成要点。"
+ },
+ "summary": {
+  "t": "Notebook with pen, August, 2019.jpg",
+  "u": "",
+  "c": "摊开的笔记本与手写笔记：summary 是「总结、摘要」——in summary 总之。"
+ },
+ "summer": {
+  "t": "Find47 Niigata-Vitamin color (Yamamotoyama Kogen sunflower field, Ojiy",
+  "u": "",
+  "c": "蓝天下盛开的向日葵田：summer 是「夏天、夏季」。"
+ },
+ "summit": {
+  "t": "Gipfel-Kreuz.jpg",
+  "u": "",
+  "c": "云海之上的山顶十字架：summit 是「顶峰、峰顶」——也指「峰会」。"
+ },
+ "summon": {
+  "t": "Gavel & Stryker.jpg",
+  "u": "",
+  "c": "木制法槌与底座：summon 是「传唤、召唤」——a court summons 法庭传票。"
+ },
+ "sun": {
+  "t": "Sun Rays Clouds Beach Uthandi Chennai Aug22 D72 24916.jpg",
+  "u": "",
+  "c": "阳光穿透云层洒向海面：sun 是「太阳、阳光」。"
+ },
+ "sunrise": {
+  "t": "Lake Sylvester during the sunrise, Kahurangi, New Zealand.jpg",
+  "u": "",
+  "c": "清晨的 Lake Sylvester 山间小湖：sunrise 是「日出」。"
+ },
+ "sunset": {
+  "t": "Koh Kut, Thailand, Sunset by the sea.jpg",
+  "u": "",
+  "c": "泰国 Koh Kut 海边栈桥的黄昏剪影：sunset 是「日落、傍晚」。"
+ },
+ "superb": {
+  "t": "Mountains in snow, Mountain lake, Chola Valley, Nepal, Himalayas.jpg",
+  "u": "",
+  "c": "雪山环抱的 Morskie Oko 湖：superb 是「极好的、卓越的」——a superb view 绝佳的景色。"
+ },
+ "superior": {
+  "t": "Hidden Peak Fire Lookout at sunset, with smokey haze from nearby fires",
+  "u": "",
+  "c": "云海之上的山顶瞭望塔：superior 是「更高的、上级的、更优越的」。"
+ },
+ "supermarket": {
+  "t": "Publix MetroWest Village shopping carts.jpg",
+  "u": "",
+  "c": "超市入口处成排的购物车：supermarket 是「超级市场、超市」。"
+ },
+ "supervise": {
+  "t": "Construction Manager (9468874430).jpg",
+  "u": "",
+  "c": "戴着安全帽、穿着反光背心的施工管理员：supervise 是「监督、管理、指导」。"
+ },
+ "supplement": {
+  "t": "Lachsölkapsel.jpg",
+  "u": "",
+  "c": "两粒琥珀色的鱼油软胶囊：supplement 是「补充剂、补品」——也指「增刊、附录」，动词「补充」。"
+ },
+ "supply": {
+  "t": "Genesee County Community Action Resource Department (GCCARD) partners ",
+  "u": "",
+  "c": "社区物资站里堆放的食品纸箱：supply 是「供应、供给」——supplies 是「物资」。"
+ },
+ "support": {
+  "t": "RIFC Fans cheering before the kickoff of Rhode Island FC vs Tampa Bay ",
+  "u": "",
+  "c": "看台上挥舞旗帜、点燃蓝色烟火的球迷：support 是「支持、拥护」——也指「支撑物」。"
+ },
+ "suppose": {
+  "t": "Rodin Thinker-Musee-Rodin-Paris.jpg",
+  "u": "",
+  "c": "罗丹《思想者》：suppose 是「假设、猜想、认为」——Suppose you were me…"
+ },
+ "supreme": {
+  "t": "Supreme Court of the U.S. Building.jpg",
+  "u": "",
+  "c": "草坪上的美国最高法院大楼：supreme 是「最高的、至高的」——the Supreme Court 最高法院。"
+ },
+ "sure": {
+  "t": "Thumbs Up.JPG",
+  "u": "",
+  "c": "对着镜头竖起大拇指的女士：sure 是「确信的、肯定的」——口语也用于「当然」。"
+ },
+ "surface": {
+  "t": "Ocean water surface.jpg",
+  "u": "",
+  "c": "落日下波光起伏的海面：surface 是「表面、水面」——作动词是「浮出水面、显露」。"
+ },
+ "surgeon": {
+  "t": "Plastic Surgeon Performing Surgery in Operating Room.jpg",
+  "u": "",
+  "c": "手术灯下俯身操作的整形外科医生：surgeon 是「外科医生」。"
+ },
+ "surgery": {
+  "t": "Cardiac surgery operating room.jpg",
+  "u": "",
+  "c": "设备齐全的心脏外科手术室：surgery 是「外科手术」——也指「手术室」。"
+ },
+ "surplus": {
+  "t": "Pinnaroo, heap of stripped wheat(GN10517).jpg",
+  "u": "",
+  "c": "露天堆成小山的脱粒小麦：surplus 是「过剩、剩余、盈余」。"
+ },
+ "surprise": {
+  "t": "Mary's chocates gift box, made in Japan.jpg",
+  "u": "",
+  "c": "一盒巧克力，心形的那格已经空了：surprise 是「惊喜、意外」——也作动词「使惊讶」。"
+ },
+ "surround": {
+  "t": "Aerial View of Lake Nkuruba.jpg",
+  "u": "",
+  "c": "被茂密森林环绕的圆形火山湖：surround 是「环绕、包围」。"
+ },
+ "survey": {
+  "t": "Land Surveyor.jpg",
+  "u": "",
+  "c": "林间架起全站仪的测量员：survey 是「测量、调查」——也指「民意调查」。"
+ },
+ "survive": {
+  "t": "Crocus out of concrete.JPG",
+  "u": "",
+  "c": "从混凝土裂缝里开出的番红花：survive 是「幸存、活下来、挺过」。"
+ },
+ "suspect": {
+  "t": "An Iraqi police officer detains three suspects during a crime scene ex",
+  "u": "",
+  "c": "被要求靠墙站成一排接受检查的嫌疑人：suspect 是「嫌疑人」——作动词是「怀疑」。"
  }
 };
