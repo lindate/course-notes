@@ -1059,5 +1059,165 @@ window.WIMG = {
   "t": "2009-3-14 ManUtd vs LFC Red Card Vidic.JPG",
   "u": "",
   "c": "裁判向球员亮出红牌：strict 是「严格的、严厉的」——be strict with sb. 对某人严格。"
+ },
+ "strike": {
+  "t": "4 of the earliest Junior Doctors outside Norfolk and Norwich Universit",
+  "u": "",
+  "c": "举着「WE STRIKE BECAUSE WE CARE」牌子的住院医生们：strike 作动词、名词是「罢工」——本义是「打击、敲击」。"
+ },
+ "string": {
+  "t": "Garbage ball made out of plastic and twine.jpg",
+  "u": "",
+  "c": "草地上缠着黄绳的球：string 是「细绳、线」——a string of 还指「一串」。"
+ },
+ "strip": {
+  "t": "Brussels Airport Runway 25 R.jpg",
+  "u": "",
+  "c": "布鲁塞尔机场的跑道：一条笔直的狭长地带——strip 作名词是「条、带、跑道」，作动词是「剥去、脱掉」。"
+ },
+ "stripe": {
+  "t": "011 Plains zebra eye close-up in Etosha National Park Photo by Giles L",
+  "u": "",
+  "c": "斑马眼睛周围的黑白条纹：stripe 是「条纹」——stars and stripes 星条旗。"
+ },
+ "strive": {
+  "t": "DMZ Trailrun 파주 - Finish line - (36897256086) DSC-3981.jpg",
+  "u": "",
+  "c": "冲过终点线、高举双臂的越野跑选手：strive 是「努力、奋斗、力争」——strive to do / for sth。"
+ },
+ "stroke": {
+  "t": "Black cat with Lymphoma being pet.png",
+  "u": "",
+  "c": "一只手在抚摸黑猫：stroke 作动词是「轻抚、抚摸」——也指「中风」「笔画」「一桨」。"
+ },
+ "strong": {
+  "t": "2018-10-12 Wrestling Boys Greco-Roman 60kg at 2018 Summer Youth Olympi",
+  "u": "",
+  "c": "摔跤垫上角力的两名选手：strong 是「强壮的、强力的」——strong tea 浓茶。"
+ },
+ "structure": {
+  "t": "A person near unidentified blue colored steel framework bridge.jpg",
+  "u": "",
+  "c": "蓝色钢桁架桥：structure 是「结构、构造」——也指「建筑物」。"
+ },
+ "struggle": {
+  "t": "Oak Orchard Salmon Jumping Waterfall - panoramio (12).jpg",
+  "u": "",
+  "c": "逆流跃上瀑布的鲑鱼：struggle 是「挣扎、奋斗、斗争」——struggle to do / against sth。"
+ },
+ "study": {
+  "t": "Public Library Bhiswa – Students Reading.jpg",
+  "u": "",
+  "c": "阅览室里围桌读书的人们：study 是「学习、研读」——也指「研究」「书房」。"
+ },
+ "stuff": {
+  "t": "EFTA00002252 - Cluttered storage room filled with stacked cardboard bo",
+  "u": "",
+  "c": "堆满纸箱和杂物的储藏间：stuff 是「东西、物品」——作动词是「塞满、填满」。"
+ },
+ "stumble": {
+  "t": "Failed Trick (70029781).jpeg",
+  "u": "",
+  "c": "滑板动作失误、仰面摔在碗池里的人：stumble 是「绊倒、踉跄」——也指「结巴、出错」。"
+ },
+ "stun": {
+  "t": "Box24-knock-down.jpg",
+  "u": "",
+  "c": "拳台上被击倒后靠在围绳边的拳手：stun 是「打昏、使晕厥」——引申「使震惊」。"
+ },
+ "submit": {
+  "t": "Ballot dropped into ballot box 2024 Swedish EU election at Stångenässk",
+  "u": "",
+  "c": "把选票投进黄色票箱的手：submit 是「提交、呈递」——也指「服从、屈服（to）」。"
+ },
+ "subordinate": {
+  "t": "Meeting at the Deans office Medical Faculty of University Panama.jpg",
+  "u": "",
+  "c": "办公室里围桌议事的院长与同事：subordinate 作形容词是「下级的、次要的」，作名词是「下属」。"
+ },
+ "subscribe": {
+  "t": "Business Woman is reading Newspaper - 35870943420.jpg",
+  "u": "",
+  "c": "沙发上读报的女士：subscribe 是「订阅（报刊）」——也指「认同、支持（to）」。"
+ },
+ "subsequent": {
+  "t": "Domino effect (7356884346).jpg",
+  "u": "",
+  "c": "落日沙滩上立着的两块骨牌：subsequent 是「随后的、接着发生的」——第一块倒下，后面的跟着倒。"
+ },
+ "substance": {
+  "t": "Chemicals in biochemical laboratory , Хемикалии во биохемиска лаборато",
+  "u": "",
+  "c": "一排化学试剂瓶：substance 是「物质」——也指「实质、主旨」。"
+ },
+ "substitute": {
+  "t": "Substitution board being used in a football match.jpg",
+  "u": "",
+  "c": "边线处举起换人牌的裁判：substitute 是「替补、替代品」——作动词是「代替」。"
+ },
+ "subtle": {
+  "t": "DFC 6280 Quiet twilight off Na Chom Thian - a lone motorboat drifts as",
+  "u": "",
+  "c": "暮色中停在湾里的小船：subtle 是「微妙的、细微的、柔和的」。"
+ },
+ "subtract": {
+  "t": "Example absolute value.jpg",
+  "u": "",
+  "c": "黑板上写满的演算过程：subtract 是「减去、扣除」——subtract A from B。"
+ },
+ "suburb": {
+  "t": "Bulford, a residential street in Wellington - geograph.org.uk - 669055",
+  "u": "",
+  "c": "住宅区里成排的房屋与安静的街道：suburb 是「郊区、近郊」。"
+ },
+ "succeed": {
+  "t": "Runner crosses finish line at city street event during the day in a bu",
+  "u": "",
+  "c": "冲过城市赛道终点、高举双臂的跑者：succeed 是「成功」——也指「接替、继任（to）」。"
+ },
+ "success": {
+  "t": "Air Force Reserve Celebration Bowl in Atlanta.jpg",
+  "u": "",
+  "c": "两名男子共同举起奖杯庆祝：success 是「成功、胜利」——也指「成功的人或事」。"
+ },
+ "successful": {
+  "t": "Business man and woman handshake in work office.jpg",
+  "u": "",
+  "c": "办公桌前握手的两人：successful 是「成功的、有成效的」——a successful deal 成功的交易。"
+ },
+ "succession": {
+  "t": "Coronation thanksgiving of King Charles Douglas Mac-Pepple, Jaja of Op",
+  "u": "",
+  "c": "加冕典礼上身着传统礼服的队伍：succession 是「继位、继承」——也指「一连串」。"
+ },
+ "successive": {
+  "t": "The Medlay Relay Baton Handover (4663978109).jpg",
+  "u": "",
+  "c": "跑道上交接棒的接力选手：successive 是「连续的、接连的」——一棒接一棒。"
+ },
+ "suck": {
+  "t": "Chocolate Milkshake - Playa Potrero Road Trip.jpg",
+  "u": "",
+  "c": "插着两根吸管的巧克力奶昔：suck 是「吸、吮吸」——口语也指「令人讨厌」。"
+ },
+ "sudden": {
+  "t": "026b Humpback whale jump and splash Photo by Giles Laurent.jpg",
+  "u": "",
+  "c": "突然跃出海面、溅起水花的座头鲸：sudden 是「突然的」——all of a sudden 突然。"
+ },
+ "suffer": {
+  "t": "Man sitting on a teal sofa and holding his knee at home. Knee pain dem",
+  "u": "",
+  "c": "沙发上捂着膝盖的人：suffer 是「遭受、受苦」——suffer from 患…病、受…之苦。"
+ },
+ "sufficient": {
+  "t": "Glass-half-full-vertical.jpeg",
+  "u": "",
+  "c": "水龙头往透明玻璃杯里注水：sufficient 是「足够的、充分的」——sufficient for sth。"
+ },
+ "suggestion": {
+  "t": "Team workshop.jpg",
+  "u": "",
+  "c": "白板墙前贴便利贴讨论的团队：suggestion 是「建议、提议」——也指「暗示」。"
  }
 };

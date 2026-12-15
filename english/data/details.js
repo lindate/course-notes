@@ -8081,5 +8081,887 @@ window.DETAILS = {
         opts: ["strict", "strictly", "strictness", "stricter"], a: 1, kind: "语法",
         why: "修饰过去分词 forbidden 要用副词 strictly「严禁」，选 B。其余为形容词或名词。" }
     ]
+  },
+  "strike": {
+    core: "<strong>猛力一击</strong>——「打击、敲击」；由「打」引申出「罢工」「（钟）敲响」「划（火柴）」「（想法）突然想到」。",
+    use: [
+      "动词不规则 strike–struck–struck：<b>strike sb</b> 打某人；<b>strike a match</b> 划火柴；<b>strike a balance</b> 取得平衡；<b>be struck by</b>「被…打动/击中」。",
+      "名词：<b>go on strike</b> 举行罢工；<b>be on strike</b> 在罢工中；<b>a missile strike</b> 导弹袭击。",
+      "引申句型：<b>It struck me that…</b>「我突然想到…」；<b>strike sb as</b>「给某人…的印象」（He strikes me as honest.）。"
+    ],
+    colloc: [
+      ["go on strike", "举行罢工"],
+      ["be struck by", "被…打动；被…击中"],
+      ["strike a balance", "取得平衡"],
+      ["It struck me that", "我突然想到"]
+    ],
+    collocNote: "strike 的过去式、过去分词都是 struck（不是 striked）。「我突然想到」说 It struck me that…，不说 I struck that…。",
+    confuse: [
+      { w: "beat", diff: "beat 是「连续地打、击败」（beat the drum / beat the opponent）；strike 是「一次有力的打、击中」，也指「罢工、敲钟、划火柴」。" },
+      { w: "attack", diff: "attack 是「进攻、袭击」的通用词（attack the enemy）；strike 作名词可指「空袭、突袭」，也可指「罢工」。" }
+    ],
+    quiz: [
+      { q: "The workers voted to go on <code>______</code> for higher pay.",
+        opts: ["strike", "striking", "struck", "striker"], a: 0, kind: "搭配",
+        why: "go on strike「举行罢工」是固定搭配，on 是介词，后面接名词 strike，选 A。striking 是分词、struck 是过去式、striker 指「罢工者」，都不合。" },
+      { q: "It <code>______</code> me that I had left my keys at home.",
+        opts: ["was struck", "has struck by", "struck", "strikes at"], a: 2, kind: "语法",
+        why: "It struck me that…「我突然想到」用过去式 struck，选 C。A 把主被动搞反；B 多了 by；D strike at 是「向…打去」，不接 that 从句。" }
+    ]
+  },
+  "string": {
+    core: "<strong>细长的绳、线</strong>——「细绳、线、弦」；也指「一串、一系列」；动词「串起、绷紧」。",
+    use: [
+      "名词：<b>a piece of string</b> 一根细绳（泛指时不可数）；<b>guitar strings</b> 吉他弦；<b>a string of pearls/questions</b> 一串珍珠/一连串问题。",
+      "动词不规则 string–strung–strung：<b>string beads</b> 串珠子；<b>be strung with</b> 挂满（彩灯）；<b>string sb along</b> 吊着某人的胃口。",
+      "短语：<b>no strings attached</b> 不附带条件；<b>pull strings</b> 走关系、托人情；<b>string orchestra</b> 弦乐队。"
+    ],
+    colloc: [
+      ["a string of", "一串；一连串"],
+      ["no strings attached", "不附带条件"],
+      ["pull strings", "走后门、托关系"],
+      ["guitar strings", "吉他弦"]
+    ],
+    collocNote: "string 作「细绳」多不可数（a piece of string）；作「一串」可数（a string of…）；作「琴弦」可数，多用复数 strings。",
+    confuse: [
+      { w: "rope", diff: "rope 是较粗的「绳子、缆绳」（a thick rope）；string 是细的「线、细绳」；thread 是缝衣的「线」。" },
+      { w: "series", diff: "series 指「系列」（a series of lectures 系列讲座，单复同形）；string 是「一串、一连串」，更口语、更有「一个接一个」的画面感。" }
+    ],
+    quiz: [
+      { q: "She bought a <code>______</code> of pearls at the market.",
+        opts: ["rope", "string", "thread", "line"], a: 1, kind: "搭配",
+        why: "a string of pearls「一串珍珠」是固定说法，选 B。rope 是粗绳；thread 是缝衣线；line 是线、队列，都不与 pearls 这样搭配。" },
+      { q: "They lent us the money with no strings <code>______</code>.",
+        opts: ["attaching", "to attach", "attach", "attached"], a: 3, kind: "搭配",
+        why: "no strings attached「不附带任何条件」是固定说法，用过去分词 attached 作后置定语，选 D。" }
+    ]
+  },
+  "strip": {
+    core: "<strong>撕/剥成细长的一条</strong>——动词「剥去、脱掉、拆卸」；名词「条、带、狭长地带」。",
+    use: [
+      "动词（双写 p）：<b>strip off</b> 脱掉、剥下；<b>strip sb of sth</b> 剥夺某人某物（He was stripped of his title.）；<b>strip A from B</b> 从 B 剥去 A。",
+      "名词：<b>a strip of paper/cloth/land</b> 一条纸/布/地；<b>a landing strip</b> 简易跑道；<b>comic strip</b> 连环画。",
+      "词形区分：<b>strip</b>（条、剥去）vs <b>stripe</b>（条纹）——后者多一个 e，名词。"
+    ],
+    colloc: [
+      ["strip off", "脱掉；剥去"],
+      ["be stripped of", "被剥夺"],
+      ["a strip of paper", "一条纸"],
+      ["landing strip", "简易跑道"]
+    ],
+    collocNote: "strip 双写 p：stripped / stripping；别与 stripe 的派生词 striped「带条纹的」混。strip 是「条、剥去」，stripe 是「条纹」。",
+    confuse: [
+      { w: "stripe", diff: "stripe 是「条纹」（a shirt with stripes 条纹衫）；strip 是「一条、剥去」——多一个 e，词性、意思都变。" },
+      { w: "peel", diff: "peel 指「削、剥（果皮）」（peel an apple）；strip 指「把覆盖物成条地去掉、剥夺」，可用于 land、title 等抽象对象。" }
+    ],
+    quiz: [
+      { q: "The court <code>______</code> him of his right to drive.",
+        opts: ["stripped off", "stripped from", "stripped", "strips"], a: 2, kind: "搭配",
+        why: "strip sb of sth「剥夺某人某物」用过去式 stripped，选 C。strip off 是「脱掉衣物」；strip from 结构不成立；strips 时态不对。" },
+      { q: "A narrow <code>______</code> of land runs along the river.",
+        opts: ["strip", "stripe", "striping", "strips"], a: 0, kind: "辨析",
+        why: "a strip of land「一条狭长的地」用 strip，选 A。stripe 是「条纹」；striping 是「条纹装饰」；strips 复数与 a 不搭。" }
+    ]
+  },
+  "stripe": {
+    core: "<strong>一条一条的颜色带</strong>——「条纹、斑纹」；引申「（军服上的）臂章、级别」「类型」。",
+    use: [
+      "名词：<b>a zebra's stripes</b> 斑马的条纹；<b>stars and stripes</b> 星条旗（美国国旗）；形容词 <b>striped</b> 带条纹的（a striped shirt）。",
+      "引申：<b>of all stripes</b>「各种各样的、各色各样的」（politicians of all stripes）；<b>earn one's stripes</b> 凭本事取得资格。",
+      "构词：<b>stripe</b> n. → <b>striped</b> adj. 有条纹的 → <b>stripy</b> adj.（口语）条纹的。"
+    ],
+    colloc: [
+      ["a zebra's stripes", "斑马的条纹"],
+      ["striped shirt", "条纹衬衫"],
+      ["stars and stripes", "星条旗"],
+      ["of all stripes", "各色各样的"]
+    ],
+    collocNote: "stripe「条纹」是名词；「带条纹的」用形容词 striped（stripe 去 e 加 d）：a striped shirt，不是 a stripe shirt。",
+    confuse: [
+      { w: "strip", diff: "strip 是「细长的一条、狭长地带」，也作动词「剥去」；stripe 是名词「条纹、斑纹」。" },
+      { w: "line", diff: "line 是最泛的「线、界线、排队」；stripe 是画在或长在表面的「色带、条纹」，较宽且成组出现。" }
+    ],
+    quiz: [
+      { q: "The flag has thirteen <code>______</code> and fifty stars.",
+        opts: ["strips", "lines", "striped", "stripes"], a: 3, kind: "辨析",
+        why: "国旗上的「条纹」用 stripes，选 D。strip 是一条带子；line 太泛；striped 是形容词。" },
+      { q: "He wore a <code>______</code> shirt to the party.",
+        opts: ["stripe's", "striped", "stripe", "stripes"], a: 1, kind: "语法",
+        why: "修饰名词 shirt 用形容词 striped「带条纹的」，选 B。stripe 是名词；stripe's 是所有格；stripes 是复数名词。" }
+    ]
+  },
+  "strive": {
+    core: "<strong>使出浑身劲去争</strong>——「努力、奋斗、力争」，语气比 try 更庄重、更强调付出。",
+    use: [
+      "<b>strive to do</b>：We must strive to improve.；<b>strive for sth</b>：strive for perfection 追求完美；<b>strive against/with</b> 与…斗争。",
+      "不规则动词 strive–strove–striven（也可作规则变化 strived）：strive hard to succeed。",
+      "派生：<b>striving</b> n. 努力、奋斗（常用复数 strivings）。辨析：strive（长期奋力）vs try（尝试）vs struggle（挣扎）。"
+    ],
+    colloc: [
+      ["strive to do", "努力做"],
+      ["strive for perfection", "追求完美"],
+      ["strive against", "与…斗争"],
+      ["strive for success", "为成功而奋斗"]
+    ],
+    collocNote: "strive 后接 to do 或 for sth，不接 doing：strive to improve（不说 strive improving）。",
+    confuse: [
+      { w: "try", diff: "try 是「尝试」的通用词，不一定拼命；strive 强调「付出巨大努力、长期奋斗」，多用于书面、正式语境。" },
+      { w: "struggle", diff: "struggle 强调「在困境中挣扎、搏斗」（struggle against poverty）；strive 强调「朝着目标奋力争取」。" }
+    ],
+    quiz: [
+      { q: "The company <code>______</code> to improve its environmental record.",
+        opts: ["strives", "strives for", "strived at", "is strive"], a: 0, kind: "语法",
+        why: "strive to do「努力做」用 strives，选 A。strive for 后接名词不接 to do；strived at 搭配不成立；is strive 词形错误。" },
+      { q: "strive 与 try 的差别是：",
+        opts: ["两者完全相同",
+               "strive 只用于口语",
+               "strive 强调长期奋力、庄重；try 是一般性的尝试",
+               "try 比 strive 更正式"], a: 2, kind: "辨析",
+        why: "strive 强调付出巨大努力、长期奋斗，语气庄重；try 是一般性的尝试，选 C。A 错；B 反了；D 反了。" }
+    ]
+  },
+  "stroke": {
+    core: "<strong>手轻轻一抹</strong>——作动词「轻抚、抚摸」；名词「中风」「笔画」「一击」「（游泳的）一划」。",
+    use: [
+      "动词：<b>stroke a cat/one's hair</b> 抚摸猫/头发；<b>stroke one's chin</b> 摸着下巴（思考）。",
+      "名词：<b>have/suffer a stroke</b> 中风；<b>a stroke of luck/genius/lightning</b> 运气/天才之举/一道闪电；<b>breaststroke/backstroke</b> 蛙泳/仰泳。",
+      "短语：<b>at a stroke</b> 一下子、一举（= at one stroke）；<b>with a stroke of the pen</b> 大笔一挥。"
+    ],
+    colloc: [
+      ["have a stroke", "中风"],
+      ["a stroke of luck", "一次好运"],
+      ["stroke a cat", "抚摸猫"],
+      ["at a stroke", "一举；一下子"]
+    ],
+    collocNote: "stroke 作动词「轻抚」直接接宾语（stroke the dog）；作名词「中风」可数，说 have a stroke。注意 stroke 与 strike 的过去式 struck 拼写不同、词义无关。",
+    confuse: [
+      { w: "strike", diff: "strike 是「打击、罢工」；stroke 是「轻抚、中风、一笔、一划」——形近但义远，别把 a stroke 当「一次打击」。" },
+      { w: "touch", diff: "touch 是「碰到、接触」的泛词；stroke 是「用手掌来回轻抚」，动作更温柔、连贯。" }
+    ],
+    quiz: [
+      { q: "My grandfather <code>______</code> a stroke last year but has recovered.",
+        opts: ["struck", "had", "stroke", "stroked"], a: 1, kind: "搭配",
+        why: "have a stroke「中风」是固定搭配，选 B。struck 是 strike 的过去式；C 是名词，不能作谓语；stroked 是动词「抚摸」。" },
+      { q: "She sat by the fire, <code>______</code> the sleeping cat.",
+        opts: ["striking", "strokes", "stroke", "stroking"], a: 3, kind: "语法",
+        why: "句子已有谓语 sat，用现在分词 stroking 作伴随状语「抚摸着猫」，选 D。其余形式不能这样连用。" }
+    ]
+  },
+  "strong": {
+    core: "<strong>力气大、hold 得住</strong>——「强壮的、牢固的、强烈的、浓的」。",
+    use: [
+      "物理/人：<b>a strong man/arm</b>；<b>strong coffee/tea</b> 浓咖啡/浓茶；<b>a strong smell</b> 浓烈的气味；<b>strong winds</b> 大风。",
+      "抽象：<b>strong evidence/argument</b> 有力的证据/论据；<b>strong opinion/feelings</b> 强烈的看法/感情；<b>a strong chance</b> 很大的可能；<b>be strong on</b> 擅长（She's strong on grammar.）。",
+      "派生/对比：<b>strength</b> n. 力量、长处；<b>strongly</b> adv.；反义 <b>weak</b>。"
+    ],
+    colloc: [
+      ["strong evidence", "有力的证据"],
+      ["strong coffee", "浓咖啡"],
+      ["strong winds", "大风"],
+      ["be strong on", "擅长；在…方面强"]
+    ],
+    collocNote: "「浓茶、浓咖啡」用 strong（strong tea），不用 thick；「大风」用 strong winds，不用 big wind。",
+    confuse: [
+      { w: "powerful", diff: "powerful 强调「有权势、有威力、马力大」（a powerful nation/engine）；strong 强调「力气、强度、浓度」，适用范围更广。" },
+      { w: "heavy", diff: "heavy 是「重的、大量的」（heavy rain 大雨、heavy traffic 拥堵）；strong 是「强壮的、浓烈的、有力的」。" }
+    ],
+    quiz: [
+      { q: "Would you like some <code>______</code> coffee? It'll wake you up.",
+        opts: ["thick", "big", "strong", "heavy"], a: 2, kind: "搭配",
+        why: "「浓咖啡」说 strong coffee，选 C。thick 指浓稠（soup）；big 指体积大；heavy 指重、量大。" },
+      { q: "There is <code>______</code> evidence that exercise prevents disease.",
+        opts: ["strong", "strongly", "strength", "stronger"], a: 0, kind: "语法",
+        why: "修饰名词 evidence 用形容词 strong「有力的」，选 A。strongly 是副词；strength 是名词；stronger 是比较级，本句无比较对象。" }
+    ]
+  },
+  "structure": {
+    core: "<strong>搭建起来的架子</strong>——「结构、构造」；也指「建筑物、组织体系」；动词「系统安排、组织」。",
+    use: [
+      "名词：<b>the structure of the sentence/company</b> 句子/公司的结构；<b>a steel/wooden structure</b> 钢结构/木结构建筑；<b>social/power structure</b> 社会/权力结构。",
+      "动词：<b>structure an essay/argument</b> 把文章/论点组织起来；<b>well-structured</b> 结构清晰的。",
+      "派生：<b>structural</b> adj. 结构的、结构性的（structural changes）；<b>infrastructure</b> 基础设施。"
+    ],
+    colloc: [
+      ["social structure", "社会结构"],
+      ["steel structure", "钢结构"],
+      ["structure an essay", "组织文章结构"],
+      ["structural change", "结构性变化"]
+    ],
+    collocNote: "structure 作名词可数（a structure）也可不可数（the structure of DNA）；作动词表「系统组织」，不说 structure up。",
+    confuse: [
+      { w: "building", diff: "building 是「建筑物」的日常词（a tall building）；structure 更强调「构造、架起来的结构」，也可指抽象的组织结构。" },
+      { w: "framework", diff: "framework 是「框架、体系」（the legal framework 法律框架）；structure 是「结构、构造」，强调各部分如何组成整体。" }
+    ],
+    quiz: [
+      { q: "The <code>______</code> of the building was damaged by the earthquake.",
+        opts: ["structuring", "structured", "structural", "structure"], a: 3, kind: "语法",
+        why: "the + 空格 + of 短语需要名词作主语，选 structure。structuring 是动名词；structured、structural 是形容词。" },
+      { q: "You should <code>______</code> your essay more clearly.",
+        opts: ["structure for", "structure", "structure with", "structuring"], a: 1, kind: "语法",
+        why: "structure 作动词「组织、安排」直接接宾语 your essay，选 B，不加介词。" }
+    ]
+  },
+  "struggle": {
+    core: "<strong>手脚并用、拼力挣脱</strong>——「挣扎、奋斗、斗争」；名词「斗争、奋斗」。",
+    use: [
+      "<b>struggle to do</b>：He struggled to get to his feet.；<b>struggle for/against/with</b>：为…/与…斗争（struggle against poverty；struggle with a problem）。",
+      "名词：<b>a struggle for survival/freedom</b> 为生存/自由的斗争；<b>the struggle to do sth</b>；<b>a struggle with cancer</b>。",
+      "辨析：struggle（挣扎、搏斗、艰难地做）vs try（尝试）vs strive（朝着目标长期奋力，多书面）。"
+    ],
+    colloc: [
+      ["struggle to do", "挣扎着、艰难地做"],
+      ["struggle against", "与…斗争"],
+      ["a struggle for freedom", "争取自由的斗争"],
+      ["struggle with", "与…搏斗；苦于"]
+    ],
+    collocNote: "struggle 后接 to do 表「艰难地设法做」；struggle with 可带人或物（with a heavy bag / with maths）；struggle against 多接抽象对手（poverty, injustice）。",
+    confuse: [
+      { w: "fight", diff: "fight 是「打架、战斗」的泛词，也可指拳脚相加；struggle 强调「身处困境、拼力挣脱或奋斗」。" },
+      { w: "strive", diff: "strive 是「为追求目标而长期努力」，语气庄重；struggle 多了「艰难、吃力、对抗阻力」的意味。" }
+    ],
+    quiz: [
+      { q: "She <code>______</code> to keep her eyes open during the lecture.",
+        opts: ["struggled", "struggle", "struggling", "struggles for"], a: 0, kind: "语法",
+        why: "叙述过去用过去式 struggled，struggle to do「艰难地设法做」，选 A。B 时态不合；C 不能单独作谓语；D 时态与介词都不对。" },
+      { q: "struggle 与 strive 的差别是：",
+        opts: ["struggle 只指体力挣扎",
+               "strive 更强调吃力和艰难",
+               "struggle 多了艰难、对抗阻力的意味；strive 强调为目标的长期奋力",
+               "两者语气、位置完全相同"], a: 2, kind: "辨析",
+        why: "struggle 带「艰难、吃力、对抗阻力」的意味，strive 强调为目标的长期奋力，选 C。A 太绝对；B 说反；D 错。" }
+    ]
+  },
+  "study": {
+    core: "<strong>埋头弄懂</strong>——「学习、研读、研究」；也指「书房」「研究报告」。",
+    use: [
+      "学习：<b>study English/medicine</b>（直接接学科）；<b>study for a degree/exam</b> 攻读学位/为考试而学；<b>study under sb</b> 师从某人。",
+      "研究：<b>a study of/on…</b> 一项关于…的研究（a study of 500 patients）；<b>case study</b> 案例研究。",
+      "名词：<b>in my study</b> 在我的书房里。辨析：study（埋头钻研）vs learn（学会、学到）；study 可数指「研究、论文」，research 不可数。"
+    ],
+    colloc: [
+      ["study for an exam", "备考"],
+      ["study at university", "上大学"],
+      ["a study of / on", "一项关于…的研究"],
+      ["case study", "案例研究"]
+    ],
+    collocNote: "study 后直接接学科（study history）；为考试而学用 study for the exam；「学会」是 learn（learn to swim），不是 study。",
+    confuse: [
+      { w: "learn", diff: "learn 侧重「学会、掌握」的结果（learn to swim）；study 强调「花时间研读、钻研」的过程。" },
+      { w: "research", diff: "research 不可数，指系统的研究活动（do research on…）；study 可数，指一项具体的研究，也指「书房」。" }
+    ],
+    quiz: [
+      { q: "She is <code>______</code> her final exams this week.",
+        opts: ["studying", "studying for", "studying to", "learning for"], a: 1, kind: "搭配",
+        why: "study for an exam「为考试复习」用介词 for，选 B。learn 不与 for 搭配表备考。" },
+      { q: "He is working on a <code>______</code> of 500 patients.",
+        opts: ["research", "researches", "studying", "study"], a: 3, kind: "辨析",
+        why: "a study of 500 patients「对 500 名患者的一项研究」可数，选 D。research 不可数，不能加 a；researches 不是规范名词复数；studying 是动名词。" }
+    ]
+  },
+  "stuff": {
+    core: "<strong>叫不出名字的一堆东西</strong>——口语「东西、物品」；作动词「塞满、填塞」。",
+    use: [
+      "名词（不可数）：<b>stuff</b> 泛指杂物（Where's all my stuff?）；<b>know one's stuff</b> 懂行；<b>the same old stuff</b> 老一套。",
+      "动词：<b>stuff A into/with B</b> 把…塞进…（stuff clothes into a bag）；<b>be stuffed with</b> 塞满；<b>feel stuffed</b> 吃撑了。",
+      "辨析：stuff（口语的「东西」）vs thing（可数、具体的「东西/事情」）vs material（材料）。"
+    ],
+    colloc: [
+      ["all my stuff", "我所有的东西"],
+      ["stuff A into/with B", "把…塞满…"],
+      ["be stuffed with", "塞满"],
+      ["know one's stuff", "懂行、内行"]
+    ],
+    collocNote: "stuff 作「东西」不可数，不说 a stuff；「一件东西」说 a thing。作动词「塞」强调胡乱填满，方向用 into/with。",
+    confuse: [
+      { w: "thing", diff: "thing 是可数的「东西、事情」（three things）；stuff 是不可数的口语总称，指一堆杂七杂八的东西。" },
+      { w: "material", diff: "material 是「材料、原料、素材」（reading material 阅读材料）；stuff 是口语「东西」，随意、泛指。" }
+    ],
+    quiz: [
+      { q: "Please <code>______</code> your clothes into that bag.",
+        opts: ["stuff to", "stuff with", "stuff", "stuffs"], a: 2, kind: "搭配",
+        why: "stuff A into B「把…塞进…」，这里用动词原形 stuff，选 C。stuff with 后接塞进去的东西，不接 into。" },
+      { q: "Where's all my <code>______</code>? I can't find my keys.",
+        opts: ["stuff", "stuffs", "a stuff", "thing"], a: 0, kind: "语法",
+        why: "stuff 作「东西」不可数，用 all my stuff，选 A。thing 可数，要说 all my things。" }
+    ]
+  },
+  "stumble": {
+    core: "<strong>脚下被绊、踉跄一下</strong>——「绊倒、踉跄」；引申「结结巴巴地说」「（偶然）发现」。",
+    use: [
+      "<b>stumble over/on sth</b> 被某物绊到；<b>stumble and fall</b> 跌跌撞撞摔倒；<b>stumble to one's feet</b> 踉跄着站起来。",
+      "引申：<b>stumble over one's words</b> 结结巴巴；<b>stumble across/on/upon sth</b>「偶然发现」（I stumbled on a rare book.）。",
+      "名词：<b>take a stumble</b> 绊了一下；<b>a stumbling block</b> 绊脚石、障碍。"
+    ],
+    colloc: [
+      ["stumble over", "被…绊到；结巴"],
+      ["stumble across / on", "偶然发现"],
+      ["stumble to one's feet", "踉跄着站起来"],
+      ["a stumbling block", "绊脚石；障碍"]
+    ],
+    collocNote: "「被石头绊到」用 stumble over a stone；「偶然发现」用 stumble across / on / upon，介词不能省；stumbling block 是固定合成词。",
+    confuse: [
+      { w: "trip", diff: "trip 是「用脚勾到东西而绊倒」，也作名词「旅程」；stumble 强调「踉跄、差点摔倒」，不一定被勾到。" },
+      { w: "slip", diff: "slip 是「脚下打滑、滑倒」（slip on the ice）；stumble 是「绊到、踉跄」，原因是脚被挡住而非地面滑。" }
+    ],
+    quiz: [
+      { q: "He <code>______</code> over a stone and nearly fell.",
+        opts: ["tripped over", "slipped", "stumbled for", "stumbled"], a: 3, kind: "搭配",
+        why: "stumble over sth「被…绊到、踉跄」用 stumbled，选 D。A 会与后面的 over 重复；slipped 是「滑」；stumbled for 搭配不成立。" },
+      { q: "Researchers <code>______</code> across an ancient tomb in the desert.",
+        opts: ["stumbled into", "stumbled", "stumbles", "stumble upon"], a: 1, kind: "搭配",
+        why: "stumble across「偶然发现」，与后面 across 搭配，选 stumbled（过去式）。stumbled into 不搭 across；stumbles 时态不合；stumble upon 与 across 重复。" }
+    ]
+  },
+  "stun": {
+    core: "<strong>一下打懵</strong>——「打昏、使晕厥」；引申「使震惊、使目瞪口呆」。",
+    use: [
+      "动词（双写 n）：<b>stun sb</b>（The blow stunned him.）；<b>be stunned by/at sth</b> 被…惊呆（We were stunned by the news.）。",
+      "形容词：<b>stunning</b>「令人惊艳的、极美的」（a stunning view）——由「把你看呆」引申，是褒义赞美。",
+      "相关：<b>stun gun</b> 电击枪；<b>in a stunned silence</b> 震惊得沉默。"
+    ],
+    colloc: [
+      ["be stunned by", "被…惊呆"],
+      ["stun the audience", "使观众震惊"],
+      ["a stunning view", "惊艳的景色"],
+      ["stunned silence", "震惊的沉默"]
+    ],
+    collocNote: "stun 的「震惊」是短时间内「把人镇住、说不出话」；stunning 现多作褒义「美极了」（a stunning dress），不要译成「震惊的裙子」。",
+    confuse: [
+      { w: "astonish", diff: "astonish 是「使惊讶」，语气比 stun 轻，不含「打昏」本义；stun 更强烈，像被当头一棒「震住」。" },
+      { w: "stunning", diff: "stunning 是形容词「令人赞叹的、极美的」；stun 是动词「打昏、使震惊」——不要漏掉 -ning 直接拿去形容景色。" }
+    ],
+    quiz: [
+      { q: "We were <code>______</code> by the beauty of the valley.",
+        opts: ["stunned", "stunning", "stun", "stuns"], a: 0, kind: "语法",
+        why: "be stunned by「被…惊呆、震撼」用过去分词作表语，选 A。stunning 是「令人惊艳的」，主语是物或景色时才用它。" },
+      { q: "She looked <code>______</code> in her wedding dress.",
+        opts: ["stun", "stunned", "stunning", "stuningly"], a: 2, kind: "辨析",
+        why: "形容人「美极了、惊艳」用 stunning，选 C。stunned 是「被惊呆的」；stun 是动词；stuningly 拼写错误（应为 stunningly）。" }
+    ]
+  },
+  "submit": {
+    core: "<strong>把东西递上去、把腰弯下去</strong>——「提交、呈递」；也指「服从、屈服」。",
+    use: [
+      "提交（双写 t）：<b>submit sth to sb</b> 把某物提交给某人；<b>submit an application/form/essay</b> 递交申请/表格/论文；<b>submit that…</b> 正式提出（法律：认为…）。",
+      "屈服：<b>submit to sb/sth</b> 服从、屈服于（submit to authority）；<b>submission</b> n. 提交；屈服。",
+      "辨析：submit（正式提交、呈递）vs hand in（交作业的口语说法）；屈服义 vs surrender（投降）。"
+    ],
+    colloc: [
+      ["submit an application", "提交申请"],
+      ["submit sth to sb", "把…呈交给某人"],
+      ["submit to authority", "服从权威"],
+      ["submission deadline", "截止提交时间"]
+    ],
+    collocNote: "submit 表「提交」是及物：submit the report (to the committee)；表「屈服」是不及物，必须带 to：submit to pressure。",
+    confuse: [
+      { w: "hand in", diff: "hand in 是「上交（作业）」的口语说法（hand in homework）；submit 更正式，多用于申请、文件、论文。" },
+      { w: "surrender", diff: "surrender 是「投降、交出（武器）」，带战争、被迫的意味；submit 是「服从、屈服」或中性「提交」。" }
+    ],
+    quiz: [
+      { q: "All applicants must <code>______</code> their forms before Friday.",
+        opts: ["submit to", "submit", "submits", "submitting"], a: 1, kind: "语法",
+        why: "must 后用动词原形 submit，直接接宾语 their forms，选 B。submit to 后接服从的对象，不接提交物；其余形式不合语法。" },
+      { q: "He refused to submit <code>______</code> the unfair rules.",
+        opts: ["with", "for", "at", "to"], a: 3, kind: "搭配",
+        why: "submit to sth「服从、屈服于」用介词 to，选 D。" }
+    ]
+  },
+  "subordinate": {
+    core: "<strong>排在下位的</strong>——形容词「下级的、次要的、从属的」；名词「下属」；动词「把…置于次要地位」。",
+    use: [
+      "形容词：<b>a subordinate officer/role</b>；<b>be subordinate to</b> 从属于、次于（Everything else is subordinate to safety.）。",
+      "名词：<b>a subordinate</b> 下属、部下（可数：his subordinates）。",
+      "动词：<b>subordinate A to B</b>「把 A 置于 B 之下、使服从」（subordinate one's interests to the public good）。"
+    ],
+    colloc: [
+      ["be subordinate to", "从属于；次于"],
+      ["subordinate staff", "下属员工"],
+      ["a subordinate role", "次要角色"],
+      ["subordinate A to B", "使 A 服从 B"]
+    ],
+    collocNote: "subordinate 作形容词、名词重音在 -bor- 音节；作动词重音后移到 -nate。「次于…」用 be subordinate to，介词是 to。",
+    confuse: [
+      { w: "secondary", diff: "secondary 是「次要的、中等的、第二的」（secondary school 中学）；subordinate 强调「层级上下级、从属」，含权力关系。" },
+      { w: "inferior", diff: "inferior 是「质量差的、低等的」（inferior goods）；subordinate 只讲层级位置「下级的」，不带质量贬义。" }
+    ],
+    quiz: [
+      { q: "In the army, a captain is <code>______</code> to a major.",
+        opts: ["subordinate for", "inferior", "subordinate", "subordinated"], a: 2, kind: "搭配",
+        why: "be subordinate to「级别低于、从属于」用形容词 subordinate，选 C。inferior 是质量差、低等，不表军衔层级；A 介词错；D 过去分词表被动不合。" },
+      { q: "She delegates tasks to her <code>______</code>.",
+        opts: ["subordinates", "subordinate", "subordinating", "subordinated"], a: 0, kind: "语法",
+        why: "名词「下属」可数，物主代词 her 后接复数 subordinates，选 A。其余词性或单复数不对。" }
+    ]
+  },
+  "subscribe": {
+    core: "<strong>在下面写名、签字认同</strong>——「订阅（报刊、服务）」；也指「认同、支持（主张）」。",
+    use: [
+      "订阅：<b>subscribe to a magazine/channel</b> 订阅杂志/频道；<b>subscribe for shares</b> 认购股份。",
+      "认同：<b>subscribe to the view/theory</b> 赞同某观点/学说（I don't subscribe to that theory.）。",
+      "派生：<b>subscriber</b> n. 订户、订阅者；<b>subscription</b> n. 订阅（费）（take out a subscription）。"
+    ],
+    colloc: [
+      ["subscribe to a magazine", "订阅杂志"],
+      ["subscribe to a view", "赞同某观点"],
+      ["subscription fee", "订阅费"],
+      ["cancel a subscription", "取消订阅"]
+    ],
+    collocNote: "subscribe 表「订阅」和「赞同」都要带 to：subscribe to a newspaper / to that view；口语「关注频道」也说 subscribe to a channel。",
+    confuse: [
+      { w: "order", diff: "order 是「订购（一次性的商品或餐食）」（order a book/meal）；subscribe 是「长期订阅（报刊、服务）」，按周期付费。" },
+      { w: "agree", diff: "agree 是「同意（意见、提议）」，后接 with/to/on 各有分工；subscribe to 更正式，指「认同某种学说、主张」。" }
+    ],
+    quiz: [
+      { q: "I <code>______</code> to two science magazines.",
+        opts: ["subscribe with", "order to", "subscribing", "subscribe"], a: 3, kind: "搭配",
+        why: "subscribe to a magazine「订阅杂志」用 subscribe，选 D。order 是一次性订购，不加 to；A 介词错；C 不能单独作谓语。" },
+      { q: "Most economists do not <code>______</code> to this theory.",
+        opts: ["agree with on", "subscribe", "subscribe with", "subscription"], a: 1, kind: "搭配",
+        why: "subscribe to a theory「认同某理论」，选 B。agree 不与 with on 连用；subscribe with 介词错；subscription 是名词。" }
+    ]
+  },
+  "subsequent": {
+    core: "<strong>紧跟在后面的</strong>——「随后的、接着发生的」；副词 subsequently。",
+    use: [
+      "定语：<b>subsequent events/chapters</b> 后来发生的事/后面的章节；<b>in subsequent years</b> 在随后几年。",
+      "搭配：<b>subsequent to sth</b>（正式）在…之后：Subsequent to the meeting, a statement was issued.",
+      "辨析：subsequent（时间上紧跟其后的）vs consequent（作为结果的）vs following（紧接着的、以下的）。"
+    ],
+    colloc: [
+      ["subsequent events", "随后发生的事"],
+      ["in subsequent years", "在随后几年里"],
+      ["subsequent to", "在…之后"],
+      ["subsequently", "随后、后来"]
+    ],
+    collocNote: "subsequent 是形容词，不能单独作状语：说 He subsequently left，不说 He subsequent left；作状语用 subsequently。",
+    confuse: [
+      { w: "consequent", diff: "consequent 是「作为结果的、由之引起的」（consequent changes）；subsequent 只是「时间上随后的」，不含因果。" },
+      { w: "following", diff: "following 是「紧接着的、以下的」（the following day）；subsequent 更正式，常指事件之后的后续阶段。" }
+    ],
+    quiz: [
+      { q: "The first report was published in May; <code>______</code> reports followed.",
+        opts: ["subsequent", "subsequently", "subsequence", "subsequent to"], a: 0, kind: "语法",
+        why: "修饰名词 reports 用形容词 subsequent，选 A。subsequently 是副词；subsequence 是名词「子序列」；subsequent to 是介词短语，不能直接作定语。" },
+      { q: "He was arrested and <code>______</code> released on bail.",
+        opts: ["subsequent", "subsequence", "subsequently", "subsequent to"], a: 2, kind: "语法",
+        why: "修饰动词 released 用副词 subsequently「随后」，选 C，其余词性不对。" }
+    ]
+  },
+  "substance": {
+    core: "<strong>底下的实质、构成的东西</strong>——「物质；实质、主旨、要义」。",
+    use: [
+      "物质：<b>a chemical/harmful/illegal substance</b> 化学/有害/违禁物质（可数）；<b>in substance</b> 实质上。",
+      "实质/要义：<b>the substance of the argument/report</b> 论点/报告的要点；<b>a man of substance</b> 有财产、有地位的人。",
+      "派生：<b>substantial</b> adj. 大量的、实质性的、坚固的（a substantial increase）；<b>substantially</b> adv.。"
+    ],
+    colloc: [
+      ["chemical substance", "化学物质"],
+      ["harmful substances", "有害物质"],
+      ["in substance", "实质上；基本上"],
+      ["substance of the report", "报告的要点"]
+    ],
+    collocNote: "substance 作「物质」可数（a substance）；作「实质、要点」不可数（the substance of his speech）。",
+    confuse: [
+      { w: "matter", diff: "matter 作「物质」是不可数的物理、哲学用语（states of matter）；substance 可数，指某种具体的物质，也指「实质」。" },
+      { w: "material", diff: "material 是「材料、原料、素材」（building materials 建材）；substance 是「物质」，偏科学、化学语境，也指「主旨」。" }
+    ],
+    quiz: [
+      { q: "The lab detected a harmful <code>______</code> in the water.",
+        opts: ["matter", "substance", "material", "substantial"], a: 1, kind: "搭配",
+        why: "a harmful substance「一种有害物质」可数，选 B。matter 不可数；material 是材料；substantial 是形容词。" },
+      { q: "The <code>______</code> of his argument was that education should be free.",
+        opts: ["substantial", "matter", "material", "substance"], a: 3, kind: "语义",
+        why: "the substance of his argument「他论点的实质、要点」，选 D。其余是形容词或词义不对。" }
+    ]
+  },
+  "substitute": {
+    core: "<strong>站到原来位置上顶替的人或物</strong>——「替代品、替补队员」；动词「代替、替换」。",
+    use: [
+      "名词：<b>a substitute (for sb/sth)</b> 替代者/替代品（There is no substitute for hard work.）；<b>a substitute teacher/player</b> 代课老师/替补球员。",
+      "动词：<b>substitute A for B</b>「用 A 代替 B」（substitute honey for sugar）；<b>substitute for sb</b> 代替某人值班/代课。",
+      "辨析：substitute（顶替者/用 A 顶替 B）vs replace（用 B 换掉 A，方向相反：replace B with A）。"
+    ],
+    colloc: [
+      ["a substitute for", "…的替代品"],
+      ["substitute A for B", "用 A 代替 B"],
+      ["substitute player", "替补球员"],
+      ["no substitute for", "…无可替代"]
+    ],
+    collocNote: "substitute A for B 的方向最容易反：for 后面是「被换掉的」B（substitute oil for butter 用油代替黄油）；replace 则是 replace B with A。",
+    confuse: [
+      { w: "replace", diff: "replace 是「取代、更换」（replace A with B，用 B 换 A）；substitute 是「用 A 替换 B」（substitute A for B），介词方向相反。" },
+      { w: "alternative", diff: "alternative 是「可供选择的另一方案/事物」（an alternative to plastic）；substitute 是「顶替上场的替代品或替补」。" }
+    ],
+    quiz: [
+      { q: "You can <code>______</code> honey for sugar in this recipe.",
+        opts: ["replace", "substitute honey with", "substitute", "substituting"], a: 2, kind: "搭配",
+        why: "substitute A for B「用 A 代替 B」，honey 已在句中作宾语，选 C。replace 要用 with 且方向相反（replace sugar with honey）；B 重复了 honey。" },
+      { q: "There is no <code>______</code> for hard work.",
+        opts: ["substitute", "substitution", "alternative of", "replace"], a: 0, kind: "搭配",
+        why: "no substitute for「…的替代品」是固定说法，选 A。substitution 是动作「替换」；alternative 后接 to；replace 是动词。" }
+    ]
+  },
+  "subtle": {
+    core: "<strong>细得要用放大镜看</strong>——「微妙的、细微的、不易察觉的」；也指「巧妙的、柔和的、淡淡的」。",
+    use: [
+      "细微：<b>a subtle difference/change</b> 微妙的差别/细微的变化；<b>a subtle hint</b> 含蓄的暗示；<b>subtle shades of blue</b> 淡淡的蓝调。",
+      "人的机智：<b>a subtle mind/argument</b> 敏锐的头脑/巧妙的论证；<b>the subtle fragrance of flowers</b> 淡淡花香。",
+      "发音/拼写：b 不发音 /ˈsʌtl/；反义 <b>obvious</b>；派生 <b>subtly</b> adv.、<b>subtlety</b> n.。"
+    ],
+    colloc: [
+      ["a subtle difference", "微妙的差别"],
+      ["a subtle hint", "含蓄的暗示"],
+      ["subtle shades", "淡淡的色调"],
+      ["a subtle mind", "敏锐的头脑"]
+    ],
+    collocNote: "subtle 的 b 不发音（/ˈsʌtl/，与 title 押韵）；副词是 subtly（不是 subtlly），名词 subtlety（复数 subtleties）。",
+    confuse: [
+      { w: "delicate", diff: "delicate 是「精致、易碎、需要小心处理的」（delicate china/balance）；subtle 是「细微、不易察觉、含蓄的」。" },
+      { w: "slight", diff: "slight 指程度「轻微的、少量的」（a slight cold）；subtle 强调「不张扬、深层的、要细品才能觉察的」。" }
+    ],
+    quiz: [
+      { q: "subtle 与 slight 的差别是：",
+        opts: ["两者完全同义",
+               "subtle 只用于形容气味",
+               "slight 强调「深层的、不易察觉的」",
+               "subtle 强调细微、含蓄、不易察觉；slight 侧重程度「轻微的、少量的」"], a: 3, kind: "辨析",
+        why: "subtle 是「细微、含蓄、要细品才觉察」；slight 指程度「轻微的、少量的」（a slight cold），选 D。A 错；B 太窄；C 把两者说反。" },
+      { q: "She made a <code>______</code> hint that she wanted to go home.",
+        opts: ["subtlety", "subtle", "subtly", "obvious"], a: 1, kind: "语法",
+        why: "修饰名词 hint 用形容词 subtle「含蓄的」，选 B。subtlety 是名词；subtly 是副词；obvious 是反义。" }
+    ]
+  },
+  "subtract": {
+    core: "<strong>从整体里往下抽走</strong>——「减去、扣除」。",
+    use: [
+      "<b>subtract A from B</b>「从 B 中减去 A」（Subtract 3 from 10, and you get 7.）；<b>subtract sth</b> 直接接宾语。",
+      "反义：<b>add</b>（add A to B）；名词 <b>subtraction</b> 减法；形近词 <b>abstract</b>（抽象的、摘要）。",
+      "引申：<b>subtract (from)</b>「降低、减损」（His criticism subtracted little from her enthusiasm.）。"
+    ],
+    colloc: [
+      ["subtract A from B", "从 B 中减去 A"],
+      ["subtract three from ten", "十减三"],
+      ["subtraction problem", "减法题"],
+      ["add and subtract", "加减"]
+    ],
+    collocNote: "subtract 的方向：subtract 3 from 10 = 10 − 3 = 7，介词只能用 from。动词拼写中间是 -tract（subtract），不是 -stract。",
+    confuse: [
+      { w: "deduct", diff: "deduct 是「扣除（费用）」（deduct tax from wages）；subtract 是数学上的「减去」，用途更广、更中性。" },
+      { w: "abstract", diff: "abstract 是「抽象的」或「摘要」；subtract 是「减去」——形近易混，注意前者以 abs- 开头。" }
+    ],
+    quiz: [
+      { q: "If you <code>______</code> 3 from 10, you get 7.",
+        opts: ["subtract", "abstract", "deduct from", "subtracts"], a: 0, kind: "搭配",
+        why: "subtract A from B「从 B 减 A」用 subtract，选 A。abstract 是「抽象的/摘要」；deduct 多指扣费，不用于数学句；D 形式不对。" },
+      { q: "subtract 与 deduct 的差别是：",
+        opts: ["两者完全相同",
+               "deduct 用于数学减法",
+               "subtract 是数学上「减去」；deduct 多指「扣除费用」",
+               "subtract 只能用于分数"], a: 2, kind: "辨析",
+        why: "subtract 是数学上的「减去」；deduct 多指从款项中「扣除费用」，选 C。其余都错。" }
+    ]
+  },
+  "suburb": {
+    core: "<strong>城外的居住区</strong>——「郊区、近郊」；复数 suburbs 泛指郊区；形容词 suburban。",
+    use: [
+      "名词：<b>in the suburbs</b> 在郊区；<b>a suburb of Shanghai</b> 上海的一个郊区；<b>the inner/outer suburbs</b> 近郊/远郊。",
+      "派生：<b>suburban</b> adj. 郊区的、郊外的（suburban life）；<b>suburbanite</b> n. 郊区居民。",
+      "对比：<b>urban</b> 城市的；<b>rural</b> 农村的；<b>countryside</b> 乡村；<b>outskirts</b> 城郊边缘。"
+    ],
+    colloc: [
+      ["in the suburbs", "在郊区"],
+      ["a suburb of", "…的一个郊区"],
+      ["suburban area", "郊区地带"],
+      ["inner suburbs", "近郊"]
+    ],
+    collocNote: "in the suburbs 用复数泛指郊区；具体说某一郊区用 a suburb of + 城市（a suburb of Beijing）；suburb 是城外住人的地方，不是市中心。",
+    confuse: [
+      { w: "outskirts", diff: "outskirts 是「城郊边缘」（on the outskirts of the city），多用复数、偏边缘地带；suburb 是「郊区居住区」，有社区、住宅的意味。" },
+      { w: "countryside", diff: "countryside 是「乡村、乡下」，以农田、自然为主；suburb 是紧挨城市的住宅区，居民多在城市上班。" }
+    ],
+    quiz: [
+      { q: "They moved to a quiet <code>______</code> of London.",
+        opts: ["suburb's", "suburb", "suburbs", "suburban"], a: 1, kind: "语法",
+        why: "a suburb of + 城市「…的一个郊区」用单数，选 B。suburbs 复数不与 a 连用；suburban 是形容词；suburb's 是所有格。" },
+      { q: "More and more families are choosing to live <code>______</code> the suburbs.",
+        opts: ["on", "at", "of", "in"], a: 3, kind: "搭配",
+        why: "in the suburbs「在郊区」用介词 in，选 D。" }
+    ]
+  },
+  "succeed": {
+    core: "<strong>接着走、顺顺当当走成</strong>——「成功」；也指「继任、接替」。",
+    use: [
+      "成功：<b>succeed in (doing) sth</b>：He succeeded in passing the exam.；<b>succeed as a writer</b> 作为作家获得成功。",
+      "接替：<b>succeed sb as…</b> 接替某人任…（She succeeded him as chairman.）；<b>succeed to the throne</b> 继承王位。",
+      "派生：<b>success</b> n.；<b>successful</b> adj.；<b>succession</b> n. 连续、继位。"
+    ],
+    colloc: [
+      ["succeed in doing", "成功做成"],
+      ["succeed as", "作为…获得成功"],
+      ["succeed sb as", "接替某人任…"],
+      ["succeed to the throne", "继承王位"]
+    ],
+    collocNote: "「成功做某事」用 succeed in doing（不是 succeed to do）；「继承王位」用 succeed to the throne，两种用法的介词不同。",
+    confuse: [
+      { w: "manage", diff: "manage to do 是「设法做成（有难度的事）」，等于 succeed in doing；manage 不能与 in doing 搭配。" },
+      { w: "achieve", diff: "achieve 是及物动词「取得、达到（目标、成绩）」（achieve success）；succeed 是不及物动词，要说 succeed in sth。" }
+    ],
+    quiz: [
+      { q: "They finally succeeded <code>______</code> finding a cure.",
+        opts: ["to", "for", "in", "at"], a: 2, kind: "搭配",
+        why: "succeed in doing sth「成功做成」介词是 in，选 C。" },
+      { q: "She <code>______</code> her father as chairman last year.",
+        opts: ["succeeded", "succeeded to", "succeeded in", "success"], a: 0, kind: "搭配",
+        why: "succeed sb as…「接替某人任…」直接接人，选 A。succeed to 用于王位、财产；succeed in 后接 doing；success 是名词。" }
+    ]
+  },
+  "success": {
+    core: "<strong>顺顺当当走成了</strong>——「成功、胜利」；也指「成功的人或事」。",
+    use: [
+      "不可数：<b>achieve/win success</b> 取得成功；<b>the key to success</b> 成功的关键；<b>wish sb success</b> 祝某人成功。",
+      "可数：<b>a great success</b>「一件大获成功的事、一个成功的人」（The party was a great success.）；<b>make a success of sth</b> 使…获得成功。",
+      "派生/搭配：<b>successful</b> adj.；<b>successfully</b> adv.；<b>without success</b> 没有成功。"
+    ],
+    colloc: [
+      ["achieve success", "取得成功"],
+      ["the key to success", "成功的关键"],
+      ["a great success", "非常成功的人或事"],
+      ["make a success of", "使…获得成功"]
+    ],
+    collocNote: "success 作抽象「成功」不可数（success in life）；指「一次成功、一个成功的人/事」可数（a great success）。「成功的关键」用 the key to success。",
+    confuse: [
+      { w: "achievement", diff: "achievement 是「成就、成绩」，强调通过努力取得的具体成果；success 是「成功」这一状态或结果，也可指成功的人或事。" },
+      { w: "victory", diff: "victory 是「胜利」，多用于比赛、战争（win a victory）；success 适用于事业、计划等广泛领域。" }
+    ],
+    quiz: [
+      { q: "The charity concert was <code>______</code> great success.",
+        opts: ["the", "a success of", "of", "a"], a: 3, kind: "语法",
+        why: "a great success「一件大获成功的事」用不定冠词 a，选 D。其余搭配不成立。" },
+      { q: "Hard work is the key <code>______</code> success.",
+        opts: ["of", "to", "for", "in"], a: 1, kind: "搭配",
+        why: "the key to success「成功的关键」，key 后固定用 to，选 B。" }
+    ]
+  },
+  "successful": {
+    core: "<strong>做成了的</strong>——「成功的、有成效的」；修饰人、事、行动均可。",
+    use: [
+      "定语/表语：<b>a successful businessman/career</b>；<b>be successful in (doing) sth</b> 在…方面成功；<b>successfully</b> adv.：The operation was successfully performed.",
+      "搭配：<b>successful in doing</b>；<b>highly successful</b> 非常成功；<b>a successful attempt/experiment</b>。",
+      "词族：succeed v. → success n. → successful adj. → successfully adv.。"
+    ],
+    colloc: [
+      ["be successful in", "在…方面成功"],
+      ["a successful career", "成功的事业"],
+      ["highly successful", "非常成功的"],
+      ["successfully complete", "成功完成"]
+    ],
+    collocNote: "successful 后接 in (doing) sth：successful in passing the test；副词 successfully 修饰动词，不修饰名词。",
+    confuse: [
+      { w: "success", diff: "success 是名词「成功」；successful 是形容词「成功的」，修饰名词或作表语——注意词性，不要说 a success business。" },
+      { w: "efficient", diff: "efficient 是「效率高的、不浪费的」（an efficient method）；successful 是「结果成功的」，不一定省时省力。" }
+    ],
+    quiz: [
+      { q: "She runs a highly <code>______</code> online business.",
+        opts: ["successful", "success", "succeed", "successfully"], a: 0, kind: "语法",
+        why: "修饰名词 business 用形容词 successful，选 A。success 是名词；succeed 是动词；successfully 是副词。" },
+      { q: "He was <code>______</code> in persuading the board to invest.",
+        opts: ["success", "succeed", "successful", "successfully"], a: 2, kind: "搭配",
+        why: "be successful in doing「在…方面成功」，用形容词作表语，选 C。" }
+    ]
+  },
+  "succession": {
+    core: "<strong>一个接一个排下去</strong>——「连续、一连串」；也指「继位、继承」。",
+    use: [
+      "连续：<b>a succession of + 复数名词</b>「一连串的…」（a succession of victories）；<b>in succession</b> 连续地（three times in succession）。",
+      "继承：<b>the succession to the throne</b> 王位继承；<b>the line of succession</b> 继承顺序。",
+      "辨析：succession（一连串/继位，名词）vs series（系列）vs sequence（顺序、连续）。"
+    ],
+    colloc: [
+      ["a succession of", "一连串的…"],
+      ["in succession", "连续地"],
+      ["the succession to the throne", "王位继承"],
+      ["line of succession", "继承顺序"]
+    ],
+    collocNote: "a succession of「一连串」后接复数名词；「连续三次」是 three times in succession（用 in，不用 on）。succession 与 success 拼写只差 -ion，意思却从「成功」变成「连续、继位」。",
+    confuse: [
+      { w: "success", diff: "success 是「成功」；succession 是「连续、一连串」或「继位」——拼写相近，含义无关，是阅读里的高频陷阱。" },
+      { w: "series", diff: "series 是「系列」，指一组相关的事物（a TV series），单复同形；succession 强调「一个接一个」的连续、接替。" }
+    ],
+    quiz: [
+      { q: "The team has won five games <code>______</code> succession.",
+        opts: ["on", "in", "at", "by"], a: 1, kind: "搭配",
+        why: "in succession「连续地」是固定短语，选 B。" },
+      { q: "succession 与 success 的差别是：",
+        opts: ["两者同义",
+               "success 是「继位」",
+               "succession 只指成功",
+               "success 是「成功」；succession 是「一连串、继位」"], a: 3, kind: "辨析",
+        why: "success 是「成功」；succession 是「一连串、继位」，选 D。其余都错。" }
+    ]
+  },
+  "successive": {
+    core: "<strong>一个接一个的</strong>——「连续的、接连的」，修饰名词，通常指时间上相连的多个事物。",
+    use: [
+      "定语：<b>successive governments</b> 历届政府；<b>for the third successive year</b> 连续第三年；<b>successive layers of paint</b> 一层又一层的漆。",
+      "副词 <b>successively</b>：He won the title three times successively.",
+      "辨析：successive（接连的，修饰多个事物）vs consecutive（连续不断的，时间顺序上毫无间隔）vs successful（成功的）。"
+    ],
+    colloc: [
+      ["successive governments", "历届政府"],
+      ["for the third successive year", "连续第三年"],
+      ["successive days", "接连几天"],
+      ["successively", "接连地"]
+    ],
+    collocNote: "successive 后面接复数名词（successive years 连年）；「连续三天」是 three successive days / three days in succession。successive 强调「一个接一个」，不是「成功的」。",
+    confuse: [
+      { w: "successful", diff: "successful 是「成功的」；successive 是「接连的、连续的」——形近但词根含义不同。" },
+      { w: "consecutive", diff: "consecutive 强调「紧挨着、连号、无间隔」（three consecutive days 连续三天）；successive 强调序列中一个接一个，常修饰届、次。" }
+    ],
+    quiz: [
+      { q: "The country has had four <code>______</code> years of economic growth.",
+        opts: ["successful", "succeeding", "successive", "succession"], a: 2, kind: "辨析",
+        why: "successive years「接连几年」用形容词 successive，选 C。successful 是「成功的」，语义不合；succeeding 是「随后的」；succession 是名词。" },
+      { q: "successive 与 successful 的差别是：",
+        opts: ["successive 是「接连的」；successful 是「成功的」",
+               "两者同义",
+               "successive 是「成功的」",
+               "successful 是「接连的」"], a: 0, kind: "辨析",
+        why: "successive 是「接连的」，successful 是「成功的」，选 A。其余都错。" }
+    ]
+  },
+  "suck": {
+    core: "<strong>用嘴或泵把东西吸上来</strong>——「吸、吮吸、抽吸」；口语里 be terrible 也说 suck「糟透了」。",
+    use: [
+      "吸：<b>suck milk through a straw</b> 用吸管喝奶；<b>a baby sucking its thumb</b> 吮拇指的婴儿；<b>suck in</b> 吸入；<b>suck up</b> 吸起。",
+      "比喻：<b>suck sb into</b> 把某人卷入（be sucked into the war）；<b>suck up to sb</b> 拍马屁。",
+      "口语：<b>This movie sucks.</b>「这电影烂透了」；<b>suck it up</b> 忍了吧。"
+    ],
+    colloc: [
+      ["suck through a straw", "用吸管吸"],
+      ["suck in", "吸入"],
+      ["be sucked into", "被卷入"],
+      ["suck up to", "拍…马屁"]
+    ],
+    collocNote: "suck 表「吸」时及物（suck the juice），或加 through/from 说明来源；「用吸管喝」说 drink through a straw 或 suck … through a straw，不是 suck with a straw。",
+    confuse: [
+      { w: "drink", diff: "drink 是「喝」的泛词（drink water）；suck 强调「靠吸力把液体吸上来」，常与 straw 搭配，也可指婴儿吮吸。" },
+      { w: "absorb", diff: "absorb 是「吸收（水分、知识、热量）」，主语多为海绵、植物、人；suck 是「吸、抽」，强调吸力、负压。" }
+    ],
+    quiz: [
+      { q: "The baby was <code>______</code> milk through a straw.",
+        opts: ["drinking up", "absorbing", "sucking in", "sucking"], a: 3, kind: "搭配",
+        why: "suck … through a straw「用吸管吸」用 sucking，选 D。suck in 是吸入空气；absorb 是吸收；drink up 是喝光。" },
+      { q: "He was <code>______</code> into the scandal without knowing it.",
+        opts: ["sucking", "sucked", "suck", "sucks"], a: 1, kind: "语法",
+        why: "be sucked into「被卷入」用过去分词，选 B。其余形式不能构成被动。" }
+    ]
+  },
+  "sudden": {
+    core: "<strong>说来就来、毫无预兆</strong>——「突然的、意外的」；副词 suddenly；固定短语 all of a sudden。",
+    use: [
+      "定语：<b>a sudden change/noise/decision</b>；<b>all of a sudden</b>（= suddenly）突然；<b>sudden death</b>（比赛）突然死亡加时。",
+      "副词 <b>suddenly</b>：Suddenly, the lights went out.；<b>a sudden rush of…</b>。",
+      "辨析：sudden（突然的）vs abrupt（唐突的、生硬的）vs quick（快的）。"
+    ],
+    colloc: [
+      ["all of a sudden", "突然"],
+      ["a sudden change", "突然的变化"],
+      ["a sudden noise", "突如其来的声响"],
+      ["sudden death", "突然死亡（加时赛）"]
+    ],
+    collocNote: "all of a sudden 是固定短语，用 a，不说 all of sudden；sudden 是形容词，修饰动词要用副词 suddenly。",
+    confuse: [
+      { w: "abrupt", diff: "abrupt 是「唐突的、突然的、生硬的」（an abrupt end/answer），常带不礼貌、不自然的意味；sudden 是中性的「突然的」。" },
+      { w: "sharp", diff: "sharp 指「急剧的、锋利的」（a sharp fall 急跌）；sudden 指「时间上突然」，不含幅度意味。" }
+    ],
+    quiz: [
+      { q: "The car came to a <code>______</code> stop at the red light.",
+        opts: ["sudden", "suddenly", "suddenness", "all of a sudden"], a: 0, kind: "语法",
+        why: "修饰名词 stop 用形容词 sudden，选 A。suddenly 是副词；suddenness 是名词「突然」；all of a sudden 是副词短语，不能放在 a 后修饰名词。" },
+      { q: "All of <code>______</code> sudden, the lights went out.",
+        opts: ["the", "the very", "a", "much"], a: 2, kind: "搭配",
+        why: "all of a sudden「突然」是固定短语，用 a，选 C。" }
+    ]
+  },
+  "suffer": {
+    core: "<strong>在下面扛着</strong>——「遭受（痛苦、损失）、受苦、患（病）」。",
+    use: [
+      "及物：<b>suffer pain/loss/damage</b> 遭受痛苦/损失/损害；<b>suffer a defeat</b> 遭到失败。",
+      "不及物 + from：<b>suffer from</b>「患…病、受…之苦」（suffer from headaches）；<b>suffer for</b> 因…而受罚。",
+      "名词：<b>suffering</b> n. 痛苦；<b>sufferer</b> n. 患者、受苦者。"
+    ],
+    colloc: [
+      ["suffer from", "患…病；受…之苦"],
+      ["suffer pain", "遭受痛苦"],
+      ["suffer a loss", "遭受损失"],
+      ["suffer a defeat", "遭受失败"]
+    ],
+    collocNote: "suffer 后接「病、痛苦」必须用 from（suffer from a cold）；接「损失、失败、疼痛」等是及物（suffer great pain / a defeat），不加 from。",
+    confuse: [
+      { w: "sustain", diff: "sustain 是「遭受（伤害、损失）」，较正式（sustain injuries），也指「维持、支撑」；suffer 更常用，还指「受苦」。" },
+      { w: "tolerate", diff: "tolerate 是「容忍、忍受」（tolerate noise）；suffer 是「遭受、受苦」，不是主动容忍。" }
+    ],
+    quiz: [
+      { q: "She has been <code>______</code> from severe headaches for years.",
+        opts: ["suffered", "suffering", "suffer", "suffers"], a: 1, kind: "语法",
+        why: "现在完成进行时 has been suffering from「一直饱受…之苦」，选 B。A 缺 been；C 缺助动词；D 形式不对。" },
+      { q: "The company <code>______</code> heavy losses in the first quarter.",
+        opts: ["suffered from", "suffering", "suffer from", "suffered"], a: 3, kind: "搭配",
+        why: "suffer losses「遭受损失」是及物用法，不加 from，用过去式 suffered，选 D。" }
+    ]
+  },
+  "sufficient": {
+    core: "<strong>够用、够分量</strong>——「足够的、充分的」；名词 sufficiency；反义 insufficient。",
+    use: [
+      "表语：<b>be sufficient for sb/sth</b>（The water is sufficient for all of us.）；<b>be sufficient to do</b>（sufficient to prove his point）。",
+      "定语：<b>sufficient evidence/time/funds</b>；<b>self-sufficient</b> 自给自足的。",
+      "辨析：sufficient（正式，量上够用）vs enough（口语通用）vs adequate（达到最低要求）；副词 sufficiently。"
+    ],
+    colloc: [
+      ["be sufficient for", "对…足够"],
+      ["sufficient evidence", "充分的证据"],
+      ["sufficient funds", "足够的资金"],
+      ["self-sufficient", "自给自足的"]
+    ],
+    collocNote: "sufficient 后接 for sth 或 to do（sufficient for daily use / to make a decision），不接 of。名词 sufficiency 是「充足」。",
+    confuse: [
+      { w: "enough", diff: "enough 是日常口语的「足够」，可作形容词、副词、代词（enough money / good enough）；sufficient 较正式，多作定语或表语。" },
+      { w: "adequate", diff: "adequate 是「足够的、勉强够的、符合要求的」，常带「刚达标」意味；sufficient 偏重「足量、充足」，程度更正面。" }
+    ],
+    quiz: [
+      { q: "The evidence is not <code>______</code> to convict him.",
+        opts: ["sufficiently", "sufficiency", "sufficient", "enough of"], a: 2, kind: "语法",
+        why: "be sufficient to do「足以…」用形容词，选 C。sufficiently 是副词；sufficiency 是名词；enough of 后接带限定词的名词，不接 to do。" },
+      { q: "The village is now <code>______</code> sufficient in food.",
+        opts: ["self", "by", "for", "selfly"], a: 0, kind: "搭配",
+        why: "self-sufficient「自给自足」是固定合成词，选 A。" }
+    ]
+  },
+  "suggestion": {
+    core: "<strong>往你脑子里递个主意</strong>——「建议、提议」；也指「暗示、迹象」。",
+    use: [
+      "建议：<b>make a suggestion</b> 提出建议；<b>at sb's suggestion</b> 按某人的建议；<b>suggestion box</b> 意见箱。",
+      "虚拟语气：suggestion 后的从句用 <b>(should) + 动词原形</b>（His suggestion was that we (should) start early.）。",
+      "暗示：<b>a suggestion of a smile</b> 一丝笑意；<b>There is no suggestion that…</b> 没有迹象表明…。"
+    ],
+    colloc: [
+      ["make a suggestion", "提出建议"],
+      ["at sb's suggestion", "按某人的建议"],
+      ["suggestion box", "意见箱"],
+      ["a suggestion of", "一丝；微微的"]
+    ],
+    collocNote: "suggestion 后接同位语从句或表语从句时用虚拟语气 (should) do：the suggestion that he (should) resign；但作「暗示、迹象」时不用（There is no suggestion that he lied. 用陈述语气）。",
+    confuse: [
+      { w: "advice", diff: "advice 是不可数名词「忠告」，不能加 a 或复数；suggestion 可数，指「一条建议、提议」（two suggestions）。" },
+      { w: "proposal", diff: "proposal 是「（正式提交的）提案、建议书」，比 suggestion 更正式、更书面；suggestion 是随口或书面的一般建议。" }
+    ],
+    quiz: [
+      { q: "May I make a <code>______</code>? Let's postpone the meeting.",
+        opts: ["advices", "suggestion that", "suggest", "suggestion"], a: 3, kind: "语法",
+        why: "make a suggestion「提个建议」，suggestion 可数，选 D。advice 不可数（不说 advices）；suggest 是动词；suggestion that 后应接从句，此处不接。" },
+      { q: "His suggestion was that the report <code>______</code> rewritten.",
+        opts: ["is", "should be", "will be", "must being"], a: 1, kind: "语法",
+        why: "suggestion 后的表语从句用虚拟语气 (should) + 动词原形，report 是被改写的对象，用 should be rewritten，选 B。" }
+    ]
   }
 };
