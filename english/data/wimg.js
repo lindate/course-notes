@@ -754,5 +754,150 @@ window.WIMG = {
   "t": "DZ6 2629 A cozy table for two - soft lights a single orchid ",
   "u": "",
   "c": "灯下摆好的餐桌与兰花：sophisticated 是「老练、精致」——也说「复杂先进」（sophisticated equipment）。"
+ },
+ "sound": {
+  "t": "Theater horn loudspeaker 1928.jpg",
+  "u": "",
+  "c": "老式影院喇叭：sound 是耳朵听到的「声音」，也可作系动词「听起来」（It sounds good）。"
+ },
+ "source": {
+  "t": "Farmakas Mountain Spring, Cyprus.jpg",
+  "u": "",
+  "c": "群山里的蓝色泉池：source 是「水的源头」，也是「消息来源、起因」。"
+ },
+ "space": {
+  "t": "Laser Towards Milky Ways Centre.jpg",
+  "u": "",
+  "c": "星空下的教堂：space 是「空间、太空」——也可指「空着的位子、间隔」。"
+ },
+ "spark": {
+  "t": "Jeremy Hamblin grinds a sheet of metal, 2011.jpg",
+  "u": "",
+  "c": "打磨金属溅起的火花：spark 是「一点火星」，引申为「引发」（spark a debate）。"
+ },
+ "speak": {
+  "t": "WikiCamp Morocco 2026 Day 3 - Presenter speaking at conferen",
+  "u": "",
+  "c": "会议上讲解的讲者：speak 是「说话、发言」——speak to sb 对某人说，speak up 大声说。"
+ },
+ "special": {
+  "t": "Celebrating a 50th birthday with a cake featuring lit candle",
+  "u": "",
+  "c": "插着数字蜡烛的生日蛋糕：special 是「特意安排的、特别的」——不是「奇怪」。"
+ },
+ "species": {
+  "t": "Ma - bird feet 2.jpg",
+  "u": "",
+  "c": "排开的植物标本：species 是「物种」——单复数同形，a species / many species。"
+ },
+ "specific": {
+  "t": "Autumn apple harvest (54033758032).jpg",
+  "u": "",
+  "c": "绿叶里的红苹果：specific 是「具体某一个」——specific 问题、specific 需求。"
+ },
+ "spectacle": {
+  "t": "DSC 6222 Dazzling fireworks explode over the water casting c",
+  "u": "",
+  "c": "喷泉前的烟花：spectacle 是「壮观的场面」——复数 spectacles 却是「眼镜」。"
+ },
+ "speech": {
+  "t": "2014 Veterans Day Celebration (20141104-OSEC-LSC-0116).jpg",
+  "u": "",
+  "c": "讲台前的发言：speech 是「演说」这个成品，也是「言语能力」——speak 才是动作。"
+ },
+ "speed": {
+  "t": "1986 Buick Regal Stage One; Speedometer & Gas Gauge Only.jpg",
+  "u": "",
+  "c": "仪表盘与公路：speed 是「速度」——作动词是「加速」（speed up）。"
+ },
+ "spell": {
+  "t": "Blocks, alphabet (51359801586).jpg",
+  "u": "",
+  "c": "GLAD 字母木块：spell 是「拼写」——spell out 拼出来、说清楚；也可指「一段时间、咒语」。"
+ },
+ "spend": {
+  "t": "Elderly woman with crane and wheeled shopping bag, Avenida d",
+  "u": "",
+  "c": "提着购物袋的顾客：spend 是「花掉」——钱和时间都能花：spend on sth / spend doing sth。"
+ },
+ "sphere": {
+  "t": "Rubjerg Knude - Crystal Ball (3).jpg",
+  "u": "",
+  "c": "映着天空的水晶球：sphere 是「球体」，也可指「领域、范围」（sphere of influence）。"
+ },
+ "spill": {
+  "t": "Test of equipment for oil spill preparedness in the North Se",
+  "u": "",
+  "c": "水面上的围油栏与清污船：spill 是「洒出来、泄漏」——oil spill 是漏油。"
+ },
+ "spin": {
+  "t": "2447 - Museo archeologico di Milano - Trottola, da Tebtynis,",
+  "u": "",
+  "c": "木陀螺：spin 是「旋转」——spin a story 是「编故事」。"
+ },
+ "spirit": {
+  "t": "Band of the Fighting Irish Spelling \"I-R-I-S-H\", Notre Dame ",
+  "u": "",
+  "c": "满场的球迷：spirit 是「精神、士气」——team spirit；spirits 还可指「情绪、烈酒」。"
+ },
+ "spite": {
+  "t": "Ludington Lighthouse hit by a wave (8741875060).jpg",
+  "u": "",
+  "c": "巨浪拍在灯塔上：in spite of 是「尽管」——风浪打到面前也不退。"
+ },
+ "split": {
+  "t": "2010-365-83 Axe Marks The Spot (4461665810).jpg",
+  "u": "",
+  "c": "劈开的木头：split 是「劈开、分裂」——split up 分开、分手。"
+ },
+ "spoil": {
+  "t": "A pile rotten apples.JPG",
+  "u": "",
+  "c": "烂掉的苹果：spoil 是「坏掉」（食物），也是「宠坏」（孩子）。"
+ },
+ "spot": {
+  "t": "Gemsbok close up - DPLA - 0f243c6f798116d263d83da56a357b4c.j",
+  "u": "",
+  "c": "剑羚脸上的斑纹：spot 是「斑点、一处地方」——也作动词「看见、发现」（spot the difference）。"
+ },
+ "spread": {
+  "t": "Formal Place Setting.jpg",
+  "u": "",
+  "c": "摆成放射状的餐具：spread 是「铺开、传开」——spread the news 是传消息。"
+ },
+ "spring": {
+  "t": "Winllan Wildlife Garden - Hay Meadow with wild flowers - geo",
+  "u": "",
+  "c": "野花草甸：spring 是「春天」——也是「泉水、弹簧、跳」（spring up）。"
+ },
+ "square": {
+  "t": "El Entrevero - Escultura.JPG",
+  "u": "",
+  "c": "城市广场上的雕塑：square 是「正方形、广场」——也是「面积的平方」。"
+ },
+ "stable": {
+  "t": "Stacked stones.jpg",
+  "u": "",
+  "c": "海岸上叠起的平衡石：stable 是「稳的」——与 unstable 相对；名词是「马厩」。"
+ },
+ "staff": {
+  "t": "Joe Biden meeting with a Team USA Olympian in 2016.jpg",
+  "u": "",
+  "c": "一群职员：staff 是「全体员工」——集合名词，表示人不加 s。"
+ },
+ "stage": {
+  "t": "Safety curtain at the Paramount Theatre, Newcastle - Flickr ",
+  "u": "",
+  "c": "剧院内景：stage 是「舞台」——也是「阶段」。"
+ },
+ "stain": {
+  "t": "Calthemite flowstone on concrete - Iron Stained.jpg",
+  "u": "",
+  "c": "墙上的锈黄渗渍：stain 是「渗进去的污迹」——也作动词「染污、玷污」。"
+ },
+ "specimen": {
+  "t": "Naturalis Biodiversity Center - Solanum lycopersicum var. ly",
+  "u": "",
+  "c": "植物标本：specimen 是「取样、标本」——血液、岩石、植物都用它。"
  }
 };

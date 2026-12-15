@@ -6216,5 +6216,987 @@ window.DETAILS = {
                "sophisticated 只能形容机器"], a: 0, kind: "辨析",
         why: "a complex problem 是「复杂的问题」（可能很麻烦）；sophisticated equipment 是「精密设备」（先进、精良）。B 反了；C 错；D 错，sophisticated tastes、sophisticated argument 都常见。" }
     ]
+  },
+  "sound": {
+    core: "<strong>耳朵听到的</strong>——声音；也可作系动词「听起来」，形容词「健全的、合理的」。",
+    use: [
+      "系动词：<b>sound + 形容词</b>（It sounds good. 不能说 sounds well）。",
+      "<b>safe and sound</b>：安然无恙（sound = 完好的）；<b>sound asleep</b>：酣睡。",
+      "形容词「合理的」：<b>a sound argument / a sound mind</b>。"
+    ],
+    colloc: [
+      ["sound like", "听起来像"],
+      ["safe and sound", "安然无恙"],
+      ["a sound argument", "合理的论点"],
+      ["sound asleep", "熟睡"]
+    ],
+    collocNote: "sound 有四个身份：名词「声音」、系动词「听起来」、形容词「健全/合理」、副词「酣睡」（sound asleep）。靠搭配和位置分辨，不能一律译「声音」。",
+    confuse: [
+      { w: "noise", diff: "noise 是「噪音」，刺耳、不想听的声音；sound 中性，任何被听到的声音。" },
+      { w: "voice", diff: "voice 是「人声、嗓音」（in a loud voice）；sound 是声音的总称。" }
+    ],
+    quiz: [
+      { q: "His plan sounds <code>______</code> to me.",
+        opts: ["reasonable", "reasonably", "reason", "reasonableness"], a: 0, kind: "语法",
+        why: "sound 是系动词，后面接形容词 <b>reasonable</b> 作表语。reasonably 是副词；reason 是名词；reasonableness 是名词。同类的 look、feel、taste、smell 后都接形容词。" },
+      { q: "sound 与 noise 的差别是：",
+        opts: ["sound 是声音的总称，中性；noise 是刺耳的噪音",
+               "noise 是声音总称",
+               "两者完全同义",
+               "sound 只能用于音乐"], a: 0, kind: "辨析",
+        why: "Sound travels faster in water 是「声音在水中传得快」；The engine makes a strange noise 是「发动机有怪响」。B 反了；C 错；D 错，sound 也指语音、象征义（safe and sound）。" }
+    ]
+  },
+
+  "source": {
+    core: "<strong>水的源头</strong>——来源、出处、消息人士。",
+    use: [
+      "<b>the source of</b>：…的来源（the source of the river / of income）。",
+      "<b>a source of income / information</b>：收入来源、信息来源。",
+      "<b>sources say…</b>：消息人士称——新闻报道常用。"
+    ],
+    colloc: [
+      ["the source of", "……的来源"],
+      ["a source of income", "收入来源"],
+      ["reliable sources", "可靠的消息源"],
+      ["renewable energy sources", "可再生能源"]
+    ],
+    collocNote: "source 与 resource 别混：source 是「从哪来」（the source of the river / a source of income），resource 是「能拿来用的东西」（natural resources）。一个指出处，一个指可用物。",
+    confuse: [
+      { w: "origin", diff: "origin 是「起源」，多指人种、语言、事物的起点（the origin of the species）；source 更常指具体来源、消息源。" },
+      { w: "resource", diff: "resource 是「资源」（可被利用的东西）；source 是「来源、出处」。" }
+    ],
+    quiz: [
+      { q: "Tourism is an important source <code>______</code> income for the region.",
+        opts: ["of", "for", "in", "to"], a: 0, kind: "搭配",
+        why: "「…的来源」固定用 <b>the / a source of sth</b>。for 会读成「为…提供」，但 source 与 of 搭配才是标准；in、to 都不构成这个结构。" },
+      { q: "source 与 resource 的差别是：",
+        opts: ["source 是来源、出处；resource 是可被利用的资源",
+               "resource 是来源",
+               "两者完全同义",
+               "source 只能用于水"], a: 0, kind: "辨析",
+        why: "the source of the Nile 是「尼罗河的源头」；natural resources 是「自然资源」。B 反了；C 错；D 错，source 也指消息源、收入来源。" }
+    ]
+  },
+
+  "space": {
+    core: "<strong>空的地方</strong>——空间、太空。",
+    use: [
+      "不可数「空间/太空」：<b>outer space</b>（太空）；<b>in space</b>（在太空中）。",
+      "可数「一个空位」：<b>a parking space</b>（车位）；<b>two spaces</b>。",
+      "作动词：<b>space out the visits</b>（把访问间隔开）。"
+    ],
+    colloc: [
+      ["outer space", "外太空"],
+      ["a parking space", "停车位"],
+      ["space out", "隔开、拉开距离"],
+      ["the space between", "……之间的空隙"]
+    ],
+    collocNote: "space 作「空间/太空」一般不可数（in space / no space），作「一个空位」可数（a parking space / two spaces）。看有没有 a、有没有复数就知道指哪种。",
+    confuse: [
+      { w: "room", diff: "room 作「空间」不可数，常指「余量」（There's room for improvement）；space 更强调面积、容积或宇宙空间。" },
+      { w: "area", diff: "area 是「区域、面积」（a rural area / 50 square metres in area）；space 是「空处、太空」。" }
+    ],
+    quiz: [
+      { q: "There are only two parking <code>______</code> left in front of the building.",
+        opts: ["spaces", "space", "spacial", "spacing"], a: 0, kind: "语法",
+        why: "「停车位」是可数的 <b>a parking space</b>，两个用复数 <b>spaces</b>。space 单数不可数，不能与 two 连用；spacial 是形容词（空间的）；spacing 是「间隔」。" },
+      { q: "space 与 room 的差别是：",
+        opts: ["space 泛指空间、太空或空位；room 作空间时多指余量，不可数",
+               "room 指宇宙空间",
+               "两者完全同义",
+               "space 不可数"], a: 0, kind: "辨析",
+        why: "in outer space 是「在太空」；There's no room for doubt 是「没有怀疑的余地」。B 反了；C 错；D 错，space 也可数（a parking space）。" }
+    ]
+  },
+
+  "spare": {
+    core: "<strong>留出来不用</strong>——备用的；动词是「抽出、省得」。",
+    use: [
+      "<b>a spare key / tyre</b>：备用钥匙、备胎。",
+      "<b>spare time</b>：空闲时间；<b>spare sb sth</b>：为某人抽出（Can you spare me a minute?）。",
+      "<b>spare sb the trouble</b>：免得某人麻烦；<b>no expense spared</b>：不惜工本。"
+    ],
+    colloc: [
+      ["a spare key", "备用钥匙"],
+      ["spare time", "空闲时间"],
+      ["spare me a minute", "给我一分钟"],
+      ["spare sb the trouble", "免得某人麻烦"]
+    ],
+    collocNote: "spare 的核心是「留着不用」：spare key 是备用的钥匙；spare me the details 是「细节免了」；而 spare time 是「空闲时间」（不用工作的时间）。三种都从「空出来」来。",
+    confuse: [
+      { w: "extra", diff: "extra 是「额外的」，中性（extra charge 额外收费）；spare 强调「留作备用的」。" },
+      { w: "reserve", diff: "reserve 是「预订、保留」（reserve a table）；spare 是形容词「备用的」或动词「抽出」。" }
+    ],
+    quiz: [
+      { q: "Could you <code>______</code> me a few minutes to discuss the plan?",
+        opts: ["spare", "save", "spend", "keep"], a: 0, kind: "语义",
+        why: "「给我抽出几分钟」用 <b>spare sb some time</b>。save 是「节省/救」；spend 是「花掉」（主语要花钱的人）；keep 是「保留」，不与 me a few minutes 搭配出「抽出」。" },
+      { q: "spare 与 extra 的差别是：",
+        opts: ["spare 强调留作备用；extra 是额外的、中性的",
+               "extra 强调备用",
+               "两者完全同义",
+               "spare 只能形容钥匙"], a: 0, kind: "辨析",
+        why: "a spare key 是「后备钥匙」（平时不用）；an extra charge 是「额外收费」（多出来的）。B 反了；C 错；D 错，spare time、spare tyre、spare room 都常用。" }
+    ]
+  },
+
+  "spark": {
+    core: "<strong>一点火星</strong>——火花；动词是「引发」。",
+    use: [
+      "<b>a spark</b>：一点火星；<b>a spark of hope</b>：一线希望。",
+      "<b>spark a debate / interest</b>：引发争论/兴趣。",
+      "<b>spark off</b>：点燃、激起（spark off a protest）。"
+    ],
+    colloc: [
+      ["a spark of hope", "一线希望"],
+      ["spark a debate", "引发争论"],
+      ["spark off", "激起"],
+      ["sparks fly", "火星四溅（也指激烈争吵）"]
+    ],
+    collocNote: "spark 与 fire 不同：fire 是「火」本身，spark 是「一点火星」——所以引申为「引发」（spark a debate），小火星点起大火。",
+    confuse: [
+      { w: "flame", diff: "flame 是「火焰」，可见且持续燃烧；spark 是瞬间迸出的火星。" },
+      { w: "flash", diff: "flash 是「闪光」，一瞬间的光（a flash of lightning）；spark 是飞溅的小火星。" }
+    ],
+    quiz: [
+      { q: "The controversial remark sparked <code>______</code> a heated nationwide debate.",
+        opts: ["off", "out", "up", "in"], a: 0, kind: "搭配",
+        why: "「激起、引爆」用 <b>spark off sth</b>。spark out、spark up 都不是这个意思；spark in 不成短语——这一题的介词是固定搭配。" },
+      { q: "spark 与 fire 的差别是：",
+        opts: ["spark 是一点火星，常引申为「引发」；fire 是火本身",
+               "fire 是一点火星",
+               "两者完全同义",
+               "spark 只能用于汽车"], a: 0, kind: "辨析",
+        why: "The remark sparked a debate 是「这番话引发了争论」（一点火星）；The fire spread quickly 是「火势蔓延」。B 反了；C 错；D 错，spark 也用于 hope、interest。" }
+    ]
+  },
+
+  "speak": {
+    core: "<strong>开口说话</strong>——发言；比 talk 更强调「发出话语」。",
+    use: [
+      "<b>speak to / with sb</b>：与某人交谈（to 偏单向，with 偏双向）。",
+      "<b>speak up</b>：大声说、直言；<b>speak out against</b>：公开反对。",
+      "<b>speak English</b>：说英语（直接接语言）；<b>speak on / about sth</b>：就…发言。"
+    ],
+    colloc: [
+      ["speak to", "对……说"],
+      ["speak up", "大声说／直言"],
+      ["speak out against", "公开反对"],
+      ["speak fluent English", "说流利的英语"]
+    ],
+    collocNote: "speak 后直接接语言（speak English），不与语言加 in（in English 是状语：It's written in English）。talk 是「与人交谈」，speak 是「说」这个动作，更正式。",
+    confuse: [
+      { w: "talk", diff: "talk 是「交谈」，偏双向、口语（talk with friends）；speak 更正式，可指单向发言。" },
+      { w: "say", diff: "say 强调「所说的内容」（say hello），常带直接引语；speak 强调「说」这个动作或语言能力。" }
+    ],
+    quiz: [
+      { q: "She speaks English fluently, but she never <code>______</code> up in meetings.",
+        opts: ["speaks", "spoke", "speaking", "spoked"], a: 0, kind: "语法",
+        why: "主语 she 第三人称单数，与前面的 speaks 平行，用 <b>speaks</b>。spoke 是过去式，与一般现在时的人设描述不合（never 不改变时态）；speaking 缺助动词；spoked 不是这个词的形态（spoke 的过去式就是 spoke）。" },
+      { q: "speak 与 talk 的差别是：",
+        opts: ["speak 更正式，可指单向发言；talk 偏双向、口语交谈",
+               "talk 更正式",
+               "两者完全同义",
+               "speak 不能接语言"], a: 0, kind: "辨析",
+        why: "speak English / speak at the conference 都偏正式；talk with a friend 是聊天。B 反了；C 错；D 错，speak 后正可直接跟语言。" }
+    ]
+  },
+
+  "special": {
+    core: "<strong>特意对待的</strong>——特别的、专门的。",
+    use: [
+      "<b>a special occasion / offer</b>：特别场合、特价。",
+      "「专门的」：<b>special equipment / special training</b>。",
+      "<b>nothing special</b>：没什么特别；派生 <b>specialize in</b>：专攻。"
+    ],
+    colloc: [
+      ["a special occasion", "特别的场合"],
+      ["a special offer", "特价优惠"],
+      ["special training", "专门培训"],
+      ["nothing special", "没什么特别"]
+    ],
+    collocNote: "special 与 particular 不同：special 是「特别的、专门安排的」（a special day），particular 是「特定的、某一个」（a particular day）。「今天很特别」→ special；「某一天」→ a particular day。",
+    confuse: [
+      { w: "particular", diff: "particular 是「特定的」，从许多里挑出某一个（in this particular case）；special 是「特别的」，与普通不同。" },
+      { w: "specific", diff: "specific 是「具体明确的」（specific details）；special 是「特别的」。两词都有「专门」义，但 specific 与 general 相对。" }
+    ],
+    quiz: [
+      { q: "Is there anything <code>______</code> about today's menu?",
+        opts: ["special", "particular", "especial", "specially"], a: 0, kind: "搭配",
+        why: "「没什么特别 / 有什么特别」的固定说法是 <b>anything special / nothing special</b>。particular 通常与 in this particular… 搭配，不与 anything 连用表「特别」；especial 现代英语基本不用；specially 是副词。" },
+      { q: "special 与 particular 的差别是：",
+        opts: ["special 是特别的、专门安排的；particular 是特定的某一个",
+               "particular 是特别的",
+               "两者完全同义",
+               "special 只能修饰日子"], a: 0, kind: "辨析",
+        why: "a special day 是「特别的一天」；on that particular day 是「就在那一天」（特定的）。B 反了；C 错；D 错，special offer、special training 都常用。" }
+    ]
+  },
+
+  "species": {
+    core: "<strong>生物的一类</strong>——物种。单复数同形。",
+    use: [
+      "<b>a species / many species</b>：单复数同形（two species，不能说 specieses）。",
+      "<b>species of</b>：…的物种（a rare species of bird）。",
+      "<b>the human species</b>：人类（整体）。"
+    ],
+    colloc: [
+      ["a species of", "一种……"],
+      ["an endangered species", "濒危物种"],
+      ["many species", "许多物种"],
+      ["the human species", "人类"]
+    ],
+    collocNote: "species 单复数同形：one species / two species，不能说 specieses。谓语看限定词：This species is… / These species are…。",
+    confuse: [
+      { w: "kind", diff: "kind 是「种类」，最口语（a kind of fruit）；species 是生物学的「物种」，只用于动植物。" },
+      { w: "breed", diff: "breed 是「品种」，多指家畜、狗、猫等人工培育的。" }
+    ],
+    quiz: [
+      { q: "Many <code>______</code> are threatened by habitat loss.",
+        opts: ["species", "specieses", "specie", "a species"], a: 0, kind: "语法",
+        why: "species 单复数同形，many 后直接跟 <b>species</b>。specieses 是错误复数；specie 是「硬币」义且极少用；a species 与 many 数量冲突。" },
+      { q: "species 与 kind 的差别是：",
+        opts: ["species 是生物学的物种，单复数同形；kind 是口语的种类",
+               "kind 只用于动物",
+               "两者完全同义",
+               "species 可加 s 变复数"], a: 0, kind: "辨析",
+        why: "a species of bird 是「一种鸟」；a kind of fruit 是「一种水果」。B 错，kind 也用于人、事物；C 错；D 错，species 无复数形式。" }
+    ]
+  },
+  "specific": {
+    core: "<strong>明确指出来的</strong>——具体的、特定的。",
+    use: [
+      "<b>a specific example</b>：具体的例子（与 general 相对）。",
+      "<b>be specific about</b>：对…说得具体（Be specific about the time）。",
+      "<b>specific to</b>：为…特有的（a disease specific to the region）。"
+    ],
+    colloc: [
+      ["a specific example", "具体例子"],
+      ["be specific about", "对……作具体说明"],
+      ["specific to", "为……所特有"],
+      ["for specific purposes", "用于特定目的"]
+    ],
+    collocNote: "specific 与 special 不同：specific 是「具体明确的」（a specific example），与 general 相对；special 是「特别的、与众不同的」。",
+    confuse: [
+      { w: "general", diff: "general 是「一般的、笼统的」（a general idea），是 specific 的反义；specific 要的是细节明确。" },
+      { w: "particular", diff: "particular 是「特定的、某一个」（in this particular case），偏挑选；specific 偏明确具体。" }
+    ],
+    quiz: [
+      { q: "Could you be more <code>______</code> about what you want?",
+        opts: ["specific", "special", "speculative", "species"], a: 0, kind: "辨析",
+        why: "「说得更具体、更明确」用 <b>be specific about sth</b>。special 是「特别的」，与「要细节」无关；speculative 是「推测的」；species 是名词「物种」。" },
+      { q: "specific 与 special 的差别是：",
+        opts: ["specific 是具体明确的，与 general 相对；special 是特别的",
+               "special 是具体明确的",
+               "两者完全同义",
+               "specific 只能用于科学"], a: 0, kind: "辨析",
+        why: "Give me a specific example 是「给个具体例子」；It's a special day 是「特别的一天」。B 反了；C 错；D 错，specific 也用于要求、目的、地点。" }
+    ]
+  },
+
+  "specimen": {
+    core: "<strong>取出来给人看的一样东西</strong>——标本、样品。",
+    use: [
+      "<b>a specimen of</b>：…的标本（specimens of rare plants）。",
+      "<b>a blood / urine specimen</b>：血样、尿样。",
+      "也指「（某类人的）一个典型」：<b>a fine specimen of a man</b>。"
+    ],
+    colloc: [
+      ["a specimen of", "……的标本"],
+      ["a blood specimen", "血样"],
+      ["a rock specimen", "岩石标本"],
+      ["a fine specimen", "一个典型"]
+    ],
+    collocNote: "specimen 与 sample 不同：specimen 是「留作展示或检验的单件」（植物标本、地质标本、血样），sample 是「从整体取出供分析的小样」（a sample of 500 people）。展示与统计取样是两种用途。",
+    confuse: [
+      { w: "sample", diff: "sample 偏统计、市场抽样（a random sample）；specimen 偏自然史、医学的实体标本。" },
+      { w: "example", diff: "example 是「例子」，用来说明观点；specimen 是「实物样本」。" }
+    ],
+    quiz: [
+      { q: "The museum holds a collection of plant <code>______</code> from the 19th century.",
+        opts: ["specimens", "samples", "species", "specimen"], a: 0, kind: "搭配",
+        why: "博物馆收藏的植物「标本」用 <b>specimens</b>（复数）。samples 偏抽样分析用的小样；species 是「物种」；specimen 单数与 a collection of 的复数语义不合。" },
+      { q: "specimen 与 sample 的差别是：",
+        opts: ["specimen 是展示或检验用的实物标本；sample 是从整体取出的分析小样",
+               "sample 是博物馆标本",
+               "两者完全同义",
+               "specimen 只能用于血液"], a: 0, kind: "辨析",
+        why: "a butterfly specimen 是「蝴蝶标本」（放在展柜里）；a sample of 500 adults 是「500 人的抽样」（做统计）。B 反了；C 错；D 错，specimen 也指植物、岩石。" }
+    ]
+  },
+
+  "spectacle": {
+    core: "<strong>眼前的大场面</strong>——壮观的景象；复数 spectacles 还可指眼镜。",
+    use: [
+      "<b>a spectacle</b>：壮观的场面（可数）。",
+      "<b>make a spectacle of oneself</b>：出丑、闹笑话。",
+      "<b>spectacles</b>（复数）：眼镜（英式旧）；<b>spectacular</b>：壮观的。"
+    ],
+    colloc: [
+      ["a grand spectacle", "盛大的场面"],
+      ["make a spectacle of oneself", "出丑"],
+      ["a pair of spectacles", "一副眼镜"],
+      ["a spectacular view", "壮丽的景色"]
+    ],
+    collocNote: "spectacle（可数，壮观的场面）、spectacles（复数，眼镜）、spectacular（形容词，壮观的）三个词同源：词根 spec- 是「看」，看出来的「大场面」还是那副「眼镜」靠单复数分。",
+    confuse: [
+      { w: "view", diff: "view 是视野、风景或看法（in my view）；spectacle 偏「壮观的场面」，带戏剧性。" },
+      { w: "sight", diff: "sight 是看见的动作或景象（catch sight of）；spectacle 更强调「值得围观的大场面」。" }
+    ],
+    quiz: [
+      { q: "The opening ceremony was a magnificent <code>______</code>.",
+        opts: ["spectacle", "spectator", "spectacles", "spectacular"], a: 0, kind: "搭配",
+        why: "「壮观的场面」用可数名词 <b>a spectacle</b>。spectator 是「观众」（人）；spectacles 是「眼镜」；spectacular 是形容词，不能受 a magnificent 修饰作名词。" },
+      { q: "spectacle 与 sight 的差别是：",
+        opts: ["spectacle 指壮观的大场面；sight 指看见的动作或一般景象",
+               "sight 指眼镜",
+               "两者完全同义",
+               "spectacle 只能作动词"], a: 0, kind: "辨析",
+        why: "Fireworks over the harbour are a spectacle 是「港口烟花是壮观场面」；I caught sight of her 是「我看到她了」。B 错，眼镜是 spectacles；C 错；D 错，spectacle 是名词。" }
+    ]
+  },
+
+  "speech": {
+    core: "<strong>说出来的成品</strong>——演说；也是「言语能力」。",
+    use: [
+      "<b>make / deliver a speech</b>：发表演讲。",
+      "<b>a speech on / about sth</b>：关于…的演说。",
+      "<b>freedom of speech</b>：言论自由；<b>loss of speech</b>：失语。"
+    ],
+    colloc: [
+      ["make a speech", "发表演讲"],
+      ["an acceptance speech", "获奖感言"],
+      ["freedom of speech", "言论自由"],
+      ["a speech on", "关于……的演说"]
+    ],
+    collocNote: "speech 与 talk 不同：speech 是「准备好的正式演说」（deliver a speech），talk 是「讲话、讲座」更随意（give a talk）；speak 是动词。",
+    confuse: [
+      { w: "talk", diff: "talk 是讲话、讲座，相对随意（give a talk on history）；speech 更正式、有讲稿。" },
+      { w: "lecture", diff: "lecture 是大学讲课或专题演讲，偏学术（attend a lecture）；speech 不限场合。" }
+    ],
+    quiz: [
+      { q: "The minister delivered a short <code>______</code> at the ceremony.",
+        opts: ["speech", "speak", "speaking", "speeching"], a: 0, kind: "搭配",
+        why: "「发表（一篇）演讲」用 <b>deliver / make a speech</b>，speech 是名词。speak 是动词；speaking 是动名词；speeching 不是词。" },
+      { q: "speech 与 talk 的差别是：",
+        opts: ["speech 是有讲稿的正式演说；talk 是较随意的讲话或讲座",
+               "talk 更正式",
+               "两者完全同义",
+               "speech 不能作名词"], a: 0, kind: "辨析",
+        why: "an acceptance speech 是「获奖感言」（正式、有准备）；give a talk to students 是「给学生讲一讲」（偏交流）。B 反了；C 错；D 错，speech 就是名词。" }
+    ]
+  },
+
+  "speed": {
+    core: "<strong>有多快</strong>——速度。",
+    use: [
+      "<b>at a speed of</b>：以…速度；<b>at full speed</b>：全速。",
+      "<b>speed up / slow down</b>：加速／减速。",
+      "作动词：<b>speed up</b>（加速）、<b>speed off</b>（疾驰离开）。"
+    ],
+    colloc: [
+      ["at a speed of", "以……速度"],
+      ["at high speed", "高速地"],
+      ["speed up", "加速"],
+      ["a speed limit", "限速"]
+    ],
+    collocNote: "speed 作动词是「加速」（speed up），作名词是「速度」；at a speed of 120 km/h 是固定结构（at 不能换成 in）。speed of light 是光速。",
+    confuse: [
+      { w: "rate", diff: "rate 是「比率」（birth rate / interest rate），按单位时间算的比例；speed 是「速度」。" },
+      { w: "pace", diff: "pace 是「步伐、节奏」（a slow pace of life）；speed 偏物理速度。" }
+    ],
+    quiz: [
+      { q: "The car was travelling <code>______</code> a speed of 120 kilometres per hour.",
+        opts: ["at", "in", "on", "with"], a: 0, kind: "搭配",
+        why: "「以…速度」固定用 <b>at a speed of</b>，介词 at 不能换。in、on、with 都不能与 speed 组成这个结构——与 at a rate of 同构。" },
+      { q: "speed 与 rate 的差别是：",
+        opts: ["speed 是速度（快慢）；rate 是比率（单位时间的比例）",
+               "rate 是速度",
+               "两者完全同义",
+               "speed 只能用于汽车"], a: 0, kind: "辨析",
+        why: "at a speed of 60 km/h 是「时速 60 公里」；the birth rate 是「出生率」。B 反了；C 错；D 错，speed of sound、reading speed 都常用。" }
+    ]
+  },
+
+  "spell": {
+    core: "<strong>认字母拼出词</strong>——拼写；也可指「一段时间、咒语」。",
+    use: [
+      "<b>spell a word</b>：拼一个词；<b>spell out</b>：拼出来、说清楚。",
+      "<b>a spell of</b>：一阵（a spell of bad weather）。",
+      "<b>under a spell</b>：着迷、被施了魔法。"
+    ],
+    colloc: [
+      ["spell a word", "拼单词"],
+      ["spell out", "拼出／讲清楚"],
+      ["a spell of", "一阵……"],
+      ["under a spell", "着迷"]
+    ],
+    collocNote: "spell 三义：拼写（spell a word）、一段时间（a spell of bad weather）、咒语（under a spell）。过去式拼写用 spelled / spelt，「一段时间」也可数（a short spell）。",
+    confuse: [
+      { w: "write", diff: "write 是「写」，不管拼法；spell 专指「按顺序说出/写出字母」。" },
+      { w: "pronounce", diff: "pronounce 是「发音」；spell 是「拼写」，两者分别是读音与字母。" }
+    ],
+    quiz: [
+      { q: "Could you <code>______</code> your name for me, please?",
+        opts: ["spell", "spelling", "spelled", "spells"], a: 0, kind: "语法",
+        why: "Could you 后接动词原形 <b>spell</b>。spelling 是动名词/名词；spelled 是过去式/分词；spells 是第三人称单数，都不能接在 could you 后面。" },
+      { q: "spell 在 a spell of bad weather 里的意思是：",
+        opts: ["一阵（持续的一段时间）", "拼写", "咒语", "魔力"], a: 0, kind: "语义",
+        why: "a spell of bad weather 是「一阵坏天气」——「一阵持续的时间」。拼写义（spell a word）和咒语义（under a spell）同样存在，靠搭配判断：a spell of + 天气/ illness 是「一阵」。" }
+    ]
+  },
+
+  "spend": {
+    core: "<strong>花掉</strong>——钱和时间都能花。主语必须是人或机构。",
+    use: [
+      "<b>spend money / time on sth</b>：在…上花钱/时间。",
+      "<b>spend time (in) doing sth</b>：花时间做某事（doing 不能换成 to do）。",
+      "<b>spend a fortune</b>：花一大笔钱。"
+    ],
+    colloc: [
+      ["spend money on", "在……上花钱"],
+      ["spend time doing", "花时间做"],
+      ["spend a fortune", "花大钱"],
+      ["spend the night", "过夜"]
+    ],
+    collocNote: "spend 后接动名词（spend time doing）——不能接 to do；主语必须是人（I spent two hours reading），物不能 spend 时间（It took two hours 才是物作主语）。",
+    confuse: [
+      { w: "cost", diff: "cost 的物作主语（It cost me ten dollars），指「花费某人多少钱」；spend 是人作主语。" },
+      { w: "take", diff: "take 也用于物作主语 + 时间（It took me an hour to finish），后接不定式；spend 接 doing。" }
+    ],
+    quiz: [
+      { q: "She spends two hours <code>______</code> the piano every day.",
+        opts: ["practising", "to practise", "practise", "practised"], a: 0, kind: "语法",
+        why: "<b>spend time doing sth</b> 用动名词，选 practising。to practise 不对，spend 不接不定式；practise 是原形，缺介词/形式标记；practised 是过去式/分词。" },
+      { q: "spend 与 cost 的差别是：",
+        opts: ["spend 以人作主语；cost 以物作主语，指花某人多少钱",
+               "cost 以人作主语",
+               "两者完全同义",
+               "spend 只能指钱"], a: 0, kind: "辨析",
+        why: "I spent 20 dollars on a book 是人作主语；The book cost me 20 dollars 是物作主语。B 反了；C 错；D 错，spend 也指时间（spend time）。" }
+    ]
+  },
+
+  "sphere": {
+    core: "<strong>一个球</strong>——球体；也指「领域、范围」。",
+    use: [
+      "<b>a sphere</b>：球体；<b>in the sphere of</b>：在…领域。",
+      "<b>sphere of influence</b>：势力范围；<b>the public sphere</b>：公共领域。",
+      "社会圈层：<b>the domestic sphere</b>（家庭领域）。"
+    ],
+    colloc: [
+      ["sphere of influence", "势力范围"],
+      ["the public sphere", "公共领域"],
+      ["in the sphere of", "在……领域"],
+      ["a social sphere", "社会圈层"]
+    ],
+    collocNote: "sphere 与 circle 不同：sphere 是立体球（3D），circle 是平面圆（2D）；抽象用法 sphere 指「势力或活动的范围」（sphere of influence），circle 指「圈子、社交圈」（a wide circle of friends）。",
+    confuse: [
+      { w: "globe", diff: "globe 是「地球仪、地球」（the globe）；sphere 是任何球体或抽象范围。" },
+      { w: "ball", diff: "ball 是具体的「球」（a tennis ball）；sphere 更学术，也指抽象领域。" }
+    ],
+    quiz: [
+      { q: "The two countries agreed to respect each other's sphere <code>______</code> influence.",
+        opts: ["of", "in", "for", "on"], a: 0, kind: "搭配",
+        why: "固定说法 <b>sphere of influence</b>（势力范围），of 不能换。in、for、on 都不能与 sphere 组成这个短语——这是一个固定名词词组。" },
+      { q: "sphere 与 circle 的差别是：",
+        opts: ["sphere 是立体球体或抽象领域；circle 是平面圆或社交圈",
+               "circle 是立体球体",
+               "两者完全同义",
+               "sphere 只能指几何"], a: 0, kind: "辨析",
+        why: "the sphere of the earth 是「地球的球体」；a circle of friends 是「朋友圈」。B 反了；C 错；D 错，the public sphere 是抽象用法。" }
+    ]
+  },
+  "spill": {
+    core: "<strong>洒出来</strong>——液体溢出、泄漏。",
+    use: [
+      "及物：<b>spill the milk / water</b>（洒出牛奶、水）；不及物：<b>The water spilled.</b>",
+      "<b>spill over</b>：溢出、波及（The conflict spilled over into neighbouring countries）。",
+      "<b>an oil spill</b>：漏油（名词）；<b>spill the beans</b>：泄密（习语）。"
+    ],
+    colloc: [
+      ["spill the milk", "洒出牛奶"],
+      ["spill over", "溢出／波及"],
+      ["an oil spill", "漏油事件"],
+      ["spill the beans", "泄密"]
+    ],
+    collocNote: "spill 的过去式与过去分词是 spilled 或 spilt。spill over 是「溢出到别处」（也指冲突蔓延到他国）；spill the beans 是「说漏嘴」，不能按字面译。",
+    confuse: [
+      { w: "pour", diff: "pour 是「倒」，有意、可控地让液体流下；spill 是「不小心洒出」。" },
+      { w: "leak", diff: "leak 是「渗漏」，从小孔慢慢漏（the roof leaks）；spill 是大量洒出或溢出。" }
+    ],
+    quiz: [
+      { q: "The conflict spilled <code>______</code> into the neighbouring countries.",
+        opts: ["over", "out", "off", "in"], a: 0, kind: "搭配",
+        why: "「溢出、波及」用 <b>spill over into</b>。spill out 是「倒出来」（实物）；spill off 不成短语；spill in 也不构成这个意思。" },
+      { q: "spill 与 pour 的差别是：",
+        opts: ["spill 是不小心洒出；pour 是有意、可控地倒",
+               "pour 是意外洒出",
+               "两者完全同义",
+               "spill 只能用于油"], a: 0, kind: "辨析",
+        why: "I spilled my coffee 是「把咖啡洒了」；She poured the tea 是「她把茶倒上」。B 反了；C 错；D 错，spill water、spill the beans 都常用。" }
+    ]
+  },
+
+  "spin": {
+    core: "<strong>转圈</strong>——旋转；也可指「编故事」。",
+    use: [
+      "及物/不及物：<b>spin a wheel</b>（转轮子）；<b>The earth spins.</b>",
+      "<b>spin a story / a tale</b>：编故事、编一套说法。",
+      "<b>spin out of control</b>：失去控制；<b>a spin doctor</b>：公关顾问。"
+    ],
+    colloc: [
+      ["spin around", "转身、旋转"],
+      ["spin a story", "编故事"],
+      ["spin out of control", "失控"],
+      ["a spin doctor", "公关顾问"]
+    ],
+    collocNote: "spin 的三态是 spin–spun–spun（过去式多作 spun）。spin a story 是「编出一套说法」（不是转故事）；spin out of control 是「失控打转」。",
+    confuse: [
+      { w: "rotate", diff: "rotate 是「绕轴旋转」，正式（The earth rotates on its axis）；spin 更口语，转得快。" },
+      { w: "turn", diff: "turn 是「转、转向」，最通用（turn left / turn the page）；spin 是快速转圈。" }
+    ],
+    quiz: [
+      { q: "The car spun <code>______</code> of control on the icy road.",
+        opts: ["out", "off", "away", "over"], a: 0, kind: "搭配",
+        why: "「失控」固定说 <b>spin out of control</b>。spill/spin 的 out of 表示「从控制中出去」；off、away、over 都不合这个短语。" },
+      { q: "spin 与 rotate 的差别是：",
+        opts: ["spin 转得快、口语；rotate 是绕轴旋转，正式",
+               "rotate 转得快",
+               "两者完全同义",
+               "spin 只能用于地球"], a: 0, kind: "辨析",
+        why: "The earth rotates on its axis 是「地球自转」；The dancer spun around 是「舞者转圈」。B 反了；C 错；D 错，spin a wheel、spin a story 都很常见。" }
+    ]
+  },
+
+  "spirit": {
+    core: "<strong>气</strong>——精神、士气；复数也可指「情绪、烈酒」。",
+    use: [
+      "<b>team / fighting spirit</b>：团队精神、斗志。",
+      "<b>in high / good spirits</b>：情绪好；<b>in low spirits</b>：消沉。",
+      "也指「鬼魂、灵魂」（the Holy Spirit 圣灵）。"
+    ],
+    colloc: [
+      ["team spirit", "团队精神"],
+      ["in high spirits", "情绪高涨"],
+      ["the spirit of", "……的精神"],
+      ["a kindred spirit", "意气相投的人"]
+    ],
+    collocNote: "spirit 单数是「精神、灵魂」（不可数），复数 spirits 是「情绪」或「烈酒」。in good spirits 是「情绪好」（不是「好精神」）；spirits 作烈酒时也是复数。",
+    confuse: [
+      { w: "soul", diff: "soul 是「灵魂」，偏宗教、个体；spirit 更宽，可指精神、士气、鬼魂。" },
+      { w: "mind", diff: "mind 是「心智、头脑」（keep in mind）；spirit 是「精神、心态」。" }
+    ],
+    quiz: [
+      { q: "The team showed great <code>______</code> in the second half.",
+        opts: ["spirit", "spirits", "spiritual", "spirited"], a: 0, kind: "语法",
+        why: "「斗志、精神」作不可数名词用单数 <b>spirit</b>（great spirit）。spirits 是「情绪、烈酒」；spiritual 是形容词；spirited 是形容词/分词。" },
+      { q: "spirit 与 soul 的差别是：",
+        opts: ["spirit 可指精神、士气、鬼魂；soul 偏灵魂（宗教、个体）",
+               "soul 是团队精神",
+               "两者完全同义",
+               "spirit 只能指烈酒"], a: 0, kind: "辨析",
+        why: "team spirit 是「团队精神」；the soul 是「灵魂」（宗教）。B 反了；C 错；D 错，spirit 最常义就是「精神」。" }
+    ]
+  },
+
+  "spite": {
+    core: "<strong>恶意</strong>——也可用于 in spite of = 尽管。",
+    use: [
+      "<b>in spite of</b>：尽管（介词短语，后接名词/动名词）。",
+      "<b>out of spite</b>：出于恶意。",
+      "不能接从句：<b>in spite of the fact that…</b>（加 the fact that 才可以）。"
+    ],
+    colloc: [
+      ["in spite of", "尽管"],
+      ["out of spite", "出于恶意"],
+      ["in spite of oneself", "不由自主地"],
+      ["despite", "尽管（介词）"]
+    ],
+    collocNote: "in spite of 后接名词或动名词，不接从句；要接从句用 although 或 in spite of the fact that。despite 与 in spite of 同义，但 despite 后不能加 of。",
+    confuse: [
+      { w: "despite", diff: "despite 是「尽管」，与 in spite of 同义但不能加 of（despite the rain）；in spite of 必须带 of。" },
+      { w: "although", diff: "although 是连词，后接从句（Although it rained…）；in spite of 是介词短语，后接名词。" }
+    ],
+    quiz: [
+      { q: "<code>______</code> spite of the heavy rain, the match went ahead.",
+        opts: ["In", "On", "At", "With"], a: 0, kind: "搭配",
+        why: "固定短语 <b>in spite of</b>（尽管），介词固定用 in。on、at、with 都不能与 spite 构成这个意思——这个短语要整块记。" },
+      { q: "in spite of 与 although 的用法差别是：",
+        opts: ["in spite of 接名词或动名词；although 接从句",
+               "although 接名词",
+               "两者用法完全相同",
+               "in spite of 只能接动词"], a: 0, kind: "语法",
+        why: "in spite of the rain 是介词短语；Although it rained 是连词接从句。B 反了；C 错；D 错，in spite of 后正是接名词或动名词，不接动词原形。" }
+    ]
+  },
+
+  "split": {
+    core: "<strong>劈开、裂开</strong>——分开、分摊。",
+    use: [
+      "<b>split the bill</b>：分摊账单；<b>split up</b>：分开、分手。",
+      "<b>split into</b>：分成（The group split into two）。",
+      "<b>a split second</b>：一刹那；<b>split the difference</b>：折中。"
+    ],
+    colloc: [
+      ["split the bill", "分摊账单"],
+      ["split up", "分手／拆开"],
+      ["split into", "分成"],
+      ["a split second", "一刹那"]
+    ],
+    collocNote: "split 的三态是 split–split–split（不是 splitted）。split up 是「分开/分手」（不及物），split sth 是「劈开」（及物）。",
+    confuse: [
+      { w: "tear", diff: "tear 是「撕」，偏软物（tear the paper）；split 是「劈开、裂开」，偏硬物或组织分裂。" },
+      { w: "divide", diff: "divide 是「划分」，按比例或规则切成几份；split 更强调「裂成两半或分开」。" }
+    ],
+    quiz: [
+      { q: "The class was split <code>______</code> four discussion groups.",
+        opts: ["into", "in", "to", "with"], a: 0, kind: "搭配",
+        why: "「分成几组」用 <b>split into</b>，into 引出划分的结果。in 表位置；to 表方向；with 表伴随，都不能表示「分成」。" },
+      { q: "split 的过去式和过去分词是：",
+        opts: ["split / split", "splitted / splitted", "split / splitted", "spat / spat"], a: 0, kind: "语法",
+        why: "split 是「AAA 型」动词，原形、过去式、过去分词同形：split–split–split。splitted 是错误形式（受规则动词影响的误写）；spat 是 spit（吐）的过去式，不是 split 的。同类还有 put、cut、hit。" }
+    ]
+  },
+
+  "spoil": {
+    core: "<strong>糟蹋</strong>——食物坏掉，孩子被宠坏，计划被搞砸。",
+    use: [
+      "<b>spoil the food</b>：食物变坏（The milk spoiled）；<b>spoil sb</b>：宠坏某人。",
+      "<b>spoil the fun / the surprise</b>：扫兴、破坏惊喜。",
+      "<b>be spoiled</b>：被宠坏（spoiled / spoilt）。"
+    ],
+    colloc: [
+      ["spoil the fun", "扫兴"],
+      ["spoil sb", "宠坏某人"],
+      ["spoiled food", "变质的食物"],
+      ["be spoiled rotten", "被惯坏了"]
+    ],
+    collocNote: "spoil 两义都含「糟蹋」：食物「变质」（The milk spoiled）、孩子「被宠坏」（a spoiled child）、计划「搞砸」（spoil the plan）。主语一换，译法一换。",
+    confuse: [
+      { w: "ruin", diff: "ruin 是「毁掉」（ruin one's career），程度更重，常指不可挽回；spoil 偏「坏了、扫兴」。" },
+      { w: "damage", diff: "damage 是「损坏」（可修）；spoil 指食物变质或事情被破坏。" }
+    ],
+    quiz: [
+      { q: "The milk <code>______</code> quickly if you leave it out of the fridge.",
+        opts: ["spoils", "spoil", "spoilt", "spoiling"], a: 0, kind: "语法",
+        why: "主语 the milk 是第三人称单数，一般现在时用 <b>spoils</b>。spoil 是原形（主语复数才用）；spoilt 是过去式/过去分词；spoiling 是现在分词，都不能单独作谓语。" },
+      { q: "spoil 与 ruin 的差别是：",
+        opts: ["spoil 偏食物变坏、扫兴；ruin 是毁掉，程度更重",
+               "ruin 偏食物变坏",
+               "两者完全同义",
+               "spoil 只能用于孩子"], a: 0, kind: "辨析",
+        why: "The milk spoiled 是「牛奶坏了」；The scandal ruined his career 是「丑闻毁了他的前程」。B 反了；C 错；D 错，spoil the surprise 也常用。" }
+    ]
+  },
+
+  "sponsor": {
+    core: "<strong>出钱支持</strong>——赞助商、赞助人；动词是「赞助、发起」。",
+    use: [
+      "<b>sponsor a team / an event</b>：赞助球队、活动。",
+      "<b>a sponsor of</b>：…的赞助商。",
+      "也指「发起人、提案人」（议会）：<b>the sponsor of the bill</b>。"
+    ],
+    colloc: [
+      ["sponsor a team", "赞助球队"],
+      ["a sponsor of", "……的赞助商"],
+      ["an event sponsor", "活动赞助商"],
+      ["corporate sponsor", "企业赞助商"]
+    ],
+    collocNote: "sponsor 与 donor 不同：donor 是「捐赠者」（多为善款、器官），sponsor 是「出钱换曝光」（商业赞助）或「发起人」。一个不求回报，一个求曝光。",
+    confuse: [
+      { w: "donor", diff: "donor 是「捐赠者」，多指慈善捐款、器官捐献；sponsor 是商业赞助或活动发起。" },
+      { w: "investor", diff: "investor 是「投资者」，求投资回报、股权；sponsor 求品牌曝光或支持。" }
+    ],
+    quiz: [
+      { q: "The marathon is sponsored <code>______</code> a local bank.",
+        opts: ["by", "with", "from", "on"], a: 0, kind: "搭配",
+        why: "被动语态「由…赞助」用 <b>be sponsored by</b>，by 引出赞助方。with、from、on 都不构成这个被动结构。" },
+      { q: "sponsor 与 donor 的差别是：",
+        opts: ["sponsor 是商业赞助或活动发起；donor 是捐赠者（善款、器官）",
+               "donor 是商业赞助",
+               "两者完全同义",
+               "sponsor 只能指钱"], a: 0, kind: "辨析",
+        why: "a sponsor of the football team 是「足球队赞助商」（换曝光）；a blood donor 是「献血者」（不图回报）。B 反了；C 错；D 错，sponsor 可指活动发起人。" }
+    ]
+  },
+
+  "spot": {
+    core: "<strong>一个点</strong>——斑点、地点；动词是「看见、发现」。",
+    use: [
+      "<b>a spot</b>：斑点、地点；<b>on the spot</b>：当场、立即。",
+      "动词：<b>spot sb / sth</b>（看见、认出：spot the difference）。",
+      "<b>a scenic spot</b>：景点；<b>a spot of</b>：一点（a spot of tea）。"
+    ],
+    colloc: [
+      ["on the spot", "当场"],
+      ["a scenic spot", "景点"],
+      ["spot the difference", "找不同"],
+      ["be spotted", "被发现"]
+    ],
+    collocNote: "spot 作动词是「发现、认出」（I spotted him in the crowd），不是「给…点斑点」。spot 作名词：「斑点」（可数）或「地点」（a quiet spot），两义都常见。",
+    confuse: [
+      { w: "notice", diff: "notice 是「注意到」，中性，可以不经意；spot 是「一眼发现、认出」，偏主动、快速。" },
+      { w: "place", diff: "place 是「地方」，最泛；spot 是「一个具体的地点、点」，更口语。" }
+    ],
+    quiz: [
+      { q: "I <code>______</code> him among the crowd at once.",
+        opts: ["spotted", "spot", "spotting", "spots"], a: 0, kind: "语法",
+        why: "叙述过去的事用过去式 <b>spotted</b>（双写 t）。spot 是原形；spotting 是现在分词；spots 是第三人称单数，与过去时态不合。" },
+      { q: "spot 与 notice 的差别是：",
+        opts: ["spot 是快速发现、认出；notice 是注意到，中性",
+               "notice 更强调一眼认出",
+               "两者完全同义",
+               "spot 只能用于斑点"], a: 0, kind: "辨析",
+        why: "The police spotted the stolen car 是「警方发现了赃车」（快、准）；I noticed a letter on the table 是「注意到桌上有封信」。B 反了；C 错；D 错，spot 作动词也常用。" }
+    ]
+  },
+  "spread": {
+    core: "<strong>铺开、伸开</strong>——传播、蔓延。",
+    use: [
+      "及物/不及物：<b>spread the map</b>（铺开地图）；<b>The news spread fast.</b>",
+      "<b>spread over / through</b>：遍布、传遍。",
+      "也指「涂抹」：<b>spread butter on bread</b>（把黄油涂在面包上）。"
+    ],
+    colloc: [
+      ["spread the news", "传播消息"],
+      ["spread over", "遍布"],
+      ["spread out", "铺开／散开"],
+      ["spread butter on", "把黄油涂在……上"]
+    ],
+    collocNote: "spread 的三态同形（spread–spread–spread）；作动词的「展开」（spread the map）、「涂抹」（spread butter）、「传播」（spread the news）都用一个词。",
+    confuse: [
+      { w: "expand", diff: "expand 是「扩大」，指尺寸、规模变大（expand the business）；spread 是「铺开、传开」。" },
+      { w: "distribute", diff: "distribute 是「分发」，把东西分给别人（distribute leaflets）；spread 是「铺开、扩散」。" }
+    ],
+    quiz: [
+      { q: "The news spread <code>______</code> the whole village within an hour.",
+        opts: ["through", "over", "into", "onto"], a: 0, kind: "搭配",
+        why: "「传遍某地」用 <b>spread through</b>（穿过各处），through 表示遍及。spread over 是「延伸到……上方」（铺开），spread into 是「蔓延进」，都不表「传遍」这个程度。" },
+      { q: "spread 与 expand 的差别是：",
+        opts: ["spread 是铺开、传播；expand 是扩大（尺寸、规模）",
+               "expand 是传播",
+               "两者完全同义",
+               "spread 只能用于地图"], a: 0, kind: "辨析",
+        why: "The fire spread quickly 是「火势蔓延」；The company expanded rapidly 是「公司迅速扩张」。B 反了；C 错；D 错，spread butter、spread the news 都常用。" }
+    ]
+  },
+
+  "spring": {
+    core: "<strong>春天</strong>——也是「泉水、弹簧、跳起」。",
+    use: [
+      "<b>in spring</b>：在春天（季节前不加 the）。",
+      "<b>a hot spring</b>：温泉；<b>spring up</b>：突然出现、涌现。",
+      "作动词：<b>spring out of bed</b>（一跃而起）；<b>spring from</b>：起源于。"
+    ],
+    colloc: [
+      ["in spring", "在春天"],
+      ["a hot spring", "温泉"],
+      ["spring up", "涌现"],
+      ["spring from", "起源于"]
+    ],
+    collocNote: "spring 的季节义无冠词（in spring），名词「泉」「弹簧」可数（a hot spring / a spring mattress），动词「跳跃」（spring up = 跳起、涌现）要靠搭配分辨。",
+    confuse: [
+      { w: "jump", diff: "jump 是「跳」，最通用（jump over the fence）；spring 是「弹跳、一跃」，更有力、更突然。" },
+      { w: "fountain", diff: "fountain 是「喷泉」，人工水池；spring 是「泉」，天然涌出的水。" }
+    ],
+    quiz: [
+      { q: "New businesses sprang <code>______</code> all over the city in the 1990s.",
+        opts: ["up", "out", "off", "in"], a: 0, kind: "搭配",
+        why: "「涌现、突然出现」用 <b>spring up</b>，spring 的过去式是 sprang。spring out 是「跳出来」，spring off 是「弹开」，都不表「批量涌现」。" },
+      { q: "spring 与 jump 的差别是：",
+        opts: ["spring 是一跃而起、有弹性；jump 是跳，最通用",
+               "jump 更有力",
+               "两者完全同义",
+               "spring 只能指季节"], a: 0, kind: "辨析",
+        why: "He sprang to his feet 是「他一跃而起」（带突然性）；The child jumped over the puddle 是「跳过水坑」。B 反了；C 错；D 错，spring 也指泉、弹簧。" }
+    ]
+  },
+
+  "square": {
+    core: "<strong>四条边等长的方形</strong>——正方形、广场；也指「平方」。",
+    use: [
+      "<b>a square</b>：正方形、广场（Times Square）。",
+      "<b>square metres</b>：平方米（面积）。",
+      "<b>fair and square</b>：光明正大；<b>square up to</b>：摆开架势面对。"
+    ],
+    colloc: [
+      ["a public square", "公共广场"],
+      ["square metres", "平方米"],
+      ["fair and square", "光明正大"],
+      ["square up to", "勇敢面对"]
+    ],
+    collocNote: "square 作「广场」是可数的公共场所（Trafalgar Square 特拉法加广场），作面积单位常写 square metres（平方米）。中文「广场」与「方形」同词，英文也同形，靠语境。",
+    confuse: [
+      { w: "plaza", diff: "plaza 是「广场」，多指商业区、建筑前的开阔地（a shopping plaza）；square 更常指城市广场。" },
+      { w: "block", diff: "block 是「街区」（美式），也指积木、方块；square 是几何方形或广场。" }
+    ],
+    quiz: [
+      { q: "The new office covers 2,000 <code>______</code> metres.",
+        opts: ["square", "squared", "squaring", "squarer"], a: 0, kind: "搭配",
+        why: "面积「平方米」固定说 <b>square metres</b>，square 作定语修饰 metres。squared 是「平方的」动词分词（2 squared is 4）；squaring、squarer 都不修饰 metres。" },
+      { q: "square 与 plaza 的差别是：",
+        opts: ["square 是城市广场或正方形；plaza 多指商业区、建筑前的开阔地",
+               "plaza 是正方形",
+               "两者完全同义",
+               "square 只能指面积"], a: 0, kind: "辨析",
+        why: "Trafalgar Square 是「特拉法加广场」；a shopping plaza 是「购物广场」（前有停车场、商铺）。B 反了；C 错；D 错，square 也指正方形、平方。" }
+    ]
+  },
+
+  "squeeze": {
+    core: "<strong>用力挤</strong>——挤出汁来、挤进去。",
+    use: [
+      "<b>squeeze the juice</b>：挤汁；<b>squeeze into</b>：挤进（squeeze into a crowded bus）。",
+      "也可指「紧缩」：<b>squeeze spending</b>（压缩开支）。",
+      "<b>a squeeze</b>：挤一下（give sb a squeeze）；<b>a tight squeeze</b>：挤得紧。"
+    ],
+    colloc: [
+      ["squeeze the juice", "挤汁"],
+      ["squeeze into", "挤进"],
+      ["squeeze out", "挤出／榨干"],
+      ["a tight squeeze", "很挤"]
+    ],
+    collocNote: "squeeze 与 press 不同：squeeze 是「用手挤、压出内容物」（squeeze an orange），press 是「按、压平」（press the button）。squeeze into 是「硬挤进」。",
+    confuse: [
+      { w: "press", diff: "press 是「按、压」（press the button / press clothes）；squeeze 是「挤出内容物」。" },
+      { w: "crush", diff: "crush 是「压碎、压扁」（crush the can）；squeeze 是「挤压出水/内容」。" }
+    ],
+    quiz: [
+      { q: "She managed to squeeze <code>______</code> the crowded bus just before the doors closed.",
+        opts: ["into", "in", "onto", "to"], a: 0, kind: "搭配",
+        why: "「挤进（某空间）」用 <b>squeeze into</b>，into 表进入内部。in 作介词要具体容器（squeeze in the box）但少用；onto 是到表面上；to 表方向，都不合。" },
+      { q: "squeeze 与 press 的差别是：",
+        opts: ["squeeze 是挤、压出内容物；press 是按、压平",
+               "press 是挤出内容物",
+               "两者完全同义",
+               "squeeze 只能用于橙子"], a: 0, kind: "辨析",
+        why: "She squeezed the lemon 是「挤柠檬汁」；Press the green button 是「按绿色按钮」。B 反了；C 错；D 错，squeeze into a bus、squeeze spending 都常用。" }
+    ]
+  },
+
+  "stable": {
+    core: "<strong>站得稳的</strong>——稳定的；名词是「马厩」。",
+    use: [
+      "<b>a stable economy / relationship</b>：稳定的经济、关系。",
+      "<b>remain / keep stable</b>：保持稳定。",
+      "名词 <b>a stable</b>：马厩（a horse stable）。"
+    ],
+    colloc: [
+      ["a stable relationship", "稳定的关系"],
+      ["remain stable", "保持稳定"],
+      ["a stable economy", "稳定的经济"],
+      ["a horse stable", "马厩"]
+    ],
+    collocNote: "stable 与 steady 不同：stable 是「不易变动、稳固」（stable prices），steady 是「匀速、有规律」（a steady increase），也可指人可靠。",
+    confuse: [
+      { w: "steady", diff: "steady 偏匀速、持续、可靠（a steady job / a steady pace）；stable 偏「稳固不变」。" },
+      { w: "firm", diff: "firm 是「坚固的、坚定的」（a firm decision）；stable 更系统，与 unstable 相对。" }
+    ],
+    quiz: [
+      { q: "Prices have remained <code>______</code> for the past six months.",
+        opts: ["stable", "stably", "stability", "stabilize"], a: 0, kind: "语法",
+        why: "remain 是系动词，后接形容词 <b>stable</b> 作表语。stably 是副词；stability 是名词；stabilize 是动词，都不能作 remain 的表语。" },
+      { q: "stable 与 steady 的差别是：",
+        opts: ["stable 是不易变动、稳固；steady 偏匀速、持续、可靠",
+               "steady 是不易变动",
+               "两者完全同义",
+               "stable 只能用于马厩"], a: 0, kind: "辨析",
+        why: "stable prices 是「价格稳定」（没有大波动）；a steady increase 是「稳步上升」（匀速）。B 反了；C 错；D 错，stable economy、stable relationship 都常用。" }
+    ]
+  },
+
+  "staff": {
+    core: "<strong>一根杖</strong>——全体职员（集合名词）。",
+    use: [
+      "<b>a staff</b>：全体职工（集合名词，英式谓语可单可复，美式多单数）。",
+      "复数「员工们」用 <b>members of staff</b>（不说 staffs）。",
+      "作动词：<b>be staffed by volunteers</b>（由志愿者充当工作人员）。"
+    ],
+    colloc: [
+      ["a member of staff", "一名员工"],
+      ["staff training", "员工培训"],
+      ["staff turnover", "人员流动率"],
+      ["be staffed by", "由……担任工作人员"]
+    ],
+    collocNote: "staff 是集合名词：说「两名员工」用 two members of staff 或 two staff members，不用 two staffs（staves 是「手杖／五线谱」）。",
+    confuse: [
+      { w: "employee", diff: "employee 是个体可数名词（three employees）；staff 是「全体员工」集合名词。" },
+      { w: "personnel", diff: "personnel 指人事部门或全体人员，更正式、偏管理语境（personnel department）。" }
+    ],
+    quiz: [
+      { q: "The hospital is short of <code>______</code> at night.",
+        opts: ["staff", "staffs", "the staffs", "staff's"], a: 0, kind: "语法",
+        why: "「人手、员工」是不可数性质的集合名词 <b>staff</b>，用单数形式。staffs 是错误复数（staves 才指手杖）；the staffs、staff's 都不合。" },
+      { q: "staff 与 employee 的差别是：",
+        opts: ["staff 是集合名词「全体员工」；employee 是个体员工，可数",
+               "employee 是集合名词",
+               "两者完全同义",
+               "staff 的复数是 staffs"], a: 0, kind: "辨析",
+        why: "The staff are friendly 是「员工都很友好」（整体）；He is a new employee 是「他是新员工」（个体）。B 反了；C 错；D 错，复数说 members of staff。" }
+    ]
+  },
+
+  "stage": {
+    core: "<strong>站的地方</strong>——舞台；也是「阶段」。",
+    use: [
+      "<b>on stage</b>：在台上（演出中）；<b>at this stage</b>：在这个阶段。",
+      "<b>the early / final stage</b>：早期／最后阶段。",
+      "作动词：<b>stage a protest / an exhibition</b>（举行抗议、举办展览）。"
+    ],
+    colloc: [
+      ["on stage", "在台上"],
+      ["at this stage", "在这个阶段"],
+      ["the early stage", "早期阶段"],
+      ["stage a protest", "举行抗议"]
+    ],
+    collocNote: "stage 两义：舞台（on stage 演出中）、阶段（at this stage 到这一步）。作动词是「组织、举行」（stage a protest / an exhibition）。",
+    confuse: [
+      { w: "phase", diff: "phase 是「阶段」，偏过程的一个时期（the first phase of the project）；stage 更常指发展步骤，也指舞台。" },
+      { w: "platform", diff: "platform 是「站台、平台」（a train platform）；stage 是演出舞台。" }
+    ],
+    quiz: [
+      { q: "The project is still <code>______</code> an early stage.",
+        opts: ["at", "in", "on", "during"], a: 0, kind: "搭配",
+        why: "「在某个阶段」固定用 <b>at + 阶段</b>（at an early stage / at this stage），不是 in。on 用于 on stage（舞台上）；during 后接时间段（during the war）。" },
+      { q: "stage 与 phase 的差别是：",
+        opts: ["stage 指发展阶段，也指舞台；phase 指过程的一个时期",
+               "phase 是舞台",
+               "两者完全同义",
+               "stage 只能作动词"], a: 0, kind: "辨析",
+        why: "The project is at an early stage 是「项目处于早期」；The first phase of the trial 是「试验的第一阶段」（偏时期划分）。B 反了；C 错；D 错，stage 是名词也作动词。" }
+    ]
+  },
+
+  "stain": {
+    core: "<strong>渗进材料里的污迹</strong>——污渍；动词是「弄脏、玷污」。",
+    use: [
+      "<b>a stain on</b>：…上的污渍；<b>remove a stain</b>：去渍。",
+      "作动词：<b>stain the shirt</b>（弄脏衬衫）；<b>stain one's reputation</b>（玷污名声）。",
+      "<b>stained glass</b>：彩色玻璃（stained 过去分词作形容词）。"
+    ],
+    colloc: [
+      ["a stain on", "……上的污渍"],
+      ["remove a stain", "去除污渍"],
+      ["stained glass", "彩色玻璃"],
+      ["stain one's reputation", "玷污名声"]
+    ],
+    collocNote: "stain 与 spot 不同：stain 是「渗进去、难去掉的渍」（ink stain / rust stain），spot 是「小点、斑点」（a spot of paint）。stain 也可作动词「染色」（stained glass 彩色玻璃）。",
+    confuse: [
+      { w: "spot", diff: "spot 是「斑点、小点」，未必渗入；stain 是「渗开的污渍」，更难清除。" },
+      { w: "mark", diff: "mark 是「记号、痕迹」，泛指（a mark on the wall）；stain 偏污渍、染色。" }
+    ],
+    quiz: [
+      { q: "Can you get this coffee <code>______</code> out of the carpet?",
+        opts: ["stain", "spot", "dirt", "mark"], a: 0, kind: "搭配",
+        why: "「咖啡渍」固定说 <b>a coffee stain</b>（渗进布里的渍）。spot 是「小点」（a spot of coffee 不指渍）；dirt 是「污垢」不可数；mark 是「记号」，与咖啡的渍不搭。" },
+      { q: "stain 与 spot 的差别是：",
+        opts: ["stain 是渗进去的污渍，难去除；spot 是小点、斑点",
+               "spot 是渗进去的污渍",
+               "两者完全同义",
+               "stain 只能用于衣服"], a: 0, kind: "辨析",
+        why: "a red wine stain on the tablecloth 是「桌布上的红酒渍」（渗进去）；a leopard's spots 是「豹子的斑点」。B 反了；C 错；D 错，stain one's reputation 也常用。" }
+    ]
   }
 };
