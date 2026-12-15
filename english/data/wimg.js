@@ -1219,5 +1219,35 @@ window.WIMG = {
   "t": "Team workshop.jpg",
   "u": "",
   "c": "白板墙前贴便利贴讨论的团队：suggestion 是「建议、提议」——也指「暗示」。"
+ },
+ "shrug": {
+  "t": "Shrug recreated.png",
+  "u": "",
+  "c": "台上摊开双手、耸着肩的人——shrug 耸肩、摊手（表示「不知道」「无所谓」）。"
+ },
+ "simple": {
+  "t": "Eenvoudig houten bankje. Locatie, het Katlijker Schar (Ketliker Skar).",
+  "u": "",
+  "c": "草地上一张简朴的木板凳——simple 简单的、朴素的；a simple life 简朴的生活。"
+ },
+ "slight": {
+  "t": "Alinga Street light rail stop on a wet day June 2025.jpg",
+  "u": "",
+  "c": "细雨打湿的轻轨站台与路面——slight 轻微的、细微的；a slight rain 小雨、a slight difference 微小的差别。"
+ },
+ "spare": {
+  "t": "Goodyear Spare Tire (3185339602).jpg",
+  "u": "",
+  "c": "千斤顶旁边换上的临时备胎（胎侧写着 TEMPORARY USE ONLY）——spare 备用的、备件：a spare tire 备胎、a spare key 备用钥匙。"
+ },
+ "squeeze": {
+  "t": "Close-up of the plastic lemon juicer with squeezed lemon next to it.jp",
+  "u": "",
+  "c": "挤柠檬用的塑料榨汁器与挤过的柠檬——squeeze 挤、榨、捏紧。"
+ },
+ "sponsor": {
+  "t": "Betsure-Uganda-Express-FC-Sponsorship-deal-09-22.jpg",
+  "u": "",
+  "c": "赞助商发布会上的巨型支票与赞助背景板——sponsor 赞助商、赞助者；也作动词「赞助、发起」。"
  }
 };
