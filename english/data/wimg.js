@@ -449,5 +449,160 @@ window.WIMG = {
   "t": "Army Photography Contest - 2007 - FMWRC - Arts and Crafts - ",
   "u": "",
   "c": "不笑的脸：serious 是「认真、严重」——a serious problem 是「严重的问题」，不是「严肃的问题」。"
+ },
+ "serve": {
+  "t": "DSC 7122 A group of diners share a lively evening at a resta",
+  "u": "",
+  "c": "服务员端上热菜：serve 是「为别人提供」，不止上菜——也指服役、起作用。"
+ },
+ "service": {
+  "t": "Cheung Sha Wan Plaza customer service counter 10-08-2021.jpg",
+  "u": "",
+  "c": "商场里的服务台：service 作「服务」不可数，指「一次服务」可数（a service）。"
+ },
+ "session": {
+  "t": "Canada House Commons QE1 16.jpg",
+  "u": "",
+  "c": "议事厅的坐席：session 是「坐下来开的一段会」——议会会期、培训一节都叫它。"
+ },
+ "set": {
+  "t": "12 Course Table Setting.jpg",
+  "u": "",
+  "c": "桌上的餐具摆设：set 是「把东西放到该在的位置」，一套餐具也是一 set。"
+ },
+ "settle": {
+  "t": "Reflections (220297597).jpeg",
+  "u": "",
+  "c": "暮色里的老街：settle 是「安顿下来」，也指「把事情定下来」（settle a dispute）。"
+ },
+ "severe": {
+  "t": "Lightning NOAA.jpg",
+  "u": "",
+  "c": "劈下来的闪电：severe 是「程度剧烈」，比 serious 更偏客观强度与严厉。"
+ },
+ "shade": {
+  "t": "Park Bench Ooty Botanical Garden (125298855).jpeg",
+  "u": "",
+  "c": "垂柳下的阴凉：shade 是「挡掉阳光的那片阴」，不是「影子」本身（那是 shadow）。"
+ },
+ "shadow": {
+  "t": "Brick wall thick ivy tilingX 2048x1024.png",
+  "u": "",
+  "c": "红墙上的树影：shadow 是物体投出的轮廓——只有形状，没有温度。"
+ },
+ "shake": {
+  "t": "Handshake-2056021.jpg",
+  "u": "",
+  "c": "两只手握住：shake 是「来回摇」——shake hands 是用力握两下，不是「摇手」。"
+ },
+ "shame": {
+  "t": "Embarrassed woman.jpg",
+  "u": "",
+  "c": "捂着脸的男人：shame 是「羞愧」这个情绪，也可指丢人的事或「可惜」（What a shame!）。"
+ },
+ "shape": {
+  "t": "Child engaging in colorful wooden block sorting activity.jpg",
+  "u": "",
+  "c": "孩子在拼形状板：shape 是「外形」，作动词是「塑造」——shape a policy 也是它。"
+ },
+ "share": {
+  "t": "Pizza among friends (6178697587).jpg",
+  "u": "",
+  "c": "几个女孩分着吃零食：share 是「把一份分开」——share a room 是共用，不是分享快乐。"
+ },
+ "sharp": {
+  "t": "Wiki Loves Mett P1020744, cropped.jpg",
+  "u": "",
+  "c": "厨师手里的刀：sharp 是「锋利」——sharp 8 o'clock 是整点，sharp rise 是急剧上升。"
+ },
+ "shift": {
+  "t": "The Survey October 1916-March 1917 (1917) (14800520863).jpg",
+  "u": "",
+  "c": "纺织厂的工人：shift 是「轮班」——白班夜班一段一段换，转变也叫 shift。"
+ },
+ "shine": {
+  "t": "Post-Medieval Buckle frame (FindID 628715).jpg",
+  "u": "",
+  "c": "擦亮的皮鞋：shine 是「自己有光泽」；及物时是「把……擦亮」。"
+ },
+ "shortage": {
+  "t": "2020-03-15 Empty supermarket shelves in Australian supermark",
+  "u": "",
+  "c": "空了一半的货架：shortage 是「短缺」，常用 a shortage of + 不可数名词。"
+ },
+ "shortcoming": {
+  "t": "Clay - Damaged Plaster (Amal Kumar via Poly Haven).webp",
+  "u": "",
+  "c": "裂开的砖墙：shortcoming 是「缺点、不足」——可数，常作复数，不是字面的「短处」。"
+ },
+ "shot": {
+  "t": "College Teams hold youth basketball clinic at JB Charleston ",
+  "u": "",
+  "c": "篮下的出手：shot 是「一次发射、一次尝试」——a shot at the title 也是它。"
+ },
+ "shoulder": {
+  "t": "Lady and Child asleep in a punter under the willows (1887) -",
+  "u": "",
+  "c": "坐在父亲肩上的孩子：shoulder 是「用肩扛」，也指「承担责任」（shoulder the blame）。"
+ },
+ "shout": {
+  "t": "France Vs Romania 2 1 (158427241).jpeg",
+  "u": "",
+  "c": "看台上喊成一片：shout 是「大声喊」——shout at 冲人吼，shout to 向远处喊。"
+ },
+ "show": {
+  "t": "Christmas Show Rehearsal 2 (8156491).jpg",
+  "u": "",
+  "c": "亮着灯的剧院：show 既是「展示」也是「演出」——a show 是可数的一场。"
+ },
+ "shrink": {
+  "t": "Roi Baudouin Ice Shelf (MODIS 2021-02-26).jpg",
+  "u": "",
+  "c": "碎裂的冰面：shrink 是「变小、缩水」，也可指退缩（shrink from danger）。"
+ },
+ "shut": {
+  "t": "Closed for good (3608777060).jpg",
+  "u": "",
+  "c": "关上的木门：shut 与 close 同义，但更口语、更强调「关上」这个动作。"
+ },
+ "shy": {
+  "t": "Shy Afghan boy watches Marines (4618090279).jpg",
+  "u": "",
+  "c": "躲在树旁的孩子：shy 是「怕生、不敢往前」——shy of 还可指「不足、差一点」。"
+ },
+ "sight": {
+  "t": "City of Arts and Sciences, Valencia - Flickr - kuhnmi.jpg",
+  "u": "",
+  "c": "悉尼歌剧院：sight 是「看见」也是「看到的一景」——a sight 可数，sightseeing 是观光。"
+ },
+ "sign": {
+  "t": "Sign-1020541, Abbeyfeale, Co. Limerick, Ireland.jpg",
+  "u": "",
+  "c": "蓝白路牌加箭头：sign 是「标记、征兆、签名」——同一个词，三种场合。"
+ },
+ "signal": {
+  "t": "Led-colour-light-signal.jpg",
+  "u": "",
+  "c": "铁路信号灯：signal 是「发出的信号」（可数），不是「标志牌」（那是 sign）。"
+ },
+ "significant": {
+  "t": "Illuminated Magellan Monument at Night.jpg",
+  "u": "",
+  "c": "夜里亮起的纪念碑：significant 是「分量够重、值得记一笔」——不是「大」。"
+ },
+ "silence": {
+  "t": "Half-empty interior of the Central Station in Helsinki, Finl",
+  "u": "",
+  "c": "一排排书架的阅览室：silence 是「没有声音」这个状态；break the silence 是打破沉默。"
+ },
+ "silent": {
+  "t": "Omar Khayam (silent film) 03.png",
+  "u": "",
+  "c": "默片里的一个镜头：silent 是「不出声」——silent film 默片，keep silent 保持沉默。"
+ },
+ "silly": {
+  "t": "Jim Gaffigan making a goofy excited face, Jan 2014, NYC.jpg",
+  "u": "",
+  "c": "做鬼脸的男人：silly 是「傻气、不明智」，语气轻——骂人用 stupid。"
  }
 };

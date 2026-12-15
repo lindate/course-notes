@@ -4249,5 +4249,988 @@ window.DETAILS = {
                "serious 只能修饰问题"], a: 0, kind: "辨析",
         why: "a serious student 是「认真的学生」，a severe student 讲不通；severe pain 是剧痛，serious pain 也说得通但语感不同。B 错；C 错；D 错，serious 还能修饰 injury、threat、attempt。" }
     ]
+  },
+  "serve": {
+    core: "<strong>为别人提供</strong>——服务、供应、服役。核心是「为某个对象做事」，对象常省略。",
+    use: [
+      "<b>serve sb / serve sb sth</b>：为某人服务／给某人端上（serve the guests / serve him tea）。",
+      "<b>serve as</b>：充当、起…作用（The room serves as a study）。",
+      "<b>serve on</b>：在（委员会、陪审团）任职；<b>serve time</b>：服刑。"
+    ],
+    colloc: [
+      ["serve as", "充当"],
+      ["serve the community", "服务社区"],
+      ["serve on a jury", "担任陪审员"],
+      ["serve time", "服刑"]
+    ],
+    collocNote: "serve 与 service 不同：serve 是动词「为…服务／端上」，service 是名词「服务」；而 service 作动词是「维修保养」（service the car），不是「为…服务」。",
+    confuse: [
+      { w: "provide", diff: "provide 的宾语是「被提供的东西」（provide food）；serve 的宾语是「服务对象」（serve the guests）。" },
+      { w: "supply", diff: "supply 是批量供应物资（supply water to the city）；serve 的范围更宽，也可指「服役、任职」。" }
+    ],
+    quiz: [
+      { q: "The old barn now serves <code>______</code> a museum.",
+        opts: ["as", "for", "like", "to"], a: 0, kind: "搭配",
+        why: "「充当、起…作用」用 <b>serve as</b>。for 表目的、like 是介词「像」、to 表方向，都不能与 serve 组成「作为」这个意思。" },
+      { q: "serve 与 service 的差别是：",
+        opts: ["serve 是动词「为…服务」；service 作动词是「维修保养」",
+               "service 是动词「为…服务」",
+               "两者完全同义",
+               "serve 只能用于餐厅"], a: 0, kind: "辨析",
+        why: "serve customers 是服务顾客，service the car 是保养汽车——两个词作动词时意思不重合。B 正好反了；C 错；D 错，serve as 还表示「充当」。" }
+    ]
+  },
+
+  "service": {
+    core: "<strong>服务</strong>——名词；作动词是「维修保养」。",
+    use: [
+      "不可数：<b>customer service</b>（客户服务）；<b>be of service to sb</b>（对某人有帮助）。",
+      "可数：<b>a service</b>（一次服务）、<b>public services</b>（公共服务）、服务业用复数。",
+      "动词：<b>service the car</b>（保养汽车）、<b>service the debt</b>（按期付息）——不是「服务顾客」。"
+    ],
+    colloc: [
+      ["customer service", "客户服务"],
+      ["be of service", "有帮助"],
+      ["public services", "公共服务"],
+      ["service the car", "保养汽车"]
+    ],
+    collocNote: "service 作动词是「保养、维修」（service the car），不能写成 service customers——这是中国学生最常见的动词误用。要表示「为客户服务」用 serve customers。",
+    confuse: [
+      { w: "serve", diff: "serve 是「为…服务」的动词；service 名词是「服务」，动词是「保养」。" },
+      { w: "maintenance", diff: "maintenance 是保养这个工作或状态（regular maintenance），名词；service 可作动词。" }
+    ],
+    quiz: [
+      { q: "The car needs to be <code>______</code> every 10,000 kilometres.",
+        opts: ["serviced", "served", "service", "servicing"], a: 0, kind: "语法",
+        why: "「保养汽车」用动词 service 的被动式 <b>be serviced</b>。served 是 serve 的过去分词，意思是「被服务」，与汽车保养不符；service 原形不能作被动；servicing 是现在分词，缺助动词。" },
+      { q: "service 作动词时的意思是：",
+        opts: ["维修保养", "为…服务", "供应", "服役"], a: 0, kind: "语义",
+        why: "service the car 是「保养汽车」，service the debt 是「按期还息」。B 是 serve 的意思，service 作动词没有「服务顾客」这一义；C、D 也都是 serve 的义项。" }
+    ]
+  },
+
+  "session": {
+    core: "<strong>坐下来的一段时间</strong>——会期、一场会议、一节课。",
+    use: [
+      "<b>in session</b>：正在开会／开庭（The court is in session）。",
+      "<b>a training session</b>：一场培训；<b>a question-and-answer session</b>：问答环节。",
+      "也指「学期的一段」或「一届会议」（the next session）。"
+    ],
+    colloc: [
+      ["in session", "正在开会"],
+      ["a training session", "一场培训"],
+      ["a session of", "……的一次会议"],
+      ["the next session", "下一届会议"]
+    ],
+    collocNote: "session 与 meeting 不同：meeting 是一次「聚集」，session 是一段「坐下来进行的时间」——议会开一次会可以有好几场 session，健身课也叫 a session。",
+    confuse: [
+      { w: "meeting", diff: "meeting 更通用，指一次会面或会议；session 强调「进行中的那段时间」，可指会议、培训、诊疗。" },
+      { w: "conference", diff: "conference 是正式大会，多天、多人；session 只是其中一场或一段。" }
+    ],
+    quiz: [
+      { q: "The court is now <code>______</code> session.",
+        opts: ["in", "on", "at", "under"], a: 0, kind: "搭配",
+        why: "固定说法 <b>in session</b>，表示「正在开会／开庭」。on、at、under 都不能与 session 组成这个意思——与 in progress 同属「in + 抽象名词」表进行。" },
+      { q: "session 与 meeting 的差别是：",
+        opts: ["meeting 是一次聚集；session 是一段进行中的时间",
+               "session 指短期会面",
+               "两者完全同义",
+               "meeting 只用于法庭"], a: 0, kind: "辨析",
+        why: "一场培训是 a training session（有起止时间的一段）；一次碰头是 a meeting。B 错；C 错；D 错，meeting 用于各种场合。" }
+    ]
+  },
+
+  "set": {
+    core: "<strong>把…放到该在的位置</strong>——动词；名词是「一套」；形容词是「固定的」。",
+    use: [
+      "<b>set the table</b>：摆餐具；<b>set fire to</b>：放火烧。",
+      "<b>set off</b>：出发、引爆；<b>set up</b>：建立、安排；<b>set aside</b>：留出、搁置。",
+      "<b>a set of</b>：一套（a set of rules）；<b>set</b> 形容词：固定的（a set menu）。"
+    ],
+    colloc: [
+      ["set the table", "摆餐具"],
+      ["a set of", "一套"],
+      ["set off", "出发／引爆"],
+      ["set up", "建立"]
+    ],
+    collocNote: "set 是英语里义项最多的动词之一：set the table（摆）、set the price（定）、set a record（创）、set off（出发／引爆）、set up（建立）。靠宾语与介词判断，不要只记「设置」。",
+    confuse: [
+      { w: "put", diff: "put 只是「放」，通用而中性；set 含「摆好、安排妥当」的意味（set the table）。" },
+      { w: "lay", diff: "lay 是「平放」，也可说 lay the table（摆桌），但 lay 还有「下蛋、铺设」义，且要接宾语。" }
+    ],
+    quiz: [
+      { q: "They set <code>______</code> at dawn for the mountains.",
+        opts: ["off", "up", "aside", "in"], a: 0, kind: "搭配",
+        why: "「出发」用 <b>set off</b>（set out 也同义，但不在选项里）。set up 是「建立」，set aside 是「留出」，set in 是「（雨季等）开始」——四个短语方向全不同。" },
+      { q: "set 与 put 的差别是：",
+        opts: ["set 含「摆好、安排妥当」；put 只是「放」",
+               "put 更强调安排",
+               "两者完全同义",
+               "set 只能用于餐桌"], a: 0, kind: "辨析",
+        why: "set the table 是摆好餐具（有目的、成套）；put the plate on the table 只是放上去。B 反了；C 错；D 错，set a record、set a price 都是它。" }
+    ]
+  },
+
+  "settle": {
+    core: "<strong>落定</strong>——安顿、定居、解决。都含「停稳、定下来」。",
+    use: [
+      "<b>settle down</b>：安顿下来、安定下来（也可指「结婚安定」）。",
+      "<b>settle a dispute / a bill</b>：解决纠纷、结账。",
+      "<b>settle in / into</b>：安顿进、适应（settle into a routine）。"
+    ],
+    colloc: [
+      ["settle down", "安顿下来"],
+      ["settle a dispute", "解决纠纷"],
+      ["settle a bill", "结账"],
+      ["settle into", "适应、进入"]
+    ],
+    collocNote: "settle 的三条线都从「落定」来：坐下安顿（settle down）、把事情定下来（settle the matter）、定居（settle in a city）。多与 down / in / into 连用。",
+    confuse: [
+      { w: "solve", diff: "solve 只指「求解、解决」问题（solve the problem），不含「安顿、定居」；settle 两者兼有。" },
+      { w: "resolve", diff: "resolve 是正式地「解决（冲突）、下决心」，语气更硬；settle 更日常，可指「了结、结账」。" }
+    ],
+    quiz: [
+      { q: "After graduation she settled <code>______</code> a small town near her parents.",
+        opts: ["in", "on", "at", "to"], a: 0, kind: "搭配",
+        why: "「安顿在、定居于」用 <b>settle in + 地点</b>。settle on 是「选定」（settle on a plan），settle at 不用于地点，to 与 settle 不构成这个意思。" },
+      { q: "settle 与 solve 的差别是：",
+        opts: ["settle 既可指解决也可指安顿定居；solve 只指解决问题",
+               "solve 更口语",
+               "两者完全同义",
+               "settle 只能用于纠纷"], a: 0, kind: "辨析",
+        why: "solve the problem 是解出问题；settle in the city 是定居，solve in the city 讲不通。B 错；C 错；D 错，settle a bill 是结账。" }
+    ]
+  },
+
+  "severe": {
+    core: "<strong>程度剧烈、态度严厉</strong>——比 serious 更偏客观的强度与惩罚。",
+    use: [
+      "<b>severe weather / pain / damage</b>：恶劣天气、剧痛、严重破坏。",
+      "<b>severe punishment / criticism</b>：严厉惩罚、猛烈批评。",
+      "<b>be severe on / with sb</b>：对某人严厉（The judge was severe on him）。"
+    ],
+    colloc: [
+      ["severe weather", "恶劣天气"],
+      ["severe pain", "剧痛"],
+      ["severe punishment", "严厉惩罚"],
+      ["be severe on", "对……严厉"]
+    ],
+    collocNote: "severe 与 serious 不同：serious 可指人「认真」（a serious student），severe 不能；severe 指程度（severe pain）或态度严厉（severe penalty），语感更冷、更客观。",
+    confuse: [
+      { w: "serious", diff: "serious 可修饰人表「认真」，也可指「严重」；severe 只指程度或严厉，不指人的态度认真。" },
+      { w: "strict", diff: "strict 多指规则、要求严格（strict rules / a strict teacher）；severe 可指天气、疼痛、惩罚的程度。" }
+    ],
+    quiz: [
+      { q: "The region was hit by <code>______</code> weather last winter.",
+        opts: ["severe", "strict", "hard", "sharply"], a: 0, kind: "搭配",
+        why: "「恶劣天气」的固定说法是 <b>severe weather</b>。strict 只修饰规则、人；hard 修饰 weather 不自然（hard winter 有，但 weather 不用）；sharply 是副词，不能修饰名词。" },
+      { q: "severe 与 serious 的差别是：",
+        opts: ["severe 指程度剧烈或严厉；serious 还可指人「认真」",
+               "serious 不能指程度",
+               "两者完全同义",
+               "severe 只能修饰天气"], a: 0, kind: "辨析",
+        why: "a serious student 是认真的学生，a severe student 讲不通；a serious injury 与 a severe injury 都可，但 severe 更强调程度。B 错；C 错；D 错，severe pain、severe criticism 都常见。" }
+    ]
+  },
+
+  "shade": {
+    core: "<strong>挡掉阳光的那片阴</strong>——阴凉处；也可指色调、细微差别。",
+    use: [
+      "<b>in the shade</b>：在阴凉处。",
+      "<b>a shade of</b>：一种（颜色深浅）；<b>shades of meaning</b>：意义的细微差别。",
+      "<b>shade ... from</b>：遮挡（shade your eyes from the sun）。"
+    ],
+    colloc: [
+      ["in the shade", "在阴凉处"],
+      ["a shade of", "一种（色调）"],
+      ["shades of meaning", "意义的细微差别"],
+      ["shade from", "遮挡……免受"]
+    ],
+    collocNote: "shade 与 shadow 不同：shade 是「避开阳光的阴凉地」（in the shade，不可数），shadow 是物体投下的「影子轮廓」（a shadow，可数）。",
+    confuse: [
+      { w: "shadow", diff: "shadow 是具体的影子形状（cast a shadow）；shade 是「不被太阳晒」的那片空间。" },
+      { w: "shelter", diff: "shelter 是遮蔽处、避难所（take shelter），多指躲风雨；shade 只针对阳光。" }
+    ],
+    quiz: [
+      { q: "We sat <code>______</code> the shade of a large tree.",
+        opts: ["in", "on", "at", "under"], a: 0, kind: "搭配",
+        why: "固定说法 <b>in the shade</b>（在阴凉处），与 in the sun 相对。under 会与 under the tree（在树下）混淆，但 the shade 前用 in。on、at 都不合。" },
+      { q: "shade 与 shadow 的差别是：",
+        opts: ["shade 是避光的阴凉地；shadow 是物体投下的影子轮廓",
+               "shadow 是不可数的",
+               "两者完全同义",
+               "shade 只能指颜色"], a: 0, kind: "辨析",
+        why: "in the shade of the tree 是躲到树荫里；cast a shadow 是投下影子（有形状）。B 错；C 错；D 错，shade 还指色调（a shade of blue）。" }
+    ]
+  },
+
+  "shadow": {
+    core: "<strong>物体投出的轮廓</strong>——影子。只有形状，没有温度。",
+    use: [
+      "<b>cast a shadow</b>：投下影子。",
+      "<b>in the shadow of</b>：在…的阴影下（也可指「受…笼罩」）。",
+      "<b>without a shadow of a doubt</b>：毫无疑问（固定短语）。"
+    ],
+    colloc: [
+      ["cast a shadow", "投下影子"],
+      ["in the shadow of", "在……的阴影下"],
+      ["without a shadow of a doubt", "毫无疑问"],
+      ["shadows lengthen", "影子变长（天色渐晚）"]
+    ],
+    collocNote: "shadow 是可数的「影子」（a shadow），shade 是不可数的「阴凉」（in the shade）。「站在树荫里」说 in the shade of the tree；说 in the shadow 则强调被影子笼罩（也常引喻「笼罩」。）",
+    confuse: [
+      { w: "shade", diff: "shade 是避光的阴凉空间；shadow 是投下的具体影子形状。" },
+      { w: "silhouette", diff: "silhouette 是逆光下的黑色剪影（轮廓），常指人或物的整体外形；shadow 是物体挡住光形成的投影。" }
+    ],
+    quiz: [
+      { q: "Without a shadow <code>______</code> doubt, he is the best candidate.",
+        opts: ["of", "in", "on", "for"], a: 0, kind: "搭配",
+        why: "固定表达 <b>without a shadow of a doubt</b>（毫无疑问），两个 of 都不能省。这是整块记的短语，介词一换就散架。" },
+      { q: "shadow 与 shade 的差别是：",
+        opts: ["shadow 是投下的影子；shade 是避光的阴凉处",
+               "shade 是可数的影子",
+               "两者完全同义",
+               "shadow 只能指夜晚"], a: 0, kind: "辨析",
+        why: "a shadow 可以数（two shadows on the wall）；the shade 指空间（sit in the shade）。B 反了；C 错；D 错，白天也有影子。" }
+    ]
+  },
+  "shake": {
+    core: "<strong>来回摇</strong>——抖动、握手、动摇。",
+    use: [
+      "<b>shake hands with sb</b>：与某人握手——hands 必须复数。",
+      "<b>shake one's head</b>：摇头（表否定）；<b>shake off</b>：抖掉、摆脱。",
+      "<b>be shaken by</b>：被…震动（情绪、信念）。"
+    ],
+    colloc: [
+      ["shake hands", "握手"],
+      ["shake one's head", "摇头"],
+      ["shake off", "抖掉／摆脱"],
+      ["be shaken by", "被……震动"]
+    ],
+    collocNote: "shake hands 里 hands 必须复数（双方各一只手合握），不能说 shake hand。shake one's head 是否定，nod 是肯定——阅读动作描写常靠这个判断态度。",
+    confuse: [
+      { w: "tremble", diff: "tremble 是「发抖」，多因冷、恐惧、虚弱，不及物；shake 可主动摇，也可及物（shake the bottle）。" },
+      { w: "shiver", diff: "shiver 是「打哆嗦」，专指寒冷或恐惧引起的短促颤抖，不及物。" }
+    ],
+    quiz: [
+      { q: "She shook <code>______</code> with the visiting professor.",
+        opts: ["hands", "hand", "her hands", "the hands"], a: 0, kind: "语法",
+        why: "「握手」固定说 <b>shake hands (with sb)</b>，hands 用复数且不加冠词。shake hand 不成词组；her hands 会变成「摇她自己的手」；the hands 多此一举。" },
+      { q: "shake 与 tremble 的差别是：",
+        opts: ["shake 可主动摇、可及物；tremble 是发抖，不及物",
+               "tremble 更常用作及物",
+               "两者完全同义",
+               "shake 只能用于手"], a: 0, kind: "辨析",
+        why: "shake the bottle 是「摇瓶子」；The child trembled with fear 是「吓得发抖」，不能带宾语。B 反了；C 错；D 错，shake one's head、shake the ground 都成立。" }
+    ]
+  },
+
+  "shame": {
+    core: "<strong>羞愧</strong>——这个情绪；也可指「丢人的事」或「可惜」。",
+    use: [
+      "<b>a sense of shame</b>：羞耻感；<b>be ashamed of</b>（形容词）：对…羞愧。",
+      "<b>What a shame!</b>：真可惜（= What a pity）。",
+      "<b>put sb to shame</b>：使某人相形见绌；<b>shame sb into doing</b>：使某人羞愧而做。"
+    ],
+    colloc: [
+      ["a sense of shame", "羞耻感"],
+      ["What a shame", "真可惜"],
+      ["put sb to shame", "使某人相形见绌"],
+      ["be ashamed of", "对……感到羞愧"]
+    ],
+    collocNote: "shame（名词）与 ashamed（形容词）不同：feel shame 是感到羞耻，be ashamed of 是「对…羞愧」——不能说 be shame of。shame 作动词是「使羞愧」。",
+    confuse: [
+      { w: "embarrassment", diff: "embarrassment 是「尴尬」，程度轻，多指不自在；shame 更重，涉及自我否定。" },
+      { w: "pity", diff: "pity 是「可惜、怜悯」，What a pity 与 What a shame 同义；pity 另有「同情」义。" }
+    ],
+    quiz: [
+      { q: "He was deeply ashamed <code>______</code> his behaviour.",
+        opts: ["of", "for", "at", "with"], a: 0, kind: "搭配",
+        why: "「对…感到羞愧」用形容词结构 <b>be ashamed of</b>，of 不能省也不能换成 for、at、with。名词 shame 才用于 feel shame about / at sth。" },
+      { q: "shame 与 embarrassment 的差别是：",
+        opts: ["shame 是羞耻，程度更重、涉及自我否定；embarrassment 只是尴尬不自在",
+               "embarrassment 更重",
+               "两者完全同义",
+               "shame 只能指丢人的事"], a: 0, kind: "辨析",
+        why: "在众人面前说错话是 embarrassment；做了违背良心的事才是 shame。B 反了；C 错；D 错，shame 还指「羞愧」的情绪和「可惜」（What a shame）。" }
+    ]
+  },
+
+  "shape": {
+    core: "<strong>外形</strong>——形状；作动词是「塑造」。",
+    use: [
+      "<b>in the shape of</b>：呈…的形状（a gift in the shape of money）。",
+      "<b>out of shape</b>：变形、走样；也指「身体状态不好」。",
+      "<b>shape up</b>：成形、改进；<b>in good shape</b>：状况良好。"
+    ],
+    colloc: [
+      ["in the shape of", "呈……的形状"],
+      ["out of shape", "变形／状态差"],
+      ["shape up", "成形／改进"],
+      ["in good shape", "状况良好"]
+    ],
+    collocNote: "shape 与 form 不同：shape 指可见的外轮廓（round shape）；form 更抽象（form of government / in the form of）。in the shape of 与 in the form of 常可互换，但 the form of the letter 是「信的形式」，不是「形状」。",
+    confuse: [
+      { w: "form", diff: "form 更抽象，指形式、形态（a form of energy）；shape 是眼看得见的外轮廓。" },
+      { w: "figure", diff: "figure 指体形、数字、人物（a slim figure / a public figure），不泛指形状。" }
+    ],
+    quiz: [
+      { q: "The swimming pool is built <code>______</code> the shape of a heart.",
+        opts: ["in", "of", "at", "on"], a: 0, kind: "搭配",
+        why: "固定结构 <b>in the shape of</b>（呈…形状），in 表示「以某种样态」。of 只出现在 a shape of 这种所有格结构里，不与 in 组合成这个短语；at、on 都不合。" },
+      { q: "shape 与 form 的差别是：",
+        opts: ["shape 指可见的外轮廓；form 更抽象，指形式、形态",
+               "form 指外轮廓",
+               "两者完全同义",
+               "shape 只能作名词"], a: 0, kind: "辨析",
+        why: "a heart-shaped cake 说的是轮廓（shape）；a form of government 是抽象形式（form）。B 反了；C 错；D 错，shape a policy 是动词「塑造」。" }
+    ]
+  },
+
+  "share": {
+    core: "<strong>把一份分开</strong>——分享、分担、共有；也可指「股份」。",
+    use: [
+      "<b>share sth with sb</b>：与某人分享（share the news with friends）。",
+      "<b>share in</b>：分担（share in the cost）、共享（share in the profits）。",
+      "<b>a share of</b>：一份、份额；<b>market share</b>：市场份额。"
+    ],
+    colloc: [
+      ["share with", "与……分享"],
+      ["share in", "分担／共享"],
+      ["a fair share", "应得的一份"],
+      ["market share", "市场份额"]
+    ],
+    collocNote: "share 与 divide 不同：share 强调「一起用、分着享用」（share the pizza），divide 强调「切开分开」（divide into halves）。share a room 是「共用一间房」，不是「把房间分开」。",
+    confuse: [
+      { w: "divide", diff: "divide 是「切开、划分」，结果各归各的；share 是「分着用、共同拥有」。" },
+      { w: "spare", diff: "spare 是「腾出、让出」（spare time / spare a seat），不含「共有」义。" }
+    ],
+    quiz: [
+      { q: "Employees <code>______</code> in the company's profits through a bonus scheme.",
+        opts: ["share", "spare", "divide", "split"], a: 0, kind: "搭配",
+        why: "「分担、共享」用 <b>share in sth</b>，in 引出所共享的东西。spare 是「腾出」，与 in 不搭；divide、split 都表示「切分」，不能带 in 表示「参与分配」。" },
+      { q: "share 与 divide 的差别是：",
+        opts: ["share 是分着用、共同拥有；divide 是切开划分，各归各的",
+               "divide 更强调一起用",
+               "两者完全同义",
+               "share 只能用于金钱"], a: 0, kind: "辨析",
+        why: "share a room 是两人同住一间（都还完整）；divide the room into two 是把它隔成两半。B 反了；C 错；D 错，share an idea、share a taxi 都常见。" }
+    ]
+  },
+
+  "sharp": {
+    core: "<strong>锋利</strong>——物理上的「快」；抽象义是「陡、急剧、鲜明」。",
+    use: [
+      "<b>a sharp knife / pencil</b>：锋利的刀、尖铅笔。",
+      "<b>a sharp rise / drop / turn</b>：急剧上升、陡降、急转弯。",
+      "<b>at 8 o'clock sharp</b>：整八点；<b>keep a sharp eye on</b>：密切关注。"
+    ],
+    colloc: [
+      ["a sharp rise", "急剧上升"],
+      ["sharp contrast", "鲜明对比"],
+      ["at eight sharp", "整八点"],
+      ["a sharp turn", "急转弯"]
+    ],
+    collocNote: "sharp 的抽象义都是「角度大、变化陡、感知强」：sharp rise（陡）、sharp contrast（鲜明）、sharp turn（急转）。翻译时要换词，不能一律译「锋利」。",
+    confuse: [
+      { w: "acute", diff: "acute 是「尖锐的、敏锐的」，也指「急性的」（acute pain）；sharp 更口语，还可指整点、急剧。" },
+      { w: "keen", diff: "keen 是「敏锐、热衷」（a keen sense of smell / keen on sport）；sharp 更强调刀刃般的「利」。" }
+    ],
+    quiz: [
+      { q: "Prices rose <code>______</code> last month.",
+        opts: ["sharply", "sharp", "sharpen", "sharpness"], a: 0, kind: "语法",
+        why: "修饰动词 rose 要用副词 <b>sharply</b>（急剧地）。sharp 是形容词，不能修饰动词；sharpen 是动词；sharpness 是名词。" },
+      { q: "sharp 与 acute 的差别是：",
+        opts: ["sharp 更口语，可指急剧、整点；acute 偏正式，也指「急性的」",
+               "acute 只能形容声音",
+               "两者完全同义",
+               "sharp 只能形容刀"], a: 0, kind: "辨析",
+        why: "a sharp rise 是「陡升」，at eight sharp 是「整八点」，acute 都不能用；acute pain 是「急性疼痛」，acute sense 是「敏锐的感觉」。B 错；C 错；D 错，sharp turn、sharp contrast 很常见。" }
+    ]
+  },
+
+  "shift": {
+    core: "<strong>一段一段地换</strong>——轮班、转变、移动。",
+    use: [
+      "<b>the night shift</b>：夜班；<b>work in shifts</b>：轮班工作。",
+      "<b>a shift in</b>：…的转变（a shift in public opinion）。",
+      "<b>shift ... to</b>：把…移到（shift the blame to sb）。"
+    ],
+    colloc: [
+      ["the night shift", "夜班"],
+      ["a shift in", "……的转变"],
+      ["shift the blame", "推卸责任"],
+      ["shift focus", "转移重点"]
+    ],
+    collocNote: "shift 的「班」与「转变」都含「挪动、换位」：shift the blame 是「推卸」，shift focus 是「转移重点」，a shift in policy 是「政策转向」。",
+    confuse: [
+      { w: "change", diff: "change 是一般变化，最通用；shift 更强调「位置或方向的挪动、转移」，也指具体的班次。" },
+      { w: "transfer", diff: "transfer 是「调动、转移」（transfer money / staff），偏正式与行政；shift 更口语，可指转变。" }
+    ],
+    quiz: [
+      { q: "There has been a marked shift <code>______</code> public opinion against the plan.",
+        opts: ["in", "on", "of", "at"], a: 0, kind: "搭配",
+        why: "「在…方面的转变」用 <b>a shift in sth</b>，in 引出发生变化的领域（in public opinion / in policy）。on 用于 opinion on sth（对某事的看法），但 shift 后不用；of、at 都不合。" },
+      { q: "shift 与 change 的差别是：",
+        opts: ["shift 强调位置或方向的挪动、转移；change 是一般变化",
+               "change 不能表示转变",
+               "两者完全同义",
+               "shift 只能指班次"], a: 0, kind: "辨析",
+        why: "shift the blame to sb 是把责任挪到别人身上；shift 还可指具体的班（night shift）。B 错；C 错；D 错，shift focus 也是它。" }
+    ]
+  },
+
+  "shine": {
+    core: "<strong>自己有光</strong>——发光；及物时是「把…擦亮」。",
+    use: [
+      "不及物：<b>The sun is shining.</b>（太阳在发光）。",
+      "及物：<b>shine your shoes</b>（擦亮皮鞋）——过去式 shined，表「擦亮」。",
+      "<b>shine through</b>：显现出来；<b>shine a light on</b>：把光打向、揭示。"
+    ],
+    colloc: [
+      ["the sun shines", "太阳照耀"],
+      ["shine your shoes", "擦亮皮鞋"],
+      ["shine a light on", "照亮／揭示"],
+      ["shine through", "显现出来"]
+    ],
+    collocNote: "shine 的过去式两种：shone 指「发光」（The moon shone）；shined 指「擦亮」（He shined his shoes）。这是语法细节题会考的。",
+    confuse: [
+      { w: "polish", diff: "polish 是「打磨擦亮」，强调擦的动作和光亮结果（polish the floor）；shine 作「擦亮」义就是使发亮。" },
+      { w: "glitter", diff: "glitter 是「闪烁」，碎光闪闪（stars glitter），不及物且不含擦亮。" }
+    ],
+    quiz: [
+      { q: "The moon <code>______</code> brightly over the lake last night.",
+        opts: ["shone", "shined", "shine", "shining"], a: 0, kind: "语法",
+        why: "「发光」义的过去式是 <b>shone</b>（不规则变化）。shined 只用于「擦亮」（He shined his shoes）。shine 是原形，时态不符；shining 是现在分词，不能单独作谓语。" },
+      { q: "shine 与 polish 的差别是：",
+        opts: ["shine 侧重「发光、擦亮」的结果；polish 侧重打磨的动作与过程",
+               "polish 只能形容太阳",
+               "两者完全同义",
+               "shine 只作名词"], a: 0, kind: "辨析",
+        why: "The sun shines 是「太阳发光」；polish the floor 是「打磨地板」，要出力、有工序。B 错；C 错；D 错，shine 是动词（shine a light）。" }
+    ]
+  },
+
+  "shortage": {
+    core: "<strong>短缺</strong>——供给满足不了需求。",
+    use: [
+      "<b>a shortage of</b>：…的短缺（a shortage of water）。",
+      "<b>food / labour / housing shortage</b>：粮食、劳动力、住房短缺。",
+      "<b>be short of</b>（形容词短语）：缺——不能说 be shortage of。"
+    ],
+    colloc: [
+      ["a shortage of", "……的短缺"],
+      ["food shortage", "粮食短缺"],
+      ["labour shortage", "劳动力短缺"],
+      ["be short of", "缺少"]
+    ],
+    collocNote: "shortage（名词）与 short of（形容词短语）结构不同：a shortage of water / be short of water。不能说 be shortage of，也不能说 a short of water。",
+    confuse: [
+      { w: "lack", diff: "lack 是「缺乏」，可作名词也可作动词（lack evidence），语气更泛；shortage 指供给量上的「不够」。", },
+      { w: "scarcity", diff: "scarcity 是「稀缺」，经济学术语（scarcity of resources），比 shortage 更学术。" }
+    ],
+    quiz: [
+      { q: "The region is facing a serious shortage <code>______</code> clean water.",
+        opts: ["of", "in", "for", "with"], a: 0, kind: "搭配",
+        why: "固定结构 <b>a shortage of sth</b>，of 引出短缺的东西。与 be short of 同源，介词都是 of。in、for、with 都不合。" },
+      { q: "shortage 与 short of 的用法区别是：",
+        opts: ["shortage 是名词，前有 a 后用 of；short of 是形容词短语，前有 be",
+               "两者可以互换",
+               "shortage 只能用于水",
+               "short of 后不能带宾语"], a: 0, kind: "语法",
+        why: "a shortage of water（名词）／be short of water（形容词）。B 错，写 be shortage of 就是错的；C 错；D 错，short of 后面正需要宾语。" }
+    ]
+  },
+  "shortcoming": {
+    core: "<strong>没达到标准的地方</strong>——缺点、不足。可数，常作复数。",
+    use: [
+      "<b>the shortcomings of sth</b>：…的缺点（常用复数）。",
+      "<b>a minor shortcoming</b>：小缺点。",
+      "近义替换：<b>drawback / weakness / fault</b>。"
+    ],
+    colloc: [
+      ["the shortcomings of", "……的缺点"],
+      ["a minor shortcoming", "小缺点"],
+      ["overcome shortcomings", "克服缺点"],
+      ["merits and shortcomings", "优缺点"]
+    ],
+    collocNote: "shortcoming 与 shortage 开头一样但无关：shortcoming 是「缺点」（可数，a shortcoming），shortage 是「短缺」（a shortage of）。两者不要混。",
+    confuse: [
+      { w: "drawback", diff: "drawback 是不利条件、缺点，多指事物或方案的不足（the drawback of the plan）；shortcoming 多指人、制度、方法上的欠缺。" },
+      { w: "weakness", diff: "weakness 是弱点，也可指「虚弱、软弱」；shortcoming 更偏「没达到应有标准」。" }
+    ],
+    quiz: [
+      { q: "The report lists the main <code>______</code> of the current system.",
+        opts: ["shortcomings", "shortages", "shortfalls", "shortcoming"], a: 0, kind: "语义",
+        why: "「缺点」是 <b>shortcoming</b>，main 列出多条，用复数 shortcomings。shortages 是「短缺」，shortfalls 是「缺口、差额」，都不是「缺点」；单数 shortcoming 与 main…of the system 的多条语义不合。" },
+      { q: "shortcoming 与 shortage 的差别是：",
+        opts: ["shortcoming 是缺点；shortage 是短缺",
+               "shortage 是缺点",
+               "两者完全同义",
+               "shortcoming 不可数"], a: 0, kind: "辨析",
+        why: "the shortcomings of the system 是「制度的缺点」；a shortage of food 是「食品短缺」。B 反了；C 错；D 错，shortcoming 可数（a shortcoming）。" }
+    ]
+  },
+
+  "shot": {
+    core: "<strong>一次发射、一次尝试</strong>——打一枪是一 shot，试一次也是一 shot。",
+    use: [
+      "<b>give it a shot</b>：试一试（= try）；<b>a shot at</b>：争夺…的机会。",
+      "<b>a flu shot</b>：流感疫苗针；<b>a shot of</b>：一小杯（酒）。",
+      "<b>like a shot</b>：立刻、毫不犹豫（口语）。"
+    ],
+    colloc: [
+      ["give it a shot", "试一试"],
+      ["a shot at", "……的机会"],
+      ["a flu shot", "流感疫苗"],
+      ["like a shot", "立刻"]
+    ],
+    collocNote: "shot 与 shoot 不同：shoot 是动词（shoot a goal），shot 是它的过去式，也是名词。a shot at the title 是「夺冠的机会」，不是「打冠军一枪」。",
+    confuse: [
+      { w: "attempt", diff: "attempt 是「尝试」，中性、正式（an attempt to do）；shot 口语，常带「机会」义。" },
+      { w: "try", diff: "try 可作动词或名词（have a try），最口语；shot 更口语化，多用于 Give it a shot。" }
+    ],
+    quiz: [
+      { q: "She was not <code>______</code> a shot at the final, but she trained hard.",
+        opts: ["given", "give", "giving", "gave"], a: 0, kind: "语法",
+        why: "被动语态 <b>be given a shot</b>（被给一次机会），用过去分词 given。give 是原形，被动中不能用；giving、gave 都不能构成被动结构。" },
+      { q: "shot 与 shoot 的关系是：",
+        opts: ["shoot 是动词，shot 是它的过去式和名词",
+               "shot 是动词",
+               "两者完全同义",
+               "shoot 只是名词"], a: 0, kind: "辨析",
+        why: "He shot the ball（过去式）／a shot at goal（名词）。B 错，shot 可作动词的过去式但不作原形动词；C 错；D 错，shoot 也是动词原形（shoot the ball）。" }
+    ]
+  },
+
+  "shoulder": {
+    core: "<strong>肩膀</strong>——也指「用肩扛」、承担责任。",
+    use: [
+      "<b>on one's shoulders</b>：在肩上；<b>shoulder to shoulder</b>：并肩。",
+      "<b>shoulder the blame / responsibility</b>：承担责任。",
+      "<b>a shoulder to cry on</b>：可以依靠的人。"
+    ],
+    colloc: [
+      ["shoulder the blame", "承担责任"],
+      ["shoulder to shoulder", "并肩"],
+      ["on one's shoulders", "由……承担"],
+      ["a shoulder to cry on", "可依靠的人"]
+    ],
+    collocNote: "shoulder 作动词是「承担」（shoulder the blame），不是「耸肩」——「耸肩」是 shrug。这两个词不要混。",
+    confuse: [
+      { w: "bear", diff: "bear 是「承受、忍受」（bear the pain），更通用；shoulder 强调「把重量扛在肩上」，形象感强。" },
+      { w: "shrug", diff: "shrug 是「耸肩」，动作词；shoulder 作动词是「承担」。" }
+    ],
+    quiz: [
+      { q: "He refused to shoulder the <code>______</code> for the failure.",
+        opts: ["blame", "blames", "blaming", "blamed"], a: 0, kind: "搭配",
+        why: "固定搭配 <b>shoulder the blame</b>（承担责任），blame 不可数，用单数。blames 是动词第三人称；blaming、blamed 是分词形态，都不能直接作 the 的宾语。" },
+      { q: "shoulder 与 shrug 的差别是：",
+        opts: ["shoulder 作动词是「承担」；shrug 是「耸肩」",
+               "shrug 能指承担",
+               "两者完全同义",
+               "shoulder 只能作名词"], a: 0, kind: "辨析",
+        why: "shoulder the blame 是承担责任；shrug one's shoulders 是耸耸肩。B 错；C 错；D 错，shoulder 作动词的「承担」义很常见。" }
+    ]
+  },
+
+  "shout": {
+    core: "<strong>大声喊</strong>——不是说话。",
+    use: [
+      "<b>shout at sb</b>：冲某人吼（带怒气）；<b>shout to sb</b>：向远处喊。",
+      "<b>shout out</b>：大声喊出。",
+      "<b>a shout</b>：一声喊（可数）。"
+    ],
+    colloc: [
+      ["shout at", "冲……吼"],
+      ["shout to", "向远处喊"],
+      ["shout out", "大声喊出"],
+      ["a shout of joy", "一声欢呼"]
+    ],
+    collocNote: "shout at 与 shout to 不同：at 对人生气，to 让对方听见（距离远）。介词换了，态度就变了。",
+    confuse: [
+      { w: "cry", diff: "cry 是「哭泣」，也可指「呼喊」（cry for help），但多指喊出声；shout 是「大声喊」，不含哭。" },
+      { w: "yell", diff: "yell 是「大叫」，美式口语，语气比 shout 更尖。" }
+    ],
+    quiz: [
+      { q: "The mother told the children not to shout <code>______</code> each other.",
+        opts: ["at", "to", "with", "for"], a: 0, kind: "搭配",
+        why: "「冲某人大声吼」用 <b>shout at sb</b>，带怒气。shout to 是「向远处喊人」，不含责怪；with 表伴随；for 表目的（shout for help）。题意是别冲对方吼，用 at。" },
+      { q: "shout at 与 shout to 的差别是：",
+        opts: ["shout at 冲人生气吼；shout to 向远处喊让对方听见",
+               "两者完全同义",
+               "shout to 更生气",
+               "shout at 只能用于狗"], a: 0, kind: "辨析",
+        why: "He shouted at me 是发火；He shouted to me 是隔着街喊我（我可能听不清）。B 错；C 反了；D 错，人、孩子都能用。" }
+    ]
+  },
+
+  "show": {
+    core: "<strong>让人看见</strong>——展示；也可指一场演出。",
+    use: [
+      "<b>show sb sth / show sth to sb</b>：把…给某人看。",
+      "<b>show off</b>：炫耀；<b>show up</b>：出现、露面。",
+      "<b>a show</b>：演出、节目；<b>show that…</b>：表明（研究、数据）。"
+    ],
+    colloc: [
+      ["show off", "炫耀"],
+      ["show up", "出现／露面"],
+      ["a TV show", "电视节目"],
+      ["show that", "表明"]
+    ],
+    collocNote: "show 与 demonstrate 不同：show 通用，可直接跟人（show me the map）；demonstrate 更正式，多指「演示、证明」（demonstrate the technique / demonstrate that）。",
+    confuse: [
+      { w: "display", diff: "display 是「陈列、展示」（display the paintings），物为主；show 可以主动给人看，也可指演出。" },
+      { w: "demonstrate", diff: "demonstrate 是「演示、证明」，更正式；也指「示威」（demonstrate against the plan）。" }
+    ],
+    quiz: [
+      { q: "The results show <code>______</code> the new drug reduces pain significantly.",
+        opts: ["that", "what", "which", "whether"], a: 0, kind: "语法",
+        why: "后面是完整的陈述句（主谓齐全），用 <b>show that</b> 引导宾语从句。what 要在从句里充当成分；which 需要有选项范围；whether 表「是否」，与句意不符。" },
+      { q: "show 与 demonstrate 的差别是：",
+        opts: ["show 通用、直接；demonstrate 更正式，多指演示、证明",
+               "demonstrate 更口语",
+               "两者完全同义",
+               "show 只能作名词"], a: 0, kind: "辨析",
+        why: "show me how to do it 是随口；demonstrate the method 是正式演示。demonstrate 还可指游行示威。B 反了；C 错；D 错，show me 是动词。" }
+    ]
+  },
+
+  "shrink": {
+    core: "<strong>变小、缩水</strong>——也可指「退缩」。",
+    use: [
+      "不及物：<b>The sweater shrank in the wash.</b>",
+      "<b>shrink from</b>：退缩、不愿面对（shrink from responsibility）。",
+      "名词 <b>a shrink</b>：心理医生（口语）。"
+    ],
+    colloc: [
+      ["shrink from", "退缩、回避"],
+      ["shrink by", "缩了……"],
+      ["shrink to", "缩到……"],
+      ["shrink away", "缩回去"]
+    ],
+    collocNote: "shrink 的过去式是 shrank、过去分词 shrunk（不是 shrinked）。另一条线 shrink from danger 是「退缩」，与「缩水」同源：往后退。",
+    confuse: [
+      { w: "contract", diff: "contract 是「收缩」，也指「签合同」，偏正式技术（metal contracts when cooled）；shrink 更日常。" },
+      { w: "condense", diff: "condense 是「浓缩」，多指液体、气体体积或文章精简（condense the report）；shrink 指物体大小变小。" }
+    ],
+    quiz: [
+      { q: "She did not shrink <code>______</code> the difficult task.",
+        opts: ["from", "off", "out", "away"], a: 0, kind: "搭配",
+        why: "「退缩、回避」用 <b>shrink from sth</b>。away 只出现在 shrink away（往后退），后不接宾语；off、out 都不能与 shrink 构成「回避」义。" },
+      { q: "下面哪一句的过去式正确？",
+        opts: ["The shirt shrank after washing.", "The shirt shrink after washing.",
+               "The shirt shrinked after washing.", "The shirt has shrank after washing."], a: 0, kind: "语法",
+        why: "shrink 的三态是 shrink–shrank–shrunk。A 用 shrank 正确；B 缺时态；C 的 shrinked 是错误形式；D 的 has 后要接过去分词 shrunk，不能用 shrank。" }
+    ]
+  },
+
+  "shrug": {
+    core: "<strong>耸耸肩</strong>——表示不知道、不在乎。",
+    use: [
+      "<b>shrug one's shoulders</b>：耸肩。",
+      "<b>shrug off</b>：不以为意、轻描淡写地打发（shrug off criticism）。",
+      "<b>with a shrug</b>：耸耸肩（状语）。"
+    ],
+    colloc: [
+      ["shrug one's shoulders", "耸肩"],
+      ["shrug off", "对……不以为意"],
+      ["with a shrug", "耸耸肩"],
+      ["shrug away", "甩开"]
+    ],
+    collocNote: "shrug off 是「不把…当回事」，不是「抖掉」——shrug off criticism 是耸耸肩把批评甩开。",
+    confuse: [
+      { w: "sigh", diff: "sigh 是「叹气」，发声音、表无奈；shrug 是「耸肩」，动作、不出声。" },
+      { w: "nod", diff: "nod 是「点头」，表同意；shrug 表不知或不在乎。" }
+    ],
+    quiz: [
+      { q: "The minister shrugged <code>______</code> the criticism and carried on.",
+        opts: ["off", "out", "away", "up"], a: 0, kind: "搭配",
+        why: "「对…不以为意」用 <b>shrug off</b>。shrug away 是「甩开、抖掉」（实物），不接抽象批评；out、up 都不能与 shrug 组成这个意思。" },
+      { q: "shrug 与 sigh 的差别是：",
+        opts: ["shrug 是耸肩（动作）；sigh 是叹气（出声）",
+               "sigh 是耸肩",
+               "两者完全同义",
+               "shrug 只能作名词"], a: 0, kind: "辨析",
+        why: "He shrugged and said nothing 是耸肩不说话；She sighed with relief 是松了口气——一个不出声、一个出声。B 反了；C 错；D 错，shrug 是动词（shrug his shoulders）。" }
+    ]
+  },
+
+  "shut": {
+    core: "<strong>关上</strong>——与 close 同义，更口语、更强调动作。",
+    use: [
+      "<b>shut the door</b>：关门；<b>shut down</b>：关停（工厂、系统）。",
+      "<b>shut up</b>：闭嘴（不礼貌）。",
+      "<b>be shut</b>：关着（The shop is shut）。"
+    ],
+    colloc: [
+      ["shut down", "关停"],
+      ["shut up", "闭嘴"],
+      ["shut the door", "关门"],
+      ["shut off", "关掉（供水、电源）"]
+    ],
+    collocNote: "shut 与 close 同义：shut 更口语、动作感更强；close 更正式，也用于抽象（close a meeting）。管道短语 shut down / shut off 只能用 shut。",
+    confuse: [
+      { w: "close", diff: "close 更正式，可指结束（close the meeting）；shut 更口语，强调「合上」。而 shut down、shut off 是固定短语，用 shut 更自然。" },
+      { w: "lock", diff: "lock 是「上锁」，不一定关上；shut 只是关上，不一定锁。" }
+    ],
+    quiz: [
+      { q: "The plant shut <code>______</code> last year because of falling demand.",
+        opts: ["down", "off", "up", "in"], a: 0, kind: "搭配",
+        why: "「（工厂）关停」用 <b>shut down</b>。shut off 是「关掉水电」，shut up 是「闭嘴」，shut in 是「把…关在里面」，四者方向不同。" },
+      { q: "shut 与 close 的差别是：",
+        opts: ["shut 更口语、强调动作；close 更正式，也用于结束会议",
+               "close 更口语",
+               "两者完全同义",
+               "shut 只能用于门"], a: 0, kind: "辨析",
+        why: "Shut the door 是随口说的；close the meeting 是正式结束；shut down 是关停。B 反了；C 错；D 错，shut one's eyes、shut down 都常见。" }
+    ]
+  },
+  "shy": {
+    core: "<strong>怕生、不敢往前</strong>——害羞；shy of 还有「不足」。",
+    use: [
+      "<b>be shy of sb / of doing</b>：怕…、不愿…（shy of speaking in public）。",
+      "<b>be shy of + 数量</b>：还差、不足（just shy of 40）。",
+      "<b>shy away from</b>：回避（shy away from the question）。"
+    ],
+    colloc: [
+      ["be shy of", "怕……／差一点到"],
+      ["shy away from", "回避"],
+      ["just shy of", "差点不到"],
+      ["a shy smile", "腼腆的笑"]
+    ],
+    collocNote: "shy away from 是「回避某事」，不是「害羞地走开」；be shy of 数量是「差点不到」（just shy of $1 million），这两个义项在阅读里比「害羞」更常见。",
+    confuse: [
+      { w: "timid", diff: "timid 是「胆怯」，更偏害怕、缺乏勇气；shy 偏「怕生、腼腆」，不一定胆小。" },
+      { w: "introverted", diff: "introverted 是「内向」，性格类型描述，中性；shy 带「不自在」的意味。" }
+    ],
+    quiz: [
+      { q: "The company is still shy <code>______</code> its sales target for the year.",
+        opts: ["of", "off", "from", "at"], a: 0, kind: "搭配",
+        why: "「差一点不到」用 <b>be shy of + 数量/目标</b>，of 不能换。off、from、at 都不能与 shy 组成「不足」义——这个用法和「害羞」无关。" },
+      { q: "shy 与 timid 的差别是：",
+        opts: ["shy 偏怕生、腼腆；timid 偏胆怯、缺乏勇气",
+               "timid 更常用作褒义",
+               "两者完全同义",
+               "shy 只能形容孩子"], a: 0, kind: "辨析",
+        why: "a shy smile 是腼腆的笑；a timid animal 是胆小的动物（易受惊）。B 错，timid 常带贬义；C 错；D 错，成人也 shy。" }
+    ]
+  },
+
+  "sight": {
+    core: "<strong>看见</strong>——也可指「看到的东西、景象」。",
+    use: [
+      "<b>at first sight</b>：初见时；<b>lose sight of</b>：看不见、忘记。",
+      "<b>catch sight of</b>：看见（一眼瞥见）。",
+      "<b>a sight</b>：景象（可数）；<b>sightseeing</b>：观光。"
+    ],
+    colloc: [
+      ["at first sight", "初见时"],
+      ["catch sight of", "看见"],
+      ["lose sight of", "看不见／忘记"],
+      ["a tourist sight", "旅游景点"]
+    ],
+    collocNote: "sight 与 view 不同：sight 是「被看见」的东西或行为（catch sight of），view 是「从某处看到的视野、观点」（a view of the lake / in my view）。",
+    confuse: [
+      { w: "view", diff: "view 是从某处看到的景象或看法（in my view）；sight 是看见的动作或被看见的景象。" },
+      { w: "scene", diff: "scene 是「现场、场面」（the scene of the crime）；sight 更偏「看到的东西」，也可指视力。" }
+    ],
+    quiz: [
+      { q: "I caught sight <code>______</code> her just as she was leaving.",
+        opts: ["of", "for", "at", "in"], a: 0, kind: "搭配",
+        why: "固定短语 <b>catch sight of</b>（看见），of 不能省。lose sight of 也同构。for、at、in 都不能与 sight 组成这个意思。" },
+      { q: "sight 与 view 的差别是：",
+        opts: ["sight 是看见的动作或所见之物；view 是从某处看到的视野或看法",
+               "view 是看见的动作",
+               "两者完全同义",
+               "sight 只能指视力"], a: 0, kind: "辨析",
+        why: "catch sight of 是「瞥见」（动作）；a fine view of the valley 是「从这儿看出去的风景」；in my view 是「在我看来」。B 错；C 错；D 错，sight 还指景点、景象。" }
+    ]
+  },
+
+  "sign": {
+    core: "<strong>标记</strong>——标志、征兆、签名。",
+    use: [
+      "<b>a sign of</b>：…的迹象（a sign of recovery）。",
+      "<b>sign up for</b>：报名参加；<b>sign for</b>：签收。",
+      "<b>sign the agreement</b>：签署协议。"
+    ],
+    colloc: [
+      ["a sign of", "……的迹象"],
+      ["sign up for", "报名参加"],
+      ["sign for", "签收"],
+      ["a road sign", "路牌"]
+    ],
+    collocNote: "sign 与 signal 不同：sign 是静态的「标志、征兆」（a road sign / a sign of stress），signal 是「发出的信号」（a signal to start）。一个是标志牌，一个是信号。",
+    confuse: [
+      { w: "signal", diff: "signal 是发出的信号（可数，a signal），也可作动词「示意」；sign 是标志牌、迹象、签名。" },
+      { w: "mark", diff: "mark 是「记号、分数、痕迹」（a question mark / full marks）；sign 更偏「指示性标记」。" }
+    ],
+    quiz: [
+      { q: "There are signs <code>______</code> recovery in the housing market.",
+        opts: ["of", "for", "in", "at"], a: 0, kind: "搭配",
+        why: "「…的迹象」用 <b>a sign of sth</b>，of 引出所显示的内容。for 会读成「给…的牌子」；in、at 都不构成这个意思。" },
+      { q: "sign 与 signal 的差别是：",
+        opts: ["sign 是静态的标志、征兆；signal 是发出的信号",
+               "signal 是路牌",
+               "两者完全同义",
+               "sign 只能指签名"], a: 0, kind: "辨析",
+        why: "a road sign 是立在路边的牌子；a signal to start 是发出的出发信号（灯、声音、手势）。B 反了；C 错；D 错，sign 还指征兆、标记。" }
+    ]
+  },
+
+  "signal": {
+    core: "<strong>发出的信号</strong>——可数；作动词是「示意、标志着」。",
+    use: [
+      "<b>send / give a signal</b>：发信号。",
+      "<b>signal to sb to do</b>：示意某人做。",
+      "<b>signal that…</b>：表明、预示着（This signals a change）。"
+    ],
+    colloc: [
+      ["send a signal", "发信号"],
+      ["signal to", "向……示意"],
+      ["signal that", "表明"],
+      ["a warning signal", "警告信号"]
+    ],
+    collocNote: "signal 作动词是「标志着、预示」（This signals a change），比 show 正式，且常指「发出一个明确信号」。",
+    confuse: [
+      { w: "sign", diff: "sign 是标志、征兆，静态；signal 是「发出来的信号」，可指灯、声、手势，也作动词。" },
+      { w: "gesture", diff: "gesture 是「手势、姿态」，多指肢体动作；signal 可以是任何形式的信号（电、声、光）。" }
+    ],
+    quiz: [
+      { q: "The officer signaled <code>______</code> us to stop.",
+        opts: ["to", "for", "at", "with"], a: 0, kind: "搭配",
+        why: "「向某人示意」用 <b>signal to sb to do</b>，to 引出对象。for 表目的；at 表目标点；with 表工具，都不能与 signal 组成这个结构。" },
+      { q: "signal 与 sign 的差别是：",
+        opts: ["signal 是发出的信号，可作动词「示意」；sign 是标志、征兆",
+               "sign 是发出的信号",
+               "两者完全同义",
+               "signal 只能作名词"], a: 0, kind: "辨析",
+        why: "a traffic signal 是红绿灯（发出信号）；a sign 是路牌、迹象。B 反了；C 错；D 错，signal to sb 就是动词。" }
+    ]
+  },
+
+  "significant": {
+    core: "<strong>分量够重、值得注意</strong>——重要的、显著的。",
+    use: [
+      "<b>a significant difference / increase</b>：显著差异、明显增长。",
+      "<b>be significant for</b>：对…有重要意义。",
+      "<b>it is significant that…</b>：值得注意的是。"
+    ],
+    colloc: [
+      ["a significant difference", "显著差异"],
+      ["a significant increase", "明显增长"],
+      ["be significant for", "对……有意义"],
+      ["it is significant that", "值得注意的是"]
+    ],
+    collocNote: "significant 与 important 不同：significant 更偏「统计上、客观上值得注意」（a significant difference），important 偏「重要程度」。论文里 significant 常指显著性。",
+    confuse: [
+      { w: "important", diff: "important 是「重要」，偏价值判断；significant 偏「显著、值得注意」，可用于数据与统计。" },
+      { w: "considerable", diff: "considerable 是「相当大的」，偏数量、程度（a considerable sum）；significant 偏「有意义、显著」。" }
+    ],
+    quiz: [
+      { q: "The study found a statistically <code>______</code> difference between the two groups.",
+        opts: ["significant", "important", "serious", "considerable"], a: 0, kind: "搭配",
+        why: "「统计上显著」固定说 <b>statistically significant</b>。important 是「重要」，不用于统计学术语；serious 偏严重；considerable 偏数量大。这一题考的是学术语境的固定搭配。" },
+      { q: "significant 与 important 的差别是：",
+        opts: ["significant 偏「显著、值得注意」，可用于数据；important 偏「重要」的价值判断",
+               "important 可用于统计显著",
+               "两者完全同义",
+               "significant 只能修饰数字"], a: 0, kind: "辨析",
+        why: "a significant difference 是「有显著性差异」（a statistically significant difference）；an important difference 是「重要的差别」，语气不同。B 错；C 错；D 错，significant for sb 也常见。" }
+    ]
+  },
+
+  "silence": {
+    core: "<strong>没有声音</strong>——这个状态；也可指一段沉默。",
+    use: [
+      "<b>in silence</b>：沉默地（They walked in silence）。",
+      "<b>break the silence</b>：打破沉默。",
+      "<b>a moment of silence</b>：默哀；<b>dead silence</b>：死一般的寂静。"
+    ],
+    colloc: [
+      ["in silence", "沉默地"],
+      ["break the silence", "打破沉默"],
+      ["a moment of silence", "默哀"],
+      ["dead silence", "死寂"]
+    ],
+    collocNote: "silence 是名词，silent 是形容词：in silence（状语）与 keep silent（表语）。不能说 in silent，也不能说 keep silent 变 keep silence。",
+    confuse: [
+      { w: "quiet", diff: "quiet 是「安静、不吵」，偏环境；silence 是「没有声音」这个状态，也可指沉默不语。" },
+      { w: "calm", diff: "calm 是「平静」，偏情绪与风浪；silence 只讲声音。" }
+    ],
+    quiz: [
+      { q: "They walked home <code>______</code> silence after the meeting.",
+        opts: ["in", "at", "with", "on"], a: 0, kind: "搭配",
+        why: "固定结构 <b>in silence</b>（沉默地），in 表状态，与 in tears、in anger 同类。at、with、on 都不能与 silence 组成这个状语。" },
+      { q: "silence 与 silent 的词性分工是：",
+        opts: ["silence 是名词（in silence）；silent 是形容词（keep silent）",
+               "silent 是名词",
+               "两者完全同义",
+               "silence 只能指「沉默」"], a: 0, kind: "语法",
+        why: "in silence 中要名词作介词宾语；keep silent 中 silent 作形容词补语。B 反了；C 错；D 错，silence 也指「寂静、一段无声的时间」。" }
+    ]
+  },
+
+  "silent": {
+    core: "<strong>不出声的</strong>——沉默的、无声的。",
+    use: [
+      "<b>keep / remain silent</b>：保持沉默。",
+      "<b>silent film</b>：默片；<b>the silent majority</b>：沉默的大多数。",
+      "<b>be silent on</b>：对…不加说明（The report is silent on costs）。"
+    ],
+    colloc: [
+      ["keep silent", "保持沉默"],
+      ["a silent film", "默片"],
+      ["the silent majority", "沉默的大多数"],
+      ["be silent on", "对……避而不谈"]
+    ],
+    collocNote: "silent 与 quiet 不同：silent 是「零声音」（silent film / keep silent），quiet 是「声音小、不吵」（a quiet room）。a silent room 是「一点声都没有」，a quiet room 是「很安静」。",
+    confuse: [
+      { w: "quiet", diff: "quiet 是「安静、不吵」，程度较轻；silent 是「完全不出声」。" },
+      { w: "mute", diff: "mute 是「哑的、静音的」（a mute button），偏设备或生理；silent 是「不出声」。" }
+    ],
+    quiz: [
+      { q: "The report was strangely silent <code>______</code> the cost of the plan.",
+        opts: ["on", "of", "for", "at"], a: 0, kind: "搭配",
+        why: "「对…未作说明、避而不谈」用 <b>be silent on sth</b>。of、for、at 都不能与 silent 组成这个意思。这句是阅读里常见的评价句。" },
+      { q: "silent 与 quiet 的差别是：",
+        opts: ["silent 是完全不出声；quiet 是声音小、不吵",
+               "quiet 是完全不出声",
+               "两者完全同义",
+               "silent 只能形容人"], a: 0, kind: "辨析",
+        why: "a silent film 是默片（没有声音）；a quiet street 是安静的街（仍有人车声）。B 反了；C 错；D 错，silent room、silent majority 都常见。" }
+    ]
+  },
+
+  "silly": {
+    core: "<strong>傻气、不明智</strong>——语气轻，不是骂人。",
+    use: [
+      "<b>a silly mistake / question</b>：愚蠢的错误、傻问题。",
+      "<b>it is silly of sb to do</b>：某人做…很傻。",
+      "<b>don't be silly</b>：别傻了（口语，多含亲昵）。"
+    ],
+    colloc: [
+      ["a silly mistake", "愚蠢的错误"],
+      ["a silly question", "傻问题"],
+      ["it is silly of sb", "某人真傻"],
+      ["don't be silly", "别傻了"]
+    ],
+    collocNote: "silly 与 stupid 程度不同：silly 是「犯傻、可笑」，语气轻、常用在 It was silly of me；stupid 是「愚蠢」，骂人重得多。",
+    confuse: [
+      { w: "stupid", diff: "stupid 是「愚蠢的」，语气重、带侮辱；silly 轻，常用来自嘲或开玩笑。" },
+      { w: "foolish", diff: "foolish 是「不明智的」，偏书面（a foolish decision）；silly 更口语、更轻。" }
+    ],
+    quiz: [
+      { q: "It was silly <code>______</code> me to leave my keys in the car.",
+        opts: ["of", "for", "to", "with"], a: 0, kind: "语法",
+        why: "「某人做某事真傻」用 <b>it is silly of sb to do</b>，of 引出评价的对象（人）。for 用于「对某人来说做某事如何」（it is important for me to…）；to、with 都不合。" },
+      { q: "silly 与 stupid 的差别是：",
+        opts: ["silly 语气轻，可自嘲；stupid 语气重，带侮辱",
+               "stupid 更轻",
+               "两者完全同义",
+               "silly 只能形容孩子"], a: 0, kind: "辨析",
+        why: "It was silly of me 是自嘲（我真是犯傻）；You're stupid 是骂人。B 反了；C 错；D 错，成人也会说 silly mistake。" }
+    ]
   }
 };
