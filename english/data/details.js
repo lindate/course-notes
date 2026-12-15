@@ -10691,5 +10691,869 @@ window.DETAILS = {
         opts: ["tale of", "tall", "high", "taller"], a: 1, kind: "搭配",
         why: "a tall tale「荒诞不经的故事」是固定说法，选 B。" }
     ]
+  },
+  "talent": {
+    core: "<strong>天生的本事</strong>——「天赋、才能」；也指「有才能的人（人才）」；不可数或可数。",
+    use: [
+      "<b>a talent for (doing) sth</b> 有…的天赋（a talent for music）；<b>have/show talent</b>；不可数表泛称才能（He has talent.）。",
+      "可数「人才」：<b>young talent</b> 青年人才；<b>talent show</b> 才艺秀；<b>talent scout</b> 星探、球探。",
+      "辨析：talent（天赋、天生的才能）vs ability（能力，可学可练）vs genius（天才，程度更高/指人）。"
+    ],
+    colloc: [
+      ["a talent for", "…的天赋"],
+      ["talent show", "才艺表演"],
+      ["talent scout", "星探；球探"],
+      ["young talent", "年轻人才"]
+    ],
+    collocNote: "「有…天赋」用 a talent for (doing) sth（不说 talent of）；talent 表「人才」可数：many young talents；talent show 才艺秀。",
+    confuse: [
+      { w: "ability", diff: "ability 是「能力」，可学可练（the ability to do sth）；talent 强调「天生的禀赋、才华」。" },
+      { w: "genius", diff: "genius 是「天才」，程度更高，也指天才人物；talent 是「才能、有才能的人」，范围更日常。" }
+    ],
+    quiz: [
+      { q: "She has a real <code>______</code> for music—she learned piano in a year.",
+        opts: ["talent", "ability to", "ability of", "talents"], a: 0, kind: "搭配",
+        why: "a talent for「…的天赋」固定搭配，选 A。ability to 后接动词原形；ability of 不表「有…的能力」；talents 复数不与 a 连用。" },
+      { q: "Every year the school holds a <code>______</code> show where students sing and dance.",
+        opts: ["talented", "talent's", "talent", "talenting"], a: 2, kind: "搭配",
+        why: "talent show「才艺表演」用名词 talent 作定语，选 C。talented 是形容词「有才能的」；所有格和分词形式不对。" }
+    ]
+  },
+  "talk": {
+    core: "<strong>开口说话、相互交谈</strong>——「说话、谈话；演讲、讲座；商谈」。",
+    use: [
+      "不及物：<b>talk to/with sb</b>；<b>talk about/of sth</b>；<b>talk to sb about sth</b>。",
+      "短语：<b>talk sb into/out of doing sth</b> 说服某人做/不做；<b>give a talk (on)</b> 作报告；<b>have a talk with</b> 与…谈谈。",
+      "辨析：talk（交谈、说话）vs speak（说话能力、正式发言、讲语言）vs say（说的内容）vs tell（告诉某人）。"
+    ],
+    colloc: [
+      ["talk to/with sb", "与某人交谈"],
+      ["talk about", "谈论"],
+      ["give a talk on", "作关于…的报告"],
+      ["talk sb into doing", "说服某人做"]
+    ],
+    collocNote: "talk to 与 talk with 都可表「交谈」（talk to 更常指单向说，talk with 偏双方交流）；「讲某种语言」用 speak，不用 talk。",
+    confuse: [
+      { w: "speak", diff: "speak 侧重「说话能力、发言、讲语言」（speak English / speak at the meeting）；talk 侧重「互相交谈、聊天」。" },
+      { w: "say", diff: "say 后接说话的内容（say hello）；talk 后不直接接说的内容，而接 about / to。" }
+    ],
+    quiz: [
+      { q: "I need to <code>______</code> you about the plan for tomorrow.",
+        opts: ["talk", "talk to", "talk with to", "talk about"], a: 1, kind: "搭配",
+        why: "talk to sb about sth「与某人谈某事」用 talk to，选 B。A 缺 to；C 多了 to；D 缺 to 且 about 后接事。" },
+      { q: "He <code>______</code> his parents into buying him a new laptop.",
+        opts: ["talked with", "talked about", "talked to", "talked"], a: 3, kind: "搭配",
+        why: "talk sb into doing sth「说服某人做某事」用 talked，选 D。with/about/to 后不接 into doing 这个结构。" }
+    ]
+  },
+  "tall": {
+    core: "<strong>从下到上很高</strong>——「高的（人、物）、身材高的」；口语「难以置信的」。",
+    use: [
+      "修饰人/细长物：<b>a tall man/tree/building</b>；<b>how tall…?</b>（问身高）；<b>six feet tall</b>。",
+      "辨析：tall 用于人、树、楼等「具体立物」；high 用于山、墙、价位、抽象程度（high price/level）。",
+      "习语：<b>a tall tale/story/order</b> 荒诞故事/过分的要求；<b>walk tall</b> 昂首挺胸。"
+    ],
+    colloc: [
+      ["how tall", "多高（身高）"],
+      ["six feet tall", "六英尺高"],
+      ["a tall building", "高楼"],
+      ["a tall tale", "荒诞故事"]
+    ],
+    collocNote: "tall 修饰人、树、楼等「有高度的立物」；high 修饰山、价格、标准、程度；「他很高」He is tall，不说 He is high。",
+    confuse: [
+      { w: "high", diff: "high 指「离地面高、高度/数值大」（a high mountain / high price）；tall 指人或细长立物「个子高、长得高」（a tall boy）。" },
+      { w: "long", diff: "long 指长度、时间「长」；tall 指垂直的「高」。" }
+    ],
+    quiz: [
+      { q: "My little brother is already 1.8 metres <code>______</code>.",
+        opts: ["high", "long", "tall", "taller"], a: 2, kind: "辨析",
+        why: "身高用 tall，选 C。high 不用于描述人的身高；long 是长度；taller 是比较级，此处无比较对象。" },
+      { q: "He told us a <code>______</code> tale about meeting a dragon.",
+        opts: ["tall", "high", "long", "tallest"], a: 0, kind: "搭配",
+        why: "a tall tale「荒诞故事」是固定说法，选 A。" }
+    ]
+  },
+  "tame": {
+    core: "<strong>被驯得温顺的</strong>——「驯服的、温顺的、平淡的」；动词「驯养、控制」。",
+    use: [
+      "形容词：<b>a tame deer/animal</b>；<b>a tame film/joke</b> 平淡无奇的电影/笑话。",
+      "动词：<b>tame wild animals</b> 驯服野兽；<b>tame the river/inflation</b> 治理河流、控制通胀。",
+      "辨析：tame（驯服的）vs wild（野生的）——反义；tame（乏味的）vs exciting。"
+    ],
+    colloc: [
+      ["a tame animal", "驯服的动物"],
+      ["tame wild animals", "驯服野兽"],
+      ["tame the river", "治理河流"],
+      ["a tame joke", "平淡的笑话"]
+    ],
+    collocNote: "tame 作形容词「被驯服的」（a tame bird）；作动词「驯服、治理」（tame a horse/the river）；wild 是其反义（wild animals）。",
+    confuse: [
+      { w: "wild", diff: "wild 是「野生的、未驯服的」（wild animals），是 tame 的反义；tame 是温顺、已驯化。" },
+      { w: "domestic", diff: "domestic 是「家养的、家庭的、国内的」（domestic animals/cats）；tame 强调「驯服、不怕人」。" }
+    ],
+    quiz: [
+      { q: "The deer in Nara Park are so <code>______</code> that they will take food from visitors' hands.",
+        opts: ["wild", "fierce", "shy", "tame"], a: 3, kind: "辨析",
+        why: "从游客手里吃东西说明「温顺、驯服」，用 tame，选 D。wild 野生；fierce 凶猛；shy 害羞。" },
+      { q: "The government is trying to <code>______</code> inflation with higher interest rates.",
+        opts: ["tame with", "tame", "tamed", "taming"], a: 1, kind: "语法",
+        why: "try to 后接动词原形 tame「控制、驾驭」，选 B。其余形式不对。" }
+    ]
+  },
+  "tank": {
+    core: "<strong>装液体的大容器 / 装甲战车</strong>——「坦克；水箱、油箱、鱼缸」。",
+    use: [
+      "容器：<b>a water/fish/fuel tank</b>；<b>fill the tank</b> 加满油；<b>a tank of petrol</b> 一箱油。",
+      "军事：<b>a tank</b> 坦克；<b>tank commander</b> 坦克车长。",
+      "口语/搭配：<b>prices tanked</b> 价格暴跌；<b>think tank</b> 智库（注意不是装水的 tank）。"
+    ],
+    colloc: [
+      ["a fish tank", "鱼缸"],
+      ["fill the tank", "加满油箱"],
+      ["think tank", "智库"],
+      ["water tank", "水箱"]
+    ],
+    collocNote: "tank 多义：鱼缸（fish tank）、油箱（fill the tank）、坦克；think tank「智库」是固定搭配，别直译「思想坦克」。",
+    confuse: [
+      { w: "tanker", diff: "tanker 是「油轮、罐车、加油机」（an oil tanker 油轮）；tank 是「罐、箱、坦克」。" },
+      { w: "tub", diff: "tub 是「盆、浴缸、桶」（a tub of ice cream）；tank 是较大的「储罐、水箱」。" }
+    ],
+    quiz: [
+      { q: "We need to <code>______</code> the tank before the long drive.",
+        opts: ["fill", "fill with", "filling", "filled"], a: 0, kind: "语法",
+        why: "fill the tank「加满油箱」，need to 后接动词原形 fill，选 A。fill with 后要接内容物；C、D 形式不对。" },
+      { q: "The new economic research <code>______</code> published a report on housing.",
+        opts: ["tank", "tanker", "think tank", "fish tank"], a: 2, kind: "搭配",
+        why: "think tank「智库」是固定搭配，选 C。" }
+    ]
+  },
+  "tap": {
+    core: "<strong>轻轻敲一下 / 放水的龙头</strong>——「轻拍、轻敲；水龙头；开发、利用（资源）」。",
+    use: [
+      "动词（双写 p）：<b>tap sb on the shoulder</b> 拍某人肩膀；<b>tap the door</b> 轻敲门；<b>tap into</b> 开发、利用（潜力、市场）。",
+      "名词：<b>a tap</b> 水龙头（英式；美式 faucet）；<b>tap water</b> 自来水；<b>on tap</b> 现成的、可随时取用的。",
+      "辨析：tap（轻拍、轻敲）vs pat（轻拍，表安慰、赞许）vs knock（敲，声音更重）。"
+    ],
+    colloc: [
+      ["tap sb on the shoulder", "轻拍某人肩膀"],
+      ["tap into", "开发、利用"],
+      ["turn on the tap", "打开水龙头"],
+      ["tap water", "自来水"]
+    ],
+    collocNote: "「拍某人肩膀」tap sb on the shoulder（用 on）；「开发、利用（潜力、市场）」tap into sth；tap water 自来水（不可数）。",
+    confuse: [
+      { w: "pat", diff: "pat 是「轻轻拍打」表安慰、赞许（pat sb on the back）；tap 是「轻敲、轻点」（tap the door/window）。" },
+      { w: "knock", diff: "knock 是「敲门、敲击」，声音更重、更有力；tap 是轻轻点敲。" }
+    ],
+    quiz: [
+      { q: "She <code>______</code> me on the shoulder to remind me of the time.",
+        opts: ["tapped to", "tapped", "tap", "tapping"], a: 1, kind: "搭配",
+        why: "tap sb on the shoulder「轻拍某人肩膀」，叙事用过去式 tapped，选 B。tapped to 多了 to；C、D 形式不对。" },
+      { q: "The company hopes to <code>______</code> the growing market for online education.",
+        opts: ["tapping", "tap with", "tap on", "tap into"], a: 3, kind: "搭配",
+        why: "tap into「开发、利用（市场、资源）」是固定搭配，选 D。" }
+    ]
+  },
+  "tape": {
+    core: "<strong>细长的带子</strong>——「胶带、胶纸、磁带、卷尺」。",
+    use: [
+      "名词：<b>a roll of tape</b> 一卷胶带；<b>stick it with tape</b> 用胶带粘；<b>a cassette/video tape</b> 磁带/录像带；<b>measuring tape</b> 卷尺。",
+      "动词：<b>tape sth to/on sth</b> 用胶带把…贴到…上；<b>tape the show</b> 录下节目。",
+      "辨析：tape（胶带、磁带）vs ribbon（缎带、丝带）vs strip（条）。"
+    ],
+    colloc: [
+      ["a roll of tape", "一卷胶带"],
+      ["stick ... with tape", "用胶带粘贴"],
+      ["measuring tape", "卷尺"],
+      ["tape player", "磁带录音机"]
+    ],
+    collocNote: "tape 不可数表「胶带」（a piece of tape），可数指「一盘磁带/一卷胶带」；「用胶带粘」tape sth to…。",
+    confuse: [
+      { w: "ribbon", diff: "ribbon 是「缎带、丝带」，多用于装饰、礼物；tape 是「胶带、磁带」，有粘性或录介质。" },
+      { w: "rope", diff: "rope 是「粗绳」；tape 是窄而扁的「胶带、带子」。" }
+    ],
+    quiz: [
+      { q: "Could you pass me a <code>______</code> of tape to wrap the present?",
+        opts: ["roll to", "piece with", "roll", "band"], a: 2, kind: "搭配",
+        why: "a roll of tape「一卷胶带」用 roll，选 C。band 是乐队/箍；piece with 结构不对。" },
+      { q: "The detective listened to an old <code>______</code> recording of the interview.",
+        opts: ["tape", "ribbon", "paper", "strip"], a: 0, kind: "搭配",
+        why: "tape recording「磁带录音」用 tape，选 A。ribbon 丝带；paper 纸；strip 条。" }
+    ]
+  },
+  "target": {
+    core: "<strong>瞄准要打中的那个点</strong>——「靶子、目标、对象」；动词「瞄准、以…为目标」。",
+    use: [
+      "名词：<b>hit/miss the target</b>；<b>set a target</b> 设定目标；<b>meet/reach a target</b> 达成目标；<b>the target audience/group</b> 目标读者/群体。",
+      "动词：<b>target sb/sth</b>；<b>be targeted at sb</b>「针对某人」（The campaign is targeted at teenagers.）。",
+      "辨析：target（具体目标、靶子、指标）vs goal（较长期的目标、目的）vs aim（目的、意图）。"
+    ],
+    colloc: [
+      ["set a target", "设定目标"],
+      ["meet the target", "达成目标"],
+      ["target audience", "目标受众"],
+      ["be targeted at", "针对…"]
+    ],
+    collocNote: "target 可数，常用复数 targets：sales targets 销售指标；「针对某人」be targeted at sb；动词 target sb/sth 直接接宾语。",
+    confuse: [
+      { w: "goal", diff: "goal 是「（长远）目标、目的」或「球门」（score a goal）；target 是「具体指标、靶子、目标群体」，可量化。" },
+      { w: "aim", diff: "aim 是「意图、目的」（the aim of the study）；target 是「要达成的具体数字/对象」。" }
+    ],
+    quiz: [
+      { q: "The company failed to <code>______</code> its annual sales target.",
+        opts: ["hit on", "reach to", "arrive", "meet"], a: 3, kind: "搭配",
+        why: "meet a target「达成目标」是固定搭配，选 D。hit on 是「突然想到」；reach、arrive 不与 target 这样搭配。" },
+      { q: "The advertisement is <code>______</code> specifically at young people.",
+        opts: ["targeted to", "targeted", "targeting", "target"], a: 1, kind: "语法",
+        why: "be targeted at sb「针对某人」用过去分词，选 B。targeted to 介词错；现在分词、原形不能构成被动。" }
+    ]
+  },
+  "task": {
+    core: "<strong>分派下来要做的一件事</strong>——「任务、工作、作业」。",
+    use: [
+      "名词：<b>carry out/perform a task</b>；<b>a difficult task</b>；<b>task-based learning</b> 任务型教学。",
+      "习语：<b>take sb to task (for/over sth)</b> 因…严厉批评、责备某人。",
+      "辨析：task（具体任务，可分派）vs job（工作、职位）vs duty（职责、义务）。"
+    ],
+    colloc: [
+      ["carry out a task", "执行任务"],
+      ["a challenging task", "有挑战性的任务"],
+      ["take sb to task", "严厉责问某人"],
+      ["complete the task", "完成任务"]
+    ],
+    collocNote: "task 可数；「完成任务」用 carry out / perform / complete a task；take sb to task 是「责骂、批评」，不是「派活给某人」。",
+    confuse: [
+      { w: "job", diff: "job 是「职业、职位、一份工作」（find a job）或「活儿」；task 是分派的具体「任务」。" },
+      { w: "duty", diff: "duty 是「职责、义务」（on duty 值班）；task 是「一项具体要做的事」。" }
+    ],
+    quiz: [
+      { q: "The teacher gave each group a different <code>______</code> to complete in class.",
+        opts: ["task", "job", "duty", "work"], a: 0, kind: "辨析",
+        why: "分派的具体任务用 task，选 A。job 是工作、职位；duty 是职责；work 不可数。" },
+      { q: "He was taken to <code>______</code> for failing to finish the work on time.",
+        opts: ["task by", "duties", "task", "tasking"], a: 2, kind: "搭配",
+        why: "take sb to task「责备某人」是固定搭配，选 C。" }
+    ]
+  },
+  "taste": {
+    core: "<strong>舌头尝出来的味道</strong>——「味道、味觉、品味、兴趣」；动词「品尝、尝起来」。",
+    use: [
+      "名词：<b>a sweet/sour taste</b>；<b>sense of taste</b> 味觉；<b>have good taste</b> 有品味；<b>to one's taste</b> 合某人的口味；<b>develop a taste for</b> 逐渐喜欢上。",
+      "动词：<b>taste the soup</b> 尝汤；系动词 <b>taste + adj.</b>（It tastes good.）。",
+      "辨析：taste（味道、味觉）vs flavour（风味、口味，强调调料风味）vs smell（气味）。"
+    ],
+    colloc: [
+      ["a sense of taste", "味觉"],
+      ["have good taste", "有品味"],
+      ["to one's taste", "合某人口味"],
+      ["develop a taste for", "逐渐喜欢上"]
+    ],
+    collocNote: "taste 作系动词后接形容词（tastes good，不说 tastes well）；「合某人口味」to one's taste；taste 作「品味」不可数。",
+    confuse: [
+      { w: "flavour", diff: "flavour 是「味道、风味」，指食物的各种口味（vanilla flavour）；taste 泛指味觉、味道，也指个人「品味」。" },
+      { w: "try", diff: "try 是「尝试、试用」的泛词；taste 特指「尝味、试吃」。" }
+    ],
+    quiz: [
+      { q: "This soup <code>______</code> delicious—you must taste it.",
+        opts: ["tastes well", "tastes", "is tasting", "taste"], a: 1, kind: "语法",
+        why: "taste 作系动词接形容词 delicious，主语单三用 tastes，选 B。tastes well 错用副词；is tasting 表主动品尝；taste 原形不对。" },
+      { q: "The spicy food was not really <code>______</code> my taste.",
+        opts: ["at", "in", "for", "to"], a: 3, kind: "搭配",
+        why: "to one's taste「合某人口味」用介词 to，选 D。" }
+    ]
+  },
+  "tax": {
+    core: "<strong>交给政府的钱</strong>——「税、税款」；动词「对…征税、加重负担」。",
+    use: [
+      "名词：<b>pay/raise/cut taxes</b>；<b>income tax</b>；<b>tax on…</b>；<b>tax return</b> 纳税申报表；<b>free of tax</b> 免税。",
+      "动词：<b>be taxed</b> 被征税；<b>tax sb with sth</b>（正式）指责、责问。",
+      "辨析：tax（税、税款，泛指）vs duty（关税）vs charge（收费）。"
+    ],
+    colloc: [
+      ["pay taxes", "纳税"],
+      ["income tax", "所得税"],
+      ["tax return", "纳税申报表"],
+      ["cut taxes", "减税"]
+    ],
+    collocNote: "tax 可数、常用复数 taxes（cut taxes）；「（对…）征税」用动词 tax 或 put a tax on；income tax 不可数。",
+    confuse: [
+      { w: "duty", diff: "duty 指「关税」（import duty 进口关税）以及「职责、义务」；tax 是税的统称。" },
+      { w: "fee", diff: "fee 是「（服务的）费用、学费」（tuition fee）；tax 是交给政府的「税」。" }
+    ],
+    quiz: [
+      { q: "The government plans to <code>______</code> taxes for small businesses.",
+        opts: ["fall", "cut off", "cut", "drop down"], a: 2, kind: "搭配",
+        why: "cut taxes「减税」固定搭配，选 C。fall 不及物；cut off 切断；drop down 下降、掉下。" },
+      { q: "Every adult with income above a certain level must file a tax <code>______</code>.",
+        opts: ["return", "returning", "returns", "returned"], a: 0, kind: "搭配",
+        why: "tax return「纳税申报表」用单数名词，选 A。" }
+    ]
+  },
+  "taxi": {
+    core: "<strong>招手即停的计程车</strong>——「出租车」；动词（飞机）「滑行」。",
+    use: [
+      "名词：<b>take a taxi</b> 打车；<b>call/hail a taxi</b> 叫出租车；<b>a taxi driver/rank</b> 出租车司机/停靠站。",
+      "动词：<b>The plane taxied to the runway.</b>（飞机）滑行。",
+      "辨析：taxi（出租车，通用）vs cab（英式口语、纽约 cab）vs ride-hailing（网约车）。"
+    ],
+    colloc: [
+      ["take a taxi", "打车"],
+      ["call a taxi", "叫出租车"],
+      ["taxi driver", "出租车司机"],
+      ["taxi rank", "出租车停靠站"]
+    ],
+    collocNote: "「打车」take a taxi / by taxi；「叫车」call a taxi / hail a taxi；plane taxied down the runway 是「滑行」。",
+    confuse: [
+      { w: "bus", diff: "bus 是「公共汽车」，按线路班次行驶；taxi 是可单独租乘的出租车。" },
+      { w: "coach", diff: "coach 是「长途客车、大巴」；taxi 是小型的计程车。" }
+    ],
+    quiz: [
+      { q: "We arrived at the station and <code>______</code> a taxi to the hotel.",
+        opts: ["went", "made", "did", "took"], a: 3, kind: "搭配",
+        why: "take a taxi「乘出租车」用 took，选 D。went 是不及物；made、did 不与 a taxi 这样搭配。" },
+      { q: "After landing, the plane <code>______</code> slowly to the terminal.",
+        opts: ["taxied to", "taxied", "taxiing", "taxi"], a: 1, kind: "语法",
+        why: "taxi 作动词「（飞机）滑行」，叙事用过去式 taxied，选 B。taxied to 多了 to；C、D 形式不对。" }
+    ]
+  },
+  "teach": {
+    core: "<strong>把知识、本领交给学生</strong>——「教、讲授、训练」。",
+    use: [
+      "不规则 teach–taught–taught：<b>teach sb sth</b>（She teaches us French.）；<b>teach sb to do</b>（teach children to read）。",
+      "派生：<b>teacher</b> n. 教师；<b>teaching</b> n. 教学；<b>taught</b> 过去式/过去分词。",
+      "辨析：teach（教、授）vs learn（学、学会，方向相反）vs train（训练、培训）。"
+    ],
+    colloc: [
+      ["teach sb sth", "教某人某物"],
+      ["teach sb to do", "教某人做"],
+      ["teach a course", "讲授一门课"],
+      ["teach English", "教英语"]
+    ],
+    collocNote: "teach 的双宾语：teach sb English（= teach English to sb）；「教某人做某事」teach sb to do；「学习」是 learn，别混。",
+    confuse: [
+      { w: "learn", diff: "learn 是「学习、学会」（learn English）；teach 是「教」，方向相反（teach sb English）。" },
+      { w: "train", diff: "train 侧重「训练、培训」，多指技能、体育（train athletes）；teach 侧重「教授知识、课程」。" }
+    ],
+    quiz: [
+      { q: "Miss Li <code>______</code> us English last year and we all liked her class.",
+        opts: ["taught", "teached", "teaches", "teaching"], a: 0, kind: "语法",
+        why: "teach 的过去式是 taught，选 A。teached 不是词；其余时态、形式不对。" },
+      { q: "Let me <code>______</code> you how to solve this kind of problem.",
+        opts: ["learn to", "teach to", "teach", "learn"], a: 2, kind: "辨析",
+        why: "teach sb how to do「教某人做」用 teach，选 C。learn 是学，方向相反；teach to 结构不对。" }
+    ]
+  },
+  "team": {
+    core: "<strong>一支朝同一目标配合的队</strong>——「队、团队、组」；动词「合作、搭配」。",
+    use: [
+      "名词：<b>a football team</b>；<b>a team of experts</b>；<b>team spirit</b> 团队精神；<b>teamwork</b> 协作。",
+      "动词：<b>team up (with sb)</b>「与…合作/组队」。",
+      "注意：team 是集体名词，美式谓语多作单数（The team is…），英式可作复数（The team are…）。"
+    ],
+    colloc: [
+      ["a football team", "足球队"],
+      ["team spirit", "团队精神"],
+      ["team up with", "与…合作"],
+      ["a team of experts", "专家团队"]
+    ],
+    collocNote: "team 可数，集体名词：美式谓语常用单数 The team is playing well，英式常用复数；team up with「与…组队合作」。",
+    confuse: [
+      { w: "group", diff: "group 是「群、组」的泛词，不一定有共同目标；team 强调「分工配合、为一个目标协作的团队」。" },
+      { w: "crew", diff: "crew 是「（船、机、剧组的）全体工作人员」；team 是「参赛队、项目团队」。" }
+    ],
+    quiz: [
+      { q: "The basketball <code>______</code> won the championship for the third time.",
+        opts: ["group", "team", "crew", "band"], a: 1, kind: "辨析",
+        why: "篮球队用 team，选 B。group 泛称组；crew 是机组、船员；band 是乐队。" },
+      { q: "Our company decided to team <code>______</code> with a local university on the project.",
+        opts: ["in", "on", "for", "up"], a: 3, kind: "搭配",
+        why: "team up with「与…合作」固定用 up，选 D。" }
+    ]
+  },
+  "tear": {
+    core: "<strong>眼里掉下的水 / 把东西扯开</strong>——名词「眼泪」读 /tɪə/；动词「撕、撕破、扯开」读 /teə/。",
+    use: [
+      "名词（常复数）：<b>in tears</b> 哭着；<b>tears rolled down her cheeks</b>；<b>burst into tears</b> 突然哭起来。",
+      "动词不规则 tear–tore–torn：<b>tear the letter into pieces</b>；<b>tear down</b> 拆毁；<b>tear up</b> 撕碎；<b>be torn between A and B</b> 在两者间左右为难。",
+      "同形异音：tear（眼泪 /tɪə/）与 tear（撕 /teə/）拼写相同、读音和意思不同。"
+    ],
+    colloc: [
+      ["in tears", "流着泪；在哭"],
+      ["burst into tears", "突然哭起来"],
+      ["tear up", "撕碎"],
+      ["be torn between", "在…之间左右为难"]
+    ],
+    collocNote: "tear 两个读音两套用法：作名词「眼泪」/tɪə/（in tears）；作动词「撕」/teə/，过去式 tore、过去分词 torn。be torn between A and B「左右为难」。",
+    confuse: [
+      { w: "break", diff: "break 是「打破、折断」的泛词；tear 是用手「撕、扯」，常针对纸、布。" },
+      { w: "rip", diff: "rip 是「猛力撕裂、扯破」，力度更大、更粗暴；tear 是一般撕开。" }
+    ],
+    quiz: [
+      { q: "When she heard the sad news, she burst <code>______</code> tears.",
+        opts: ["in", "to", "into", "on"], a: 2, kind: "搭配",
+        why: "burst into tears「突然哭起来」固定用 into，选 C。" },
+      { q: "He was <code>______</code> between accepting the job and staying with his family.",
+        opts: ["torn", "teared", "tearing", "tore"], a: 0, kind: "语法",
+        why: "be torn between A and B「在两者间左右为难」用过去分词 torn，选 A。tore 是过去式；teared 不是规范形式。" }
+    ]
+  },
+  "tease": {
+    core: "<strong>开玩笑地撩拨、逗弄</strong>——「取笑、戏弄、逗弄」。",
+    use: [
+      "<b>tease sb about sth</b> 就…取笑某人；<b>tease sb</b>；<b>stop teasing</b>；<b>be teased at school</b>。",
+      "名词：<b>a tease</b> 爱捉弄人的家伙；<b>teasing</b> n. 戏弄、嘲笑。",
+      "辨析：tease（善意的逗弄或取笑）vs bully（欺凌，严重、持续）vs mock（嘲笑，带轻蔑）。"
+    ],
+    colloc: [
+      ["tease sb about", "就…取笑某人"],
+      ["stop teasing", "别再逗了"],
+      ["be teased at school", "在学校被取笑"],
+      ["tease one's hair", "把头发倒梳蓬松"]
+    ],
+    collocNote: "「取笑某人某事」tease sb about sth（用 about）；tease 可以是亲昵的逗弄，bully 才是严重欺凌。",
+    confuse: [
+      { w: "bully", diff: "bully 是「欺凌、霸凌」（bully a younger child），持续且有害；tease 多指开玩笑式的「取笑、逗弄」，程度轻得多。" },
+      { w: "mock", diff: "mock 是「嘲笑、嘲弄」，语气轻蔑，也可指模拟考试；tease 是「逗弄、取笑」，更口语。" }
+    ],
+    quiz: [
+      { q: "The older boys used to <code>______</code> him about his glasses.",
+        opts: ["tease at", "teasing", "teased with", "tease"], a: 3, kind: "搭配",
+        why: "used to 后接动词原形 tease；tease sb about sth「就…取笑」，选 D。tease at/with 搭配不对。" },
+      { q: "He often <code>______</code> his sister about her new haircut.",
+        opts: ["teasing", "teases", "tease", "teased"], a: 1, kind: "语法",
+        why: "主语 He 单三、often 表一般现在时，用 teases，选 B。" }
+    ]
+  },
+  "technical": {
+    core: "<strong>跟具体技术和专业操作有关的</strong>——「技术的、专业性的、工艺的、技术上的」。",
+    use: [
+      "定语：<b>technical problems/support/training</b>；<b>technical terms</b> 专业术语；<b>technical college/school</b> 技工学院。",
+      "搭配：<b>in technical terms</b> 用专业术语说；<b>a technical expert</b> 技术专家；副词 <b>technically</b>。",
+      "辨析：technical（技术的、专业操作层面的）vs technological（科技的、技术整体的）vs technique（名词「技巧」）。"
+    ],
+    colloc: [
+      ["technical problems", "技术问题"],
+      ["technical support", "技术支持"],
+      ["technical terms", "专业术语"],
+      ["technical college", "技工学院"]
+    ],
+    collocNote: "technical 多指「工艺、专业操作、术语」（technical terms/support）；technological 多指「科技发展整体」（technological progress）。",
+    confuse: [
+      { w: "technological", diff: "technological 指「科学技术的、科技发展的」（technological advance）；technical 指「专业技术层面的、工艺的」。" },
+      { w: "technique", diff: "technique 是名词「技巧、手法」；technical 是形容词「技术的、专业的」。" }
+    ],
+    quiz: [
+      { q: "We had some <code>______</code> problems with the new software last week.",
+        opts: ["technical", "technique", "technological", "technology"], a: 0, kind: "辨析",
+        why: "软件使用中的操作、技术问题用 technical problems，选 A。technological 指科技发展整体；其余是名词。" },
+      { q: "The article is full of <code>______</code> terms that ordinary readers cannot understand.",
+        opts: ["technology", "technique", "technical", "technologically"], a: 2, kind: "搭配",
+        why: "technical terms「专业术语」用形容词 technical，选 C。" }
+    ]
+  },
+  "technique": {
+    core: "<strong>做事的具体手法</strong>——「技术、技巧、手法、工艺方法」。",
+    use: [
+      "可数/不可数：<b>a new technique for doing sth</b>；<b>teaching techniques</b>；<b>basic technique</b> 基本功。",
+      "搭配：<b>master/develop/apply a technique</b>；<b>the technique of…</b>。",
+      "辨析：technique（技巧、工艺手法）vs technology（科技、技术总称）vs skill（技能，人的本领）。"
+    ],
+    colloc: [
+      ["a new technique", "新手法"],
+      ["teaching techniques", "教学技巧"],
+      ["master a technique", "掌握一项技巧"],
+      ["the technique of", "…的手法"]
+    ],
+    collocNote: "technique 表「做某事的技巧、方法」可数：a technique for doing sth；technology 是「科技」的大词，别把二者混用。",
+    confuse: [
+      { w: "technology", diff: "technology 是「科学技术」的整体概念（information technology）；technique 是具体操作的「技巧、手法」。" },
+      { w: "skill", diff: "skill 是人的「技能、本领」（communication skills）；technique 更偏方法、手法层面的「技巧」。" }
+    ],
+    quiz: [
+      { q: "The teacher introduced a new <code>______</code> for memorizing vocabulary.",
+        opts: ["technology to", "technique", "technical", "technology"], a: 1, kind: "搭配",
+        why: "a new technique for doing「…的新技巧/手法」用 technique，选 B。technology 是科技；technical 是形容词。" },
+      { q: "She spent years <code>______</code> the technique of traditional paper-cutting.",
+        opts: ["technologic", "technology", "technically", "mastering"], a: 3, kind: "语法",
+        why: "spend years (in) doing，master a technique「掌握一项技艺」，用 mastering，选 D。" }
+    ]
+  },
+  "technology": {
+    core: "<strong>成体系的科技、技术</strong>——「科技、技术（总称）；工艺学」。",
+    use: [
+      "名词：<b>science and technology</b>；<b>modern/high technology</b>；<b>information technology (IT)</b>；<b>new technologies</b>（多种技术）。",
+      "派生：<b>technological</b> adj. 科技的（technological progress）；<b>technologist</b> n. 技术专家。",
+      "辨析：technology（科技、技术体系）vs technique（具体技巧、手法）。"
+    ],
+    colloc: [
+      ["science and technology", "科学技术"],
+      ["information technology", "信息技术"],
+      ["new technologies", "新技术"],
+      ["technological progress", "科技进步"]
+    ],
+    collocNote: "technology 泛指「科技」多不可数；指具体多种技术可用复数 technologies（new technologies）；形容词是 technological。",
+    confuse: [
+      { w: "technique", diff: "technique 是具体做事的「技巧、手法」（a painting technique）；technology 是「科技、技术」的大概念。" },
+      { w: "science", diff: "science 是「科学」，重理论研究；technology 是「技术、工艺」，重实际应用（science and technology 科技）。" }
+    ],
+    quiz: [
+      { q: "Modern <code>______</code> has completely changed the way we communicate.",
+        opts: ["technique", "technical", "technology", "technological"], a: 2, kind: "辨析",
+        why: "现代科技总称用 technology，选 C。technique 技巧；technical、technological 是形容词。" },
+      { q: "Advances in <code>______</code> have made solar power much cheaper.",
+        opts: ["technology", "techniques", "technical", "technological"], a: 0, kind: "搭配",
+        why: "in + 名词，solar technology「太阳能技术」用 technology，选 A。" }
+    ]
+  },
+  "teenager": {
+    core: "<strong>13 到 19 岁的人</strong>——「青少年」；形容词 teenage「十几岁的、青少年的」。",
+    use: [
+      "名词：<b>a teenager</b>；<b>a group of teenagers</b>；<b>as a teenager</b> 青少年时期。",
+      "派生：<b>teenage</b> adj. 十几岁的（teenage girls）；<b>teens</b> n. 十几岁的年龄段（in one's teens）。",
+      "辨析：teenager（13–19 岁）vs youth（青年，可到 20+）vs adolescent（青春期少年，偏学术）。"
+    ],
+    colloc: [
+      ["as a teenager", "在青少年时期"],
+      ["teenage girls", "十几岁的女孩"],
+      ["in one's teens", "在十几岁时"],
+      ["a group of teenagers", "一群青少年"]
+    ],
+    collocNote: "teenager 是 13–19 岁（-teen 结尾）；teenage 是定语形容词（teenage boys）；「在十几岁」in one's teens。",
+    confuse: [
+      { w: "youth", diff: "youth 是「青年、年轻人」，年龄可到二十多岁，也作不可数「青春」；teenager 严格指 13–19 岁。" },
+      { w: "adolescent", diff: "adolescent 是「青春期的少年」，偏医学、心理学术语；teenager 是日常词。" }
+    ],
+    quiz: [
+      { q: "As a <code>______</code>, he spent most of his free time playing video games.",
+        opts: ["youth's", "teens", "adolescent", "teenager"], a: 3, kind: "搭配",
+        why: "as a teenager「当他还是个青少年时」用 teenager，选 D。teens 复数用于 in one's teens；youth's 所有格不对。" },
+      { q: "The survey found that <code>______</code> girls worry a lot about their appearance.",
+        opts: ["teenagers", "teenage", "teen", "teens"], a: 1, kind: "语法",
+        why: "修饰名词 girls 用形容词 teenage「十几岁的」，选 B。" }
+    ]
+  },
+  "telescope": {
+    core: "<strong>看远的镜筒</strong>——「望远镜」；动词「缩短、压缩（叠套）」。",
+    use: [
+      "名词：<b>a telescope</b>；<b>through a telescope</b>；<b>a space telescope</b> 太空望远镜；<b>a radio telescope</b> 射电望远镜。",
+      "动词：<b>telescope</b>（套叠、缩短）：The tripod telescopes into a small bag.；<b>telescopic</b> adj. 可伸缩的。",
+      "辨析：telescope（望远镜）vs microscope（显微镜）vs binoculars（双筒望远镜，复数）。"
+    ],
+    colloc: [
+      ["through a telescope", "用望远镜"],
+      ["space telescope", "太空望远镜"],
+      ["radio telescope", "射电望远镜"],
+      ["look through the telescope", "通过望远镜看"]
+    ],
+    collocNote: "telescope 可数：look at the stars through a telescope；microscope 是显微镜；双筒望远镜是 binoculars（恒复数）。",
+    confuse: [
+      { w: "microscope", diff: "microscope 是「显微镜」，看微小物体；telescope 是「望远镜」，看遥远天体、远景。" },
+      { w: "binoculars", diff: "binoculars 是「双筒望远镜」，恒用复数、手持；telescope 多为单筒、架在三脚架上，也可指大型天文望远镜。" }
+    ],
+    quiz: [
+      { q: "We watched the moon and stars <code>______</code> a telescope last night.",
+        opts: ["through", "across", "in", "past"], a: 0, kind: "搭配",
+        why: "通过望远镜看用 through a telescope，选 A。" },
+      { q: "The Hubble Space <code>______</code> has sent back amazing images of distant galaxies.",
+        opts: ["microscope", "binocular", "Telescope", "television"], a: 2, kind: "辨析",
+        why: "Hubble Space Telescope「哈勃太空望远镜」是专名，选 C。microscope 显微镜；binocular 单数不成立；television 电视。" }
+    ]
+  },
+  "temper": {
+    core: "<strong>一触即发的火气</strong>——「脾气、暴躁、情绪」；动词「缓和、使温和」。",
+    use: [
+      "名词：<b>lose one's temper</b> 发脾气；<b>keep/control one's temper</b> 忍住脾气；<b>have a quick/bad temper</b> 性子急/脾气坏；<b>in a temper</b> 气呼呼地。",
+      "动词：<b>temper justice with mercy</b> 法外施仁；<b>tempered</b> adj. 有节制的；<b>bad-tempered/even-tempered</b> 脾气坏/温和的。",
+      "辨析：temper（脾气、暴躁）vs mood（心情、情绪）vs emotion（情感）。"
+    ],
+    colloc: [
+      ["lose one's temper", "发脾气"],
+      ["keep one's temper", "忍住不发火"],
+      ["have a bad temper", "脾气不好"],
+      ["a bad-tempered man", "脾气坏的人"]
+    ],
+    collocNote: "「发脾气」lose one's temper；「忍住」keep/control one's temper；「脾气好」good-tempered / have a good temper。",
+    confuse: [
+      { w: "mood", diff: "mood 是「心情、心境」（in a good mood）；temper 是「脾气」，多指易怒的性子和发火。" },
+      { w: "emotion", diff: "emotion 是「情感、情绪」的泛称（strong emotions）；temper 特指「脾气、火气」。" }
+    ],
+    quiz: [
+      { q: "He apologised later for <code>______</code> his temper at the meeting.",
+        opts: ["keeping", "losing", "making", "breaking"], a: 1, kind: "搭配",
+        why: "lose one's temper「发脾气」是固定搭配，选 B。" },
+      { q: "My grandfather has a very bad <code>______</code>—he shouts over small things.",
+        opts: ["mood", "emotion", "feeling", "temper"], a: 3, kind: "辨析",
+        why: "have a bad temper「脾气坏」用 temper，选 D。mood 是心情；emotion/feeling 是情绪、感受。" }
+    ]
+  },
+  "temperature": {
+    core: "<strong>冷热的程度</strong>——「温度、气温、体温」。",
+    use: [
+      "名词：<b>high/low temperature</b>；<b>at a temperature of…</b>；<b>take one's temperature</b> 量体温；<b>have a temperature</b>（英）发烧。",
+      "搭配：<b>room temperature</b> 室温；<b>water temperature</b>；<b>temperature rises/drops</b>。",
+      "辨析：temperature（温度、体温）vs climate（气候，长期）vs weather（天气，短期）。"
+    ],
+    colloc: [
+      ["take one's temperature", "量体温"],
+      ["have a temperature", "发烧"],
+      ["room temperature", "室温"],
+      ["a drop in temperature", "降温"]
+    ],
+    collocNote: "「量体温」take sb's temperature；「发烧」have a temperature（英式）或 have a fever；温度用 high/low，不用 hot/cold 作定语。",
+    confuse: [
+      { w: "weather", diff: "weather 是「天气」的日常词（sunny/rainy weather）；temperature 是「温度、气温」这一具体数值。" },
+      { w: "climate", diff: "climate 是「气候」，长期的平均天气状况；temperature 可指具体某时的温度或体温。" }
+    ],
+    quiz: [
+      { q: "The nurse took my <code>______</code> and said I had a slight fever.",
+        opts: ["climate", "weather", "temperature", "heat"], a: 2, kind: "搭配",
+        why: "take one's temperature「量体温」用 temperature，选 C。weather 天气；climate 气候；heat 热度。" },
+      { q: "The <code>______</code> dropped below zero last night.",
+        opts: ["temperature", "weather", "climate", "whether"], a: 0, kind: "辨析",
+        why: "气温降到零下用 temperature，选 A。whether 是「是否」；weather、climate 不与 dropped below zero 表这一数值。" }
+    ]
+  },
+  "temple": {
+    core: "<strong>供奉神佛的场所</strong>——「寺庙、神殿、圣殿」；也指「太阳穴」。",
+    use: [
+      "名词：<b>a Buddhist/Hindu temple</b>；<b>the Temple of Heaven</b> 天坛；<b>visit a temple</b>。",
+      "身体：<b>temples</b>（太阳穴，常复数：a vein throbbing at his temple）。",
+      "辨析：temple（寺庙、神殿）vs church（教堂，基督教）vs mosque（清真寺）vs pagoda（塔式宝塔建筑）。"
+    ],
+    colloc: [
+      ["a Buddhist temple", "佛寺"],
+      ["the Temple of Heaven", "天坛"],
+      ["visit a temple", "参观寺庙"],
+      ["temples throbbing", "太阳穴直跳"]
+    ],
+    collocNote: "temple 多义：宗教建筑「寺庙、神殿」；人体部位「太阳穴」多用复数 temples；church/mosque 是不同宗教的场所。",
+    confuse: [
+      { w: "church", diff: "church 是「基督教教堂」（go to church）；temple 是佛教、印度教等的「寺庙、神殿」。" },
+      { w: "palace", diff: "palace 是「宫殿、王宫」；temple 是供奉神灵的宗教建筑，不是住人的。" }
+    ],
+    quiz: [
+      { q: "Every morning many visitors come to <code>______</code> the ancient temple on the hill.",
+        opts: ["temple", "temples", "visit to", "visit"], a: 3, kind: "语法",
+        why: "come to visit the ancient temple「来参观古寺」，及物动词 visit 直接接宾语，选 D。visit to 多作名词搭配。" },
+      { q: "He had a headache, with a vein throbbing at his <code>______</code>.",
+        opts: ["temple's", "temples", "temple of", "templing"], a: 1, kind: "搭配",
+        why: "太阳穴常复数 temples，选 B。所有格和其余形式不对。" }
+    ]
+  },
+  "temporary": {
+    core: "<strong>只存在一阵子的</strong>——「临时的、暂时的」；反义 permanent（永久的）。",
+    use: [
+      "形容词：<b>a temporary solution/job/measure</b>；<b>temporary accommodation</b>；<b>on a temporary basis</b> 临时地。",
+      "名词：<b>a temporary</b>（口语）临时工；副词 <b>temporarily</b> 暂时地。",
+      "反义：<b>permanent</b> 永久的、长期的（a permanent job）；辨析 temporary vs tentative（试探性的）。"
+    ],
+    colloc: [
+      ["a temporary job", "临时工作"],
+      ["temporary solution", "临时方案"],
+      ["on a temporary basis", "临时地"],
+      ["permanent and temporary", "长久的与临时的"]
+    ],
+    collocNote: "temporary 是「临时的」，反义 permanent（永久的）；副词 temporarily；「临时工」a temp（temporary worker）。",
+    confuse: [
+      { w: "permanent", diff: "permanent 是「永久的、长期的」（a permanent resident），是 temporary 的反义。" },
+      { w: "tentative", diff: "tentative 是「试探性的、犹豫的」（a tentative plan/agreement）；temporary 是「暂时的、临时的」。" }
+    ],
+    quiz: [
+      { q: "This is only a <code>______</code> solution—we still need a long-term plan.",
+        opts: ["temporary", "permanent", "tentative", "timely"], a: 0, kind: "辨析",
+        why: "与 long-term 对比的「临时方案」用 temporary，选 A。permanent 永久；tentative 试探性；timely 及时。" },
+      { q: "The road is closed <code>______</code> while the bridge is being repaired.",
+        opts: ["temporary", "temporariness", "temporarily", "temporizing"], a: 2, kind: "语法",
+        why: "修饰动词 is closed 用副词 temporarily「暂时地」，选 C。" }
+    ]
+  },
+  "tempt": {
+    core: "<strong>把好东西摆在你面前诱你上钩</strong>——「诱惑、引诱、怂恿」。",
+    use: [
+      "<b>tempt sb to do sth</b>；<b>tempt sb into (doing) sth</b>；<b>be tempted to do</b> 忍不住想做；<b>I'm tempted…</b>。",
+      "派生：<b>temptation</b> n. 诱惑（resist temptation 抵制诱惑；fall into temptation）；<b>tempting</b> adj. 诱人的（a tempting offer）。",
+      "辨析：tempt（引诱做某事）vs attract（吸引注意/兴趣）vs lure（诱骗、引诱，带欺骗性）。"
+    ],
+    colloc: [
+      ["tempt sb to do", "引诱某人做"],
+      ["be tempted to do", "禁不住想做"],
+      ["resist temptation", "抵制诱惑"],
+      ["a tempting offer", "诱人的提议"]
+    ],
+    collocNote: "tempt 后接 sb to do sth / into sth；「忍不住做」be tempted to do sth（被动形式、主动意思）；temptation 表「诱惑」多不可数（resist temptation）。",
+    confuse: [
+      { w: "attract", diff: "attract 是「吸引（注意、兴趣）」（attract tourists）；tempt 是「诱惑（做不该做的事）」，带欲望。" },
+      { w: "lure", diff: "lure 是「诱骗、引诱」进陷阱，带欺骗性；tempt 只是引起欲望、动心。" }
+    ],
+    quiz: [
+      { q: "The smell of fresh bread <code>______</code> me to buy a loaf.",
+        opts: ["tempted for", "tempted", "tempting", "temptation"], a: 1, kind: "搭配",
+        why: "tempt sb to do「引诱某人做」，主语是 smell，用过去式 tempted，选 B。" },
+      { q: "I was <code>______</code> to skip the meeting, but I went anyway.",
+        opts: ["tempting", "temptation", "tempt", "tempted"], a: 3, kind: "语法",
+        why: "be tempted to do「忍不住想、动心想」用过去分词，选 D。" }
+    ]
+  },
+  "tend": {
+    core: "<strong>身体、注意力朝那边偏</strong>——「倾向于、往往会；照料、护理」。",
+    use: [
+      "倾向（不及物）：<b>tend to do sth</b>（People tend to eat more in winter.）；<b>tend towards sth</b>。",
+      "照料（及物）：<b>tend the garden/the sick/patients</b>；<b>tend to sb</b>（照料某人）；<b>tend to sth</b>（处理某事）。",
+      "派生：<b>tendency</b> n. 倾向；辨析 tend（往往会；照料）vs care（关心、照顾）vs incline（倾向于，正式）。"
+    ],
+    colloc: [
+      ["tend to do", "往往会；倾向于"],
+      ["tend the garden", "照料花园"],
+      ["tend to the patients", "照护病人"],
+      ["tend towards", "趋向于"]
+    ],
+    collocNote: "tend to do 是「往往会」（不能写成 tend doing）；tend to sb「照料某人」与 tend to do「倾向于做」形式相似，靠语境分辨；tend the garden 及物不加 to。",
+    confuse: [
+      { w: "incline", diff: "incline 是「（使）倾向于、俯身」，较正式；tend 更常用，接 to do 表「往往」。" },
+      { w: "care", diff: "care 是「关心、照顾」（care for the elderly）；tend 可指照料植物、病人，也指「倾向于」。" }
+    ],
+    quiz: [
+      { q: "People <code>______</code> to spend more money when they shop online.",
+        opts: ["tend for", "tend", "tend to", "tending"], a: 2, kind: "语法",
+        why: "tend to do「往往会」，选 C。tend 后缺 to；for 不对；tending 是非谓语。" },
+      { q: "A nurse stayed up all night to <code>______</code> the injured workers.",
+        opts: ["tend to", "tend for", "tending", "tended"], a: 0, kind: "搭配",
+        why: "tend to sb「照料某人」用 tend to，选 A。tend for 不成立；tending、tended 形式不对。" }
+    ]
+  },
+  "tendency": {
+    core: "<strong>总往那边偏的趋势</strong>——「倾向、趋势、癖好」。",
+    use: [
+      "<b>have a tendency to do sth</b>；<b>show a tendency towards…</b>；<b>a tendency for sb to do</b>；<b>a rising tendency</b> 上涨趋势。",
+      "复数：<b>suicidal tendencies</b> 自杀倾向；<b>aggressive tendencies</b> 攻击性倾向。",
+      "辨析：tendency（倾向、趋势）vs trend（潮流、趋势，多指社会、市场总体）vs inclination（意愿、癖好）。"
+    ],
+    colloc: [
+      ["have a tendency to do", "有做…的倾向"],
+      ["a tendency towards", "…的趋势/倾向"],
+      ["a rising tendency", "上涨趋势"],
+      ["show a tendency", "显示出倾向"]
+    ],
+    collocNote: "tendency 可数：have a tendency to do sth；a tendency towards/to sth；trend 更多指社会、市场潮流（a growing trend）。",
+    confuse: [
+      { w: "trend", diff: "trend 是「潮流、走向」，多指一段时间内社会、市场的总体趋势；tendency 偏个人或事物的「倾向、癖性」。" },
+      { w: "tide", diff: "tide 是「潮汐、潮流」（the tide of public opinion）；tendency 是「趋势、倾向」的抽象概念。" }
+    ],
+    quiz: [
+      { q: "She has a <code>______</code> to talk too much when she is nervous.",
+        opts: ["trend to", "tendency for", "tendency with", "tendency"], a: 3, kind: "搭配",
+        why: "have a tendency to do「有…倾向」用 tendency，选 D。trend 不与 to do 这样搭配；for/with 错。" },
+      { q: "There is a growing <code>______</code> for people to work from home.",
+        opts: ["tend", "tendency", "tending", "tender"], a: 1, kind: "搭配",
+        why: "a growing tendency for sb to do「…的趋势」用名词 tendency，选 B。" }
+    ]
+  },
+  "tender": {
+    core: "<strong>软得让人心疼</strong>——「温柔的、体贴的；嫩的、柔软的（肉）」；名词、动词「投标」。",
+    use: [
+      "形容词：<b>a tender smile/look</b>；<b>tender love/care</b>；<b>tender meat/vegetables</b> 嫩肉/嫩菜；<b>at a tender age</b> 年纪轻轻。",
+      "名词/动词：<b>a tender</b> 投标；<b>submit a tender</b> 投标；<b>tender for a contract</b> 投标争取合同；<b>legal tender</b> 法定货币。",
+      "辨析：tender（温柔、嫩的）vs gentle（温和的，性情、动作）vs soft（柔软的，质地）。"
+    ],
+    colloc: [
+      ["a tender smile", "温柔的微笑"],
+      ["tender meat", "嫩肉"],
+      ["at a tender age", "年纪很小"],
+      ["submit a tender", "投标"]
+    ],
+    collocNote: "tender 形容词两义「温柔」「嫩」；名词、动词「投标」：submit a tender / tender for a contract（英式商业用语）。",
+    confuse: [
+      { w: "gentle", diff: "gentle 是「温和的、轻柔的」，形容性情、动作、风；tender 兼指「深情体贴的」和肉、菜的「嫩的」。" },
+      { w: "soft", diff: "soft 是「柔软的」，质地不硬（soft bed）；tender 多指肉嫩、语气温柔、心意体贴。" }
+    ],
+    quiz: [
+      { q: "Cook the beef slowly so that it stays <code>______</code> and juicy.",
+        opts: ["tender", "gentle", "soft", "tough"], a: 0, kind: "辨析",
+        why: "肉「嫩」用 tender，选 A。gentle 温和；soft 软（床、枕头）；tough 老、韧，是反义。" },
+      { q: "The mother looked at her sleeping baby with a <code>______</code> smile.",
+        opts: ["tough", "tense", "tender", "temporary"], a: 2, kind: "辨析",
+        why: "母亲看孩子的「温柔微笑」用 tender，选 C。" }
+    ]
+  },
+  "tense": {
+    core: "<strong>绷紧的、心里揪着的</strong>——「紧张的、绷紧的」；名词「时态」。",
+    use: [
+      "形容词：<b>a tense atmosphere/situation</b>；<b>be/feel tense</b>；<b>tense muscles</b> 绷紧的肌肉；反义 <b>relaxed</b>。",
+      "名词（语法）：<b>the present/past/future tense</b>；<b>in the past tense</b> 用过去时。",
+      "派生：<b>tension</b> n. 紧张、张力；副词 <b>tensely</b>。"
+    ],
+    colloc: [
+      ["a tense atmosphere", "紧张的气氛"],
+      ["feel tense", "感到紧张"],
+      ["the past tense", "过去时"],
+      ["tense muscles", "绷紧的肌肉"]
+    ],
+    collocNote: "tense 形容词「紧张的、绷紧的」；名词是「时态」（the past tense）；表示「紧张（状态）、张力」的名词是 tension。",
+    confuse: [
+      { w: "nervous", diff: "nervous 是「紧张不安的」，多形容人的心理（nervous about the exam）；tense 可形容人、气氛、肌肉「绷紧的」。" },
+      { w: "tension", diff: "tension 是名词「紧张、张力」；tense 是形容词「紧张的」，也可作名词「时态」。" }
+    ],
+    quiz: [
+      { q: "The atmosphere in the meeting room was so <code>______</code> that nobody dared to speak.",
+        opts: ["tense to", "tense", "tension", "tensely"], a: 1, kind: "语法",
+        why: "修饰 air/mosphere 用形容词 tense「紧张的」，选 B。tension 是名词；tensely 是副词；tense to 多 to。" },
+      { q: "Please describe what happened yesterday <code>______</code> the past tense.",
+        opts: ["in to", "with", "on", "in"], a: 3, kind: "搭配",
+        why: "in the past tense「用过去时」用介词 in，选 D。" }
+    ]
+  },
+  "tension": {
+    core: "<strong>被拉紧的状态</strong>——「紧张（关系、局势）；拉力、张力」。",
+    use: [
+      "不可数：<b>tension between A and B</b>；<b>ease/reduce tension</b>；<b>rising tension</b>；<b>in tension</b> 处于紧张状态。",
+      "物理：<b>the tension of the rope</b>；<b>high-tension wires</b> 高压线。",
+      "辨析：tension（紧张局势、张力）vs strain（压力、拉伤）vs stress（精神压力、强调）。"
+    ],
+    colloc: [
+      ["ease tension", "缓解紧张"],
+      ["tension between", "…之间的紧张关系"],
+      ["rising tension", "日益紧张的局势"],
+      ["high tension", "高电压；高度紧张"]
+    ],
+    collocNote: "tension 多不可数：ease/reduce the tension between the two sides；「张力」也不可数；tense 是它的形容词。",
+    confuse: [
+      { w: "stress", diff: "stress 侧重个人「精神压力」或「强调、重音」；tension 侧重双方关系、局势的「紧张」，也指物理张力。" },
+      { w: "strain", diff: "strain 是「拉紧、负荷、拉伤」（put a strain on）；tension 是「紧张、张力」的状态。" }
+    ],
+    quiz: [
+      { q: "The trade dispute has increased <code>______</code> between the two countries.",
+        opts: ["tense", "tense of", "tension", "tensions to"], a: 2, kind: "搭配",
+        why: "increase tension「加剧紧张关系」用名词 tension，选 C。" },
+      { q: "She tried to ease the <code>______</code> with a joke.",
+        opts: ["tension", "tense", "tensely", "tensing"], a: 0, kind: "搭配",
+        why: "ease the tension「缓解紧张气氛」用名词 tension，选 A。" }
+    ]
+  },
+  "term": {
+    core: "<strong>划定的界限、期限</strong>——「学期、任期、期限；术语、条款、关系（terms）」。",
+    use: [
+      "学期/期限：<b>a school/university term</b>；<b>in the long/short term</b> 从长远/短期看；<b>a prison term</b> 刑期；<b>during one's term of office</b> 在任期内。",
+      "术语/条款：<b>a technical term</b>；<b>terms and conditions</b> 条款与条件；<b>come to terms with</b> 接受、妥协；<b>on good terms with</b> 与…关系好。",
+      "注意：in the long term 不带 s；on good terms with 的 terms 用复数。"
+    ],
+    colloc: [
+      ["in the long term", "从长远来看"],
+      ["a technical term", "专业术语"],
+      ["come to terms with", "接受；与…妥协"],
+      ["on good terms with", "与…关系好"]
+    ],
+    collocNote: "term 可数；「从长远看」in the long term（不带 s，也不用 on）；「与…关系好」on good terms with（terms 复数）；「接受（不快的事）」come to terms with。",
+    confuse: [
+      { w: "semester", diff: "semester 是「（美国、部分大学的）半学年、一学期」；term 更泛，英式指一学年里的学期之一，也指「任期、期限、条款」。" },
+      { w: "vocabulary", diff: "vocabulary 是「词汇、词汇量」的统称；term 指某一个「术语、专有名词」（a technical term）。" }
+    ],
+    quiz: [
+      { q: "The policy will bring benefits <code>______</code> the long term.",
+        opts: ["on", "at", "for", "in"], a: 3, kind: "搭配",
+        why: "in the long term「从长远来看」用介词 in，选 D。" },
+      { q: "It took him years to come to <code>______</code> with the loss of his wife.",
+        opts: ["term", "terms", "a term", "term's"], a: 1, kind: "搭配",
+        why: "come to terms with「接受（失去…的事实）」用复数 terms，选 B。" }
+    ]
   }
 };

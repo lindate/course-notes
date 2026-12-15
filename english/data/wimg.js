@@ -1569,5 +1569,165 @@ window.WIMG = {
   "t": "UMUCANWA.jpg",
   "u": "",
   "c": "林间燃起的小篝火——tale 故事、传说（tell a tale / a fairy tale）。"
+ },
+ "talent": {
+  "t": "Bassist or Bass player - IBenz Guitar -A training hall in Iran Canon P",
+  "u": "",
+  "c": "舞台上一名长发贝斯手与身后的鼓组——talent 才能、天赋；也指「有才能的人」。"
+ },
+ "talk": {
+  "t": "Friends talk at a table with cookout food.jpg",
+  "u": "",
+  "c": "围着一桌饭菜聊天的年轻人——talk 说话、交谈；也指「讲座、谈话」。"
+ },
+ "tall": {
+  "t": "Two Tall Giraffes in Lake Mburo National Park.jpg",
+  "u": "",
+  "c": "稀树草原上两只高大的长颈鹿——tall 高的、身材高的。"
+ },
+ "tame": {
+  "t": "Feeding deer, Nara; May 2012.jpg",
+  "u": "",
+  "c": "草地上蹲着喂鹿的人——tame 驯服的、温顺的；作动词是「驯化」。"
+ },
+ "tank": {
+  "t": "M13 40 tank in Base Borden Military Museum.jpg",
+  "u": "",
+  "c": "博物馆里陈列的 M13/40 坦克——tank 坦克；也指「水箱、油箱、鱼缸」。"
+ },
+ "tap": {
+  "t": "Wasserhahn.jpg",
+  "u": "",
+  "c": "水龙头往白色水槽里放水——tap 水龙头（英式）；作动词是「轻拍、开发、利用」。"
+ },
+ "tape": {
+  "t": "Adhesive tapes clear.JPG",
+  "u": "",
+  "c": "一卷透明胶带——tape 胶带、磁带；measuring tape 卷尺。"
+ },
+ "target": {
+  "t": "Archery Arrows Target WA 122cm.jpg",
+  "u": "",
+  "c": "射满箭的红黄蓝靶盘——target 靶子、目标；作动词是「瞄准、以…为目标」。"
+ },
+ "task": {
+  "t": "USMC-100914-M-0646Q-45.jpg",
+  "u": "",
+  "c": "并排摆放的夹板表格与笔——task 任务、工作（a task list 任务清单）。"
+ },
+ "taste": {
+  "t": "20151030-AMS-LSC-0135 (22712667632).jpg",
+  "u": "",
+  "c": "粗麻布上五个纸杯里盛着不同香料、谷物和一只番薯——taste 味道、味觉；作动词是「品尝」。"
+ },
+ "tax": {
+  "t": "HMRC Self Assessment tax return.jpg",
+  "u": "",
+  "c": "英国税务海关总署（HMRC）的自评纳税申报表——tax 税、税款；tax return 纳税申报表。"
+ },
+ "taxi": {
+  "t": "(USA-New York) NYC Medallion Cab Nissan NV200 NY-Taxi-Y204309C 2024-06",
+  "u": "",
+  "c": "纽约街头一辆黄色出租车（Medallion Cab）——taxi 出租车；英式也说 cab。"
+ },
+ "teach": {
+  "t": "A college professor teaching in a university classroom full of student",
+  "u": "",
+  "c": "讲台前张开双臂讲课的大学教授——teach 教、讲授（teach–taught–taught）。"
+ },
+ "team": {
+  "t": "Adelaide AFLW huddle.jpg",
+  "u": "",
+  "c": "球场上围成一圈、肩并肩鼓劲的女子足球队——team 队、团队。"
+ },
+ "tear": {
+  "t": "Crying-girl.jpg",
+  "u": "",
+  "c": "眼泪汪汪、抿着嘴的小女孩——tear 眼泪（/tɪə/）；作动词「撕」读 /teə/。"
+ },
+ "tease": {
+  "t": "Laughing Kid.jpg",
+  "u": "",
+  "c": "戴着彩色毛线帽、吐舌头做鬼脸的孩子——tease 取笑、戏弄；也指「逗弄」。"
+ },
+ "technical": {
+  "t": "Repairing a water wash pump 120927-N-OR551-036.jpg",
+  "u": "",
+  "c": "船厂里拿着工具维修水泵的技师——technical 技术的、专业的、工艺的。"
+ },
+ "technique": {
+  "t": "5.The Rhythm of Clay Echoes of an Ancient Craft.jpg",
+  "u": "",
+  "c": "作坊里用手捏制陶坯的妇女们——technique 技术、技巧、手法；工艺方法。"
+ },
+ "technology": {
+  "t": "Robot arm operates machine in factory setting.jpg",
+  "u": "",
+  "c": "工厂车间里在透明机柜中作业的机械臂——technology 科技、技术（science and technology 科技）。"
+ },
+ "teenager": {
+  "t": "High school students waiting at Aguinaldo Highway, Dasmariñas, Cavite ",
+  "u": "",
+  "c": "校门口结伴而行的中学生——teenager 青少年（13–19 岁）。"
+ },
+ "telescope": {
+  "t": "The Lovell Telescope at Jodrell Bank Observatory (30028).jpg",
+  "u": "",
+  "c": "英国焦德雷尔班克的洛弗尔射电望远镜巨碟——telescope 望远镜（space telescope 太空望远镜）。"
+ },
+ "temper": {
+  "t": "Man acting angry.jpg",
+  "u": "",
+  "c": "戴眼镜的男士故意做出一副咬牙切齿的怒容——temper 脾气、暴躁；keep one's temper 忍住性子。"
+ },
+ "temperature": {
+  "t": "Cold weather on the Dalton Highway (49494853936).jpg",
+  "u": "",
+  "c": "严寒中举着温度计的男子（道尔顿公路）——temperature 温度、气温、体温。"
+ },
+ "temple": {
+  "t": "Buddha Dhatu Jadi DJI 0249-1.jpg",
+  "u": "",
+  "c": "航拍绿树丛中金顶白阶的佛寺（孟加拉国 Buddha Dhatu Jadi）——temple 寺庙、神殿；也指「太阳穴」。"
+ },
+ "temporary": {
+  "t": "Pedestrian Detour Sign, Minneapolis (41329883000).jpg",
+  "u": "",
+  "c": "阴云下的橙色「DETOUR」（临时改道）路牌——temporary 临时的、暂时的。"
+ },
+ "tempt": {
+  "t": "Beton helva (not visible).jpg",
+  "u": "",
+  "c": "橱窗里一盘盘金黄的芝麻糖（halva）——tempt 诱惑、引诱；tempt sb to do sth。"
+ },
+ "tend": {
+  "t": "Szőlő metszés.jpg",
+  "u": "",
+  "c": "葡萄园里手持修枝剪修剪藤蔓的手——tend 照料、护理；也指「倾向于、往往会」。"
+ },
+ "tendency": {
+  "t": "Piazza dei Miracoli (Pisa) 2023.jpg",
+  "u": "",
+  "c": "蓝天白云下倾斜的比萨斜塔与主教堂——tendency 倾向、趋势（have a tendency to do）。"
+ },
+ "tender": {
+  "t": "Mother sea otter with rare twin baby pups (9137172267).jpg",
+  "u": "",
+  "c": "水面上仰浮、把两只幼崽护在肚皮上的海獭妈妈——tender 温柔的、体贴的；也指「嫩的、柔软的」。"
+ },
+ "tense": {
+  "t": "Nervous.jpg",
+  "u": "",
+  "c": "戴着眼镜和毛线帽、咬着手指的紧张女子——tense 紧张的、绷紧的；名词是「时态」。"
+ },
+ "tension": {
+  "t": "Men pulling a rope during a tug of war game.jpg",
+  "u": "",
+  "c": "草地上齐力拉绳的男子们（拔河比赛）——tension 紧张（关系/局势）、张力、拉力。"
+ },
+ "term": {
+  "t": "A lecture at the ITM.jpg",
+  "u": "",
+  "c": "教室里站在讲台前讲课的讲师与听课的学生——term 学期；也指「术语、条款、期限」。"
  }
 };
