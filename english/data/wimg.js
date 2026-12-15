@@ -1409,5 +1409,165 @@ window.WIMG = {
   "t": "An Iraqi police officer detains three suspects during a crime scene ex",
   "u": "",
   "c": "被要求靠墙站成一排接受检查的嫌疑人：suspect 是「嫌疑人」——作动词是「怀疑」。"
+ },
+ "suspend": {
+  "t": "Bulb image.jpg",
+  "u": "",
+  "c": "窗前吊着的绿玻璃灯泡——suspend 悬挂；也指「暂停、中止、停职」。"
+ },
+ "suspicion": {
+  "t": "Magnifying glass on antique table.jpg",
+  "u": "",
+  "c": "放大镜与钢笔的静物——suspicion 怀疑、嫌疑（look at sth with suspicion 满腹狐疑地打量）。"
+ },
+ "suspicious": {
+  "t": "Suspicious Package Training (9685369).jpg",
+  "u": "",
+  "c": "桌上贴着胶带、写着「DO NOT X-RAY」的可疑包裹——suspicious 可疑的、多疑的。"
+ },
+ "sustain": {
+  "t": "Columns, Kom Ombo Temple, Kom Ombo, AG, EGY (48005075138).jpg",
+  "u": "",
+  "c": "蓝天下撑起殿顶的古埃及石柱——sustain 支撑、承受；也指「维持、遭受」。"
+ },
+ "swallow": {
+  "t": "Barn Swallow perched in wire.jpg",
+  "u": "",
+  "c": "电线上停歇的家燕——swallow 燕子；作动词是「吞下、咽下」。"
+ },
+ "swamp": {
+  "t": "Bald Cypress swamp - DPLA - e2014ea058e27e036b04e70f0053f9a5.jpg",
+  "u": "",
+  "c": "晴空下的落羽杉沼泽——swamp 沼泽；作动词是「淹没、使应接不暇」。"
+ },
+ "swap": {
+  "t": "Book of Mormon in Givebox swap box Aarhus Denmark 03.jpg",
+  "u": "",
+  "c": "街头交换箱里的书——swap 交换、互换（swap A for B）。"
+ },
+ "swear": {
+  "t": "Swearing-in-ceremony-10815 16253341724 o.jpg",
+  "u": "",
+  "c": "宣誓就职典礼上与警官握手的官员——swear 发誓、宣誓（swear in 使宣誓就职）；也指「咒骂」。"
+ },
+ "sweat": {
+  "t": "Marine Corps Marathon 131027-M-GB581-490.jpg",
+  "u": "",
+  "c": "马拉松赛道上满头是汗的选手——sweat 汗、出汗；sweat out 苦熬。"
+ },
+ "sweep": {
+  "t": "CI boardwalk Sandy sweepers jeh.jpg",
+  "u": "",
+  "c": "人们用扫帚清扫木板步道上的沙土——sweep 扫、打扫；也指「席卷、掠过」。"
+ },
+ "sweet": {
+  "t": "Mixed sweets.jpg",
+  "u": "",
+  "c": "一排装满彩色糖果的玻璃罐——sweet 甜的；sweets 糖果。"
+ },
+ "swell": {
+  "t": "A North Sea swell at the St Abbs Harbour mouth - geograph.org.uk - 828",
+  "u": "",
+  "c": "涌向海港防波堤的长浪——swell 涌浪、隆起；作动词是「肿胀、膨胀、增强」。"
+ },
+ "swift": {
+  "t": "Cheetah Run.jpg",
+  "u": "",
+  "c": "草地上疾奔的猎豹——swift 迅速的、敏捷的；名词也是「雨燕」。"
+ },
+ "swim": {
+  "t": "Flickr - Official U.S. Navy Imagery - A U.S. Navy officer swims the 50",
+  "u": "",
+  "c": "戴黄色泳帽的泳者在泳道里自由泳——swim 游泳（swim–swam–swum）。"
+ },
+ "swing": {
+  "t": "Swing Set 7060.jpg",
+  "u": "",
+  "c": "树林边空地上的秋千架——swing 秋千；作动词是「摇摆、挥动」。"
+ },
+ "switch": {
+  "t": "Old rotary light switch in Czech Republic near Hostákov, Vladislav, Tř",
+  "u": "",
+  "c": "木墙上的老式旋钮电灯开关——switch 开关；作动词是「转换、调换」。"
+ },
+ "sword": {
+  "t": "Albion Cluny Medieval Sword 04 (6092951556).jpg",
+  "u": "",
+  "c": "中世纪长剑（剑柄与护手）——sword 剑；put to the sword 杀死。"
+ },
+ "symbol": {
+  "t": "Peace Sign (Unsplash).jpg",
+  "u": "",
+  "c": "对着镜头比出的胜利手势——symbol 象征、符号；a symbol of peace 和平的象征。"
+ },
+ "symbolic": {
+  "t": "Dove release at Whitwell Diamond Jubilee 2012 street party 6.JPG",
+  "u": "",
+  "c": "庆典上放飞的白鸽——symbolic 象征性的（a symbolic gesture 象征性举动）。"
+ },
+ "sympathy": {
+  "t": "Condolence Book in Reda Town Hall after president's plane crash 2010 -",
+  "u": "",
+  "c": "市政厅里供人留言的吊唁簿、鲜花与烛台——sympathy 同情、慰问。"
+ },
+ "sympathetic": {
+  "t": "COVID-19 Nurse.jpg",
+  "u": "",
+  "c": "病房里俯身照料患者的护士——sympathetic 有同情心的、体谅的。"
+ },
+ "sympathize": {
+  "t": "Two Friends In The Woods.jpg",
+  "u": "",
+  "c": "林间相互拥抱的朋友——sympathize 同情、体谅（sympathize with sb）；也指「赞同」。"
+ },
+ "symptom": {
+  "t": "2023 Termometr kuchenny.jpg",
+  "u": "",
+  "c": "带探针的电子温度计——symptom 症状、征兆；发热是常见的症状。"
+ },
+ "system": {
+  "t": "HK Space Museum Hall of Astronomy Solar System Model 2012.jpg",
+  "u": "",
+  "c": "天文馆里的太阳系运转模型——system 系统、体系；the solar system 太阳系。"
+ },
+ "systematic": {
+  "t": "Library shelves, City College of New York, February 2008.jpg",
+  "u": "",
+  "c": "图书馆里按序排满书的书架长廊——systematic 系统的、有条理的。"
+ },
+ "table": {
+  "t": "Vihorlat Museum in Humenné - History and art history permanent exhibit",
+  "u": "",
+  "c": "老宅餐厅里摆好餐具的木桌——table 桌子；也指「表格」（table of contents 目录）。"
+ },
+ "tackle": {
+  "t": "Tackle on Nicolas Bézy.jpg",
+  "u": "",
+  "c": "橄榄球赛场上的一次抱摔拦截——tackle 处理、应对；也指（球类）抢球、抱截。"
+ },
+ "tag": {
+  "t": "Clothes... (58987235).jpg",
+  "u": "",
+  "c": "衣架上挂着大号手写价签的衣服——tag 标签、标牌；作动词「加标签、尾随」。"
+ },
+ "tail": {
+  "t": "Indian peafowl, commonly known as a peacock, with its vibrant tail fea",
+  "u": "",
+  "c": "阳光下开屏的孔雀尾羽——tail 尾巴、尾部；作动词「跟踪」。"
+ },
+ "tailor": {
+  "t": "A Tailor Sewing Clothes in Her Shop.jpg",
+  "u": "",
+  "c": "缝纫机前专注踩线的裁缝——tailor 裁缝；作动词「量身定制、使适合」。"
+ },
+ "take": {
+  "t": "Fresh Apel Malang from Its Tree.jpg",
+  "u": "",
+  "c": "枝头摘下一颗青苹果的手——take 拿、取、带走；也指「花费（时间）、乘坐」。"
+ },
+ "tale": {
+  "t": "UMUCANWA.jpg",
+  "u": "",
+  "c": "林间燃起的小篝火——tale 故事、传说（tell a tale / a fairy tale）。"
  }
 };

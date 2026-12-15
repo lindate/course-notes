@@ -9827,5 +9827,869 @@ window.DETAILS = {
         opts: ["doubt", "wonder", "question", "suspect"], a: 3, kind: "辨析",
         why: "suspect that「猜想、觉得（可能是真的）」选 D。doubt 表「不相信、怀疑不真」；wonder 是「想知道」；question 是「质疑」。" }
     ]
+  },
+  "suspend": {
+    core: "<strong>从下面托着挂起来 / 把事暂时挂起</strong>——「悬挂、吊」；引申「暂停、中止、停职、停学」。",
+    use: [
+      "悬挂：<b>be suspended from</b>（a lamp suspended from the ceiling）；<b>suspend sth in the air</b> 把某物悬在空中。",
+      "暂停/中止：<b>suspend the service/talks/construction</b>；<b>be suspended from school/work</b> 被停学/停职；<b>suspend a player</b> 对球员禁赛。",
+      "派生：<b>suspension</b> n. 暂停、停职；悬挂（suspension bridge 吊桥）。辨析 suspend（暂时中止）vs stop（完全停止）。"
+    ],
+    colloc: [
+      ["suspend the service", "暂停服务"],
+      ["be suspended from school", "被停学"],
+      ["suspend a player", "对球员禁赛"],
+      ["suspension bridge", "吊桥"]
+    ],
+    collocNote: "suspend 表「暂停」多为暂时性、有恢复可能（suspend the game/talks）；「被停职、停学」用 be suspended from + 地点；「禁赛」suspend a player。",
+    confuse: [
+      { w: "stop", diff: "stop 是「停止」的通用词，可指彻底停下；suspend 是「暂停、暂时中止」，通常暗示还会恢复。" },
+      { w: "hang", diff: "hang 是「挂、悬挂」的日常词；suspend 更正式、书面，还指「暂停、停职」。" }
+    ],
+    quiz: [
+      { q: "The school <code>______</code> two students for fighting on campus.",
+        opts: ["suspended", "stopped", "hung", "delayed"], a: 0, kind: "辨析",
+        why: "停学处分用 suspend，选 A。stop 是一般「停止」；hung 是「挂」；delayed 是「延误」。" },
+      { q: "The ferry service was <code>______</code> because of the storm.",
+        opts: ["stopped to", "hang", "suspended", "suspense"], a: 2, kind: "语法",
+        why: "轮渡因风暴「暂停」用 be suspended，选 C。stopped to 后面要接动词；hang 形式不对；suspense 是名词「悬念」。" }
+    ]
+  },
+  "suspicion": {
+    core: "<strong>心里冒出的一丝不信任</strong>——「怀疑、嫌疑；一点儿、些许」。",
+    use: [
+      "<b>have suspicions about</b> 对…有怀疑；<b>under suspicion</b> 受怀疑；<b>arouse suspicion</b> 引起怀疑；<b>above suspicion</b> 无可置疑；<b>with suspicion</b> 怀疑地。",
+      "可数用法：<b>a suspicion of</b>「一点、少许」（a suspicion of a smile 一丝笑意）。",
+      "派生：<b>suspicious</b> adj. 怀疑的、可疑的；<b>suspect</b> v./n.。"
+    ],
+    colloc: [
+      ["under suspicion", "受怀疑"],
+      ["arouse suspicion", "引起怀疑"],
+      ["above suspicion", "无可置疑"],
+      ["with suspicion", "怀疑地"]
+    ],
+    collocNote: "suspicion 后接 of/about：have suspicions about the plan；「受怀疑」under suspicion（不加 a）；「一丝笑意」a suspicion of a smile。",
+    confuse: [
+      { w: "doubt", diff: "doubt 是「怀疑（认为不真、不相信）」（I doubt his story.）；suspicion 是「怀疑（觉得有问题、有罪）」，两者指向相反。" },
+      { w: "suspect", diff: "suspect 是动词「怀疑」或名词「嫌疑人」；suspicion 是名词「怀疑、嫌疑」。" }
+    ],
+    quiz: [
+      { q: "The official is <code>______</code> suspicion of taking bribes.",
+        opts: ["in", "under", "on", "below"], a: 1, kind: "搭配",
+        why: "under suspicion「受怀疑」是固定说法，选 B。" },
+      { q: "He looked at the stranger <code>______</code> suspicion.",
+        opts: ["on", "at", "for", "with"], a: 3, kind: "搭配",
+        why: "with suspicion「怀疑地」用介词 with，选 D。" }
+    ]
+  },
+  "suspicious": {
+    core: "<strong>满肚子狐疑的 / 令人起疑的</strong>——「多疑的、怀疑的；可疑的」。",
+    use: [
+      "人「多疑、起疑」：<b>be suspicious of/about sb/sth</b>（The police are suspicious of his story.）；<b>a suspicious look</b> 狐疑的神色。",
+      "物「可疑」：<b>a suspicious package/behaviour</b> 可疑包裹/行为；<b>It is suspicious that…</b>。",
+      "副词 <b>suspiciously</b>；对比 suspicious（起疑/可疑）vs doubtful（不确定）。"
+    ],
+    colloc: [
+      ["be suspicious of", "怀疑…"],
+      ["a suspicious package", "可疑包裹"],
+      ["a suspicious look", "狐疑的神色"],
+      ["suspicious behaviour", "可疑行为"]
+    ],
+    collocNote: "人「对…起疑」用 be suspicious of；物「可疑」直接修饰名词（a suspicious man/package/behaviour）。",
+    confuse: [
+      { w: "doubtful", diff: "doubtful 是「不确定的、值得怀疑的」（It is doubtful whether…）；suspicious 是「起疑的、显得可疑的」。" },
+      { w: "suspicion", diff: "suspicion 是名词「怀疑」；suspicious 是形容词「多疑的、可疑的」。" }
+    ],
+    quiz: [
+      { q: "The guards became <code>______</code> of the man's nervous behaviour.",
+        opts: ["suspicion", "suspiciously", "suspicious", "suspect"], a: 2, kind: "语法",
+        why: "become suspicious of「对…起疑」用形容词，选 C。suspicion 是名词；suspiciously 是副词；suspect 是动词/名词。" },
+      { q: "A <code>______</code> package was found near the station entrance.",
+        opts: ["suspicious", "suspicion", "suspiciously", "suspecting"], a: 0, kind: "语法",
+        why: "修饰名词 package 用形容词 suspicious「可疑的」，选 A。" }
+    ]
+  },
+  "sustain": {
+    core: "<strong>从下面一直托住</strong>——「支撑、承受」；引申「维持、保持、遭受（伤害/损失）」。",
+    use: [
+      "支撑/承受：<b>sustain the roof</b> 撑住屋顶；<b>sustain injuries/losses</b> 遭受伤害/损失（正式）。",
+      "维持：<b>sustain growth/interest/life</b>；<b>sustain economic development</b>；<b>sustainable</b> adj. 可持续的（sustainable development）。",
+      "派生：<b>sustained</b> adj. 持续的（sustained effort）；<b>sustainability</b> n. 可持续性。"
+    ],
+    colloc: [
+      ["sustain economic growth", "维持经济增长"],
+      ["sustain injuries", "遭受伤害"],
+      ["sustained effort", "持续的努力"],
+      ["sustainable development", "可持续发展"]
+    ],
+    collocNote: "sustain 表「遭受（伤、损失）」是正式用法（sustain serious injuries）；表「维持」直接接 growth/life；形容词 sustainable 是「可持续的」。",
+    confuse: [
+      { w: "maintain", diff: "maintain 是「维持、保养、坚持认为」（maintain the machine）；sustain 更强调「在外力、消耗下长期撑住」（sustain life/growth）。" },
+      { w: "support", diff: "support 是「支撑、支持」的通用词（support a family）；sustain 多指承受重量、损失或使持续。" }
+    ],
+    quiz: [
+      { q: "The driver sustained serious <code>______</code> in the crash.",
+        opts: ["damage", "wounds", "losses", "injuries"], a: 3, kind: "搭配",
+        why: "sustain injuries「遭受伤害」是固定搭配，选 D。wound 多指刀伤、枪伤；damage 多修饰物；losses 是损失。" },
+      { q: "The country is trying to <code>______</code> rapid economic growth.",
+        opts: ["support", "sustain", "suffer", "remain"], a: 1, kind: "搭配",
+        why: "sustain growth「维持增长」，选 B。support 是支撑、支持；suffer 是遭受；remain 是保持（系动词，后接形容词）。" }
+    ]
+  },
+  "swallow": {
+    core: "<strong>把东西吞下去</strong>——「吞、咽」；引申「忍受、轻信」「抑制（情绪）」；名词「燕子」。",
+    use: [
+      "吞咽：<b>swallow the medicine/food</b>；<b>swallow hard</b> 咽了口唾沫（紧张）。",
+      "引申：<b>swallow one's pride</b> 放下架子、忍辱；<b>swallow one's words</b> 收回前言；<b>swallow a story</b> 轻信说法。",
+      "名词：<b>a barn swallow</b> 家燕；<b>one swallow does not make a summer</b> 一燕不成夏。"
+    ],
+    colloc: [
+      ["swallow one's pride", "放下自尊"],
+      ["swallow the medicine", "把药吞下"],
+      ["swallow a story", "轻信说法"],
+      ["a barn swallow", "家燕"]
+    ],
+    collocNote: "swallow 表「轻信」常用于否定或疑问：I don't swallow that story.；表「咽下」是及物动词，直接接宾语（swallow the pill）。",
+    confuse: [
+      { w: "eat", diff: "eat 是「吃」的泛词（慢慢咀嚼）；swallow 是「吞下、咽下」，指不嚼就咽或吞咽这个动作。" },
+      { w: "spit", diff: "spit 是「吐、吐出」（spit out）；swallow 是「吞下」，方向相反。" }
+    ],
+    quiz: [
+      { q: "He was so nervous that he could hardly <code>______</code> his food.",
+        opts: ["swallow", "swallowed", "swallowing", "swam"], a: 0, kind: "语法",
+        why: "could hardly 后接动词原形，swallow 及物直接接 food，选 A。swallowed 时态不对；swallowing 是非谓语；swam 是 swim 的过去式。" },
+      { q: "She had to <code>______</code> her pride and ask for help.",
+        opts: ["swallow up", "eat", "swallow", "swallowing"], a: 2, kind: "搭配",
+        why: "swallow one's pride「放下自尊」是固定搭配，选 C。" }
+    ]
+  },
+  "swamp": {
+    core: "<strong>长满草的水洼地</strong>——「沼泽、湿地」；作动词「淹没、使应接不暇」。",
+    use: [
+      "名词：<b>a swamp</b> 沼泽；<b>swamp land</b> 沼泽地；<b>drain the swamp</b> 排干沼泽（也作政治口号）。",
+      "动词：<b>be swamped with/by</b>「被…淹没、忙得不可开交」（We were swamped with orders.）；<b>swamp the boat</b> 淹没小船。",
+      "辨析：swamp（长树、长草的沼泽）vs marsh（草泽、湿地）；<b>overwhelm</b> 使不堪承受。"
+    ],
+    colloc: [
+      ["be swamped with", "被…淹没；忙于应付"],
+      ["swamp land", "沼泽地"],
+      ["drain the swamp", "排干沼泽"],
+      ["swamp sb with questions", "向某人连珠炮似的发问"]
+    ],
+    collocNote: "swamp 作动词最常考被动 be swamped with work/orders「被…压得喘不过气」；swamp sb with questions 连珠炮似的问。",
+    confuse: [
+      { w: "marsh", diff: "marsh 是「草沼、湿地」，常是河岸软地或盐沼；swamp 是长有树木（如落羽杉）的沼泽，也可作动词「淹没」。" },
+      { w: "overwhelm", diff: "overwhelm 是「压倒、使不堪承受」（感情、任务）；swamp 更形象，像被水淹了一样「应接不暇」。" }
+    ],
+    quiz: [
+      { q: "For weeks the small office was <code>______</code> with complaints.",
+        opts: ["swam", "swamped", "swamping", "swamp"], a: 1, kind: "语法",
+        why: "be swamped with「被…淹没、忙于应付」用过去分词，选 B。swam 是 swim 的过去式；swamping 表主动；swamp 是原形。" },
+      { q: "Tourists <code>______</code> the small town every summer.",
+        opts: ["swamp with", "are swamped", "swamping", "swamp"], a: 3, kind: "语法",
+        why: "swamp the town「涌向并挤满小镇」，主语 Tourists 是复数，用原形 swamp，选 D。" }
+    ]
+  },
+  "swap": {
+    core: "<strong>你拿我的、我拿你的</strong>——「交换、互换、调换」。",
+    use: [
+      "动词（双写 p）：<b>swap A for B</b>「用 A 换 B」；<b>swap places/seats with sb</b> 与某人换位子；<b>swap stories/ideas</b> 交流故事/想法。",
+      "名词：<b>a swap</b>（a book/clothes swap）；<b>swap meet</b> 交换集市。",
+      "辨析：swap（互换，口语）vs exchange（交换，较正式）vs trade（买卖、交易）。"
+    ],
+    colloc: [
+      ["swap A for B", "用 A 换 B"],
+      ["swap places with", "与…换位置"],
+      ["swap ideas", "交换想法"],
+      ["book swap", "图书交换"]
+    ],
+    collocNote: "swap A for B 方向：for 后面是换来的东西（swap my bike for a laptop）；swap sth with sb 是与某人交换。英式也拼 swop。",
+    confuse: [
+      { w: "exchange", diff: "exchange 是「交换、兑换」的正式词（exchange ideas / currency）；swap 更口语、随意，常指临时互换。" },
+      { w: "trade", diff: "trade 是「买卖、交易」（trade with other countries）；swap 不涉及钱，只是互相换。" }
+    ],
+    quiz: [
+      { q: "I <code>______</code> my old bike for a laptop last week.",
+        opts: ["swapped with", "swapped to", "swapped", "swapping"], a: 2, kind: "搭配",
+        why: "swap A for B「用 A 换 B」用过去式 swapped，选 C。with 后接人；to 不对；swapping 是非谓语。" },
+      { q: "Let's <code>______</code> places—I want to sit by the window.",
+        opts: ["swap", "swapping", "swapped", "swaps"], a: 0, kind: "语法",
+        why: "Let's 后接动词原形 swap；swap places「换位置」，选 A。" }
+    ]
+  },
+  "swear": {
+    core: "<strong>郑重说出口</strong>——「发誓、宣誓」；也指「咒骂、说脏话」。",
+    use: [
+      "发誓/宣誓：<b>swear to do</b>；<b>swear that…</b>；<b>swear an oath</b> 宣誓；<b>be sworn in</b> 宣誓就职（The new president was sworn in.）。",
+      "咒骂：<b>swear at sb</b> 骂某人；<b>swear like a trooper</b> 满口脏话；<b>I swear!</b> 我发誓（口语表强调）。",
+      "不规则 swear–swore–sworn；派生 <b>swearing</b> n. 脏话。"
+    ],
+    colloc: [
+      ["swear to do", "发誓要做"],
+      ["swear an oath", "宣誓"],
+      ["be sworn in", "宣誓就职"],
+      ["swear at sb", "咒骂某人"]
+    ],
+    collocNote: "swear 两义：宣誓（swear to do / swear that / swear in）与咒骂（swear at sb）；过去式 swore、过去分词 sworn，be sworn in 用过去分词。",
+    confuse: [
+      { w: "promise", diff: "promise 是「答应、承诺」的日常词；swear 是「发誓」，语气更重，常用于法庭、就职等正式宣誓。" },
+      { w: "curse", diff: "curse 是「诅咒、咒骂」（curse sb/at sb），可指咒人来祸；swear 的咒骂义多指说粗话、骂人。" }
+    ],
+    quiz: [
+      { q: "The new prime minister will be <code>______</code> in at the ceremony tomorrow.",
+        opts: ["swore", "swearing", "swear", "sworn"], a: 3, kind: "搭配",
+        why: "be sworn in「宣誓就职」用过去分词 sworn，选 D。" },
+      { q: "I <code>______</code> I didn't take your phone—I've never seen it.",
+        opts: ["promise to", "swear", "swore to", "swearing"], a: 1, kind: "语法",
+        why: "口语 I swear (that)…「我发誓」表强调，用一般现在时 swear，选 B。promise to 后接动词；swore to 后面缺成分；swearing 是非谓语。" }
+    ]
+  },
+  "sweat": {
+    core: "<strong>热出来的汗</strong>——「汗、汗水」；也指「出汗、焦虑、苦干」。",
+    use: [
+      "名词：<b>in a sweat</b> 满身大汗；sweat 多不可数（sweat on his forehead）；<b>a cold sweat</b> 一身冷汗。",
+      "动词：<b>sweat</b> 出汗；<b>sweat over sth</b> 为…苦干/焦心；<b>sweat it out</b> 硬着头皮等；<b>no sweat</b> 没问题（口语）。",
+      "口语：<b>don't sweat it</b> 别担心；<b>sweat and tears</b> 汗水与泪水。"
+    ],
+    colloc: [
+      ["in a sweat", "满身大汗"],
+      ["a cold sweat", "一身冷汗"],
+      ["sweat over", "为…苦干；为…发愁"],
+      ["no sweat", "没问题；小菜一碟"]
+    ],
+    collocNote: "sweat 作名词多不可数：drops of sweat；作动词 sweat over sth「为…操心、埋头苦干」。",
+    confuse: [
+      { w: "sweater", diff: "sweater 是「毛衣、针织衫」；sweat 是「汗」——别把 sweater 当「出汗的人」。" },
+      { w: "sweet", diff: "sweet 是「甜的、可爱的」；sweat 是「汗、出汗」——拼写只差一个字母。" }
+    ],
+    quiz: [
+      { q: "He wiped the <code>______</code> from his forehead after the race.",
+        opts: ["sweat", "sweater", "sweet", "swim"], a: 0, kind: "辨析",
+        why: "额头的「汗」用 sweat，选 A。sweater 是毛衣；sweet 是甜的；swim 是游泳。" },
+      { q: "Don't <code>______</code> over the test—you've prepared well.",
+        opts: ["sweep", "sweet", "sweat", "swear"], a: 2, kind: "搭配",
+        why: "sweat over「为…焦虑、苦干」用 sweat，选 C。sweep 是扫；sweet 是甜的；swear 是发誓、咒骂。" }
+    ]
+  },
+  "sweep": {
+    core: "<strong>用扫帚一带而过</strong>——「扫、打扫」；引申「席卷、掠过、横扫」。",
+    use: [
+      "打扫：<b>sweep the floor/street</b>；<b>sweep up</b> 扫干净；<b>sweep away</b> 扫走。",
+      "引申：<b>be swept away by</b> 被（洪水、情感）卷走/迷住；<b>sweep the country</b>（风暴、潮流）席卷全国；<b>a clean sweep</b> 全胜、大清洗。",
+      "不规则 sweep–swept–swept；名词 <b>sweeper</b> 清扫工、扫路机；<b>chimney sweep</b> 烟囱清理工。"
+    ],
+    colloc: [
+      ["sweep the floor", "扫地"],
+      ["sweep up", "扫干净"],
+      ["be swept away", "被卷走；被迷住"],
+      ["a clean sweep", "全胜；彻底清扫"]
+    ],
+    collocNote: "sweep 不规则：sweep–swept–swept（不是 sweeped）；be swept away by「被…卷走、冲昏」用过去分词 swept。",
+    confuse: [
+      { w: "wipe", diff: "wipe 是「用布擦、抹」（wipe the table）；sweep 是「用扫帚扫」，处理地上的散物。" },
+      { w: "clean", diff: "clean 是「清洁」的统称；sweep 特指用扫帚清扫地面，也可比喻「席卷」。" }
+    ],
+    quiz: [
+      { q: "She <code>______</code> the broken glass into a corner.",
+        opts: ["sweeped", "swept", "sweeping", "sweeps"], a: 1, kind: "语法",
+        why: "sweep 的过去式是 swept，选 B。sweeped 不是词；sweeping 是非谓语；sweeps 是现在时单三。" },
+      { q: "The wave <code>______</code> the small boat away.",
+        opts: ["sweep", "sweeping", "was swept", "swept"], a: 3, kind: "语法",
+        why: "主动语态「海浪把小船冲走」用过去式 swept，选 D。was swept 表被动不合；sweeping 非谓语；sweep 时态不对。" }
+    ]
+  },
+  "sweet": {
+    core: "<strong>舌尖上的甜</strong>——「甜的」；引申「可爱的、贴心的、令人愉快的」；名词「糖果、甜点」。",
+    use: [
+      "形容词：<b>sweet food/tea</b>；<b>a sweet smile</b> 甜美的笑容；<b>have a sweet tooth</b> 爱吃甜食；<b>sweet dreams</b> 好梦。",
+      "名词（英式）：<b>sweets</b> 糖果（美式 candy）；<b>a sweet</b> 一份甜点；<b>sweet and sour</b> 糖醋。",
+      "同音词 <b>suite</b> /swiːt/（套房）——拼写不同、读音相同。"
+    ],
+    colloc: [
+      ["have a sweet tooth", "爱吃甜食"],
+      ["sweet dreams", "好梦"],
+      ["sweets and chocolates", "糖果和巧克力"],
+      ["sweet and sour", "糖醋的"]
+    ],
+    collocNote: "sweet tooth 是「爱吃甜食的癖好」：have a sweet tooth；英式 sweets 作「糖果」用复数。",
+    confuse: [
+      { w: "suite", diff: "suite 与 sweet 同音（/swiːt/）：suite 是「套房、组曲」；sweet 是「甜的、糖果」。" },
+      { w: "sour", diff: "sour 是「酸的」（变酸、发酸）；sweet 是「甜的」——味觉反义，sweet and sour 即酸甜、糖醋。" }
+    ],
+    quiz: [
+      { q: "My little brother has a <code>______</code> tooth—he eats candy every day.",
+        opts: ["sweet's", "sour", "sweet", "suite"], a: 2, kind: "搭配",
+        why: "have a sweet tooth「爱吃甜食」是固定搭配，选 C。sour 是酸的；suite 是同音的「套房」。" },
+      { q: "Good night—<code>______</code> dreams!",
+        opts: ["sweet", "suite", "sweat", "sweep"], a: 0, kind: "搭配",
+        why: "sweet dreams「好梦」是晚安祝语，选 A。suite 是同音的套房；sweat 是汗；sweep 是扫。" }
+    ]
+  },
+  "swell": {
+    core: "<strong>鼓起来、胀起来</strong>——「肿胀、膨胀、增大」；名词「涌浪、隆起」。",
+    use: [
+      "动词不规则 swell–swelled–swollen：<b>be swollen</b>（His ankle was badly swollen.）；<b>swell to</b> 增加到（The crowd swelled to 10,000.）；<b>swell up</b> 肿起来。",
+      "名词：<b>the swell of the sea</b> 海上的涌浪；<b>a swell of pride</b> 一阵自豪。",
+      "注意：swollen 是过去分词转化的形容词「肿胀的」；swell 作形容词「极好的」是旧式口语（That's swell!）。"
+    ],
+    colloc: [
+      ["swollen ankle", "肿胀的脚踝"],
+      ["swell to", "增加到"],
+      ["swell up", "肿起来"],
+      ["the swell of the sea", "海上涌浪"]
+    ],
+    collocNote: "swell 的过去分词有 swelled / swollen 两式，作形容词「肿的」用 swollen（a swollen knee）；be swollen with pride 骄傲得不得了。",
+    confuse: [
+      { w: "expand", diff: "expand 是「扩大、膨胀」（体积、业务扩张）；swell 更具体，多指「肿起来、鼓起、增加」，也指海浪涌动。" },
+      { w: "increase", diff: "increase 是「增加」的通用词；swell 指逐渐变大、鼓起（the crowd swelled），带形象感。" }
+    ],
+    quiz: [
+      { q: "Her ankle was badly <code>______</code> after she twisted it.",
+        opts: ["swell", "swelling", "swelled", "swollen"], a: 3, kind: "语法",
+        why: "be + 形容词 swollen「肿胀的」，选 D。swell 是动词原形；swelling 是名词或分词；swelled 是过去式。" },
+      { q: "By noon the crowd had swollen <code>______</code> more than 20,000.",
+        opts: ["in", "to", "at", "for"], a: 1, kind: "搭配",
+        why: "swell to + 数字「增加到」，选 B。" }
+    ]
+  },
+  "swift": {
+    core: "<strong>快得像一阵风</strong>——「迅速的、敏捷的、及时的」；名词「雨燕」。",
+    use: [
+      "形容词：<b>a swift reply/action</b>；<b>be swift to do</b> 迅速做；<b>a swift runner</b>；<b>swift justice</b> 迅速审判。",
+      "副词 <b>swiftly</b>：The government acted swiftly.；名词 <b>swiftness</b>。",
+      "名词：雨燕（a swift builds mud nests）；辨析 swift（轻快敏捷）vs quick（快、时间短）vs rapid（速度快、常修饰变化、过程）。"
+    ],
+    colloc: [
+      ["a swift reply", "迅速的答复"],
+      ["swift action", "迅速的行动"],
+      ["swift to react", "反应迅速"],
+      ["a swift response", "快速响应"]
+    ],
+    collocNote: "swift 是形容词「迅速的」，副词 swiftly；辨析 swift（动作快而轻巧）vs quick（时间短）vs rapid（速度快、常修饰过程、变化）。",
+    confuse: [
+      { w: "fast", diff: "fast 是「快」的日常词（可作形容词/副词）；swift 更书面，强调动作「轻快、敏捷、及时」。" },
+      { w: "rapid", diff: "rapid 多修饰变化、增长、过程（rapid growth）；swift 多修饰人的动作、反应、回应。" }
+    ],
+    quiz: [
+      { q: "The board gave a <code>______</code> response to the proposal.",
+        opts: ["swift", "swiftly", "swiftness", "swiftly to"], a: 0, kind: "语法",
+        why: "修饰名词 response 用形容词 swift，选 A。swiftly 是副词；swiftness 是名词。" },
+      { q: "The government acted <code>______</code> to control the outbreak.",
+        opts: ["swift", "swiftness", "swiftly", "swiftest"], a: 2, kind: "语法",
+        why: "修饰动词 acted 用副词 swiftly，选 C。" }
+    ]
+  },
+  "swim": {
+    core: "<strong>在水里划动身体</strong>——「游泳」；引申「浸在…里、晕眩」。",
+    use: [
+      "动词不规则 swim–swam–swum：<b>go swimming</b> 去游泳；<b>swim across the river</b>；<b>swim like a fish</b> 游得很好。",
+      "引申：<b>My head is swimming.</b> 头晕、天旋地转；<b>swim in</b> 浸在（noodles swimming in soup）。",
+      "派生：<b>swimmer</b> n. 游泳者；<b>swimming</b> n. 游泳（go swimming；swimming pool 泳池）。"
+    ],
+    colloc: [
+      ["go swimming", "去游泳"],
+      ["swim across", "游过"],
+      ["swimming pool", "游泳池"],
+      ["swim like a fish", "游得很好"]
+    ],
+    collocNote: "「去游泳」说 go swimming（不是 go to swim）；swim 的过去式 swam、过去分词 swum，别与 swing（swung）混。",
+    confuse: [
+      { w: "dive", diff: "dive 是「跳水、潜水、俯冲」；swim 是在水里游动。" },
+      { w: "float", diff: "float 是「漂浮、漂着」（不一定游动）；swim 是主动划水前进。" }
+    ],
+    quiz: [
+      { q: "We <code>______</code> across the lake last summer.",
+        opts: ["swimmed", "swam", "swum", "swimming"], a: 1, kind: "语法",
+        why: "swim 的过去式是 swam，选 B。swimmed 不是词；swum 是过去分词；swimming 是非谓语。" },
+      { q: "My head was <code>______</code> after riding the roller coaster.",
+        opts: ["swam", "swimming to", "swum", "swimming"], a: 3, kind: "语法",
+        why: "进行时 was swimming「天旋地转」表持续状态，选 D。swam 是过去式；swum 是过去分词。" }
+    ]
+  },
+  "swing": {
+    core: "<strong>来回摆荡</strong>——「摇摆、摆动、挥动」；名词「秋千」。",
+    use: [
+      "动词不规则 swing–swung–swung：<b>swing the door open</b>；<b>swing one's arms/legs</b>；<b>swing from</b> 从…荡下来。",
+      "名词：<b>play on the swing</b> 荡秋千；<b>a swing in the polls</b> 民意支持率的大幅摆动；<b>mood swings</b> 情绪波动。",
+      "引申：<b>swing by</b> 顺路拜访；<b>swing into action</b> 迅速行动；<b>get into the swing of</b> 熟悉、进入状态。"
+    ],
+    colloc: [
+      ["swing the door open", "把门一推而开"],
+      ["play on the swing", "荡秋千"],
+      ["mood swings", "情绪波动"],
+      ["get into the swing of", "熟悉；进入状态"]
+    ],
+    collocNote: "swing 不规则：swing–swung–swung；「荡秋千」play on a swing；「情绪波动」mood swings 用复数。",
+    confuse: [
+      { w: "sway", diff: "sway 是「（随风）轻轻摇动、摇摆」（trees sway in the wind）；swing 是（悬吊着）来回摆荡或挥动。" },
+      { w: "shake", diff: "shake 是「抖动、晃动」；swing 是有弧度地摆动、挥舞。" }
+    ],
+    quiz: [
+      { q: "He <code>______</code> the door open and rushed into the room.",
+        opts: ["swang", "swinged", "swung", "swinging"], a: 2, kind: "语法",
+        why: "swing 的过去式是 swung，选 C。swang、swinged 都不是规范形式。" },
+      { q: "Children were playing <code>______</code> the swings in the park.",
+        opts: ["on", "in", "at", "for"], a: 0, kind: "搭配",
+        why: "play on the swing「荡秋千」用介词 on，选 A。" }
+    ]
+  },
+  "switch": {
+    core: "<strong>拨动开关、切换</strong>——「开关、电闸」；动词「转换、调换、改变」。",
+    use: [
+      "名词：<b>a light switch</b> 电灯开关；<b>switch on/off</b> 打开/关掉（switch on the light）；<b>make a switch</b> 做出改变。",
+      "动词：<b>switch to</b>「转换到、改用」（switch to a new supplier）；<b>switch over</b>；<b>switch A for B</b> 用 A 换 B；<b>switch sides/parties</b> 倒戈。",
+      "口语：<b>switch off</b>「使厌烦、睡着」；辨义 switch（切换、转换）vs shift（移动、轮班）。"
+    ],
+    colloc: [
+      ["switch on/off", "打开/关掉"],
+      ["switch to", "转换到；改用"],
+      ["a light switch", "电灯开关"],
+      ["switch sides", "倒戈；改变立场"]
+    ],
+    collocNote: "switch on/off 是「开/关（电器）」：switch on the TV；switch to + 名词「切换到」；switch over to 强调「转过去、换过去」。",
+    confuse: [
+      { w: "change", diff: "change 是「改变」的泛词；switch 指「从一个状态、事物切换到另一个」，强调切换动作（switch to electric cars）。" },
+      { w: "shift", diff: "shift 是「移动、转移、轮班」（shift the box / night shift）；switch 是「开关、切换」。" }
+    ],
+    quiz: [
+      { q: "Please <code>______</code> the light switch when you leave the room.",
+        opts: ["turn on", "switch off to", "close", "switch off"], a: 3, kind: "搭配",
+        why: "switch off the light「关灯」用 switch off，选 D。turn on 是打开；close 用于门窗；switch off to 多了 to。" },
+      { q: "The company plans to <code>______</code> to renewable energy next year.",
+        opts: ["switch off", "switch", "switch on", "shift"], a: 1, kind: "搭配",
+        why: "switch to「改用、转换到」，选 B。switch on/off 是开/关；shift 是移动、轮班。" }
+    ]
+  },
+  "sword": {
+    core: "<strong>带长刃的兵器</strong>——「剑、刀」；常用于比喻、习语。",
+    use: [
+      "名词：<b>draw one's sword</b> 拔剑；<b>put sb to the sword</b> 杀死；<b>a sword fight</b> 剑斗。",
+      "习语：<b>a double-edged sword</b> 双刃剑（有利有弊）；<b>cross swords with</b> 与…交锋、争论；<b>the sword of Damocles</b> 迫在眉睫的危险。",
+      "注意 w 不发音 /sɔːd/；辨析 sword（剑，长剑）vs knife（小刀、餐刀）vs dagger（匕首）。"
+    ],
+    colloc: [
+      ["a double-edged sword", "双刃剑"],
+      ["draw one's sword", "拔剑"],
+      ["cross swords with", "与…交锋"],
+      ["put sb to the sword", "杀死某人"]
+    ],
+    collocNote: "sword 的 w 不发音（/sɔːd/）；「双刃剑」a double-edged sword 常用来比喻利弊并存；「放下武器」lay down one's sword。",
+    confuse: [
+      { w: "knife", diff: "knife 是日常「小刀、餐刀」；sword 是长刃兵器「剑」，多用于战斗或仪式。" },
+      { w: "dagger", diff: "dagger 是短刃的「匕首」；sword 是长剑，通常双刃、有护手。" }
+    ],
+    quiz: [
+      { q: "Higher education is a <code>______</code>-edged sword: it brings both chances and pressure.",
+        opts: ["double", "two", "both", "dual"], a: 0, kind: "搭配",
+        why: "a double-edged sword「双刃剑」是固定说法，选 A。" },
+      { q: "The soldiers were ordered to <code>______</code> their swords and surrender.",
+        opts: ["draw out", "put on", "lay down", "take up"], a: 2, kind: "搭配",
+        why: "lay down one's swords「放下武器投降」是固定搭配，选 C。draw out 拔出；put on 穿上；take up 拿起。" }
+    ]
+  },
+  "symbol": {
+    core: "<strong>用来代表某物的标记</strong>——「象征、符号、记号」。",
+    use: [
+      "<b>a symbol of</b>（a symbol of peace/wealth）；<b>the chemical symbol for oxygen</b>；<b>a status symbol</b> 身份的象征；<b>map symbols</b> 地图符号。",
+      "派生：<b>symbolize</b> v. 象征；<b>symbolic</b> adj. 象征的、象征性的；<b>symbolism</b> n. 象征主义。",
+      "辨析：symbol（象征、符号）vs sign（迹象、标志、招牌）vs signal（信号）。"
+    ],
+    colloc: [
+      ["a symbol of", "…的象征"],
+      ["status symbol", "身份的象征"],
+      ["chemical symbol", "化学符号"],
+      ["national symbol", "国家象征"]
+    ],
+    collocNote: "symbol 表「象征」用 of：a symbol of hope；表「代表…的符号」用 for：the symbol for oxygen。",
+    confuse: [
+      { w: "sign", diff: "sign 是「迹象、标志、招牌」（a sign of illness 生病的迹象）；symbol 是「象征、符号」，代表抽象概念或约定记号。" },
+      { w: "signal", diff: "signal 是「信号」（traffic signals、phone signal），用于传递信息、指挥；symbol 是约定俗成的代表物。" }
+    ],
+    quiz: [
+      { q: "In many cultures, the dove is a <code>______</code> of peace.",
+        opts: ["signal", "symbol", "sign to", "mark"], a: 1, kind: "搭配",
+        why: "a symbol of peace「和平的象征」，选 B。signal 是信号；sign 是迹象、招牌；mark 是记号。" },
+      { q: "What is the chemical <code>______</code> for gold?",
+        opts: ["sign", "signal", "mark", "symbol"], a: 3, kind: "辨析",
+        why: "chemical symbol「化学符号」，选 D。sign 是迹象；signal 是信号；mark 是标记。" }
+    ]
+  },
+  "symbolic": {
+    core: "<strong>表达象征意义的</strong>——「象征（性）的、作为符号的」。",
+    use: [
+      "<b>be symbolic of</b> 是…的象征；<b>a symbolic gesture</b> 象征性的举动；<b>symbolic significance/value</b> 象征意义/价值。",
+      "副词 <b>symbolically</b>；名词 <b>symbolism</b> 象征主义、象征手法。",
+      "辨析：symbolic（象征性的，可能没有实际效果）vs symbol（名词「象征、符号」）。"
+    ],
+    colloc: [
+      ["a symbolic gesture", "象征性的举动"],
+      ["be symbolic of", "是…的象征"],
+      ["symbolic significance", "象征意义"],
+      ["symbolic value", "象征价值"]
+    ],
+    collocNote: "symbolic 后接 of 表「是…的象征」；「象征性的」也常指「只有形式、无实际作用」（a symbolic victory）。名词是 symbol / symbolism。",
+    confuse: [
+      { w: "symbol", diff: "symbol 是名词「象征、符号」；symbolic 是形容词「象征的、象征性的」。" },
+      { w: "symbolism", diff: "symbolism 是名词「象征主义、象征手法」（literary symbolism）；symbolic 是形容词。" }
+    ],
+    quiz: [
+      { q: "The handshake was largely <code>______</code>—the two sides still disagreed on key issues.",
+        opts: ["symbol", "symbols", "symbolic", "symbolism"], a: 2, kind: "语法",
+        why: "作表语「象征性的」用形容词 symbolic，选 C。symbol、symbolism 是名词。" },
+      { q: "The red lanterns are <code>______</code> of good luck in Chinese culture.",
+        opts: ["symbolic", "symbol", "symbolism", "symbolically"], a: 0, kind: "搭配",
+        why: "be symbolic of「是…的象征」用形容词 symbolic，选 A。" }
+    ]
+  },
+  "sympathy": {
+    core: "<strong>感同身受、一起难受</strong>——「同情、同情心；慰问；赞同」。",
+    use: [
+      "<b>have/feel sympathy for sb</b> 同情某人；<b>a letter of sympathy</b> 慰问信；<b>in sympathy with</b> 支持、声援；<b>out of sympathy for</b> 出于对…的同情。",
+      "<b>express sympathy to sb</b> 向某人表示慰问；<b>with sympathy</b> 同情地。",
+      "派生：<b>sympathetic</b> adj.；<b>sympathize</b> v.；辨析 sympathy（同情、慰问）vs pity（怜悯，带居高临下感）。"
+    ],
+    colloc: [
+      ["have sympathy for", "同情…"],
+      ["a letter of sympathy", "慰问信"],
+      ["in sympathy with", "支持；声援"],
+      ["out of sympathy", "出于同情"]
+    ],
+    collocNote: "sympathy 作「同情」多不可数；in sympathy with「声援、支持」与 out of sympathy「出于同情」介词不同。",
+    confuse: [
+      { w: "pity", diff: "pity 是「怜悯、可惜」（What a pity!），常带居高临下的意味；sympathy 是「同情」，平等地感同身受。" },
+      { w: "empathy", diff: "empathy 是「共情、同理心」，能设身处地体会对方感受；sympathy 是「同情」，为对方难过。" }
+    ],
+    quiz: [
+      { q: "We all felt deep <code>______</code> for the families of the victims.",
+        opts: ["pity for to", "empathy with", "sympathize", "sympathy"], a: 3, kind: "搭配",
+        why: "feel deep sympathy for「对…深感同情」，选 D。sympathize 是动词；A 结构错。" },
+      { q: "The staff went on strike <code>______</code> sympathy with the nurses.",
+        opts: ["out of", "in", "with", "on"], a: 1, kind: "搭配",
+        why: "in sympathy with「声援、支持」用 in，选 B。out of sympathy 是「出于同情」。" }
+    ]
+  },
+  "sympathetic": {
+    core: "<strong>能体会别人感受的</strong>——「有同情心的、体谅的、赞同的、招人喜欢的」。",
+    use: [
+      "<b>be sympathetic to/towards sb</b> 对某人同情、体谅；<b>be sympathetic to sth</b> 赞同某主张；<b>a sympathetic listener/doctor</b> 善于倾听的人/有耐心的医生。",
+      "副词 <b>sympathetically</b>；反义 <b>unsympathetic</b>。",
+      "辨析：sympathetic（同情、体谅）vs nice（好、友善）vs compassionate（富于同情心的，正式）。"
+    ],
+    colloc: [
+      ["be sympathetic to", "同情；赞同"],
+      ["a sympathetic listener", "乐于倾听的人"],
+      ["a sympathetic ear", "愿意听人倾诉的人"],
+      ["sympathetic treatment", "仁慈的对待"]
+    ],
+    collocNote: "be sympathetic to/towards sb「对某人同情」；be sympathetic to a cause「赞同某项事业」——to 两种意思都有。",
+    confuse: [
+      { w: "sympathy", diff: "sympathy 是名词「同情」；sympathetic 是形容词「有同情心的、体谅的」。" },
+      { w: "sympathize", diff: "sympathize 是动词「同情」（sympathize with sb）；sympathetic 是形容词。" }
+    ],
+    quiz: [
+      { q: "The manager was <code>______</code> to her request for a few days off.",
+        opts: ["sympathetic", "sympathy", "sympathize", "symptom"], a: 0, kind: "搭配",
+        why: "be sympathetic to「体谅、支持」用形容词，选 A。sympathy 是名词；sympathize 是动词；symptom 是症状。" },
+      { q: "She listened to my problems with a <code>______</code> ear.",
+        opts: ["sympathy", "sympathize", "sympathetic", "sympathetically"], a: 2, kind: "搭配",
+        why: "a sympathetic ear「愿意倾听的心」用形容词，选 C。" }
+    ]
+  },
+  "sympathize": {
+    core: "<strong>与人同感</strong>——「同情、体谅；赞同、支持」。",
+    use: [
+      "<b>sympathize with sb</b> 同情某人（I sympathize with you.）；<b>sympathize with sb's situation</b> 体谅某人的处境。",
+      "<b>sympathize with a cause/view</b> 赞同某事业/观点；<b>sympathize with sb in their grief</b> 向其致哀。",
+      "英式也拼 sympathise；派生 <b>sympathy</b> n.、<b>sympathetic</b> adj.。"
+    ],
+    colloc: [
+      ["sympathize with sb", "同情某人"],
+      ["sympathize with a cause", "赞同某事业"],
+      ["sympathize with sb's loss", "对某人的损失表示慰问"],
+      ["deeply sympathize", "深表同情"]
+    ],
+    collocNote: "sympathize 是不及物动词，必须接 with：sympathize with sb，不说 sympathize sb。",
+    confuse: [
+      { w: "console", diff: "console 是「安慰、抚慰」（console the grieving family），及物；sympathize 是「同情」，不及物 + with。" },
+      { w: "support", diff: "support 是「支持、支援」；sympathize with 更偏情感上的「同情、赞同」。" }
+    ],
+    quiz: [
+      { q: "I really <code>______</code> with what you've been through.",
+        opts: ["sympathize to", "sympathize", "sympathy", "sympathetic"], a: 1, kind: "搭配",
+        why: "sympathize with「同情、体谅」用动词 sympathize，选 B。sympathy、sympathetic 不是动词。" },
+      { q: "Although I disagree with him, I <code>______</code> with his concern about costs.",
+        opts: ["sympathy", "sympathetic", "supportive", "sympathize"], a: 3, kind: "语法",
+        why: "句子缺谓语，用动词 sympathize，选 D。sympathy 是名词；sympathetic、supportive 是形容词。" }
+    ]
+  },
+  "symptom": {
+    core: "<strong>病的苗头</strong>——「症状；征兆、迹象」。",
+    use: [
+      "医学：<b>common symptoms of flu</b>（fever, cough…）；<b>show/develop symptoms</b> 出现症状；<b>symptom-free</b> 无症状。",
+      "引申：<b>a symptom of a deeper problem</b> 更深层问题的征兆。",
+      "辨析：symptom（症状、征兆）vs sign（迹象、体征）vs disease（疾病）。"
+    ],
+    colloc: [
+      ["common symptoms", "常见症状"],
+      ["show symptoms of", "出现…的症状"],
+      ["a symptom of", "…的征兆"],
+      ["symptom-free", "无症状的"]
+    ],
+    collocNote: "symptom 可数：show symptoms of flu；发烧、咳嗽是 symptoms；病本身是 disease/illness，不是 symptom。",
+    confuse: [
+      { w: "sign", diff: "sign 是「迹象、标志、招牌」，范围更广（a sign of recovery）；symptom 偏医学的「症状」，也可指「（不良）征兆」。" },
+      { w: "signal", diff: "signal 是「信号」（wait for the signal）；symptom 是「症状、征兆」，多指疾病或问题的外在表现。" }
+    ],
+    quiz: [
+      { q: "A high fever is a common <code>______</code> of flu.",
+        opts: ["sign for", "signal", "symptom", "symptom's"], a: 2, kind: "搭配",
+        why: "a common symptom of flu「流感的常见症状」，选 C。signal 是信号；sign for 结构不对；所有格错误。" },
+      { q: "The doctor asked whether she had any <code>______</code> such as fever or cough.",
+        opts: ["symptoms", "symptom", "signals", "marks"], a: 0, kind: "语法",
+        why: "any 后接可数名词复数 symptoms「症状」，选 A。symptom 单数不对；signals 是信号；marks 是记号。" }
+    ]
+  },
+  "system": {
+    core: "<strong>组合起来运转的整体</strong>——「系统、体系、制度、方法」。",
+    use: [
+      "名词：<b>the solar system</b> 太阳系；<b>the education/legal system</b>；<b>computer/operating system</b>；<b>a system of…</b>。",
+      "搭配：<b>under the system</b> 在这一制度下；<b>get sth out of one's system</b> 发泄出来；<b>all systems go</b> 一切就绪。",
+      "派生：<b>systematic</b> adj. 系统的、有条理的；<b>systematically</b> adv.。"
+    ],
+    colloc: [
+      ["the solar system", "太阳系"],
+      ["the education system", "教育体制"],
+      ["operating system", "操作系统"],
+      ["all systems go", "一切就绪"]
+    ],
+    collocNote: "system 可数：a system of education / the education system；「制度、体制」也用 system；形容词 systematic「系统的」。",
+    confuse: [
+      { w: "method", diff: "method 是「方法、办法」（a new method of teaching）；system 是「系统、体系」，更强调成体系的整体。" },
+      { w: "structure", diff: "structure 是「结构、构造」（the structure of an essay）；system 是「系统、制度」，强调运转、功能上的整体。" }
+    ],
+    quiz: [
+      { q: "The body is made up of several <code>______</code>, such as the digestive and nervous ones.",
+        opts: ["organ", "methods", "patterns", "systems"], a: 3, kind: "辨析",
+        why: "消化系统、神经系统用 systems，选 D。organ 单数不对；methods 是方法；patterns 是模式。" },
+      { q: "The new <code>______</code> has made it easier for students to pay tuition online.",
+        opts: ["system of pay", "system", "systems", "systematic"], a: 1, kind: "语法",
+        why: "单数 system「系统、制度」作主语，选 B。system of pay 不地道；systems 复数；systematic 是形容词。" }
+    ]
+  },
+  "systematic": {
+    core: "<strong>按系统、一步步来做</strong>——「系统的、有条理的、有计划的」。",
+    use: [
+      "定语：<b>a systematic approach/study</b> 系统的方法/研究；<b>systematic errors</b>（统计）系统误差；<b>systematic training</b> 系统培训。",
+      "副词 <b>systematically</b>：check the data systematically 系统地检查数据。",
+      "辨析：systematic（有系统、有步骤）vs systemic（全身的、整个系统的，如 systemic risk）；名词 <b>system</b>。"
+    ],
+    colloc: [
+      ["a systematic approach", "系统的方法"],
+      ["systematic study", "系统的研究"],
+      ["systematic training", "系统培训"],
+      ["systematically examine", "系统地检查"]
+    ],
+    collocNote: "systematic（有步骤、成体系）≠ systemic（全身的、整个系统的，如 systemic disease/risk）；副词是 systematically。",
+    confuse: [
+      { w: "system", diff: "system 是名词「系统、制度」；systematic 是形容词「系统的、有条理的」。" },
+      { w: "orderly", diff: "orderly 是「有秩序的、整齐的」（an orderly queue）；systematic 强调按系统方法、有步骤。" }
+    ],
+    quiz: [
+      { q: "The researchers carried out a <code>______</code> review of all published studies.",
+        opts: ["systematic", "system", "systemically", "systematic to"], a: 0, kind: "语法",
+        why: "修饰名词 review 用形容词 systematic，选 A。system 是名词；systemically 是副词且含义不同；D 多了 to。" },
+      { q: "We need to <code>______</code> address the problem rather than patch it up.",
+        opts: ["system", "systematic", "systematically", "systematically to"], a: 2, kind: "语法",
+        why: "修饰动词 address 用副词 systematically，选 C。" }
+    ]
+  },
+  "table": {
+    core: "<strong>平面木板立起来</strong>——「桌子、餐桌」；也指「表格、目录」；作动词「提出（议案）、搁置讨论」。",
+    use: [
+      "名词：<b>sit at the table</b>；<b>book a table</b> 订座；<b>lay/set the table</b> 摆餐具；<b>a table of contents</b> 目录；<b>a table of data</b> 数据表。",
+      "动词：<b>table a proposal</b>（英）提出议案；（美）搁置讨论；<b>turn the tables on sb</b> 扭转局面。",
+      "习语：<b>under the table</b> 私下、暗地里（贿赂）；<b>on the table</b> 摆到桌面上、提交讨论。"
+    ],
+    colloc: [
+      ["book a table", "预订餐桌"],
+      ["a table of contents", "目录"],
+      ["lay the table", "摆餐具"],
+      ["under the table", "私下；暗地里"]
+    ],
+    collocNote: "table 兼指「桌子」「表格」两义：a table of figures；book a table 是订座；动词 table a bill 英式「提出」、美式「搁置」。",
+    confuse: [
+      { w: "desk", diff: "desk 是「书桌、办公桌」，常带抽屉、用于读写办公；table 是平顶的「餐桌、会议桌」。" },
+      { w: "chart", diff: "chart 是「图表、流程图」（bar chart）；table 是「表格」，按行列排数据。" }
+    ],
+    quiz: [
+      { q: "I've booked a <code>______</code> for four at the restaurant.",
+        opts: ["desk", "table", "chart", "counter"], a: 1, kind: "搭配",
+        why: "book a table「订餐桌」用 table，选 B。desk 是办公桌；chart 是图表；counter 是柜台。" },
+      { q: "Please check the data in <code>______</code> 2 of the report.",
+        opts: ["desk", "desk of", "table's", "Table"], a: 3, kind: "搭配",
+        why: "「表 2」用 Table 2（专名首字母大写，名词作定语），选 D。其余搭配均不成立。" }
+    ]
+  },
+  "tackle": {
+    core: "<strong>动手处理、上手抓住</strong>——「处理、解决、应付」；体育「抢球、抱截」；名词「渔具、体育器材」。",
+    use: [
+      "及物：<b>tackle a problem/task/challenge</b> 处理问题/任务/挑战；<b>tackle sb about sth</b> 就某事找某人交涉。",
+      "体育：<b>a tackle</b>（足球抢球、橄榄球抱截）；<b>make a tackle</b>。",
+      "名词：<b>fishing tackle</b> 钓具；tackle 可作不可数「体育器械」。"
+    ],
+    colloc: [
+      ["tackle a problem", "处理问题"],
+      ["tackle a challenge", "应对挑战"],
+      ["make a tackle", "（球赛中）抢球、拦截"],
+      ["fishing tackle", "钓具"]
+    ],
+    collocNote: "tackle 作「处理」是及物动词，直接接 problem/challenge；tackle sb about/on sth 是「找某人交涉」。",
+    confuse: [
+      { w: "deal", diff: "deal 与 tackle 近义，但 deal 是不及物 + with（deal with a problem）；tackle 是及物，直接接宾语。" },
+      { w: "solve", diff: "solve 是「解决、解答」，强调找到答案（solve a puzzle）；tackle 是「着手处理、对付」，不一定已解决。" }
+    ],
+    quiz: [
+      { q: "The government must <code>______</code> the problem of youth unemployment.",
+        opts: ["tackle with", "deal", "tackle", "solve for"], a: 2, kind: "搭配",
+        why: "tackle 及物，直接接 problem，选 C。deal 需加 with；tackle with 结构错；solve for 是数学用法。" },
+      { q: "A rugby player made a brilliant <code>______</code> to stop the attack.",
+        opts: ["tackle", "tackled", "tackling", "tackler"], a: 0, kind: "搭配",
+        why: "make a tackle「完成一次抱截」用名词 tackle，选 A。tackler 指人，不与 make a 搭配。" }
+    ]
+  },
+  "tag": {
+    core: "<strong>挂在东西上的小牌</strong>——「标签、标牌」；动词「加标签、尾随」；游戏「捉人」。",
+    use: [
+      "名词：<b>a price/name/luggage tag</b> 价签/姓名牌/行李牌；<b>a tag</b> 标签。",
+      "动词（双写 g）：<b>tag sth</b> 给…贴标签；<b>tag along</b> 跟着去；<b>tag A as B</b> 把 A 标为 B（网络：打标签）。",
+      "游戏：<b>play tag</b> 玩捉人游戏；<b>a name tag</b> 名牌。"
+    ],
+    colloc: [
+      ["a price tag", "价签"],
+      ["a name tag", "姓名牌"],
+      ["tag along", "跟着去；尾随"],
+      ["tag sth as", "把…标为"]
+    ],
+    collocNote: "tag 双写 g：tagged / tagging；tag along (with sb)「跟着别人去」；price tag 也可比喻「代价」。",
+    confuse: [
+      { w: "label", diff: "label 是「标签」，更正式、信息更全（a warning label）；tag 多指小挂牌、价签、名牌，也作动词「加标签、尾随」。" },
+      { w: "brand", diff: "brand 是「品牌、商标」（a famous brand）；tag 是「标签」，多指挂上去的小牌。" }
+    ],
+    quiz: [
+      { q: "The <code>______</code> on the dress says it costs 500 yuan.",
+        opts: ["brand", "labelling", "logo", "tag"], a: 3, kind: "辨析",
+        why: "衣服上的价签是 tag，选 D。brand 是品牌；labelling 是贴标过程；logo 是标志。" },
+      { q: "My little sister always <code>______</code> along when I go shopping.",
+        opts: ["tagging to", "tags", "tag", "tagged"], a: 1, kind: "语法",
+        why: "tag along「跟着去」，主语单三用 tags，选 B。tagging to 结构不对；tag 原形；tagged 过去式。" }
+    ]
+  },
+  "tail": {
+    core: "<strong>身体最后面拖着的那截</strong>——「尾巴、尾部」；动词「跟踪」。",
+    use: [
+      "名词：<b>a dog's tail</b>；<b>the tail of a plane/comet</b> 机尾/彗尾；<b>at the tail of the queue</b> 在队尾。",
+      "习语：<b>turn tail</b> 转身逃跑；<b>with one's tail between one's legs</b> 夹着尾巴（狼狈地）；<b>the tail end of</b> …的末尾。",
+      "动词：<b>tail sb</b> 跟踪、尾随；<b>tail off</b> 逐渐减少。"
+    ],
+    colloc: [
+      ["at the tail of", "在…的末尾"],
+      ["turn tail", "转身逃跑"],
+      ["tail off", "逐渐减弱"],
+      ["tail sb", "跟踪某人"]
+    ],
+    collocNote: "tail 作名词「尾部」；「队尾」at the tail of the queue，也可说 at the back of the queue；tail off 表「逐渐变少、变小」。",
+    confuse: [
+      { w: "follow", diff: "follow 是「跟随」的中性词；tail 作动词特指「秘密跟踪、盯梢」（tail the suspect）。" },
+      { w: "track", diff: "track 是「追踪（踪迹、进度）」（track a package）；tail 是「尾随、盯梢」人。" }
+    ],
+    quiz: [
+      { q: "The dog wagged its <code>______</code> happily when it saw its owner.",
+        opts: ["tail", "tag", "tale", "tall"], a: 0, kind: "辨析",
+        why: "狗摇尾巴用 tail，选 A。tag 是标签；tale 是故事；tall 是高的。" },
+      { q: "Sales <code>______</code> off sharply in the second half of the year.",
+        opts: ["tails", "tailed with", "tailed", "tail"], a: 2, kind: "搭配",
+        why: "tail off「逐渐减弱、下降」用过去式 tailed，选 C。" }
+    ]
+  },
+  "tailor": {
+    core: "<strong>剪裁缝合衣服的人</strong>——「裁缝」；动词「量身定制、使适合」。",
+    use: [
+      "名词：<b>a tailor</b> 裁缝（tailor's shop 裁缝店）；<b>tailor-made</b> adj. 量身定做的、特制的。",
+      "动词：<b>tailor sth to/for sb/sth</b>「使…适合…」（tailor the course to students' needs）；<b>tailor-made suit</b>。",
+      "辨析：tailor（裁缝；定制）vs dressmaker（女装裁缝）vs designer（设计师）。"
+    ],
+    colloc: [
+      ["tailor A to B", "使 A 适合 B"],
+      ["a tailor-made suit", "定做的西装"],
+      ["tailor the course to", "为…调整课程"],
+      ["tailor's shop", "裁缝店"]
+    ],
+    collocNote: "tailor 作动词「调整使合适」常用 tailor A to B：tailor the plan to local needs；作名词是可数名词 a tailor。",
+    confuse: [
+      { w: "designer", diff: "designer 是「设计师」，负责设计款式；tailor 是「裁缝」，按尺寸剪裁缝制。" },
+      { w: "adapt", diff: "adapt 是「改编、使适应」（adapt a novel for film）；tailor 强调「为特定对象量身调整」，常接 to。" }
+    ],
+    quiz: [
+      { q: "The course is <code>______</code> to the needs of working adults.",
+        opts: ["tailoring", "tailored", "tailor", "tailor's"], a: 1, kind: "语法",
+        why: "be tailored to「为…量身定制」用过去分词，选 B。" },
+      { q: "He had a suit <code>______</code>-made for his wedding.",
+        opts: ["custom", "hand", "customs", "tailor"], a: 3, kind: "搭配",
+        why: "tailor-made「定做的」是合成形容词，选 D。" }
+    ]
+  },
+  "take": {
+    core: "<strong>伸手拿过来</strong>——「拿、取、带走；花费（时间）；乘坐；接受」。",
+    use: [
+      "基本义：<b>take sth with sb</b> 随身带；<b>take the book off the shelf</b>；<b>take sb's hand</b> 牵某人的手。",
+      "时间/花费：<b>It takes sb + 时间 + to do</b>（It took me two hours to finish.）；<b>take place</b> 发生；<b>take care (of)</b> 照顾、小心；<b>take part in</b> 参加。",
+      "不规则 take–took–taken；辨析 take（拿走、带走）vs bring（带来）vs fetch（去取来）。"
+    ],
+    colloc: [
+      ["take care of", "照顾；处理"],
+      ["take part in", "参加"],
+      ["take place", "发生；举行"],
+      ["it takes sb time to do", "某人花时间做"]
+    ],
+    collocNote: "「带东西去别处」用 take：take an umbrella with you；「带来这里」用 bring；「去取来」用 fetch。It takes sb time to do 是高频句型。",
+    confuse: [
+      { w: "bring", diff: "bring 是「带来（到说话人这里）」（Bring your notes to class.）；take 是「带去别处、拿走」。" },
+      { w: "fetch", diff: "fetch 是「去某处把东西取来」（fetch a glass of water），一去一回；take 只强调带走。" }
+    ],
+    quiz: [
+      { q: "It <code>______</code> me three hours to finish the report yesterday.",
+        opts: ["takes", "take", "took", "taking"], a: 2, kind: "语法",
+        why: "yesterday 表过去，It took me + 时间 + to do，选 C。takes 现在时；take 原形；taking 非谓语。" },
+      { q: "It's raining outside—<code>______</code> an umbrella with you when you leave.",
+        opts: ["take", "bring", "fetch", "carry out"], a: 0, kind: "辨析",
+        why: "离开时随身带走用 take sth with you，选 A。bring 是带来（到这里）；fetch 是去取来；carry out 是执行。" }
+    ]
+  },
+  "tale": {
+    core: "<strong>口口相传的故事</strong>——「故事、传说、叙述」；也指「谎话、流言」。",
+    use: [
+      "名词：<b>tell a tale</b> 讲故事；<b>a fairy/folk tale</b> 童话/民间故事；<b>a tall tale</b> 荒诞故事；<b>tell tales</b> 说坏话、打小报告。",
+      "习语：<b>a tale of two cities</b> 双城记；<b>dead men tell no tales</b> 死无对证。",
+      "同音词 <b>tail</b> /teɪl/（尾巴）——拼写不同、读音相同。"
+    ],
+    colloc: [
+      ["tell a tale", "讲故事"],
+      ["a fairy tale", "童话"],
+      ["a folk tale", "民间故事"],
+      ["a tall tale", "荒诞不经的故事"]
+    ],
+    collocNote: "tale 与 tail 同音 /teɪl/：tale 是「故事」，tail 是「尾巴」；fairy tale 童话；tell tales 打小报告（贬义）。",
+    confuse: [
+      { w: "tail", diff: "tail 是「尾巴」，与 tale 同音；tale 是「故事、传说」——别写反。" },
+      { w: "story", diff: "story 是「故事」的日常词（tell a story / a news story）；tale 更偏传说、民间故事，也可指「流言、谎话」。" }
+    ],
+    quiz: [
+      { q: "My grandmother used to tell us a fairy <code>______</code> before bed.",
+        opts: ["tail", "tall", "tale's", "tale"], a: 3, kind: "辨析",
+        why: "fairy tale「童话」用 tale，选 D。tail 是尾巴；tall 是高的；tale's 是所有格。" },
+      { q: "That's a <code>______</code> tale—nobody will believe you saw a dragon.",
+        opts: ["tale of", "tall", "high", "taller"], a: 1, kind: "搭配",
+        why: "a tall tale「荒诞不经的故事」是固定说法，选 B。" }
+    ]
   }
 };
