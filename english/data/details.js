@@ -7198,5 +7198,888 @@ window.DETAILS = {
                "stain 只能用于衣服"], a: 0, kind: "辨析",
         why: "a red wine stain on the tablecloth 是「桌布上的红酒渍」（渗进去）；a leopard's spots 是「豹子的斑点」。B 反了；C 错；D 错，stain one's reputation 也常用。" }
     ]
+  },
+  "stake": {
+    core: "<strong>钉在地上的「桩」</strong>——由此引申出「赌注、股份、利害关系」；作动词是「拿…冒险、以…担保」。",
+    use: [
+      "名词三义：<b>木桩</b>（drive a stake into the ground）；<b>股份、利害关系</b>（have a stake in the company）；<b>赌注</b>（play for high stakes）。",
+      "介词短语 <b>at stake</b>「处于危险中、关系到…」，常作表语或后置定语：The future of the town is at stake.",
+      "动词 <b>stake sth on sth</b>「拿…在…上下注、以…担保」：He staked his reputation on the deal."
+    ],
+    colloc: [
+      ["at stake", "处于危险中；关系到"],
+      ["have a stake in", "在…中有利害关系"],
+      ["stake a claim", "声明所有权"],
+      ["stake ... on", "拿…在…上下注"]
+    ],
+    collocNote: "stake 由「木桩」到「赌注」再到「股份」：桩子钉进地里就是划界宣示，押上去的便是赌注。at stake 永远不放名词前作定语，要说 The issue at stake is…",
+    confuse: [
+      { w: "bet", diff: "bet 是「打赌」这一动作（bet on a horse）；stake 更强调押上的「本钱、赌注」，也指「股份、利害关系」。" },
+      { w: "stock", diff: "stock 是「股票、存货」的总称（shares of stock）；stake 是具体的「持股份额、利害关系」（a 40% stake in the firm）。" }
+    ],
+    quiz: [
+      { q: "Thousands of jobs are <code>______</code> if the factory closes.",
+        opts: ["at stake", "in stake", "on stake", "with stake"], a: 0, kind: "搭配",
+        why: "at stake 是固定搭配「处于危险中、生死攸关」，作表语放在 be 动词之后；其余三个介词搭配不成立。" },
+      { q: "The two sides <code>______</code> their reputation on the deal.",
+        opts: ["bet", "stood", "staked", "stocked"], a: 2, kind: "搭配",
+        why: "stake sth on sth「拿…在…上下注、以…担保」，这里用过去式 staked，选 C。stand 是「站立、忍受」；stock 是「备货」。" }
+    ]
+  },
+  "stand": {
+    core: "<strong>站直、立住</strong>——由「站立」引申出「坐落、忍受、摊位、看台、立场」。",
+    use: [
+      "不规则动词 stand–stood–stood。短语：<b>stand for</b> 代表、主张、容忍；<b>stand out</b> 显眼、突出；<b>stand by</b> 支持、袖手旁观、待命。",
+      "<b>can't stand</b> + 名词/代词/doing「无法忍受」（I can't stand waiting.）。此义多用于否定句或疑问句。",
+      "名词：<b>摊位</b>（a fruit stand）；<b>看台</b>（the stands，常用复数）；<b>立场</b>（take a stand on the issue）。"
+    ],
+    colloc: [
+      ["stand for", "代表；支持；容忍"],
+      ["stand out", "显眼；突出"],
+      ["stand by", "支持；袖手旁观；待命"],
+      ["take a stand", "表明立场"]
+    ],
+    collocNote: "stand 作「忍受」只用于否定或疑问：I can't stand it；作「代表」必须用 stand for；作「立场」是 take a stand（on sth），介词用 on。",
+    confuse: [
+      { w: "bear", diff: "bear 与 stand 都可译「忍受」，但 bear 更书面，可用于肯定句（She bore the pain bravely）；stand 的「忍受」多出现在否定句。" },
+      { w: "sit", diff: "sit 是「坐」，stand 是「站」；表「坐落」两者都可用（The house stands/sits on a hill），stand 更强调高耸醒目。" }
+    ],
+    quiz: [
+      { q: "I can't <code>______</code> people who talk loudly in the library.",
+        opts: ["to stand", "stand", "standing", "stood"], a: 1, kind: "语法",
+        why: "can't 是情态动词，后接动词原形，can't stand 意为「无法忍受」，选 B。can't 后不加 to do；standing 是分词，不能单独作谓语；stood 是过去式。" },
+      { q: "What does the abbreviation UN <code>______</code>?",
+        opts: ["stand by", "stand out", "stand up", "stand for"], a: 3, kind: "搭配",
+        why: "stand for「代表、表示」，UN 代表 United Nations，选 D。stand by 是「支持、待命」；stand out 是「显眼」；stand up 是「起立」。" }
+    ]
+  },
+  "standard": {
+    core: "<strong>立起来的标杆</strong>——「标准、规格、水准」；原指军旗，也作形容词「标准的、普通的」。",
+    use: [
+      "名词：<b>standard of living</b> 生活水平；<b>set/meet/raise a standard</b> 设定/达到/提高标准；<b>by any standard</b> 无论按什么标准。",
+      "形容词：<b>standard English</b> 标准英语；<b>the standard model</b> 标准型号；<b>the standard practice</b> 惯常做法。作定语时一般不用比较级。",
+      "复数 <b>standards</b> 常指「道德水准、行为准则」：moral standards、standards of behaviour。"
+    ],
+    colloc: [
+      ["standard of living", "生活水平"],
+      ["meet the standard", "达到标准"],
+      ["standard practice", "惯常做法"],
+      ["standards of behaviour", "行为准则"]
+    ],
+    collocNote: "standard 作「标准、水准」可数：a high standard / high standards；作形容词「标准的」一般不作比较，与 normal（正常的）不同。",
+    confuse: [
+      { w: "criterion", diff: "criterion 是「据以判断的准则」，单数 criterion、复数 criteria，偏学术判断；standard 是公认可衡量的「标准、水准」。" },
+      { w: "level", diff: "level 是「水平、层次、高度」，说高低；standard 是「应达到的规格、规范」，带有要求意味。" }
+    ],
+    quiz: [
+      { q: "The pay is low by any <code>______</code>.",
+        opts: ["level", "criterion", "standard", "average"], a: 2, kind: "搭配",
+        why: "by any standard「无论按什么标准」是固定说法，选 C。level 说高低（at a high level）；criterion 是可数的判断准则，无 by any criterion 这种说法；average 是「平均」。" },
+      { q: "The application must meet certain <code>______</code>.",
+        opts: ["criteria", "criterions", "criterion", "standard"], a: 0, kind: "语法",
+        why: "certain 后接复数名词，criterion 的复数是 criteria，选 A。criterions 不是规范形式；criterion 是单数；standard 单数与 certain 连用不自然。" }
+    ]
+  },
+  "stare": {
+    core: "<strong>瞪大眼睛盯着看</strong>——长时间不动眼珠地「凝视」，常带惊讶、好奇或无礼的意味。",
+    use: [
+      "不及物：<b>stare at sb/sth</b>（He stared at the screen.）；<b>stare into the distance</b> 凝视远方；<b>stare in disbelief</b> 难以置信地瞪着眼。",
+      "<b>stare sb in the face</b>「（危险、事实）就在某人眼前、迫在眉睫」：The answer was staring me in the face.",
+      "名词：<b>a blank stare</b> 木然的凝视；<b>give sb a dirty stare</b> 恶狠狠地瞪某人一眼。"
+    ],
+    colloc: [
+      ["stare at", "盯着…看"],
+      ["stare into the distance", "凝视远方"],
+      ["stare in disbelief", "难以置信地盯着"],
+      ["be staring sb in the face", "就在眼前；迫在眉睫"]
+    ],
+    collocNote: "stare 后必须加 at 才能带宾语：stare at the stranger；不带宾语时是 stare into the distance。名词 stare 可数，常用 a blank stare。",
+    confuse: [
+      { w: "glance", diff: "glance 是「快速看一眼」（glance at one's watch），有目的但不持续；stare 是「长时间盯着看」，往往失礼。" },
+      { w: "gaze", diff: "gaze 是「出神地凝视、凝望」（gaze at the stars），带赞美或沉思色彩；stare 强调瞪大眼睛，多因惊讶或不礼貌。" }
+    ],
+    quiz: [
+      { q: "It is rude to <code>______</code> at people in public.",
+        opts: ["glance", "peep", "notice", "stare"], a: 3, kind: "辨析",
+        why: "公共场合「盯着人看」是失礼的，用 stare at，选 D。glance 是飞快一瞥；peep 是「偷看、窥视」；notice 是「注意到」。" },
+      { q: "The answer was staring me <code>______</code> the face.",
+        opts: ["at", "in", "on", "to"], a: 1, kind: "搭配",
+        why: "stare sb in the face / be staring sb in the face 是固定搭配，「就在眼前」，介词只能用 in，选 B。" }
+    ]
+  },
+  "startle": {
+    core: "<strong>使（人）突然一惊</strong>——一瞬间的受惊；「吓了一跳」说 be startled，不说 I startled。",
+    use: [
+      "及物动词：<b>startle sb</b>（The noise startled the baby.）；<b>be startled at/by sth</b>；<b>be startled to do</b>：She was startled to hear her name.",
+      "形容词分工：<b>startled</b>「（人）受了惊的」（a startled look）；<b>startling</b>「令人吃惊的」（startling news）。",
+      "辨析：startle 是一瞬间的「惊一下」；frighten 是「使害怕」（程度重、可持久）；surprise 是「使意外」（中性）。"
+    ],
+    colloc: [
+      ["startle sb awake", "把某人惊醒"],
+      ["be startled by", "被…吓了一跳"],
+      ["a startled look", "受惊的表情"],
+      ["startling news", "惊人的消息"]
+    ],
+    collocNote: "startle 是及物动词，主语是「吓人的东西」：The noise startled me；人作主语要说 I was startled by the noise。",
+    confuse: [
+      { w: "frighten", diff: "frighten 是「吓唬、使恐惧」，程度更重也更持久（frighten the birds away）；startle 只是突然的「惊一下」。" },
+      { w: "surprise", diff: "surprise 是「使意外」，可喜可惊，语气中性；startle 只指受惊的生理反应，与高兴无关。" }
+    ],
+    quiz: [
+      { q: "The sudden knock at the door <code>______</code> me.",
+        opts: ["startled", "was startled", "startled at", "was startling"], a: 0, kind: "语法",
+        why: "startle 是及物动词，直接接宾语 me，主语是敲门声，选 A。B 把主被动搞反（受惊的是 me）；C 多了介词 at；D 进行时不合语境。" },
+      { q: "She gave a <code>______</code> look when she heard the news.",
+        opts: ["startling", "startle", "startled", "startlingly"], a: 2, kind: "辨析",
+        why: "人「受惊的表情」用过去分词 startled，选 C。startling 是「令人吃惊的」，修饰事物或消息；startle 是动词；startlingly 是副词。" }
+    ]
+  },
+  "starve": {
+    core: "<strong>饿得没有东西吃</strong>——「挨饿、饿死」；也引申为「强烈渴望、极度缺乏」。",
+    use: [
+      "不及物：<b>starve to death</b> 饿死；<b>be starving / be starved</b> 口语「饿坏了」；<b>starve oneself</b> 节食挨饿（此时及物）。",
+      "引申：<b>be starved of / starve for</b>「极度缺乏、渴望」（be starved of attention 极缺关注）。",
+      "名词 <b>starvation</b> 饥饿、饿死（die of starvation）；形容词 <b>starving</b> 常作表语「饿极了的」。"
+    ],
+    colloc: [
+      ["starve to death", "饿死"],
+      ["be starving", "饿坏了"],
+      ["be starved of", "极度缺乏"],
+      ["starve for attention", "渴望关注"]
+    ],
+    collocNote: "starve 是不及物动词，「我饿坏了」说 I'm starving（现在分词表义，不表示「正在死」）；「使…挨饿」才作及物：starve oneself。",
+    confuse: [
+      { w: "hungry", diff: "hungry 是形容词「饿的」，指日常那种「饿」；starve 是动词「挨饿、饿得要死」，程度重得多。" },
+      { w: "famine", diff: "famine 是名词「饥荒」，指大范围粮食短缺；starve 是动词，指人或动物挨饿。" }
+    ],
+    quiz: [
+      { q: "The plants in the corner are <code>______</code> of light.",
+        opts: ["starving", "starved", "starvation", "starve"], a: 1, kind: "搭配",
+        why: "be starved of「极度缺乏」用过去分词作形容词，选 B。starving 表「饿极了」，不接 of 表缺乏；starvation、starve 词性或形式不对。" },
+      { q: "Which sentence is correct?",
+        opts: ["I'm hungry to death.",
+               "I'm famine.",
+               "I'm starve.",
+               "I'm starving—let's eat now."], a: 3, kind: "语义",
+        why: "I'm starving 是「饿坏了」的地道说法，选 D。A 表示「饿得要死」应说 starving to death，hungry 不与 to death 搭配；B famine 是名词「饥荒」；C 缺了表语，不能直接用动词原形。" }
+    ]
+  },
+  "state": {
+    core: "<strong>摆在那里的样子</strong>——名词「状态、国家、州」；作动词是「正式陈述、声明」。",
+    use: [
+      "名词：<b>in a state of</b>…（in a state of crisis 处于危机之中）；<b>the state</b> 国家、政府（state-owned 国有的）；<b>a state</b>（美国的）州。",
+      "动词：<b>state (that) …</b>「陈述、写明」，较正式：state one's views / The contract states that…。",
+      "state / country / nation：state 侧重政权、政治实体；country 侧重国土；nation 侧重人民、民族。"
+    ],
+    colloc: [
+      ["in a state of", "处于…状态"],
+      ["state-owned", "国有的"],
+      ["the United States", "美国"],
+      ["state one's opinion", "陈述观点"]
+    ],
+    collocNote: "state 作动词只表「正式地说、写明」，日常「说」用 say；「提到」用 mention；「宣称」用 declare。",
+    confuse: [
+      { w: "condition", diff: "condition 侧重「条件、所处的状况（好坏）」（in good condition）；state 泛指「状态、状况」，还可指「州、国家」。" },
+      { w: "country", diff: "country 是「国土、国家（地理意义）」；state 是「政权、政治实体」，或美国的「州」。" }
+    ],
+    quiz: [
+      { q: "Please <code>______</code> your reasons clearly in writing.",
+        opts: ["say", "tell", "state", "mention"], a: 2, kind: "搭配",
+        why: "state 较正式，意为「陈述、写明」，后面直接接 reasons，选 C。say 接说话内容；tell 须先接人（tell me）；mention 是「顺便提到」，语气太轻。" },
+      { q: "state 与 country 的主要差别是：",
+        opts: ["state 侧重政权与政治实体，country 侧重国土与地理意义",
+               "state 只能指「州」，不能指国家",
+               "country 侧重政权，state 侧重人民",
+               "两者完全同义"], a: 0, kind: "辨析",
+        why: "state 强调政权、政治实体（the state, state-owned），country 强调国土与地理意义，选 A。B 错，state 可指国家；C 把两者说反；D 错。" }
+    ]
+  },
+  "statement": {
+    core: "<strong>说出来的正式话</strong>——「声明、陈述」；也指「账单、对账单、报表」。",
+    use: [
+      "<b>make / issue a statement</b> 发表声明；<b>a joint statement</b> 联合声明；<b>a written statement</b> 书面陈述。",
+      "<b>a bank statement</b> 银行对账单；<b>a false statement</b> 虚假陈述（法律用语）。",
+      "<b>make a statement</b> 也可指「表明态度、说明问题」：The dress makes a statement. 时尚语境说 a fashion statement。"
+    ],
+    colloc: [
+      ["issue a statement", "发表声明"],
+      ["make a statement", "作出陈述；表明态度"],
+      ["bank statement", "银行对账单"],
+      ["a joint statement", "联合声明"]
+    ],
+    collocNote: "statement 可数，「发表声明」用 make/issue a statement，不用 say a statement；日常「说一句」用 remark 或 comment。",
+    confuse: [
+      { w: "announcement", diff: "announcement 是「公告、通知」，面向公众发布消息；statement 是「声明、陈述」，重点在表明立场或事实。" },
+      { w: "account", diff: "account 泛指「账户、账目」；statement 是列明每一笔明细的「对账单」（a bank statement）。" }
+    ],
+    quiz: [
+      { q: "The company <code>______</code> a statement denying the rumours.",
+        opts: ["said", "did", "took", "made"], a: 3, kind: "搭配",
+        why: "make a statement（也可 issue a statement）是固定搭配，选 D。said 要直接接所说的内容；did、took 不与 statement 搭配。" },
+      { q: "Your bank <code>______</code> shows every transaction last month.",
+        opts: ["bill", "statement", "account", "claim"], a: 1, kind: "辨析",
+        why: "bank statement 是「银行对账单」，选 B。bill 是「待付款的账单」；account 是「账户」；claim 是「索赔、声称」。" }
+    ]
+  },
+  "status": {
+    core: "<strong>站的位置</strong>——「地位、身份」；也指「（官方认定的）状况、状态」。",
+    use: [
+      "常见搭配：<b>social status</b> 社会地位；<b>status symbol</b> 身份的象征；<b>marital status</b> 婚姻状况；<b>legal status</b> 法律地位。",
+      "<b>the status quo</b> 现状（不可数，前面加 the）；<b>raise / lower one's status</b> 提高/降低地位。",
+      "不可数名词：不说 a status；「（暂时的）状态」多用可数的 state（in a state of shock）。"
+    ],
+    colloc: [
+      ["social status", "社会地位"],
+      ["status symbol", "身份的象征"],
+      ["marital status", "婚姻状况"],
+      ["the status quo", "现状"]
+    ],
+    collocNote: "status 偏「身份、地位、官方认定的资格状态」（legal status, marital status）；state 是「（一时的）状态」（in a poor state）。",
+    confuse: [
+      { w: "state", diff: "state 是可数的「状态、状况」（in a poor state）；status 多指「身份、地位」或官方认定的「资格状态」。" },
+      { w: "rank", diff: "rank 是军队、警界、职场的「军衔、等级」（the rank of colonel）；status 是「社会地位、身份」。" }
+    ],
+    quiz: [
+      { q: "Owning a luxury car is often seen as a <code>______</code> symbol.",
+        opts: ["status", "state", "statement", "statue"], a: 0, kind: "搭配",
+        why: "status symbol「身份的象征」是固定说法，选 A。state 是「状态、州」；statement 是「声明」；statue 是「雕像」。" },
+      { q: "The <code>______</code> quo should not be changed lightly.",
+        opts: ["statue", "statute", "status", "state"], a: 2, kind: "搭配",
+        why: "status quo 是拉丁短语「现状」，选 C。statue 是「雕像」；statute 是「法规」；state 是「状态、州」。" }
+    ]
+  },
+  "steady": {
+    core: "<strong>立得稳、不晃</strong>——「稳定的、平稳的、稳步的」；作动词是「使平稳、扶稳」。",
+    use: [
+      "形容词：<b>steady progress/growth</b> 稳步的进展/增长；<b>a steady job/income</b> 稳定的工作/收入；<b>a steady pace</b> 均匀的步速。",
+      "副词 <b>steadily</b>：Prices rose steadily. 动词：<b>steady oneself</b> 站稳；<b>steady the ladder</b> 扶稳梯子；<b>Steady!</b> 别急、沉着点。",
+      "辨析：steady 强调「不忽快忽慢、持续平稳」（steady speed / steady rain）；stable 强调「不容易变动、结构牢固」（stable economy）。"
+    ],
+    colloc: [
+      ["steady progress", "稳步的进展"],
+      ["a steady job", "稳定的工作"],
+      ["steady growth", "稳步增长"],
+      ["hold steady", "保持稳定"]
+    ],
+    collocNote: "steady 指「均匀、不抖、持续」；stable 指「不易变、牢固」。表「稳步增长」用 steady growth，用 stable growth 会偏向「增长率本身很固定」。",
+    confuse: [
+      { w: "stable", diff: "stable 是「坚固的、不易动摇的」（a stable economy/government）；steady 是「均匀、不抖、持续稳定的」（a steady pace）。" },
+      { w: "firm", diff: "firm 是「结实的、坚定的」（a firm handshake / firm decision）；steady 强调持续而平稳。" }
+    ],
+    quiz: [
+      { q: "He has made <code>______</code> progress in English this term.",
+        opts: ["steadily", "steady", "stability", "stable"], a: 1, kind: "语法",
+        why: "修饰名词 progress 要用形容词 steady，选 B。steadily 是副词；stability 是名词；stable 侧重「稳固」，不与 progress 搭配表「稳步」。" },
+      { q: "She <code>______</code> herself against the wall as the ship rolled.",
+        opts: ["stayed", "stood", "stabled", "steadied"], a: 3, kind: "语法",
+        why: "steady 作动词意为「使稳住」，steady oneself「站稳」，过去式 steadied，选 D。stayed 是「停留」；stood 是「站」；stabled 是「把马牵进马厩」。" }
+    ]
+  },
+  "steep": {
+    core: "<strong>坡度大得近乎垂直</strong>——「陡的」；引申「（价格）高得吓人、（升降）急剧的」。",
+    use: [
+      "物理：<b>a steep hill/slope/climb</b> 陡峭的山坡/斜坡/攀登；<b>steep stairs</b> 很陡的楼梯。",
+      "引申：<b>a steep rise/increase/fall</b> 急剧的升降；<b>a steep price</b> 高得离谱的价格（＝too high，带抱怨口吻）。",
+      "副词 <b>steeply</b>：fall steeply 急剧下降；名词 <b>steepness</b> 陡度。"
+    ],
+    colloc: [
+      ["a steep slope", "陡坡"],
+      ["a steep rise in prices", "价格飞涨"],
+      ["steep stairs", "很陡的楼梯"],
+      ["steeply rising", "急剧上升的"]
+    ],
+    collocNote: "steep 是「坡陡」，high 是「高度大」：a high mountain 山高、a steep mountain 山陡。「价格高」说 a steep price，不说 expensive price。",
+    confuse: [
+      { w: "high", diff: "high 指「高度大」（a high wall）；steep 指「坡度大」（a steep wall 陡壁）。" },
+      { w: "sharp", diff: "sharp 侧重变化的「幅度大、急剧」（a sharp rise）；steep 既可指坡陡，也可搭配 rise/fall 表急剧。" }
+    ],
+    quiz: [
+      { q: "The path climbs <code>______</code> through the forest.",
+        opts: ["steep", "steepness", "steeply", "steeped"], a: 2, kind: "语法",
+        why: "修饰动词 climbs 要用副词 steeply，选 C。steep 是形容词；steepness 是名词；steeped 是动词「浸泡」的过去式。" },
+      { q: "There has been a <code>______</code> rise in house prices.",
+        opts: ["steep", "steeply", "height", "high"], a: 0, kind: "搭配",
+        why: "a steep rise「猛涨」是固定搭配，选 A。steeply 是副词，不能修饰名词 rise；height 是名词「高度」；high 不与 rise 搭配。" }
+    ]
+  },
+  "steer": {
+    core: "<strong>掌舵</strong>——「驾驶、掌方向」；引申「引导、带领（避开危险）」。",
+    use: [
+      "驾驶：<b>steer a car/boat</b>；<b>steer through</b>（在车流中）穿行；<b>steering wheel</b> 方向盘；<b>power steering</b> 助力转向。",
+      "引申：<b>steer sb away from trouble</b> 引导某人避开麻烦；<b>steer the conversation</b> 把握谈话方向；<b>steer clear of</b> 避开、远离。",
+      "辨析：drive 是「开车」的通用词；steer 侧重「把握方向、避开障碍」，也用于比喻「引导走向」。"
+    ],
+    colloc: [
+      ["steer clear of", "避开；远离"],
+      ["steer through", "（在…中）穿行"],
+      ["steer the conversation", "引导谈话"],
+      ["steering wheel", "方向盘"]
+    ],
+    collocNote: "「开车」日常说 drive a car；steer 更强调掌握方向（steer the boat / steer clear of obstacles）。steer clear of 是固定短语，clear 前不加 to。",
+    confuse: [
+      { w: "drive", diff: "drive 是「开车、驾驭」的通用动词（drive to work）；steer 强调掌握方向、避开障碍，也用于比喻「引导」。" },
+      { w: "guide", diff: "guide 是「引领、指导」（guide sb through the museum）；steer 侧重「把控走向」，常指把方向从危险处扳开。" }
+    ],
+    quiz: [
+      { q: "He tried to <code>______</code> the conversation away from politics.",
+        opts: ["drive", "guide", "move", "steer"], a: 3, kind: "搭配",
+        why: "steer sth away from「把…引开」是固定搭配，选 D。drive 是「驾驶」；guide 是「引领参观、指导」；move 不表「把控方向」。" },
+      { q: "Cyclists should <code>______</code> clear of parked cars.",
+        opts: ["keep", "steer", "stay", "move"], a: 1, kind: "搭配",
+        why: "steer clear of「避开、远离」是固定短语，选 B。keep clear of 虽也成立，但本题考 steer clear of 这一搭配，且 keep 后不接此处的 clear of 结构作「掌方向」义。" }
+    ]
+  },
+  "stem": {
+    core: "<strong>植物长叶开花的支撑轴</strong>——「茎、秆、柄」；也指「词干、干细胞」；作动词是「源自、遏止」。",
+    use: [
+      "名词：<b>flower stems</b> 花茎；<b>stem cells</b> 干细胞；<b>the stem of a word</b> 词干（the stem of running is run）。",
+      "动词 <b>stem from</b>「源于、由…造成」：Errors stem from carelessness. 此短语不用被动。",
+      "动词 <b>stem the flow/tide</b>「堵住、遏止」（stem the flow of illegal goods；stem the tide of protest）。"
+    ],
+    colloc: [
+      ["stem from", "源于；由…造成"],
+      ["stem the flow", "遏止流动"],
+      ["stem the tide", "遏止潮流；扭转局面"],
+      ["stem cell", "干细胞"]
+    ],
+    collocNote: "stem from 的主语是「结果」，from 后是「原因」：The problem stems from a lack of funds.（不说 was stemmed from）。",
+    confuse: [
+      { w: "root", diff: "root 是地下「根」，找根源常用 root（get to the root of the problem）；stem 是地面以上的「茎」，用于短语 stem from「源于」。" },
+      { w: "branch", diff: "branch 是「树枝、分支」（公司分部、学科分支）；stem 是「主干、茎」，也指词干。" }
+    ],
+    quiz: [
+      { q: "His fear of dogs <code>______</code> from a childhood accident.",
+        opts: ["stems", "steams", "is stemmed", "stemming"], a: 0, kind: "语法",
+        why: "stem from「源于」不用被动，主语 His fear 是单数第三人称，选 stems，选 A。steams 是「冒蒸汽」；is stemmed 是被动，不成立；stemming 是非谓语，句子缺谓语。" },
+      { q: "The <code>______</code> of the word running is run.",
+        opts: ["branch", "root", "stem", "leaf"], a: 2, kind: "语义",
+        why: "语言学中「词干」叫 stem，选 C。branch 是「分支、树枝」；root 是「词根」（run 也正是词根，但本句说去掉 -ing 剩下的部分，教材术语为 stem）；leaf 是「叶子」。" }
+    ]
+  },
+  "step": {
+    core: "<strong>迈出的一步</strong>——「脚步、台阶、步骤」；作动词是「迈步、踩」。",
+    use: [
+      "名词：<b>take a step</b> 迈一步、采取措施；<b>step by step</b> 一步步；<b>the first step towards</b>…；<b>watch your step</b> 小心脚下（也指说话行事小心）。",
+      "动词：<b>step forward/back/aside</b>；<b>step on</b> 踩到；<b>step up</b> 加快、加大、挺身而出；<b>step down</b> 辞职、下台；<b>step in</b> 介入。",
+      "合成词：<b>footstep</b> 脚步声；<b>doorstep</b> 门阶；<b>stepmother</b> 继母（step- 表「继」）。"
+    ],
+    colloc: [
+      ["take steps to do", "采取措施做"],
+      ["step by step", "一步一步地"],
+      ["step up", "加快；加大；站出来"],
+      ["step down", "辞职；下台"]
+    ],
+    collocNote: "表「措施」时 step 可数、常复数：take steps to reduce pollution，动词用 take，不用 make。",
+    confuse: [
+      { w: "stair", diff: "stair 是「（一段）楼梯」的一级，常用复数 stairs 指整段楼梯；step 是「台阶、一步」，更强调一级级踩的地方或「步骤」。" },
+      { w: "pace", diff: "pace 是「步速、步伐的节奏」（at a fast pace）；step 是具体的「一步、台阶、步骤」。" }
+    ],
+    quiz: [
+      { q: "The government has <code>______</code> steps to reduce air pollution.",
+        opts: ["made", "taken", "done", "got"], a: 1, kind: "搭配",
+        why: "take steps to do sth「采取措施」是固定搭配，选 B。make、done 不与 steps 这样搭配；got 不规范。" },
+      { q: "step 与 pace 的差别是：",
+        opts: ["step 只指台阶，pace 只指脚步",
+               "step 指步速，pace 指一步",
+               "两者完全同义",
+               "step 是可数的一步、台阶或步骤；pace 多指步速、节奏"], a: 3, kind: "辨析",
+        why: "step 是可数名词「一步、台阶、步骤」，pace 多指「步速、节奏」（at a steady pace），选 D。A、B 把两者说反或说窄；C 错。" }
+    ]
+  },
+  "stick": {
+    core: "<strong>细长的木棍</strong>——「棍、棒、手杖」；作动词是「刺、插、粘住、坚持」。",
+    use: [
+      "动词不规则 stick–stuck–stuck。<b>stick to</b>「坚持（决定、原则）、忠于」；<b>stick out</b>「伸出、显眼」；<b>stick at</b>「死磕（工作）」；<b>stick with</b>「继续支持、继续用」。",
+      "名词：<b>a walking stick</b> 手杖；<b>chopsticks</b> 筷子；<b>a stick of chalk/butter</b> 一根粉笔/一块黄油。",
+      "<b>be stuck in</b>「被困在、卡在」（stuck in traffic）；<b>get stuck</b> 卡住。注意 stick to 的 to 是介词，后接名词或 doing。"
+    ],
+    colloc: [
+      ["stick to", "坚持；忠于"],
+      ["stick out", "伸出；显眼"],
+      ["be stuck in", "被困于；卡在"],
+      ["stick with", "继续支持；坚持使用"]
+    ],
+    collocNote: "stick to 的 to 是介词：stick to the plan / stick to doing（不能说 stick to do）；stuck 是 stick 的过去式和过去分词，不是 sticked。",
+    confuse: [
+      { w: "adhere", diff: "adhere to 更正式，指「遵守（规定、原则）」；stick to 更口语，可用于「坚持计划、说到做到」。" },
+      { w: "paste", diff: "paste 指用浆糊「粘贴」（paste a photo onto the page）；stick 是「粘住」的通用词（stick a stamp on），也是名词「棍」。" }
+    ],
+    quiz: [
+      { q: "He <code>______</code> to his decision despite the criticism.",
+        opts: ["sticked", "sticked with", "stuck", "sticking"], a: 2, kind: "语法",
+        why: "stick 的过去式是 stuck（不规则变化），选 C。sticked 不是规范形式；sticking 是非谓语，句子缺谓语。" },
+      { q: "We were <code>______</code> in traffic for two hours.",
+        opts: ["stuck", "sticked", "sticky", "sticking"], a: 0, kind: "语法",
+        why: "be stuck in「被堵在、困在」，用过去分词 stuck，选 A。sticked 不是词；sticky 是形容词「黏的」；sticking 表主动进行，不合。" }
+    ]
+  },
+  "stiff": {
+    core: "<strong>硬得不容易弯</strong>——「硬的、僵的」；引申「生硬的、严厉的、激烈的、高得离谱的」。",
+    use: [
+      "物理：<b>a stiff brush</b> 硬毛刷；<b>a stiff collar</b> 硬领；<b>feel stiff</b>（运动后浑身发僵）；<b>stiff cardboard</b> 硬纸板。",
+      "程度引申：<b>a stiff price</b> 高得离谱的价格；<b>a stiff penalty/fine</b> 严厉的处罚；<b>stiff competition</b> 激烈的竞争；<b>a stiff warning</b> 严正警告。",
+      "态度/人：<b>a stiff manner</b> 生硬的举止；<b>stiff upper lip</b>（遇事）坚忍不外露；<b>bore sb stiff</b> 把某人无聊死。"
+    ],
+    colloc: [
+      ["stiff competition", "激烈的竞争"],
+      ["a stiff penalty", "严厉的处罚"],
+      ["feel stiff", "浑身发僵"],
+      ["stiff upper lip", "坚忍克制"]
+    ],
+    collocNote: "stiff 与 hard：hard 是「质地坚硬」（a hard stone）；stiff 是「难弯、难动、发僵」（stiff brush / stiff neck），引申指价格高、处罚重、竞争激烈。",
+    confuse: [
+      { w: "hard", diff: "hard 强调「硬度大、不易碎」（a hard stone）；stiff 强调「不易弯折、发僵」（a stiff neck, stiff cardboard）。" },
+      { w: "rigid", diff: "rigid 指「严格固定、不可弯、不灵活」（rigid rules / rigid plastic）；stiff 更日常，还带「生硬、拘谨」的意味。" }
+    ],
+    quiz: [
+      { q: "After the long run, my legs felt <code>______</code>.",
+        opts: ["hard", "rigid", "stiffly", "stiff"], a: 3, kind: "辨析",
+        why: "运动后腿「发僵」用 feel stiff，选 D。hard 指质地硬；rigid 指不可弯、死板；stiffly 是副词，不能接在 feel 后作表语。" },
+      { q: "The company faces <code>______</code> competition from overseas rivals.",
+        opts: ["hardly", "stiff", "rigid", "stiffly"], a: 1, kind: "搭配",
+        why: "stiff competition「激烈的竞争」是固定说法，选 B。hardly 是「几乎不」；rigid 不与 competition 搭配；stiffly 是副词。" }
+    ]
+  },
+  "stimulate": {
+    core: "<strong>拿鞭子轻轻抽一下让人动起来</strong>——「刺激、激发、促进」。",
+    use: [
+      "及物动词，直接带宾语：<b>stimulate the economy/growth/demand</b> 刺激经济/增长/需求；<b>stimulate interest in science</b> 激发对科学的兴趣。",
+      "<b>stimulate sb to do</b>：The teacher stimulated the students to think for themselves.；<b>stimulate sb's curiosity</b> 激发好奇心。",
+      "派生：<b>stimulus</b> n. 刺激（物），复数 stimuli；<b>stimulating</b> adj. 令人振奋的（a stimulating lecture）；<b>stimulant</b> n. 兴奋剂。"
+    ],
+    colloc: [
+      ["stimulate the economy", "刺激经济"],
+      ["stimulate interest in", "激发对…的兴趣"],
+      ["a stimulus to growth", "对增长的刺激"],
+      ["a stimulating discussion", "令人兴奋的讨论"]
+    ],
+    collocNote: "stimulate 是及物动词，直接接宾语（stimulate growth），不说 stimulate for growth；名词 stimulus 的复数是 stimuli（拉丁语）。",
+    confuse: [
+      { w: "simulate", diff: "simulate 是「模拟、假装」（simulate a flight in a simulator）；stimulate 是「刺激、促进」——只差中间两个字母。" },
+      { w: "inspire", diff: "inspire 是「激励、启发」（给人灵感或信心）；stimulate 侧重「促进活动、引起反应」，宾语多为经济、兴趣、思考。" }
+    ],
+    quiz: [
+      { q: "The government cut interest rates to <code>______</code> the economy.",
+        opts: ["stimulate", "simulate", "simultaneous", "stipulate"], a: 0, kind: "辨析",
+        why: "stimulate the economy「刺激经济」，选 A。simulate 是「模拟」；simultaneous 是形容词「同时的」；stipulate 是「规定」。" },
+      { q: "The lecture was so <code>______</code> that students stayed to ask questions.",
+        opts: ["stimulated", "stimulant", "stimulating", "stimulus"], a: 2, kind: "语法",
+        why: "主语 lecture 是「令人振奋的」，用现在分词转化来的形容词 stimulating，选 C。stimulated 是「被刺激的」；stimulant、stimulus 是名词。" }
+    ]
+  },
+  "stir": {
+    core: "<strong>搅动</strong>——「搅拌、搅动」；引申「激起（情绪）、挑起（事端）」，也指「轰动、骚动」。",
+    use: [
+      "及物动词：<b>stir the soup</b> 搅汤；<b>stir in</b> 拌入；<b>stir up</b> 激起、挑起（stir up trouble / memories）；<b>stir sb to do</b> 促使某人做。",
+      "被动 <b>be deeply stirred/moved</b> 深受触动；名词 <b>cause/make a stir</b> 引起轰动；<b>give sth a stir</b> 搅一搅。",
+      "辨析：stir 是「搅动」（让东西动起来）；mix 是「混合」（把几样合成一体）；whisk 是用打蛋器「快速搅打」。"
+    ],
+    colloc: [
+      ["stir up", "激起；挑起"],
+      ["stir in", "拌入"],
+      ["make a stir", "引起轰动"],
+      ["be deeply stirred", "深受触动"]
+    ],
+    collocNote: "stir up 带「惹出（麻烦、情绪）」的倾向：stir up trouble/hatred/memories；「激起兴趣」多说 arouse/stimulate interest。",
+    confuse: [
+      { w: "mix", diff: "mix 是「混合、拌匀」，强调把几样东西合成一体；stir 是「搅动」，只让液体或食物动起来。" },
+      { w: "whisk", diff: "whisk 是用打蛋器「快速搅打」（whisk eggs）；stir 是普通「搅拌」，动作慢得多。" }
+    ],
+    quiz: [
+      { q: "The story of the old man <code>______</code> up memories of my childhood.",
+        opts: ["stirs", "stirred", "stirring", "stir"], a: 1, kind: "语法",
+        why: "叙述过去的事用过去式 stirred，选 B。stir up memories「勾起回忆」；stirs 是现在时单三；stirring 是非谓语。" },
+      { q: "stir 与 mix 的差别是：",
+        opts: ["stir 指把几种东西混合成一体",
+               "mix 只用于液体",
+               "stir 只能表示「激起情绪」",
+               "stir 是搅动（让东西动起来）；mix 是混合（让几样东西融在一起）"], a: 3, kind: "辨析",
+        why: "stir 强调搅动、让东西动起来，mix 强调混合、融成一体，选 D。A 把定义给了 stir；B 太绝对；C 错，stir 也可指搅拌、轰动。" }
+    ]
+  },
+  "stock": {
+    core: "<strong>储备在那里的货</strong>——「库存、存货、股票、家畜」；作动词「备货、囤积」，形容词「常用的、老一套的」。",
+    use: [
+      "名词：<b>in stock</b> 有现货；<b>out of stock</b> 缺货；<b>keep a large stock of</b> 大量备有；<b>stocks and shares</b> 股票与股份；<b>the stock market</b> 股市。",
+      "<b>take stock of</b>「盘点、评估」（take stock of the situation）；<b>stock up on</b>「囤积、备足」；<b>stock a shop with</b>「给店铺上货」。",
+      "形容词（只作定语）：<b>a stock answer/response</b> 老一套的回答；<b>stock size</b> 标准尺寸。"
+    ],
+    colloc: [
+      ["in stock", "有现货"],
+      ["out of stock", "缺货"],
+      ["stock up on", "囤积；备足"],
+      ["take stock of", "盘点；评估"]
+    ],
+    collocNote: "stock 作「股票」在美式多用复数 stocks，也统称 the stock market；作「库存」可说 a stock of goods。out of stock 的 stock 不加 s。",
+    confuse: [
+      { w: "share", diff: "share 是「一股股份」（buy 100 shares）；stock 是「股票」的总称，也指「库存、家畜」。" },
+      { w: "inventory", diff: "inventory 是「存货清单、盘点清单」，偏会计用语；stock 是「现货、库存」的日常说法。" }
+    ],
+    quiz: [
+      { q: "Sorry, that size is out of <code>______</code> at the moment.",
+        opts: ["stocks", "store", "stock", "storage"], a: 2, kind: "搭配",
+        why: "out of stock「缺货」是固定说法，stock 不加 s，选 C。store 是「商店」；storage 是「储存、仓储」；stocks 不与 out of 搭配表缺货。" },
+      { q: "People rushed to <code>______</code> up on bottled water before the storm.",
+        opts: ["stock", "store", "keep", "save"], a: 0, kind: "搭配",
+        why: "stock up on「囤积、备足」是固定搭配，选 A。store up 是「储存（情感、能量）」，不接 on；keep/save up 也不接 on 表囤货。" }
+    ]
+  },
+  "stomach": {
+    core: "<strong>肚子里的胃</strong>——「胃、腹部」；作动词是「忍受、吃得下」（多用于否定）。",
+    use: [
+      "名词：<b>on an empty stomach</b> 空着肚子；<b>have a stomach ache</b> 胃疼/肚子疼；<b>stomach flu</b> 胃肠型感冒；<b>a full stomach</b> 吃饱的肚子。",
+      "动词：<b>can't stomach sth</b>「无法容忍、看不下去」（I can't stomach violence.），多用于否定句或疑问句。",
+      "<b>a strong stomach</b> 能承受恶心场面；<b>turn one's stomach</b> 令人作呕。"
+    ],
+    colloc: [
+      ["on an empty stomach", "空着肚子"],
+      ["have a stomach ache", "胃疼；肚子疼"],
+      ["can't stomach", "无法忍受"],
+      ["turn one's stomach", "使某人恶心"]
+    ],
+    collocNote: "「肚子疼」说 have a stomach ache / a pain in the stomach；stomach 作动词「忍受」与 stand、bear 同义，只用于否定或疑问句。",
+    confuse: [
+      { w: "belly", diff: "belly 是口语「肚子、腹部」（外部），也指动物的肚子；stomach 是「胃」这一器官或腹部。" },
+      { w: "abdomen", diff: "abdomen 是医学用语「腹部」，正式、书面；stomach 是日常词，偏重「胃」。" }
+    ],
+    quiz: [
+      { q: "You shouldn't take this medicine <code>______</code> an empty stomach.",
+        opts: ["in", "at", "with", "on"], a: 3, kind: "搭配",
+        why: "on an empty stomach「空着肚子」固定用介词 on，选 D。" },
+      { q: "I can't <code>______</code> the way he treats his staff.",
+        opts: ["stomachs", "stomach", "stomachache", "stomaching"], a: 1, kind: "语法",
+        why: "stomach 作动词意为「忍受」，can't 后接动词原形，选 B。stomachache 是名词「胃疼」；stomachs 是名词复数或单三；stomaching 不能直接跟在 can't 后单独作谓语。" }
+    ]
+  },
+  "storage": {
+    core: "<strong>存放起来</strong>——「储存、贮藏；储藏空间、存储容量」。",
+    use: [
+      "不可数名词：<b>in storage</b> 存放着（furniture in storage）；<b>storage space/capacity</b> 储存空间/容量；<b>data storage</b> 数据存储；<b>energy storage</b> 能量储存。",
+      "<b>storage tank/warehouse</b> 储罐/仓库；<b>put sth into storage</b> 把…收起来存放；<b>cold storage</b> 冷藏。",
+      "词性区分：store 作动词「储存」、名词「商店、储备」（a store of food）；storage 只作名词「储存（这一功能）、存储空间」。"
+    ],
+    colloc: [
+      ["in storage", "存放着"],
+      ["storage space", "储存空间"],
+      ["data storage", "数据存储"],
+      ["put into storage", "收起来存放"]
+    ],
+    collocNote: "storage 是不可数名词，不说 a storage；「一个仓库」是 a warehouse / a storeroom，不是 a storage。",
+    confuse: [
+      { w: "store", diff: "store 是动词「储存」或名词「商店、储备」（a store of food）；storage 是名词「储存（这一功能）、存储空间」。" },
+      { w: "warehouse", diff: "warehouse 是「仓库」这一建筑；storage 指「储存、储藏空间」这一抽象概念。" }
+    ],
+    quiz: [
+      { q: "We keep our winter clothes <code>______</code> storage during the summer.",
+        opts: ["in", "on", "at", "under"], a: 0, kind: "搭配",
+        why: "in storage「存放着」是固定说法，选 A。" },
+      { q: "The phone has 128 GB of internal <code>______</code>.",
+        opts: ["store", "storing", "storage", "storages"], a: 2, kind: "辨析",
+        why: "名词「存储容量」用不可数 storage，选 C。store 是「商店/储备」；storing 是动名词；storage 不可数，不加 s。" }
+    ]
+  },
+  "storm": {
+    core: "<strong>狂风暴雨</strong>——「暴风雨、风暴」；引申「（愤怒、抗议的）风暴、风波」；作动词「猛攻、怒气冲冲地冲」。",
+    use: [
+      "名词：<b>a thunderstorm/snowstorm/sandstorm</b>；<b>take sth by storm</b> 迅速征服、轰动（The play took Broadway by storm.）；<b>weather the storm</b> 渡过难关；<b>the calm before the storm</b> 暴风雨前的宁静。",
+      "引申：<b>a storm of protest/applause</b> 抗议/掌声的风暴；<b>a storm in a teacup</b> 小题大做。",
+      "动词：<b>storm out</b> 怒气冲冲地离开；<b>storm into</b> 闯入；<b>storm off</b> 拂袖而去。"
+    ],
+    colloc: [
+      ["a storm of protest", "抗议风暴"],
+      ["take ... by storm", "迅速征服；轰动"],
+      ["weather the storm", "渡过难关"],
+      ["storm out", "愤然离去"]
+    ],
+    collocNote: "storm 可数：a storm / storms；「在暴风雨中」说 in a storm；「暴风雨般的掌声」是 a storm of applause。",
+    confuse: [
+      { w: "hurricane", diff: "hurricane 是「飓风」，特指热带气旋，风力极强、有名字；storm 是「暴风雨」的泛称。" },
+      { w: "rainstorm", diff: "rainstorm 侧重「暴雨」；storm 泛指风暴，可带雷电、雪、沙，也用于比喻。" }
+    ],
+    quiz: [
+      { q: "The new musical took the city <code>______</code> storm.",
+        opts: ["in", "by", "with", "on"], a: 1, kind: "搭配",
+        why: "take … by storm「迅速征服、轰动」是固定搭配，选 B。" },
+      { q: "storm 与 hurricane 的差别是：",
+        opts: ["storm 特指热带气旋",
+               "hurricane 是暴风雨的泛称",
+               "storm 只指雪暴",
+               "storm 是暴风雨的泛称；hurricane 特指热带气旋（飓风）"], a: 3, kind: "辨析",
+        why: "storm 是暴风雨、风暴的泛称，hurricane 特指热带气旋，选 D。A、B 把两者说反；C 太窄，storm 也可指雷暴、沙暴。" }
+    ]
+  },
+  "straight": {
+    core: "<strong>不弯的</strong>——「直的、笔直的」；也指「直率的、正直的」；副词「径直、直接」。",
+    use: [
+      "形容词：<b>a straight line/road</b>；<b>straight hair</b> 直发；<b>a straight answer</b> 直截了当的回答；<b>get sth straight</b> 把某事弄清楚；<b>straight A's</b> 全优。",
+      "副词（同形，不加 -ly）：<b>go straight home</b> 直接回家；<b>come straight to the point</b> 开门见山；<b>straight away</b> 立刻；<b>keep straight on</b> 一直往前走。",
+      "同音异形词：<b>strait</b> n. 海峡（the Strait of Dover），也指「困境」（in dire straits）；拼写只差一个字母。"
+    ],
+    colloc: [
+      ["straight ahead", "正前方"],
+      ["go straight home", "直接回家"],
+      ["get sth straight", "把某事弄清楚"],
+      ["come straight to the point", "开门见山"]
+    ],
+    collocNote: "straight 的副词形式也是 straight，不加 -ly：go straight home；straightly 几乎不用。注意与 strait（海峡）区分。",
+    confuse: [
+      { w: "strait", diff: "strait 是名词「海峡」（the Malacca Strait），也指「困境」（in dire straits）；straight 是形容词/副词「直的」。" },
+      { w: "direct", diff: "direct 强调「直接的、不绕弯的」（a direct flight）；straight 指形态「直」，也可表「直率、径直」。" }
+    ],
+    quiz: [
+      { q: "Go <code>______</code> ahead and you'll see the station on your left.",
+        opts: ["straightly", "strait", "straight", "straighten"], a: 2, kind: "语法",
+        why: "go straight ahead「一直往前」用 straight 作副词，不加 -ly，选 C。strait 是「海峡」；straighten 是动词「弄直」。" },
+      { q: "Let me get this <code>______</code>: you want to leave early.",
+        opts: ["straight", "strait", "straighten", "straightly"], a: 0, kind: "搭配",
+        why: "get sth straight「把某事弄明白」是固定搭配，选 A。strait 是「海峡」；straighten 是动词；straightly 几乎不用。" }
+    ]
+  },
+  "strain": {
+    core: "<strong>把东西绷紧、拉满</strong>——「拉紧、绷紧」；引申「（身心的）压力、重负」「拉伤、扭伤」「（动植物的）品种、品系」。",
+    use: [
+      "动词：<b>strain a muscle</b> 拉伤肌肉；<b>strain to hear/see</b> 使劲听/看；<b>strain one's eyes/ears</b> 用眼/耳过度；<b>strain the relationship</b> 使关系紧张。",
+      "名词：<b>put a strain on</b> 给…造成压力（The extra work put a strain on her health.）；<b>under strain</b> 处于压力之下；<b>a strain of virus/wheat</b> 一种病毒株/小麦品种。",
+      "辨析：strain（拉紧、压力、拉伤）vs stress（精神压力、强调、重音）vs tension（紧张局势、张力）。"
+    ],
+    colloc: [
+      ["put a strain on", "给…造成压力"],
+      ["strain a muscle", "拉伤肌肉"],
+      ["under great strain", "承受巨大压力"],
+      ["a strain of flu", "一种流感病毒"]
+    ],
+    collocNote: "strain 作名词「压力」可数：a strain on…；作「紧张状态」不可数（under strain）。动词「拉伤」直接接身体部位：strain one's back。",
+    confuse: [
+      { w: "stress", diff: "stress 侧重精神「压力」，也指「强调、重音」；strain 侧重「绷紧、负荷过重」，可指身体拉伤和关系紧张。" },
+      { w: "sprain", diff: "sprain 专指「扭伤关节」（sprain one's ankle 崴脚）；strain 是「拉伤肌肉」（strain a muscle）。" }
+    ],
+    quiz: [
+      { q: "The extra workload put a great <code>______</code> on the team.",
+        opts: ["strainer", "sprain", "restraint", "strain"], a: 3, kind: "搭配",
+        why: "put a strain on「给…造成压力」是固定搭配，选 D。strainer 是「滤网」；sprain 是「扭伤」；restraint 是「克制、约束」。" },
+      { q: "He <code>______</code> his back lifting the heavy box.",
+        opts: ["sprained", "strained", "stressed", "straitened"], a: 1, kind: "辨析",
+        why: "拉伤肌肉用 strain，选 B。sprain 是扭伤关节（sprain one's ankle）；stress 作动词是「强调」；straitened 是形容词「拮据的」。" }
+    ]
+  },
+  "strange": {
+    core: "<strong>别处来的→陌生的</strong>——「奇怪的、陌生的、不熟悉的」。",
+    use: [
+      "形容词：<b>a strange noise/person</b> 奇怪的声响/陌生人；<b>be strange to sb</b>「对某人来说陌生、不习惯」（The customs are strange to me.）。",
+      "<b>strange to say</b> 说来奇怪（插入语）：Strange to say, he won easily.；<b>feel strange</b> 觉得不自在、身体不对劲。",
+      "派生：<b>stranger</b> n. 陌生人；<b>strangely</b> adv.（strangely enough 说来奇怪）。注意别把 -r 丢了。"
+    ],
+    colloc: [
+      ["a strange noise", "奇怪的声响"],
+      ["be strange to", "对…陌生"],
+      ["strange to say", "说来奇怪"],
+      ["feel strange", "觉得不对劲"]
+    ],
+    collocNote: "strange 是形容词「奇怪的、陌生的」，stranger 是名词「陌生人」；「对某人陌生」用 be strange to sb，介词是 to。",
+    confuse: [
+      { w: "stranger", diff: "stranger 是名词「陌生人」；strange 是形容词「奇怪的、陌生的」。" },
+      { w: "foreign", diff: "foreign 是「外国的、外来的、陌生的」，较正式；strange 更日常，也指「奇怪、不寻常」。" }
+    ],
+    quiz: [
+      { q: "It's <code>______</code> that he didn't say goodbye before leaving.",
+        opts: ["strange", "stranger", "strangely", "strangeness"], a: 0, kind: "语法",
+        why: "It's strange that… 用形容词 strange 作表语，选 A。strangely 是副词；stranger、strangeness 是名词。" },
+      { q: "strange 与 foreign 的差别是：",
+        opts: ["两者完全同义",
+               "foreign 只指「奇怪的」",
+               "strange 是日常的「奇怪、陌生」；foreign 是「外国的、外来的」，较正式",
+               "strange 只能修饰人"], a: 2, kind: "辨析",
+        why: "strange 日常用词，既指「奇怪」也指「陌生」；foreign 强调「外国的、外来的」，较正式，选 C。A、B、D 都不对。" }
+    ]
+  },
+  "strategic": {
+    core: "<strong>关乎全局的</strong>——「战略（上）的、有战略意义的、关键的」。",
+    use: [
+      "作定语/表语：<b>strategic planning/decision</b> 战略规划/决策；<b>a strategic position/location</b> 战略要地；<b>strategic weapons</b> 战略武器。",
+      "对比：<b>strategic</b> 是「战略的、宏观布局的」；<b>tactical</b> 是「战术的、短期执行层面的」。",
+      "副词 <b>strategically</b>：strategically located 处于战略要冲；名词 <b>strategy</b> 战略。"
+    ],
+    colloc: [
+      ["strategic planning", "战略规划"],
+      ["a strategic location", "战略要地"],
+      ["strategic decision", "战略决策"],
+      ["strategic weapons", "战略武器"]
+    ],
+    collocNote: "strategic 是 strategy 的形容词，修饰名词；「战略性地」是 strategically；不要用 strategical。",
+    confuse: [
+      { w: "tactical", diff: "tactical 是「战术的」，指具体、短期的取胜手段；strategic 是「战略的」，指全局、长远的布局。" },
+      { w: "strategy", diff: "strategy 是名词「战略」；strategic 是形容词「战略（上）的」——词性不同，不能互换。" }
+    ],
+    quiz: [
+      { q: "The company is making a <code>______</code> decision about entering the Asian market.",
+        opts: ["strategy", "strategic", "strategically", "tactic"], a: 1, kind: "语法",
+        why: "修饰名词 decision 要用形容词 strategic，选 B。strategy、tactic 是名词；strategically 是副词。" },
+      { q: "The port occupies a <code>______</code> location at the mouth of the river.",
+        opts: ["strategy", "strategically", "strategy's", "strategic"], a: 3, kind: "搭配",
+        why: "a strategic location「战略要地」用形容词修饰 location，选 D。其余是名词或副词。" }
+    ]
+  },
+  "strategy": {
+    core: "<strong>将帅的全局谋划</strong>——「战略、策略、计谋」。",
+    use: [
+      "可数/不可数：<b>a strategy for doing/to do</b> 做…的策略；<b>develop/adopt/pursue a strategy</b> 制定/采取/推行战略；<b>marketing/business strategy</b> 营销/商业战略。",
+      "搭配 <b>a strategy for</b>（a strategy for winning）或 to do（a strategy to win），不用 of；复数 <b>strategies</b>。",
+      "辨析：<b>strategy</b>（全局战略）vs <b>tactic</b>（具体战术、手段）vs <b>plan</b>（步骤明确的计划）。派生 <b>strategist</b> n. 战略家。"
+    ],
+    colloc: [
+      ["a strategy for", "…的策略"],
+      ["adopt a strategy", "采取策略"],
+      ["marketing strategy", "营销策略"],
+      ["a change of strategy", "改变策略"]
+    ],
+    collocNote: "strategy 后接 for doing 或 to do；「采取策略」用 adopt/develop/pursue，不用 make a strategy。",
+    confuse: [
+      { w: "tactic", diff: "tactic 是「战术、具体手段」（delaying tactics 拖延战术）；strategy 是「战略、长远的全局安排」。" },
+      { w: "plan", diff: "plan 是「计划」，具体到步骤与时间表；strategy 是「战略、思路」，先定方向。" }
+    ],
+    quiz: [
+      { q: "The team needs a new <code>______</code> for winning away games.",
+        opts: ["strategic", "strategically", "strategy", "strategist"], a: 2, kind: "语法",
+        why: "冠词 a + 形容词 new + 名词 strategy 作 needs 的宾语，选 C。strategic 是形容词，不能作中心词；strategically 是副词；strategist 指「战略家」。",
+      },
+      { q: "Cutting prices is only a short-term <code>______</code>; we need a long-term strategy.",
+        opts: ["tactic", "strategic", "strategist", "strategically"], a: 0, kind: "辨析",
+        why: "与 long-term strategy 对比，短期的具体手段是 tactic，选 A。其余是形容词、指人的名词或副词。" }
+    ]
+  },
+  "stream": {
+    core: "<strong>不断往前流的水</strong>——「小溪、水流」；引申「一连串、流」；作动词「流动、流出、在线播放」。",
+    use: [
+      "名词：<b>a mountain stream</b> 山间小溪；<b>a stream of people/cars</b> 人流/车流；<b>a stream of consciousness</b> 意识流；<b>live stream</b> 直播。",
+      "动词：<b>water streamed down the wall</b> 水顺着墙往下淌；<b>light streamed in</b> 光线照进来；<b>tears streamed down her face</b> 泪水滑落。",
+      "辨析：<b>stream</b>（小溪、水流）vs <b>river</b>（大河）vs <b>brook</b>（小溪，偏文学）。注意与 <b>steam</b>（蒸汽）拼写只差一个字母。"
+    ],
+    colloc: [
+      ["a mountain stream", "山间小溪"],
+      ["a stream of", "一连串的…"],
+      ["stream down", "（水、泪）流下"],
+      ["live stream", "直播"]
+    ],
+    collocNote: "stream 可数；「一连串」用 a stream of（a stream of complaints）；stream 是水，steam 是汽。",
+    confuse: [
+      { w: "steam", diff: "steam 是「蒸汽、水汽」（hot steam）；stream 是「溪流、水流」——少一个字母意思全变。" },
+      { w: "brook", diff: "brook 是「小溪」，偏文学、书面；stream 更常用，还可指「水流、一连串」。" }
+    ],
+    quiz: [
+      { q: "Tears <code>______</code> down her face as she read the letter.",
+        opts: ["steamed", "streams", "streaming", "streamed"], a: 3, kind: "语法",
+        why: "as she read 表过去，主句谓语用过去式 streamed，选 D。steamed 是「冒蒸汽/蒸」；streams 是现在时单三；streaming 是非谓语，本句缺谓语。" },
+      { q: "A <code>______</code> of visitors came through the gate.",
+        opts: ["steam", "stream", "streams", "streaming"], a: 1, kind: "搭配",
+        why: "a stream of「一连串、川流不息的」用单数，选 B。steam 是「蒸汽」；streams 复数不与 a 连用；streaming 是分词。" }
+    ]
+  },
+  "strengthen": {
+    core: "<strong>使变强</strong>——「加强、巩固、增强」。",
+    use: [
+      "<b>strengthen the economy/relationship/bond</b>；<b>strengthen one's position</b> 巩固地位；<b>strengthen the argument</b> 使论点更有力；<b>strengthen ties with</b> 加强与…的联系。",
+      "词形链：形容词 <b>strong</b> → 名词 <b>strength</b> → 动词 <b>strengthen</b>；反义 <b>weaken</b>。拼写没有 a。",
+      "注意：strengthen 是及物动词，直接接宾语（strengthen the team），不加 up；名词 strength 复数 strengths 指「优点、长处」。"
+    ],
+    colloc: [
+      ["strengthen the economy", "增强经济"],
+      ["strengthen ties with", "加强与…的联系"],
+      ["strengthen one's position", "巩固地位"],
+      ["strengthen the argument", "使论点更有力"]
+    ],
+    collocNote: "strengthen 不能写 strength up；名词 strength 复数 strengths 常指「长处」（strengths and weaknesses）。",
+    confuse: [
+      { w: "strength", diff: "strength 是名词「力量、长处」；strengthen 是动词「加强」——注意拼写中间没有 a。" },
+      { w: "reinforce", diff: "reinforce 是「加固、增援」（reinforce the wall/troops），偏物理或军事；strengthen 用途更广，可用于关系、论点、经济。" }
+    ],
+    quiz: [
+      { q: "The training course helped <code>______</code> her confidence.",
+        opts: ["strengthen", "strength", "strong", "strongly"], a: 0, kind: "语法",
+        why: "help (to) do sth 后接动词原形 strengthen，选 A。strength 是名词；strong 是形容词；strongly 是副词。" },
+      { q: "The two countries agreed to <code>______</code> ties through trade.",
+        opts: ["strengthen up", "strength", "strengthen", "reinforcement"], a: 2, kind: "搭配",
+        why: "strengthen ties「加强联系」，strengthen 及物不加 up，选 C。strength 是名词；reinforcement 是名词「加固、增援」。" }
+    ]
+  },
+  "stress": {
+    core: "<strong>拉紧→压力</strong>——「压力、紧张」；也指「强调、重音」；作动词「强调、重读」。",
+    use: [
+      "名词：<b>under stress</b> 处于压力之下；<b>be under a lot of stress</b>；<b>lay/place stress on sth</b> 强调某事；<b>word stress</b> 单词重音。",
+      "动词：<b>stress the importance of</b> 强调…的重要性；<b>stress that…</b> 强调说；<b>stress a syllable</b> 重读一个音节。",
+      "辨析：stress（精神压力；强调）vs pressure（外界施压、物理压强）vs strain（负荷、拉伤）。"
+    ],
+    colloc: [
+      ["under stress", "处于压力之下"],
+      ["stress the importance of", "强调…的重要性"],
+      ["lay stress on", "强调"],
+      ["stress-related illness", "与压力有关的疾病"]
+    ],
+    collocNote: "stress 作「压力」不可数（a lot of stress）；作「强调」可说 lay stress on sth；作动词直接跟宾语或 that 从句，不说 stress on sth。",
+    confuse: [
+      { w: "pressure", diff: "pressure 侧重外界施加的「压强、督促、逼迫」（under pressure to do）；stress 侧重内心的紧张，也指「强调、重音」。" },
+      { w: "strain", diff: "strain 是「绷紧、负荷过重、拉伤」（put a strain on）；stress 是「精神压力、强调」。" }
+    ],
+    quiz: [
+      { q: "The coach <code>______</code> the importance of teamwork at every meeting.",
+        opts: ["stress", "stressed", "was stressed", "stressing"], a: 1, kind: "语法",
+        why: "句子缺谓语，用过去式 stressed「强调」，选 B。was stressed 是「感到有压力」；stress 原形不合时态；stressing 是非谓语。" },
+      { q: "Many students are <code>______</code> a lot of stress before the exam.",
+        opts: ["in", "on", "at", "under"], a: 3, kind: "搭配",
+        why: "be under stress「处于压力之下」用介词 under，选 D。" }
+    ]
+  },
+  "stretch": {
+    core: "<strong>把东西拉长</strong>——「伸展、拉长、张开」；也指「一段（路、时间）」「弹性」。",
+    use: [
+      "动词：<b>stretch one's arms/legs</b> 伸展胳膊/腿；<b>stretch the rope tight</b> 把绳拉紧；<b>stretch out</b> 伸开、平躺；<b>stretch the truth</b> 夸大事实；<b>stretch to</b> 延伸到。",
+      "名词：<b>a stretch of road/river</b> 一段路/河；<b>at a stretch</b> 连续地（for hours at a stretch）；<b>by a stretch of the imagination</b> 发挥想象。",
+      "形容词（定语）：<b>stretch fabric</b> 弹力面料。辨析：stretch（拉伸、绷紧）vs extend（延伸、扩大范围）vs expand（膨胀、扩大）。"
+    ],
+    colloc: [
+      ["stretch one's legs", "活动活动腿脚"],
+      ["stretch out", "伸展开；平躺"],
+      ["a stretch of road", "一段路"],
+      ["at a stretch", "连续地"]
+    ],
+    collocNote: "stretch 强调「用力拉长、绷开」（有弹性意味）；extend 是「延长、扩展」（extend the deadline）。「连续地」用 at a stretch。",
+    confuse: [
+      { w: "extend", diff: "extend 是「延长、扩展」（extend the deadline/road），不一定用力；stretch 强调「拉伸、撑开」，带用力或弹性意味。" },
+      { w: "expand", diff: "expand 是「膨胀、扩大」（expand the business/volume）；stretch 是「拉长、伸展」。" }
+    ],
+    quiz: [
+      { q: "After the long flight, she stood up to <code>______</code> her legs.",
+        opts: ["stretching", "stretched", "stretch", "stretcher"], a: 2, kind: "搭配",
+        why: "stretch one's legs「活动腿脚」，to 后接动词原形，选 C。stretcher 是「担架」；其余形式不对。" },
+      { q: "He can work for ten hours <code>______</code> a stretch without a break.",
+        opts: ["at", "in", "on", "for"], a: 0, kind: "搭配",
+        why: "at a stretch「连续地」是固定短语，选 A。" }
+    ]
+  },
+  "strict": {
+    core: "<strong>把规则勒得紧紧的</strong>——「严格的、严厉的；精确的、完全的」。",
+    use: [
+      "<b>be strict with sb</b> 对某人严格；<b>be strict about/in sth</b> 对某事严格（strict about punctuality）；<b>strict rules/standards</b> 严格的规定/标准。",
+      "<b>in the strict sense</b> 严格意义上；<b>a strict vegetarian</b> 严格的素食者（完全不吃蛋奶）；<b>give strict instructions</b> 下达明确指令。",
+      "副词 <b>strictly</b>：strictly speaking 严格来说；strictly forbidden 严禁。"
+    ],
+    colloc: [
+      ["be strict with sb", "对某人严格"],
+      ["be strict about sth", "对某事严格"],
+      ["in the strict sense", "严格意义上"],
+      ["strictly speaking", "严格来说"]
+    ],
+    collocNote: "strict 的介词分工：对人严格用 with（be strict with children）；对行为、纪律严格用 about/in（be strict about lateness）。",
+    confuse: [
+      { w: "stern", diff: "stern 是「严厉的、板着脸的」，多形容人的表情、态度或手段（a stern warning）；strict 强调遵守规则、要求严格。" },
+      { w: "rigid", diff: "rigid 指「死板的、僵硬的、不肯变通的」（rigid rules）；strict 是「要求严格」，仍是合理的。" }
+    ],
+    quiz: [
+      { q: "Our teacher is very strict <code>______</code> us, but she is fair.",
+        opts: ["to", "for", "on", "with"], a: 3, kind: "搭配",
+        why: "be strict with sb「对某人严格」用介词 with，选 D。对行为、纪律严格用 about/in。" },
+      { q: "Smoking is <code>______</code> forbidden in the building.",
+        opts: ["strict", "strictly", "strictness", "stricter"], a: 1, kind: "语法",
+        why: "修饰过去分词 forbidden 要用副词 strictly「严禁」，选 B。其余为形容词或名词。" }
+    ]
   }
 };

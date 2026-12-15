@@ -899,5 +899,165 @@ window.WIMG = {
   "t": "Naturalis Biodiversity Center - Solanum lycopersicum var. ly",
   "u": "",
   "c": "植物标本：specimen 是「取样、标本」——血液、岩石、植物都用它。"
+ },
+ "stake": {
+  "t": "Heringe.jpg",
+  "u": "",
+  "c": "泥土上的几种帐篷地钉：stake 的本义是「桩」——引申出「赌注、股份、利害关系」。"
+ },
+ "stand": {
+  "t": "Byward Market Fruit Stand.jpg",
+  "u": "",
+  "c": "集市上摆满瓜果的货摊（fruit stand）：stand 除「站立」，还指「摊位、看台、立场」。"
+ },
+ "standard": {
+  "t": "Blue tape measure.jpg",
+  "u": "",
+  "c": "印着刻度的卷尺：standard 是衡量事物的「标准、规格」——原指军旗。"
+ },
+ "stare": {
+  "t": "An Indian Rock Eagle Owl staring sleepily (51108748444).jpg",
+  "u": "",
+  "c": "直勾勾盯着镜头的猫头鹰：stare 是长时间目不转睛地「凝视」，常带惊讶或冒犯的意味。"
+ },
+ "startle": {
+  "t": "The startled of Kabini (45826106085).jpg",
+  "u": "",
+  "c": "齐齐抬头、警觉张望的梅花鹿：startle 是「使突然受惊」——一点声响就惊起鹿群。"
+ },
+ "starve": {
+  "t": "Empty table setting plate fork knife (42585288225).jpg",
+  "u": "",
+  "c": "吃空的盘子只剩刀叉：starve 是「挨饿、饿死」——也引申为「急切渴望」。"
+ },
+ "state": {
+  "t": "Alabama State House, Montgomery, West view 20160713 1.jpg",
+  "u": "",
+  "c": "蒙哥马利的阿拉巴马州议会大厦：state 既是「状态、陈述」，也是「州」。"
+ },
+ "statement": {
+  "t": "Bogalusa Mayor Tyrin Truong Press Conference 01.jpg",
+  "u": "",
+  "c": "市长在发布会上对着话筒发言：statement 是正式「声明、陈述」——也指「账单」。"
+ },
+ "status": {
+  "t": "Crown Jewels of Austria.jpg",
+  "u": "",
+  "c": "展柜里的奥地利皇冠与权杖：status 是「地位、身份」，王室珍宝是地位的象征——也指「状态」。"
+ },
+ "steady": {
+  "t": "Camera Zenit 11 on a tripod.jpg",
+  "u": "",
+  "c": "稳稳架在三脚架上的相机：steady 是「稳固的、不晃的」——steady progress 稳步前进。"
+ },
+ "steep": {
+  "t": "Steep and rocky ground above Ysgolion Duon - geograph.org.uk - 8323404",
+  "u": "",
+  "c": "直插云霄的陡峭岩壁：steep 是「陡的、急剧的」——a steep rise in prices 价格猛涨。"
+ },
+ "steer": {
+  "t": "Dülmen, Auto Bertels, Toyota GR Supra -- 2021 -- 9574.jpg",
+  "u": "",
+  "c": "方向盘特写：steer 原指「操舵」，现指「驾驶、引导」——steer the conversation 把握谈话方向。"
+ },
+ "stem": {
+  "t": "Aquilegia formosa 1.jpg",
+  "u": "",
+  "c": "耧斗菜的花与茎：stem 是「茎、秆」，也指「词干」——作动词是「源自、遏止」。"
+ },
+ "step": {
+  "t": "Woljeonggyo Bridge and stone steps on the bank at golden hour in Gyeon",
+  "u": "",
+  "c": "河岸边通往廊桥的石阶：step 是「一步、台阶」，也指「步骤」——step by step 一步步。"
+ },
+ "stick": {
+  "t": "Stick, walking (AM 1965.78.42-1).jpg",
+  "u": "",
+  "c": "白底上一根深色木手杖：stick 是「棍、杖」——作动词是「粘住、坚持」。"
+ },
+ "stiff": {
+  "t": "Effects of staling on corn tortilla.jpg",
+  "u": "",
+  "c": "左边新鲜的玉米饼柔软平整，右边放久的已经变硬卷曲：stiff 是「硬的、僵的、生硬的」。"
+ },
+ "stimulate": {
+  "t": "A cup of espresso.jpg",
+  "u": "",
+  "c": "一杯浓缩咖啡：咖啡因能刺激神经、让人精神起来——stimulate 是「刺激、激发」。"
+ },
+ "stir": {
+  "t": "Adult and child whisking yellow batter together in a kitchen.jpg",
+  "u": "",
+  "c": "孩子用打蛋器搅动碗里的面糊：stir 是「搅动」——也指「激起（情绪）」，stir up trouble。"
+ },
+ "stock": {
+  "t": "RAF Alconbury BX responds to COVID-19 (6172364).jpg",
+  "u": "",
+  "c": "店员推着成堆的纸箱：stock 是「库存、存货」——也指「股票、家畜」。"
+ },
+ "stomach": {
+  "t": "Cólico.jpg",
+  "u": "",
+  "c": "双手捂住腹部的人：stomach 是「胃、腹部」——作动词是「忍受」（can't stomach）。"
+ },
+ "storage": {
+  "t": "Automated Storage and Retrieval System.jpg",
+  "u": "",
+  "c": "自动化立体仓库的传送轨道与货架：storage 是「储存、仓储」——in storage 收藏着。"
+ },
+ "storm": {
+  "t": "Lightning Storm (63669379).jpeg",
+  "u": "",
+  "c": "夜空中劈下的闪电与压城的乌云：storm 是「暴风雨」——也比喻「风暴」（a storm of protest）。"
+ },
+ "straight": {
+  "t": "Amboy (California, USA), Hist. Route 66 -- 2012 -- 1.jpg",
+  "u": "",
+  "c": "笔直伸向地平线的 66 号公路：straight 是「直的、笔直的」——也是「直率的」。"
+ },
+ "strain": {
+  "t": "Fort Meade Soldiers participate in Annapolis tug-of-war.jpg",
+  "u": "",
+  "c": "拔河里咬紧牙关、拼命拉绳的队员：strain 是「拉紧、绷紧」，也是「压力、拉伤」。"
+ },
+ "strange": {
+  "t": "Kummakivi balancing rock in Ruokolahti, Finland.jpg",
+  "u": "",
+  "c": "芬兰的「平衡石」：巨石不可思议地立在另一块石头上——strange 是「奇怪的、陌生的」。"
+ },
+ "strategic": {
+  "t": "Chess board with pieces.jpg",
+  "u": "",
+  "c": "沙发前大理石桌上的棋盘与棋子：strategic 是「战略上的、有战略意义的」。"
+ },
+ "strategy": {
+  "t": "A game of chess.jpg",
+  "u": "",
+  "c": "深色背景上的一盘国际象棋：strategy 是「战略、策略」——每一步都关乎全局。"
+ },
+ "stream": {
+  "t": "Autumn-creek-rocks-stream - West Virginia - ForestWander.jpg",
+  "u": "",
+  "c": "秋日林间的小溪，水从红褐色岩石间流过：stream 是「小溪」——也指「数据流、人流」。"
+ },
+ "strengthen": {
+  "t": "US Navy 081206-N-2456S-006 Aviation Boatswain's Mate (Fuel) Airman Jos",
+  "u": "",
+  "c": "健身房里举起两只哑铃、教练在旁保护：strengthen 是「加强、巩固」。"
+ },
+ "stress": {
+  "t": "Depressed middle-aged businesswoman working late at night struggles wi",
+  "u": "",
+  "c": "深夜对着电脑、掩面犯愁的职场女性：stress 是「压力、紧张」——也是「强调、重音」。"
+ },
+ "stretch": {
+  "t": "Life coach uses yoga to empower soldiers, cultivate mindfulness (72647",
+  "u": "",
+  "c": "瑜伽垫上做侧向伸展的女子：stretch 是「伸展、拉长」——也指「一段（路、时间）」。"
+ },
+ "strict": {
+  "t": "2009-3-14 ManUtd vs LFC Red Card Vidic.JPG",
+  "u": "",
+  "c": "裁判向球员亮出红牌：strict 是「严格的、严厉的」——be strict with sb. 对某人严格。"
  }
 };
